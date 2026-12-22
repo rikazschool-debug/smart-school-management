@@ -3388,3 +3388,9 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 - Evidence: 55/55 real execution with real Gemini for all six operations, 9/9 boundaries, 11/11 browser, 27/27 unit; 0 collections, 0 Wafeq operations; fixture removed. Details and limits: docs/sanad-services-2026-12-22.md.
 - Confirmed fault fixed during the run: Gemini passed an appointment id to guidance_record; it is now resolved through the counselor-only agenda.
 - Not done: base timetable edits, student data edit, exports, transport/HR/finance reads, group sessions, guidance programs. Not published.
+
+### 2026-12-22 — C-Pay technical readiness (incomplete, no publication)
+- Inspected existing generic custom gateway and signed webhook; test database has 0 configured gateways, no approved C-Pay merchant identity. No named C-Pay contract found. Public search returned multiple different C-Pay services; none assumed to be the user's provider.
+- Stable documented VPS webhook host GET returns HTTPS 405 from Nginx; Lovable published webhook URL GET returns page HTML 200, not proof of an API. Existing Callback candidate returns VPS 503 and local 404. No synthetic production POST or provider request made.
+- New existing-handler synthetic tests 16/16; affected config/isolated SQL/runtime suite 61/61 in 4 files, local HTTP 4/4. SQL confirms canonical once-only collection in local PGlite, not a real C-Pay payment. Latest platform build OK.
+- Remaining: approved merchant name/email/phone, exact official provider specification, signature and Sandbox contract, Callback meaning, and separately approved isolated HTTPS deployment. No Callback semantics or provider credentials invented; no code/DB/permission/payment/Wafeq/WhatsApp or production change. Report: docs/cpay-technical-readiness-2026-12-22.md.

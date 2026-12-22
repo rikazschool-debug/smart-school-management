@@ -1,3 +1,9 @@
+# C-Pay technical readiness — 22 Dec 2026
+- [x] Inspect existing custom gateway, webhook, test configuration and stable-host availability; no saved gateway exists in the test database.
+- [x] Existing webhook: 16/16 synthetic handler checks; affected gateway/SQL/runtime total 61/61; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
+- [ ] Official C-Pay integration contract and approved merchant identity await the user; no protocol or Callback semantics guessed.
+- [ ] Stable external receiver/Callback publication awaits the exact provider contract, isolated deployment destination and separate user approval. No production or provider writes.
+
 # Sanad substitutes and guidance — current approved batch
 - [x] Inspect native substitute and confidential guidance procedures and existing confirmation engine.
 - [x] Test-only service dispatch added to durable previews; canonical procedures and permissions unchanged.
