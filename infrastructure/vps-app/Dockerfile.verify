@@ -9,7 +9,7 @@ COPY --from=bun-tool /usr/local/bin/bun /usr/local/bin/bun
 WORKDIR /app
 COPY package.json bun.lock bunfig.toml ./
 RUN bun install --frozen-lockfile --ignore-scripts
-COPY vite.config.ts vitest.config.ts tsconfig.json ./
+COPY vite.config.ts vitest.config.ts tsconfig.json eslint.config.js ./
 COPY src ./src
 COPY public ./public
 COPY supabase/migrations ./supabase/migrations
@@ -18,6 +18,7 @@ COPY scripts/lib/cleanup-policy.ts ./scripts/lib/cleanup-policy.ts
 COPY scripts/restore-test-backup.ts ./scripts/restore-test-backup.ts
 COPY ops/banking-vps ./ops/banking-vps
 COPY db ./db
+COPY infrastructure/cpay-test/runtime.env.example infrastructure/cpay-test/compose.review.yml infrastructure/cpay-test/nginx.review.conf infrastructure/cpay-test/CODEX-HANDOFF.ar.md infrastructure/cpay-test/README.ar.md ./infrastructure/cpay-test/
 ENV VITE_SUPABASE_URL=http://127.0.0.1:43219 \
     VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY \
     DO_NOT_TRACK=1
