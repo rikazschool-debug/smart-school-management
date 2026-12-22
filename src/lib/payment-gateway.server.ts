@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { allowedGatewayUrl, createPaymentBody, fieldValue, gatewaySchema, setField, verifiedPayment, type GatewayConfig } from "./payment-gateway";
+import { allowedGatewayUrl, createPaymentBody, fieldValue, gatewaySchema, paymentCallbackUrl, setField, verifiedPayment, type GatewayConfig } from "./payment-gateway";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { isConnectionTestBackend, isProductionPaymentBackend } from "./connection-test-policy";
 
@@ -101,7 +101,7 @@ export async function createHosted(id:string,origin:string) {
     const claim=await supabaseAdmin.from("pg_requests").update({creation_state:"creating"} as never).eq("id",id).eq("creation_state" as never,"new").select("id");
     if(claim.error || !claim.data?.length) throw new Error("طلب إنشاء الدفع قيد التنفيذ أو يحتاج مراجعة؛ لن يُرسل مرة ثانية");
   }
-  const body=createPaymentBody(c,Number(r.amount),r.id); if(c.returnUrlField)setField(body,c.returnUrlField,origin+"/app/family-finance");
+  const body=createPaymentBody(c,Number(r.amount),r.id); if(c.returnUrlField)setField(body,c.returnUrlField,paymentCallbackUrl(origin,String(r.gateway_id),r.id,String(r.request_key)));
   let output:Row;
   try { output=await provider(c,g.credentials,c.createPath,c.createMethod,body,r.id); }
   catch(e) { if(production)await supabaseAdmin.from("pg_requests").update({creation_state:"unknown"} as never).eq("id",id).eq("creation_state" as never,"creating");throw e; }

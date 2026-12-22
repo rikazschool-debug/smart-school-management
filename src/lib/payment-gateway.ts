@@ -58,6 +58,14 @@ export function setField(body: Record<string, unknown>, key: string, value: unkn
 export function createPaymentBody(c: GatewayConfig, amount: number, reference: string) {
   const body = extraPaymentBody(c.extraBody); setField(body, c.amountField, c.unit === "minor" ? Math.round(amount * 100) : amount); setField(body, c.currencyField, "SAR"); setField(body, c.referenceField, reference); return body;
 }
+/** Browser return only. The callback never verifies or confirms a payment. */
+export function paymentCallbackUrl(origin: string, gatewayId: string, requestId: string, returnKey: string) {
+  const url = new URL("/api/public/payments/callback", origin);
+  url.searchParams.set("gateway", gatewayId);
+  url.searchParams.set("request", requestId);
+  url.searchParams.set("state", returnKey);
+  return url.href;
+}
 export function verifiedPayment(c: GatewayConfig, body: unknown) {
   const value = fieldValue(body,c.verifiedAmountField); const raw = typeof value === "number" || typeof value === "string" && value.trim() ? Number(value) : NaN;
   const amount = c.unit === "minor" ? raw / 100 : raw;

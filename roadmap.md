@@ -1,8 +1,9 @@
-# C-Pay technical readiness — 22 Dec 2026
-- [x] Inspect existing custom gateway, webhook, test configuration and stable-host availability; no saved gateway exists in the test database.
-- [x] Existing webhook: 16/16 synthetic handler checks; affected gateway/SQL/runtime total 61/61; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
-- [ ] Official C-Pay integration contract and approved merchant identity await the user; no protocol or Callback semantics guessed.
-- [ ] Stable external receiver/Callback publication awaits the exact provider contract, isolated deployment destination and separate user approval. No production or provider writes.
+# C-Pay Callback and Webhook — 22 Dec 2026
+- [x] Reused the existing custom gateway and canonical payment confirmation; no saved gateway exists in the test database and no C-Pay protocol was guessed.
+- [x] Added a browser-only Callback bound to the saved request and gateway; it redirects without confirming payment, and POST remains assigned to the signed Webhook.
+- [x] Final synthetic suite 76/76 in 5 files; local HTTP 4/4; build OK. Evidence: docs/cpay-technical-readiness-2026-12-22.md.
+- [ ] Official C-Pay Webhook signature/payload and Callback method/field contract still await the user's provider documentation. Merchant identity is already held by the user and is not extracted from Rikaz.
+- [ ] The app.kalmalki.com URLs are not externally ready: exact saved gateway ID, compatible provider contract and separately approved publication remain required. No production, payment or Wafeq writes.
 
 # Sanad substitutes and guidance — current approved batch
 - [x] Inspect native substitute and confidential guidance procedures and existing confirmation engine.

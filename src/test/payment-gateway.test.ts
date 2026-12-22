@@ -1,8 +1,9 @@
 import { describe,it,expect } from "vitest";
-import { allowedGatewayUrl,createPaymentBody,defaultGateway,fieldValue,gatewaySchema,setField,verifiedPayment } from "@/lib/payment-gateway";
+import { allowedGatewayUrl,createPaymentBody,defaultGateway,fieldValue,gatewaySchema,paymentCallbackUrl,setField,verifiedPayment } from "@/lib/payment-gateway";
 
 describe("configurable custom payment gateways",()=>{
   it("maps a 400 SAR payment to provider A without changing its reference",()=>{expect(createPaymentBody({...defaultGateway,name:"A"},400,"reference-1")).toEqual({amount:400,currency:"SAR",reference:"reference-1"});});
+  it("builds a fixed HTTPS browser-return path bound to the saved gateway, request and return key",()=>{expect(paymentCallbackUrl("https://app.kalmalki.com","gateway-1","request-1","return-key-1")).toBe("https://app.kalmalki.com/api/public/payments/callback?gateway=gateway-1&request=request-1&state=return-key-1");});
   it("maps the same 400 SAR to provider B in minor units with different nested fields",()=>{const c={...defaultGateway,name:"B",unit:"minor" as const,amountField:"order.total",currencyField:"order.currency",referenceField:"merchant_reference"};expect(createPaymentBody(c,400,"reference-2")).toEqual({order:{total:40000,currency:"SAR"},merchant_reference:"reference-2"});});
   it("normalizes 40000 halalas and retains the transaction, reference and currency",()=>{const c={...defaultGateway,unit:"minor" as const,verifiedAmountField:"paid.value",success:"complete"};expect(verifiedPayment(c,{paid:{value:40000},currency:"SAR",reference:"request",transaction_id:"tx",status:"complete"})).toEqual({amount:400,currency:"SAR",reference:"request",transaction:"tx",status:"paid"});});
   it.each(["pending","failed","cancelled"])("does not interpret %s as completed payment",status=>{expect(verifiedPayment(defaultGateway,{amount:400,currency:"SAR",reference:"r",transaction_id:"t",status}).status).toBe(status);});

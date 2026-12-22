@@ -132,6 +132,7 @@ import { Route as ApiPublicAuthVerifyCodeRouteImport } from './routes/api/public
 import { Route as ApiPublicAutomationWorkerRouteImport } from './routes/api/public/automation/worker'
 import { Route as ApiPublicHrAttendanceRouteImport } from './routes/api/public/hr/attendance'
 import { Route as ApiPublicMaqsamRecordingRouteImport } from './routes/api/public/maqsam/recording'
+import { Route as ApiPublicPaymentsCallbackRouteImport } from './routes/api/public/payments/callback'
 import { Route as ApiPublicPaymentsWebhookRouteImport } from './routes/api/public/payments/webhook'
 import { Route as ApiPublicV1SplatRouteImport } from './routes/api/public/v1/$'
 import { Route as ApiPublicWafeqWebhookRouteImport } from './routes/api/public/wafeq/webhook'
@@ -846,6 +847,12 @@ const ApiPublicMaqsamRecordingRoute =
     path: '/api/public/maqsam/recording',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiPublicPaymentsCallbackRoute =
+  ApiPublicPaymentsCallbackRouteImport.update({
+    id: '/api/public/payments/callback',
+    path: '/api/public/payments/callback',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPaymentsWebhookRoute =
   ApiPublicPaymentsWebhookRouteImport.update({
     id: '/api/public/payments/webhook',
@@ -1061,6 +1068,7 @@ export interface FileRoutesByFullPath {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1201,6 +1209,7 @@ export interface FileRoutesByTo {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1344,6 +1353,7 @@ export interface FileRoutesById {
   '/api/public/automation/worker': typeof ApiPublicAutomationWorkerRoute
   '/api/public/hr/attendance': typeof ApiPublicHrAttendanceRoute
   '/api/public/maqsam/recording': typeof ApiPublicMaqsamRecordingRoute
+  '/api/public/payments/callback': typeof ApiPublicPaymentsCallbackRoute
   '/api/public/payments/webhook': typeof ApiPublicPaymentsWebhookRoute
   '/api/public/v1/$': typeof ApiPublicV1SplatRoute
   '/api/public/wafeq/webhook': typeof ApiPublicWafeqWebhookRoute
@@ -1487,6 +1497,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1627,6 +1638,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1769,6 +1781,7 @@ export interface FileRouteTypes {
     | '/api/public/automation/worker'
     | '/api/public/hr/attendance'
     | '/api/public/maqsam/recording'
+    | '/api/public/payments/callback'
     | '/api/public/payments/webhook'
     | '/api/public/v1/$'
     | '/api/public/wafeq/webhook'
@@ -1819,6 +1832,7 @@ export interface RootRouteChildren {
   ApiPublicAutomationWorkerRoute: typeof ApiPublicAutomationWorkerRoute
   ApiPublicHrAttendanceRoute: typeof ApiPublicHrAttendanceRoute
   ApiPublicMaqsamRecordingRoute: typeof ApiPublicMaqsamRecordingRoute
+  ApiPublicPaymentsCallbackRoute: typeof ApiPublicPaymentsCallbackRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
   ApiPublicV1SplatRoute: typeof ApiPublicV1SplatRoute
   ApiPublicWafeqWebhookRoute: typeof ApiPublicWafeqWebhookRoute
@@ -2694,6 +2708,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicMaqsamRecordingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/payments/callback': {
+      id: '/api/public/payments/callback'
+      path: '/api/public/payments/callback'
+      fullPath: '/api/public/payments/callback'
+      preLoaderRoute: typeof ApiPublicPaymentsCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/payments/webhook': {
       id: '/api/public/payments/webhook'
       path: '/api/public/payments/webhook'
@@ -3080,6 +3101,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicAutomationWorkerRoute: ApiPublicAutomationWorkerRoute,
   ApiPublicHrAttendanceRoute: ApiPublicHrAttendanceRoute,
   ApiPublicMaqsamRecordingRoute: ApiPublicMaqsamRecordingRoute,
+  ApiPublicPaymentsCallbackRoute: ApiPublicPaymentsCallbackRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
   ApiPublicV1SplatRoute: ApiPublicV1SplatRoute,
   ApiPublicWafeqWebhookRoute: ApiPublicWafeqWebhookRoute,
