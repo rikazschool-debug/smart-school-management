@@ -1,3 +1,8 @@
+# Sanad audit-scope fault — 22 Dec 2026
+- [x] Confirm screenshot sanad_log_scope against installed SQL and server RPC failures; platform authority was missing from audit only.
+- [x] Apply forward test-only audit fix through existing is_org_owner, keeping caller/data permissions and unknown-school rejection.
+- [x] Final 24/24 actual checks, 25/25 unit checks and 4/4 browser (real Gemini summary + search, no membership); fixture retired, temporary platform grant removed, no financial/Wafeq writes.
+
 # Sanad academic writes — 22 Dec 2026
 - [x] Inspect native intake/edit, attendance, homework/exam, grading, promotion and transfer contracts; preserve existing authority.
 - [x] Add isolated durable academic previews and independent canonical execution without finance/Wafeq changes.
