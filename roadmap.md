@@ -1,3 +1,9 @@
+# Sanad substitutes and guidance — current approved batch
+- [x] Inspect native substitute and confidential guidance procedures and existing confirmation engine.
+- [x] Test-only service dispatch added to durable previews; canonical procedures and permissions unchanged.
+- [x] Real Gemini + execution 55/55, boundaries 9/9, browser 11/11, unit 27/27; fixture removed. Evidence: docs/sanad-services-2026-12-22.md.
+- [ ] Final stage still open: base timetable edits for authorized users, student data edit, reports/export, transport/HR/finance reads; group sessions and guidance programs not added. Card wording change after the browser run not re-checked in the browser.
+
 # Sanad final-stage continuation — 22 Dec 2026
 - [x] Response fault rechecked: 24/24 real checks (real Gemini fee summary + search); no current blocking fault reproduced.
 - [x] New caller-scoped reads: teacher search, a teacher's approved published timetable, guidance access, authorized referral/case lists (edu_find, year dates, minimized fields).

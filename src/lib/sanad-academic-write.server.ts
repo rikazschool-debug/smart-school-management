@@ -1,3 +1,8 @@
+import {
+  SANAD_SERVICE_TOOLS,
+  readSanadService,
+  prepareSanadService,
+} from "./sanad-service-write.server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { zodToJsonSchema } from "zod-to-json-schema";
 import type { ZodTypeAny } from "zod";
@@ -15,6 +20,7 @@ import {
 const parameters = (schema: ZodTypeAny) => zodToJsonSchema(schema, { $refStrategy: "none" });
 
 export const SANAD_WRITE_TOOLS = [
+  ...SANAD_SERVICE_TOOLS,
   {
     name: "academic_records",
     description:
@@ -61,6 +67,10 @@ export async function runSanadWrite(
   ctx: SanadContext,
 ): Promise<{ output: unknown; action?: SanadAcademicPreview }> {
   const scope = await sanadScope(db, ctx, null, null, true);
+  if (SANAD_SERVICE_TOOLS.some((tool) => tool.name === name))
+    return name.startsWith("prepare_")
+      ? prepareSanadService(db, name, args, scope)
+      : readSanadService(db, name, args, scope);
   if (name.startsWith("prepare_")) {
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
       throw new Error("معاينات الكتابة متاحة في بيئة الاختبار فقط");

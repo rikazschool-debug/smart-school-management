@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+import { verifySanadServiceResult } from "./sanad-service-write";
 import type { SanadReply } from "./sanad-contract";
 
 const messageSchema = z.object({ role: z.enum(["user", "model"]), text: z.string().max(5000) });
@@ -157,6 +158,11 @@ export const executeSanadAcademic = createServerFn({ method: "POST" })
       sheetId?: string;
       studentId?: string;
       transferId?: string;
+      substitutionId?: string;
+      guidanceId?: string;
+      substitutionStatus?: string;
+      sessionIds?: string[];
+      followupId?: string;
     } | null;
     if (r.error || value?.status !== "succeeded")
       return {
@@ -164,32 +170,45 @@ export const executeSanadAcademic = createServerFn({ method: "POST" })
         message:
           "لم يُنفذ التغيير؛ راجع الصلاحية والعام والسعة وإصدار السجلات، ثم أنشئ معاينة صحيحة.",
       };
-    const readback = value.homeworkId
+    const readback = value.substitutionId
       ? await context.supabase
-          .from("homework")
-          .select("id")
-          .eq("id", value.homeworkId)
+          .from("substitutions")
+          .select("id,status")
+          .eq("id", value.substitutionId)
           .maybeSingle()
-      : value.submissionId
-        ? await context.supabase
-            .from("homework_grades")
-            .select("id")
-            .eq("submission_id", value.submissionId)
-            .maybeSingle()
-        : value.sheetId
+      : value.guidanceId
+        ? await context.supabase.rpc("edu_detail", { _id: value.guidanceId })
+        : value.homeworkId
           ? await context.supabase
-              .from("lesson_attendance")
+              .from("homework")
               .select("id")
-              .eq("id", value.sheetId)
+              .eq("id", value.homeworkId)
               .maybeSingle()
-          : value.transferId
-            ? await context.supabase.rpc("ad_transfer_get", { _id: value.transferId })
-            : await context.supabase
-                .from("students")
+          : value.submissionId
+            ? await context.supabase
+                .from("homework_grades")
                 .select("id")
-                .eq("id", value.studentId ?? "")
-                .maybeSingle();
-    if (readback.error || !readback.data)
+                .eq("submission_id", value.submissionId)
+                .maybeSingle()
+            : value.sheetId
+              ? await context.supabase
+                  .from("lesson_attendance")
+                  .select("id")
+                  .eq("id", value.sheetId)
+                  .maybeSingle()
+              : value.transferId
+                ? await context.supabase.rpc("ad_transfer_get", { _id: value.transferId })
+                : await context.supabase
+                    .from("students")
+                    .select("id")
+                    .eq("id", value.studentId ?? "")
+                    .maybeSingle();
+    if (
+      readback.error ||
+      !readback.data ||
+      ((value.substitutionId || value.guidanceId) &&
+        !verifySanadServiceResult(value, readback.data))
+    )
       return {
         status: "unknown",
         message: "تمت العملية لكن تعذرت قراءة نتيجتها؛ لا تبدأ تغييرًا آخر.",
