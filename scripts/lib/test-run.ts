@@ -52,6 +52,8 @@ export class TestRun {
     const bySchool = ["sanad_placements", "sanad_actions", "grade_results", "gradebooks", "grade_periods", "grade_plans", "homework", "files", "post_comments", "classroom_posts", "substitutions", "teacher_absences", "timetable_slots", "timetables", "teacher_unavailability", "teacher_loads", "vice_scopes", "supervisor_teachers", "rooms", "periods", "school_day_settings", "file_policies",
       "circulars", "comm_settings", "classrooms", "enrollments", "student_guardians", "teacher_assignments", "courses", "students", "guardians", "teachers", "subjects", "departments", "sections", "grades", "stages", "terms", "academic_years"];
     // service-only SQL purge handles owner-only guards and append-only HR rows in one transaction
+    const academicActions = await this.admin.from("sanad_academic_actions").delete().eq("org_id", orgId);
+    if (academicActions.error) throw academicActions.error;
     const pr = await this.admin.rpc("_purge_test_org", { _org: orgId, _confirm: "purge:" + orgId });
     if (!pr.error && (pr.data as any)?.ok) return true;
     let last = "";

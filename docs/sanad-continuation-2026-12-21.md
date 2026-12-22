@@ -1,5 +1,7 @@
 # Sanad continuation — 21 December 2026
 
+> Historical December 21 evidence. The December 22 academic-write continuation and current remaining limits are recorded in [sanad-academic-writes-2026-12-22.md](sanad-academic-writes-2026-12-22.md). The “Not complete” list below is the December 21 state, not a claim that the newly evidenced operations remain absent.
+
 ## Scope and preserved behavior
 Test database only; no publication, production changes, WhatsApp sign-in changes, Wafeq financial sending, or new finance/HR/transport writing scope. Existing collection preparation, payer field, confirmation, sf_collect/sf_transfer_submit and retry identity remain unchanged.
 

@@ -138,3 +138,64 @@ export const executeSanadPlacement = createServerFn({ method: "POST" })
       message: "تم التسكين وتحقق سند من ظهوره في سجل الطالب.",
     };
   });
+
+export const executeSanadAcademic = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((data) => z.object({ actionId: z.string().uuid() }).parse(data))
+  .handler(async ({ data, context }) => {
+    const { isConnectionTestBackend } = await import("./connection-test-policy");
+    if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
+      throw new Error("التنفيذ متاح في بيئة الاختبار فقط");
+    const r = await context.supabase.rpc("sanad_academic_execute", { _action: data.actionId });
+    const value = r.data as {
+      status?: string;
+      replayed?: boolean;
+      homeworkId?: string;
+      submissionId?: string;
+      sheetId?: string;
+      studentId?: string;
+      transferId?: string;
+    } | null;
+    if (r.error || value?.status !== "succeeded")
+      return {
+        status: "failed",
+        message:
+          "لم يُنفذ التغيير؛ راجع الصلاحية والعام والسعة وإصدار السجلات، ثم أنشئ معاينة صحيحة.",
+      };
+    const readback = value.homeworkId
+      ? await context.supabase
+          .from("homework")
+          .select("id")
+          .eq("id", value.homeworkId)
+          .maybeSingle()
+      : value.submissionId
+        ? await context.supabase
+            .from("homework_grades")
+            .select("id")
+            .eq("submission_id", value.submissionId)
+            .maybeSingle()
+        : value.sheetId
+          ? await context.supabase
+              .from("lesson_attendance")
+              .select("id")
+              .eq("id", value.sheetId)
+              .maybeSingle()
+          : value.transferId
+            ? await context.supabase.rpc("ad_transfer_get", { _id: value.transferId })
+            : await context.supabase
+                .from("students")
+                .select("id")
+                .eq("id", value.studentId ?? "")
+                .maybeSingle();
+    if (readback.error || !readback.data)
+      return {
+        status: "unknown",
+        message: "تمت العملية لكن تعذرت قراءة نتيجتها؛ لا تبدأ تغييرًا آخر.",
+      };
+    return {
+      status: "succeeded",
+      message: value.replayed
+        ? "تم استرجاع نتيجة العملية الأصلية دون تكرارها."
+        : "تم تنفيذ التغيير وتحقق سند من وجود نتيجته في سجلات ركاز.",
+    };
+  });

@@ -1,5 +1,6 @@
 import { sanadScope } from "./sanad-scope.server";
 import { runSanadAcademic, SANAD_ACADEMIC_TOOLS } from "./sanad-academic.server";
+import { runSanadWrite, SANAD_WRITE_TOOLS } from "./sanad-academic-write.server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { distributeCollection } from "./student-finance/allocation";
 import {
@@ -79,6 +80,8 @@ const titles: Record<string, string> = {
   student_schedule: "قراءة الجدول المنشور",
   guidance_summary: "قراءة إحصاءات الإرشاد",
   prepare_placement: "تجهيز معاينة التسكين",
+  academic_records: "قراءة السجلات الأكاديمية",
+  prepare_academic_change: "تجهيز معاينة التغيير الأكاديمي",
 };
 const obj = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" && !Array.isArray(value)
@@ -497,6 +500,15 @@ async function runSanadToolUnchecked(
     const result = await prepareCollection(db, args, ctx);
     output = result.output;
     action = result.action === null ? undefined : result.action;
+  } else if (
+    name === "prepare_academic_change" ||
+    SANAD_WRITE_TOOLS.some((tool) => tool.name === name)
+  ) {
+    const result = await runSanadWrite(db, name, args, ctx);
+    output = result.output;
+    action = result.action;
+    if (!action)
+      await audit(db, ctx.schoolId, name, null, "completed", Number(obj(output)["count"] ?? 1));
   } else if (SANAD_ACADEMIC_TOOLS.some((tool) => tool.name === name)) {
     const result = await runSanadAcademic(db, name, args, ctx);
     output = result.output;
@@ -520,13 +532,11 @@ async function runSanadToolUnchecked(
       name,
       title:
         titles[name] ??
+        SANAD_WRITE_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
         SANAD_ACADEMIC_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
         name,
       status: "completed",
-      summary:
-        name === "prepare_collection"
-          ? "تم تجهيز المعاينة دون تنفيذ"
-          : `اكتملت القراءة · ${count} عنصر`,
+      summary: action ? "تم تجهيز المعاينة دون تنفيذ" : `اكتملت القراءة · ${count} عنصر`,
     },
   };
 }
@@ -572,6 +582,7 @@ export function sanadToolError(name: string, error: unknown): SanadToolResult {
       name,
       title:
         titles[name] ??
+        SANAD_WRITE_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
         SANAD_ACADEMIC_TOOLS.find((tool) => tool.name === name)?.description.split(".")[0] ??
         name,
       status: "error",

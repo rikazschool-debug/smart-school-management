@@ -24721,6 +24721,80 @@ export type Database = {
           },
         ]
       }
+      sanad_academic_actions: {
+        Row: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at: string
+          expires_at: string
+          id: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          result: Json | null
+          school_id: string
+          status: string
+          target_id: string
+          updated_at: string
+          year_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor: string
+          before_state: NonNullable<Json>
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind: string
+          org_id: string
+          payload: NonNullable<Json>
+          result?: Json | null
+          school_id: string
+          status?: string
+          target_id: string
+          updated_at?: string
+          year_id: string
+        }
+        Update: {
+          actor?: string
+          before_state?: NonNullable<Json>
+          created_at?: string
+          expires_at?: string
+          id?: string
+          kind?: string
+          org_id?: string
+          payload?: NonNullable<Json>
+          result?: Json | null
+          school_id?: string
+          status?: string
+          target_id?: string
+          updated_at?: string
+          year_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sanad_academic_actions_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_academic_actions_school_id_fkey"
+            columns: ["school_id"]
+            isOneToOne: false
+            referencedRelation: "schools"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sanad_academic_actions_year_id_fkey"
+            columns: ["year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       sanad_actions: {
         Row: {
           actor: string
@@ -46953,6 +47027,11 @@ export type Database = {
         Returns: undefined
       }
       run_file_cleanup: { Args: Record<PropertyKey, never>; Returns: Json }
+      sanad_academic_execute: { Args: { _action: string }; Returns: Json }
+      sanad_academic_prepare: {
+        Args: { _kind: string; _p: Json; _school: string; _year: string }
+        Returns: Json
+      }
       sanad_alerts_tick: { Args: Record<PropertyKey, never>; Returns: number }
       sanad_collection_execute: { Args: { _action: string }; Returns: Json }
       sanad_collection_prepare: {

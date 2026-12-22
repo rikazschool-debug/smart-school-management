@@ -6,6 +6,7 @@ import {
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { SanadActionPreview, SanadMessage, SanadToolView } from "./sanad-contract";
 import { SANAD_ACADEMIC_TOOLS } from "./sanad-academic.server";
+import { SANAD_WRITE_TOOLS } from "./sanad-academic-write.server";
 import { runSanadTool, sanadToolError, type SanadContext } from "./sanad-tools.server";
 
 const nullableString = { type: ["string", "null"] } as const;
@@ -117,6 +118,7 @@ const tools = [
     },
   },
   ...SANAD_ACADEMIC_TOOLS.map((tool) => ({ type: "function" as const, ...tool })),
+  ...SANAD_WRITE_TOOLS.map((tool) => ({ type: "function" as const, ...tool })),
 ];
 
 function instructions(ctx: SanadContext) {
@@ -127,7 +129,7 @@ function instructions(ctx: SanadContext) {
 البحث: عند تعدد الطلاب أو عدم التطابق اطلب الاسم أو رقم ركاز/C-Smart. لا تختر طالبًا من تشابه اسم وحده.
 التنفيذ: الأداة prepare_collection تنشئ معاينة فقط. اطلب البيانات الناقصة فقط. اسم المسدد إلزامي إن لم يوجد افتراضي محفوظ. لا تستخدم اسم ولي الأمر كمسدد بلا تأكيد. عند ظهور المعاينة قل بوضوح إنها بانتظار تأكيد المستخدم، ولا تقل «تم السداد». لا يوجد لديك أي أداة تنفيذ؛ التنفيذ يتم من زر مستقل بعد التأكيد ويعيد فحص الصلاحية.
 النطاق الحالي: schoolId=${ctx.schoolId ?? "group"} وyearId=${ctx.yearId ?? "unselected"}. مرر null ليستخدم الخادم السياق الحالي؛ لا تخترع معرفات.
-إن لم توجد أداة آمنة للطلب، اذكر أنه غير مدعوم حاليًا وما البديل داخل ركاز. الأدوات الأكاديمية تقرأ الشعب والتسكين والجدول المنشور وإحصاءات الإرشاد المحجوبة حسب الصلاحية. prepare_placement معاينة فقط لا تنفذ إلا بالتأكيد المستقل. لا تدّعي دعم إضافة طالب أو كتابة حضور أو تعديل جداول أو نقل فروع أو HR أو تصدير.`;
+إن لم توجد أداة آمنة للطلب، اذكر أنه غير مدعوم حاليًا وما البديل داخل ركاز. أدوات prepare_ معاينة فقط لا تنفذ إلا بالتأكيد المستقل. استخدم academic_records لقراءة المعرفات والإصدارات قبل أي تغيير. اختر أداة العملية نفسها، وأداة prepare_homework_revision للتعديل بعد النشر؛ استخدم الحقول المطلوبة في نموذجها حرفيًا ولا تخمّن الناقص. الكتابة الجديدة للحضور والواجبات والاختبارات والدرجات والترقية الفردية وطلب/قبول النقل تتطلب سجلات اصطناعية في اختبار معزول؛ لا تغيّر العام أو الفرع صامتًا. إضافة الطالب وتعديل بياناته غير مدعومين: استخدم مسار التسجيل وتأكيد ولي الأمر أو محرر الطالب الأصلي. لا تدّعي دعم تعديل جداول أو HR أو نقل تشغيلي أو تصدير. لا تجمع أكثر من تغيير في رد واحد؛ عند تجهيز معاينة توقف واطلب تأكيد البطاقة.`;
 }
 function inputMessage(message: SanadMessage): GeminiChatMessage {
   return {
@@ -204,6 +206,8 @@ export async function runSanadAgent(
         let parsed: Record<string, unknown> = {};
         let result;
         try {
+          if (action && call.name.startsWith("prepare_"))
+            throw new Error("توجد معاينة بانتظار التأكيد؛ لا تُنشئ تغييرًا آخر في الرد نفسه");
           const value: unknown = JSON.parse(call.arguments || "{}");
           if (!value || typeof value !== "object" || Array.isArray(value))
             throw new Error("مدخلات الأداة غير صالحة");

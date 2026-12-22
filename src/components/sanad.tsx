@@ -29,6 +29,7 @@ import type {
   SanadToolView,
 } from "@/lib/sanad-contract";
 import { SanadPlacementCard } from "./sanad-placement-card";
+import { SanadAcademicCard } from "./sanad-academic-card";
 import { useWorkspaceYear } from "@/lib/workspace-year";
 
 type ChatMessage = {
@@ -353,7 +354,7 @@ export function Sanad({
                   className="justify-start p-2 text-start"
                   icon={<Bot className="size-8" />}
                   title="مرحبًا، أنا سند"
-                  description="أقرأ السجلات المسموح بها عبر أدوات ظاهرة. السداد والتسكين التجريبيان يحتاجان معاينة وتأكيدًا مستقلًا، والمحادثة غير محفوظة."
+                  description="أقرأ السجلات المسموح بها عبر أدوات ظاهرة. التغييرات التجريبية تحتاج معاينة وتأكيدًا مستقلًا، والمحادثة غير محفوظة."
                 >
                   <div className="mt-2 flex flex-wrap justify-center gap-2">
                     {suggestions.map((s) => (
@@ -393,7 +394,11 @@ export function Sanad({
                   )}
                   {message.action &&
                     ("kind" in message.action ? (
-                      <SanadPlacementCard preview={message.action} />
+                      message.action.kind === "placement" ? (
+                        <SanadPlacementCard preview={message.action} />
+                      ) : (
+                        <SanadAcademicCard preview={message.action} />
+                      )
                     ) : (
                       <CollectionCard preview={message.action} />
                     ))}

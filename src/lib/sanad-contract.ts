@@ -45,7 +45,16 @@ export type SanadPlacementPreview = {
   previousSection: string;
   executable: boolean;
 };
-export type SanadActionPreview = SanadCollectionPreview | SanadPlacementPreview;
+export type SanadAcademicPreview = {
+  kind: "academic";
+  actionId: string;
+  operation: string;
+  title: string;
+  fields: Array<{ label: string; value: string }>;
+  executable: boolean;
+};
+export type SanadActionPreview =
+  SanadCollectionPreview | SanadPlacementPreview | SanadAcademicPreview;
 export type SanadReply = {
   text: string;
   tools: SanadToolView[];

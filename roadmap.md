@@ -1,3 +1,10 @@
+# Sanad academic writes — 22 Dec 2026
+- [x] Inspect native intake/edit, attendance, homework/exam, grading, promotion and transfer contracts; preserve existing authority.
+- [x] Add isolated durable academic previews and independent canonical execution without finance/Wafeq changes.
+- [x] Exercise all exposed operations: 109/109 real Gemini, 20/20 extra boundaries, 49/49 existing-path regression, 41/41 unit and 9/9 browser.
+- [x] Finalize evidence and retire fixture: zero memberships/previews/audits/provider operations; 20 shared accounts parked, no active fixture accounts. Save tested changes.
+- [ ] Student creation/edit awaits original guardian-confirmed acceptance and approval for an atomic reusable edit service; no assistant direct writes/bypass. Other unexposed actions remain explicitly listed in the evidence report.
+
 # Sanad continuation — 21 Dec 2026
 - [x] Requested Gemini through the existing gateway; real-model tool and browser acceptance.
 - [x] Organization/school/explicit-year boundaries and scoped academic read tools.
