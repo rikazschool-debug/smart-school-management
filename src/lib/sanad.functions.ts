@@ -16,18 +16,20 @@ export const askSanad = createServerFn({ method: "POST" })
   .inputValidator((data) => askSchema.parse(data))
   .handler(async ({ data, context }): Promise<SanadReply> => {
     const { runSanadAgent } = await import("./sanad-agent.server");
-    const { sanadIdentity } = await import("./sanad-identity");
-    let q = context.supabase
-      .from("memberships")
-      .select("role")
-      .eq("user_id", context.userId)
-      .eq("is_active", true);
-    if (data.orgId) q = q.eq("org_id", data.orgId);
-    if (data.schoolId) q = q.or(`school_id.eq.${data.schoolId},school_id.is.null`);
-    const memberships = await q;
-    if (memberships.error || !memberships.data?.length)
-      throw new Error("لا توجد عضوية نشطة في النطاق المحدد");
-    const identity = sanadIdentity(memberships.data);
+    const { resolveSanadIdentity, SanadAccessError } = await import("./sanad-access.server");
+    let identity;
+    try {
+      identity = await resolveSanadIdentity(
+        context.supabase,
+        context.userId,
+        data.orgId,
+        data.schoolId,
+      );
+    } catch (error) {
+      if (!(error instanceof SanadAccessError)) throw error;
+      console.error("[sanad]", { stage: "authorization", code: error.code });
+      return { text: error.message, tools: [], action: null };
+    }
     return runSanadAgent(context.supabase, data.messages, {
       ...(data.orgId ? { orgId: data.orgId } : {}),
       userId: context.userId,

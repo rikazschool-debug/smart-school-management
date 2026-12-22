@@ -1472,7 +1472,7 @@ Serving the existing Wafeq logo as a public static SVG adds no connection, synch
 | --- | --- | --- |
 | Guardian payment intent | Server computes full remaining balance from the verified obligation | Browser-supplied amount/partial intent; different-amount replay |
 | ID sign-in | Generic challenge-sent result | Returning any part of the user's phone number |
-| Sanad | Active memberships determine role labels and family/staff mode | Client-selected role label |
+| Sanad | Entry = existing is_org_owner (org owner / platform admin acting as owner) or an active membership of the selected group/branch; memberships determine role labels and family/staff mode; every tool still passes its own RLS/RPC guard | Client-selected role label; a membership of another group or branch |
 | Bank transfer claim | Only documented draft/allocation fields survive server allowlisting | Extra root/allocation fields, including protected-state attempts |
 | Manual webhooks | Existing safe public HTTPS plus exact server-approved origin | Empty allowlist, lookalike hosts, unapproved destinations, automatic sending |
 | Organization activation | Platform admin or service administration only | Organization owner changing active/inactive state |

@@ -30,6 +30,7 @@ export async function sanadScope(
       school,
       year: null,
       schoolName: String(s.data.name),
+      yearName: null,
       org: String(s.data.org_id),
       start: null,
       end: null,
@@ -38,7 +39,7 @@ export async function sanadScope(
   z.string().uuid().parse(year);
   const y = await db
     .from("academic_years")
-    .select("id,start_date,end_date,available")
+    .select("id,name,start_date,end_date,available")
     .eq("id", year)
     .eq("school_id", school)
     .maybeSingle();
@@ -49,6 +50,7 @@ export async function sanadScope(
     school,
     year,
     schoolName: String(s.data.name),
+    yearName: String(y.data.name ?? ""),
     org: String(s.data.org_id),
     start: String(y.data.start_date),
     end: String(y.data.end_date),

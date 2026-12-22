@@ -97,7 +97,10 @@ const required = (args: Args, key: string) => {
 };
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.rpc(name as never, args as never);
-  if (error) throw new Error(error.message);
+  if (error) {
+    console.error("[sanad]", { stage: "rpc", procedure: name, code: error.code });
+    throw new Error(error.message);
+  }
   return data as T;
 }
 async function audit(
@@ -335,10 +338,10 @@ async function financeSummary(db: SupabaseClient, args: Args, ctx: SanadContext)
   const schoolId = str(args["schoolId"]) || ctx.schoolId;
   const yearId = str(args["yearId"]) || ctx.yearId;
   if (!schoolId || !yearId) throw new Error("يلزم تحديد المدرسة والعام الدراسي");
-  await sanadScope(db, ctx, schoolId, yearId, true);
+  const scope = await sanadScope(db, ctx, schoolId, yearId, true);
   const data = await rpc(db, "sf_dashboard", { _school: schoolId, _year: yearId });
   await audit(db, schoolId, "school_finance_summary", null, "completed", 1);
-  return data;
+  return { ...obj(data), schoolName: scope.schoolName, yearName: scope.yearName };
 }
 async function prepareCollection(
   db: SupabaseClient,

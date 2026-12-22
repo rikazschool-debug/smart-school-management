@@ -31,6 +31,7 @@ import type {
 import { SanadPlacementCard } from "./sanad-placement-card";
 import { SanadAcademicCard } from "./sanad-academic-card";
 import { useWorkspaceYear } from "@/lib/workspace-year";
+import { sanadRequestError } from "@/lib/sanad-request-error";
 
 type ChatMessage = {
   id: string;
@@ -280,13 +281,13 @@ export function Sanad({
           action: reply.action,
         },
       ]);
-    } catch {
+    } catch (error) {
       setMessages([
         ...next,
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          text: "تعذر الوصول إلى سند. لم تُنفذ أي عملية؛ أعد المحاولة.",
+          text: sanadRequestError(error),
           tools: [],
           action: null,
         },

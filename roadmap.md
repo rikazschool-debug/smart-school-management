@@ -412,6 +412,12 @@
 - [ ] Actual signed-in journey unavailable; requires existing user session.
 - [ ] Monitoring finding status cannot be claimed/resolved outside the Lovable editor.
 
+# Sanad fee-summary fault —22 Dec2026 (test only)
+- [x] Cause proven from preview/gateway/audit/session records: platform admin without a membership row was refused before Gemini; thrown refusal surfaced as a connection failure.
+- [x] Entry mirrors is_org_owner + memberships; refusal returned as a clear reply; session/refusal/connection messages separated; Gemini and RLS unchanged.
+- [x] vitest 42/42, real-Gemini read e2e 14/14 twice, local signed-in browser 4/4, fixture removed.
+- [ ] Platform admin's own screen and totals on a real school need the user's session (no sandbox session for user-managed Auth; synthetic students are excluded from sf_dashboard).
+
 # Platform-wide audit —21 Dec2026
 - [x] Review latest build/runtime evidence, public desktop/mobile pages, signed-out route guards, unsigned integration endpoints, basic security, dependencies and external database advisors.
 - [x] Identify the obsolete mobile-login privacy test expectation and correct it without changing the public response or weakening origin checks.
