@@ -1535,6 +1535,8 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 
 - 23 Dec 2026 verification budget: only the existing isolated job's outer timeout changes from 40 to 60 minutes after the exact GitHub timeout annotation. All stages and approval/environment boundaries remain required. No role, permission, provider activation, original database or production service changed.
 
+- 23 Dec 2026 Storage descriptors: au-files and org-logos remain private and use the existing policies already compared with the cloud schema. The proposed one-time creation does not grant browser/table access, change an existing bucket, migrate objects or authorize automation. Original Storage and all roles remain unchanged until explicit operational approval.
+
 ## 2026-12-20 — المسددون وإصدار الفواتير
 - أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
 - «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.
