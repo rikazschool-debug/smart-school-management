@@ -1533,6 +1533,8 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 
 - 22 Dec 2026 resumed release verification: the test image includes the real quality config and five explicit C-Pay template/handoff files, never runtime.env or credentials. This changes test completeness only, with no grant, role, runtime authority, application activation or original database write.
 
+- 23 Dec 2026 verification budget: only the existing isolated job's outer timeout changes from 40 to 60 minutes after the exact GitHub timeout annotation. All stages and approval/environment boundaries remain required. No role, permission, provider activation, original database or production service changed.
+
 ## 2026-12-20 — المسددون وإصدار الفواتير
 - أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
 - «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.

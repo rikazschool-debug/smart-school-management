@@ -17,7 +17,7 @@ concurrency:
 jobs:
   isolated-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       RELEASE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       RIKAZ_OUTBOUND_ENABLED: "false"
