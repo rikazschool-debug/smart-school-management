@@ -51,7 +51,10 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      if (!isConnectionTestClient() && /^\/text-edit-test\/*$/i.test(new URL(request.url).pathname)) {
+      if (
+        !isConnectionTestClient() &&
+        /^\/text-edit-test\/*$/i.test(new URL(request.url).pathname)
+      ) {
         return new Response("Not found", { status: 404 });
       }
       const handler = await getServerEntry();
