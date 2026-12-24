@@ -93,6 +93,23 @@ def migration_files(root):
     return sorted(result,key=lambda m:m['version'])
 
 
+# The standalone editor exercise has no application dependencies. Preserve both
+# immutable SQL files and their real execution in the cloud replay only.
+TEXT_EDITOR_CLOUD_ONLY={
+    '20261215045501':'9063d9f7de06ea102bf7078de7a0b32bb19aa2b91bb3f4faf1c67a3e04f03350',
+    '20261215051403':'c7ca5980031cad6852e4a83c27b5a8d08037fdd7d641be5fdbb8ebe91136505a',
+}
+
+def scope_text_editor(files,frozen):
+    selected={m['version']:m for m in files if m['version'] in TEXT_EDITOR_CLOUD_ONLY}
+    if not selected:return
+    if set(selected)!=set(TEXT_EDITOR_CLOUD_ONLY) or set(selected)&frozen:
+        raise ReleaseError('text_editor_migration_pair_changed')
+    for version,item in selected.items():
+        if item.get('scope','shared')!='shared' or item['sha256']!=TEXT_EDITOR_CLOUD_ONLY[version]:
+            raise ReleaseError('text_editor_migration_source_changed')
+    for item in selected.values():item['scope']='cloud'
+
 def target_migrations(manifest,target):
     if target not in {'vps','cloud'}:raise ReleaseError('unknown_database_target')
     ordered=[m for m in manifest['migrations']if m.get('scope','shared')in('shared',target)]
@@ -230,6 +247,7 @@ def make_manifest(root,sha):
     frozen={m['version']for m in base['common_migrations']};last=max(frozen)
     operational=operational_cloud_overlays(root,files,frozen)
     data_operations=reviewed_cloud_data_operations(root,files,frozen)
+    scope_text_editor(files,frozen)
     from banking_paths import configure as banking_paths
     banking, lineage=banking_paths(root,files,frozen)
     from banking_paths import historical_cloud_observations

@@ -14,6 +14,32 @@ INSERT INTO schools(id,org_id,name) VALUES
 INSERT INTO memberships(user_id,org_id,role) VALUES
 ('10000000-0000-4000-8000-000000000001','20000000-0000-4000-8000-000000000001','org_owner'),
 ('10000000-0000-4000-8000-000000000002','20000000-0000-4000-8000-000000000002','org_owner');
+SELECT pg_temp.verify(to_regclass('public.site_texts') IS NULL AND
+  to_regprocedure('public.site_texts_touch_updated_at()') IS NULL,'test page absent on VPS');
+SELECT pg_temp.verify(NOT has_sequence_privilege('anon','public.sanad_audit_id_seq','UPDATE,USAGE,SELECT')
+  AND NOT has_sequence_privilege('authenticated','public.sanad_audit_id_seq','UPDATE,USAGE,SELECT')
+  AND has_sequence_privilege('service_role','public.sanad_audit_id_seq','USAGE')
+  AND NOT has_table_privilege('anon','public.sanad_audit','SELECT'),'audit counter grants');
+SAVEPOINT audit_fixture;
+SET LOCAL ROLE authenticated;
+SET LOCAL request.jwt.claim.sub='10000000-0000-4000-8000-000000000001';
+SELECT public.sanad_log('30000000-0000-4000-8000-000000000001','qa_acceptance',NULL,'preview',0);
+SELECT pg_temp.verify((SELECT count(*)=1 FROM public.sanad_audit WHERE tool='qa_acceptance'
+  AND actor=auth.uid() AND org_id='20000000-0000-4000-8000-000000000001' AND id IS NOT NULL),'scoped audit entry');
+SET LOCAL request.jwt.claim.sub='10000000-0000-4000-8000-000000000002';
+SELECT pg_temp.verify(NOT EXISTS(SELECT 1 FROM public.sanad_audit WHERE tool='qa_acceptance'),'other org cannot read audit entry');
+DO $$ BEGIN
+  BEGIN
+    PERFORM public.sanad_log('30000000-0000-4000-8000-000000000001','qa_foreign',NULL,'preview',0);
+    RAISE EXCEPTION 'foreign audit write accepted';
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'sanad_log_scope' THEN RAISE; END IF;
+  END;
+END $$;
+RESET ROLE;
+SELECT pg_temp.verify(NOT EXISTS(SELECT 1 FROM public.sanad_audit WHERE tool='qa_foreign'),'foreign audit not persisted');
+ROLLBACK TO SAVEPOINT audit_fixture;
+RELEASE SAVEPOINT audit_fixture;
 DELETE FROM wa_connection;
 INSERT INTO wa_connection(id,org_id) VALUES('wati_main','20000000-0000-4000-8000-000000000001');
 -- A historical event must never be recovered while processing a new one.

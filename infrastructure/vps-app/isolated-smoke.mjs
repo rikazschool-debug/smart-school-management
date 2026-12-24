@@ -70,6 +70,13 @@ try {
     await new Promise((resolve) => setTimeout(resolve, 1000));
   }
   assert(ready, "Server readiness failed");
+  if (expectedPublicBackend) {
+    for (const p of ["/text-edit-test", "/text-edit-test/?source=direct"]) {
+      const page = await response(p, { redirect: "manual" });
+      assert.equal(page.status, 404, "Editor test page must be absent on VPS");
+      assert(!(await page.text()).includes("text_edit_test"), "Editor fixture leaked");
+    }
+  }
   // Packaging/HTTP acceptance only. Every request below is rejected before any database/provider call.
   const mobileLogin = [];
   const mobilePreview =
