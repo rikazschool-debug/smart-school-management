@@ -4,25 +4,36 @@
 export function webhookDispatchUrl(raw: string, allowedOrigins: readonly string[]): string | null {
   if (!webhookUrlOk(raw)) return null;
   const target = new URL(raw);
-  const allowed = new Set(allowedOrigins.flatMap((value) => {
-    try {
-      const origin = new URL(value.trim());
-      return origin.origin === value.trim().replace(/\/$/, "") && origin.protocol === "https:" ? [origin.origin] : [];
-    } catch { return []; }
-  }));
+  const allowed = new Set(
+    allowedOrigins.flatMap((value) => {
+      try {
+        const origin = new URL(value.trim());
+        return origin.origin === value.trim().replace(/\/$/, "") && origin.protocol === "https:"
+          ? [origin.origin]
+          : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
   return allowed.has(target.origin) ? target.toString() : null;
 }
 
 export function webhookUrlOk(raw: string): boolean {
   if (!raw || raw.length > 500) return false;
   let u: URL;
-  try { u = new URL(raw); } catch { return false; }
+  try {
+    u = new URL(raw);
+  } catch {
+    return false;
+  }
   if (u.protocol !== "https:" || u.username || u.password) return false;
   if (u.port && u.port !== "443") return false;
   const host = u.hostname.toLowerCase();
   if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host)) return false;
   if (/^[0-9.]+$/.test(host)) return false;
-  if (/(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|arpa)$/.test(host)) return false;
+  if (/(^|\.)(localhost|local|internal|intranet|lan|home|corp|localdomain|arpa)$/.test(host))
+    return false;
   if (/(^|\.)(supabase\.co|supabase\.in|supabase\.net)$/.test(host)) return false;
   return true;
 }
@@ -46,7 +57,13 @@ export async function sha256Hex(s: string): Promise<string> {
 }
 
 export async function hmacHex(secret: string, msg: string): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(secret),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
   const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(msg)));
   return [...sig].map((b) => b.toString(16).padStart(2, "0")).join("");
 }

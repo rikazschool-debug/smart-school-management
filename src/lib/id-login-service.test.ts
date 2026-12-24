@@ -14,7 +14,9 @@ vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: {
     rpc: m.rpc,
     from: m.from,
-    auth: { admin: { getUserById: m.getUserById, generateLink: m.generateLink } },
+    auth: {
+      admin: { getUserById: m.getUserById, generateLink: m.generateLink },
+    },
   },
 }));
 vi.mock("@/lib/wati-otp", () => ({ sendWatiOtp: m.send }));
@@ -65,8 +67,14 @@ describe("shared web/mobile existing-account login service", () => {
     const r = await requestIdCode({ nid: "1012345678", portal: "guardian" });
     expect(r).toEqual({ challenge });
     expect(JSON.stringify(r)).not.toContain("001");
-    expect(m.rpc).toHaveBeenCalledWith("_idl_portal_ok", { _uid: uid, _portal: "guardian" });
-    expect(m.rpc).toHaveBeenCalledWith("_rk_register_id_otp", { _challenge: challenge, _ref: ref });
+    expect(m.rpc).toHaveBeenCalledWith("_idl_portal_ok", {
+      _uid: uid,
+      _portal: "guardian",
+    });
+    expect(m.rpc).toHaveBeenCalledWith("_rk_register_id_otp", {
+      _challenge: challenge,
+      _ref: ref,
+    });
     expect(m.send).toHaveBeenCalledTimes(1);
     expect(m.rpc.mock.invocationCallOrder[3]).toBeLessThan(m.send.mock.invocationCallOrder[0]!);
     const [, sentPhone, code, sentRef] = m.send.mock.calls[0]!;
@@ -147,7 +155,10 @@ describe("shared web/mobile existing-account login service", () => {
       _challenge: challenge,
       _code: "123456",
     });
-    expect(m.rpc).toHaveBeenNthCalledWith(2, "_idl_portal_ok", { _uid: uid, _portal: "staff" });
+    expect(m.rpc).toHaveBeenNthCalledWith(2, "_idl_portal_ok", {
+      _uid: uid,
+      _portal: "staff",
+    });
     expect(m.generateLink).toHaveBeenCalledWith({
       type: "magiclink",
       email: "existing@rikaz.test",
@@ -169,7 +180,9 @@ describe("shared web/mobile existing-account login service", () => {
       _nid: "1012345678",
       _csmart: "00Ab-7",
     });
-    expect(m.rpc).toHaveBeenNthCalledWith(2, "_idl_student_finish", { _uid: uid });
+    expect(m.rpc).toHaveBeenNthCalledWith(2, "_idl_student_finish", {
+      _uid: uid,
+    });
     expect(m.send).not.toHaveBeenCalled();
     expect(m.generateLink).toHaveBeenCalledWith({
       type: "magiclink",
@@ -193,18 +206,49 @@ describe("shared web/mobile existing-account login service", () => {
     expect(m.generateLink).not.toHaveBeenCalled();
   });
 
-describe("per-device limit (15 minutes, temporary, no ID disclosure)", () => {
-  beforeEach(() => vi.resetAllMocks());
-  it.each([
-    ["request", () => requestIdCode({ nid: "1000000001", portal: "guardian", conn: "c".repeat(40) })],
-    ["verify", () => verifyIdCode({ challenge, code: "123456", portal: "guardian", conn: "c".repeat(40) })],
-    ["student", () => studentSignIn({ nid: "1000000001", csmart: "S1", conn: "c".repeat(40) })],
-  ] as const)("%s refused with the device wait message and no identity lookup", async (kind, call) => {
-    m.rpc.mockResolvedValueOnce(success(false));
-    const r = await call();
-    expect(r).toEqual({ error: idLoginMessage("conn_wait") });
-    expect(m.rpc).toHaveBeenCalledTimes(1);
-    expect(m.rpc).toHaveBeenCalledWith("_idl_conn_hit", { _conn: "c".repeat(40), _kind: kind });
+  describe("per-device limit (15 minutes, temporary, no ID disclosure)", () => {
+    beforeEach(() => vi.resetAllMocks());
+    it.each([
+      [
+        "request",
+        () =>
+          requestIdCode({
+            nid: "1000000001",
+            portal: "guardian",
+            conn: "c".repeat(40),
+          }),
+      ],
+      [
+        "verify",
+        () =>
+          verifyIdCode({
+            challenge,
+            code: "123456",
+            portal: "guardian",
+            conn: "c".repeat(40),
+          }),
+      ],
+      [
+        "student",
+        () =>
+          studentSignIn({
+            nid: "1000000001",
+            csmart: "S1",
+            conn: "c".repeat(40),
+          }),
+      ],
+    ] as const)(
+      "%s refused with the device wait message and no identity lookup",
+      async (kind, call) => {
+        m.rpc.mockResolvedValueOnce(success(false));
+        const r = await call();
+        expect(r).toEqual({ error: idLoginMessage("conn_wait") });
+        expect(m.rpc).toHaveBeenCalledTimes(1);
+        expect(m.rpc).toHaveBeenCalledWith("_idl_conn_hit", {
+          _conn: "c".repeat(40),
+          _kind: kind,
+        });
+      },
+    );
   });
-});
 });

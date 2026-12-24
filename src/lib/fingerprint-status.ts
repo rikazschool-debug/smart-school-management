@@ -38,18 +38,42 @@ export type FpStatus = {
 };
 
 export const EMPTY_FP: FpStatus = {
-  installed: true, authorized: false, bound: false, bridge_org_id: null, bridge_host: null,
-  registry_key_set: false, ingest_keys_active: 0, intake_enabled: false, processing_enabled: false,
-  last_sync_at: null, last_sync_items: null, cursor: null, last_error: null, last_error_at: null,
-  sites: 0, devices: 0, devices_active: 0, last_event_at: null, events: 0, states: {},
-  legacy_devices: 0, legacy_active: 0, legacy_last_received: null,
+  installed: true,
+  authorized: false,
+  bound: false,
+  bridge_org_id: null,
+  bridge_host: null,
+  registry_key_set: false,
+  ingest_keys_active: 0,
+  intake_enabled: false,
+  processing_enabled: false,
+  last_sync_at: null,
+  last_sync_items: null,
+  cursor: null,
+  last_error: null,
+  last_error_at: null,
+  sites: 0,
+  devices: 0,
+  devices_active: 0,
+  last_event_at: null,
+  events: 0,
+  states: {},
+  legacy_devices: 0,
+  legacy_active: 0,
+  legacy_last_received: null,
 };
 
 /** A saved registry key alone is «configured»; a completed sync is «verified»; an error newer than the last
  *  successful sync is «failing». Nothing is claimed about delivery from the presence of a key. */
-export function fpState(s: Pick<FpStatus, "registry_key_set" | "last_sync_at" | "last_error_at">): SvcState {
+export function fpState(
+  s: Pick<FpStatus, "registry_key_set" | "last_sync_at" | "last_error_at">,
+): SvcState {
   if (!s.registry_key_set) return "not_configured";
-  if (s.last_error_at && (!s.last_sync_at || Date.parse(s.last_error_at) >= Date.parse(s.last_sync_at))) return "failing";
+  if (
+    s.last_error_at &&
+    (!s.last_sync_at || Date.parse(s.last_error_at) >= Date.parse(s.last_sync_at))
+  )
+    return "failing";
   if (s.last_sync_at) return "verified";
   return "configured";
 }

@@ -86,12 +86,20 @@ const cancel = await runSanadTool(
 if (!cancel.action?.actionId) throw Error("cancel preview missing");
 check(
   "another actor cannot execute owner's confirmed action",
-  !!(await counselor.rpc("sanad_academic_execute", { _action: cancel.action.actionId })).error,
+  !!(
+    await counselor.rpc("sanad_academic_execute", {
+      _action: cancel.action.actionId,
+    })
+  ).error,
 );
 check(
   "original actor can still execute after foreign attempt",
   (
-    must(await owner.rpc("sanad_academic_execute", { _action: cancel.action.actionId })) as {
+    must(
+      await owner.rpc("sanad_academic_execute", {
+        _action: cancel.action.actionId,
+      }),
+    ) as {
       status: string;
     }
   ).status === "succeeded",
@@ -99,7 +107,11 @@ check(
 check(
   "cancellation replay does not duplicate",
   (
-    must(await owner.rpc("sanad_academic_execute", { _action: cancel.action.actionId })) as {
+    must(
+      await owner.rpc("sanad_academic_execute", {
+        _action: cancel.action.actionId,
+      }),
+    ) as {
       replayed: boolean;
     }
   ).replayed === true,
@@ -121,7 +133,10 @@ await declined("future-year selected context cannot read old case", () =>
   runSanadTool(owner, "guidance_record", { id: f.caseId }, { ...ctx, yearId: future.id }),
 );
 await declined("future-year context cannot assign current period", () =>
-  runSanadTool(owner, "prepare_substitute_assign", f.assign, { ...ctx, yearId: future.id }),
+  runSanadTool(owner, "prepare_substitute_assign", f.assign, {
+    ...ctx,
+    yearId: future.id,
+  }),
 );
 const preview = await runSanadTool(owner, "prepare_substitute_assign", f.assign, ctx);
 if (!preview.action?.actionId) throw Error("assign preview missing");
@@ -133,7 +148,9 @@ must(
   }),
 );
 const result = must(
-  await owner.rpc("sanad_academic_execute", { _action: preview.action.actionId }),
+  await owner.rpc("sanad_academic_execute", {
+    _action: preview.action.actionId,
+  }),
 ) as { status: string; code: string };
 check(
   "new absence after preview invalidates substitute action",

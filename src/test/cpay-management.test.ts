@@ -69,7 +69,11 @@ const saved = (
     org_id: "org-1",
     revision: 3,
     credential_cipher: "existing-cipher-0123456789",
-    config: { provider: "cpay", signatureProfile: "confirmed-php-hex", ...over },
+    config: {
+      provider: "cpay",
+      signatureProfile: "confirmed-php-hex",
+      ...over,
+    },
   },
   config: { environment: "test" },
   credentials,
@@ -130,9 +134,12 @@ describe("C-Pay management model", () => {
       credentials: { secretKey: true, productKey: true, tokenKey: false },
     } as CpayGateway;
     expect(cpayCredentialsReady(g)).toBe(false);
-    expect(cpayCredentialsReady({ ...g, credentials: { ...g.credentials!, tokenKey: true } })).toBe(
-      true,
-    );
+    expect(
+      cpayCredentialsReady({
+        ...g,
+        credentials: { ...g.credentials!, tokenKey: true },
+      }),
+    ).toBe(true);
     expect(cpayCredentialsReady(undefined)).toBe(false);
     const op = (status: CpayOperation["status"], collection_id: string | null) =>
       cpayOperationState({ status, collection_id } as CpayOperation);
@@ -166,7 +173,10 @@ describe("C-Pay documented GenerateToken connection test", () => {
     expect(url).toBe("https://cpay-stg.classera.com/api/GenerateToken");
     expect(h.get("MessageTypeId")).toBe("1");
     expect(init?.redirect).toBe("manual");
-    expect(JSON.parse(String(init?.body))).toEqual({ ProductId: 7, SecretKey: keys.secretKey });
+    expect(JSON.parse(String(init?.body))).toEqual({
+      ProductId: 7,
+      SecretKey: keys.secretKey,
+    });
     expect(cpayVerify(String(init?.body), h.get("Signature"), keys.productKey)).toBe(true);
   });
   it.each([
@@ -190,7 +200,10 @@ describe("C-Pay documented GenerateToken connection test", () => {
   it("records a failed test without throwing, and a passed test only on the tested revision", async () => {
     const bad = vi.fn<typeof fetch>().mockRejectedValue(new Error("private network detail"));
     const failed = await cpayRunConnectionTest("owner", "org-1", "gw-1", local, bad);
-    expect(failed).toEqual({ ok: false, text: "تعذّر الوصول إلى خادم C-Pay التجريبي" });
+    expect(failed).toEqual({
+      ok: false,
+      text: "تعذّر الوصول إلى خادم C-Pay التجريبي",
+    });
     expect(state.update).toHaveBeenLastCalledWith(expect.objectContaining({ last_test_ok: false }));
     expect(JSON.stringify(state.update.mock.calls)).not.toContain("private network detail");
     const good = vi.fn<typeof fetch>().mockImplementation(async (_u, init) => tokenResponse(init));
@@ -247,7 +260,11 @@ describe("C-Pay saved configuration and workspace reads", () => {
   it("first setup encrypts even partial keys and never sends them to the database in clear", async () => {
     await cpaySaveConfiguration(
       "owner",
-      { ...input, gatewayId: null, secrets: { ...input.secrets, secretKey: "only-secret" } },
+      {
+        ...input,
+        gatewayId: null,
+        secrets: { ...input.secrets, secretKey: "only-secret" },
+      },
       local,
     );
     expect(state.gateway).not.toHaveBeenCalled();
@@ -257,7 +274,10 @@ describe("C-Pay saved configuration and workspace reads", () => {
     await expect(
       cpaySaveConfiguration("owner", { ...input, orgId: "foreign" }, local),
     ).rejects.toThrow("غير مصرح");
-    state.rpc.mockResolvedValue({ data: null, error: { message: "cpay_test_mapping_locked" } });
+    state.rpc.mockResolvedValue({
+      data: null,
+      error: { message: "cpay_test_mapping_locked" },
+    });
     await expect(cpaySaveConfiguration("owner", input, local)).rejects.toThrow(
       "بعد ارتباط طلبات دفع",
     );
@@ -282,7 +302,10 @@ describe("C-Pay saved configuration and workspace reads", () => {
     });
     expect(data.gateways[0]?.receiverBound).toBe(false);
     expect(JSON.stringify(data)).not.toMatch(/synthetic-(secret|product|token)|existing-cipher/);
-    expect(state.rpc).toHaveBeenCalledWith("_cpay_workspace", { _actor: "owner", _org: "org-1" });
+    expect(state.rpc).toHaveBeenCalledWith("_cpay_workspace", {
+      _actor: "owner",
+      _org: "org-1",
+    });
   });
   it("is refused on the production host and runtime before any read", async () => {
     await expect(
@@ -303,11 +326,12 @@ describe("C-Pay saved configuration and workspace reads", () => {
       [CPAY_CALLBACK_URL, "GET"],
       [CPAY_WEBHOOK_URL, "POST"],
     ]);
-    const up = vi
-      .fn<typeof fetch>()
-      .mockImplementation(
-        async (u) => new Response("x", { status: String(u).endsWith("callback") ? 400 : 503 }),
-      );
+    const up = vi.fn<typeof fetch>().mockImplementation(
+      async (u) =>
+        new Response("x", {
+          status: String(u).endsWith("callback") ? 400 : 503,
+        }),
+    );
     expect(await cpayCheckReceivers(local, up)).toMatchObject({
       callback: { reachable: true, status: 400 },
       webhook: { reachable: true, status: 503 },
@@ -419,7 +443,11 @@ describe("C-Pay management SQL on the installed migrations", () => {
       "select config->>'provider' provider,revision,credential_cipher cipher from pg_gateways where id=$1",
       [gateway],
     );
-    expect(g).toEqual({ provider: "cpay", revision: 1, cipher: "cipher-0123456789-abcdefgh" });
+    expect(g).toEqual({
+      provider: "cpay",
+      revision: 1,
+      cipher: "cipher-0123456789-abcdefgh",
+    });
     expect((await one<{ n: number }>("select count(*)::int n from pg_school_gateways")).n).toBe(0);
     expect(
       (
@@ -467,9 +495,19 @@ describe("C-Pay management SQL on the installed migrations", () => {
   });
   it("one merchant id cannot serve two schools; a second school gets its own merchant", async () => {
     await expect(
-      save({ gateway, cipher: "cipher-rotated-0123456789", school: school2, merchant: 11 }),
+      save({
+        gateway,
+        cipher: "cipher-rotated-0123456789",
+        school: school2,
+        merchant: 11,
+      }),
     ).rejects.toThrow("already_linked");
-    await save({ gateway, cipher: "cipher-rotated-0123456789", school: school2, merchant: 12 });
+    await save({
+      gateway,
+      cipher: "cipher-rotated-0123456789",
+      school: school2,
+      merchant: 12,
+    });
     expect(
       (
         await one<{ n: number }>(
@@ -492,7 +530,11 @@ describe("C-Pay management SQL on the installed migrations", () => {
     await expect(
       save({ gateway, cipher: "cipher-rotated-0123456789", merchant: 13 }),
     ).rejects.toThrow("mapping_locked");
-    await save({ gateway, cipher: "cipher-rotated-0123456789", name: "اسم بعد الطلب" });
+    await save({
+      gateway,
+      cipher: "cipher-rotated-0123456789",
+      name: "اسم بعد الطلب",
+    });
     // Keys cannot be rotated under a pending payment: the existing gateway guard refuses first.
     await expect(save({ gateway, cipher: "cipher-third-0123456789abc" })).rejects.toThrow(
       "عطّل البوابة",
@@ -524,7 +566,12 @@ describe("C-Pay management SQL on the installed migrations", () => {
       schools: unknown[];
     };
     expect(JSON.stringify(w)).not.toMatch(/cipher-rotated|credential_cipher/);
-    expect(w.counts).toMatchObject({ total: 1, pending: 1, paid: 0, matched: 0 });
+    expect(w.counts).toMatchObject({
+      total: 1,
+      pending: 1,
+      paid: 0,
+      matched: 0,
+    });
     expect(w.operations[0]).toMatchObject({
       student_name: "طالب اصطناعي",
       student_number: "9001",

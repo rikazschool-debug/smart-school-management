@@ -35,48 +35,77 @@ const gatewayId = "00000000-0000-4000-8000-000000000001";
 const requestId = "00000000-0000-4000-8000-000000000002";
 const syntheticSecret = "synthetic-only-webhook-secret-not-a-provider-key";
 const config = { ...defaultGateway, verification: "hmac-sha256" as const };
-const payload = () => JSON.stringify({
-  reference: requestId, transaction_id: "synthetic-tx", amount: 100, currency: "SAR", status: "paid",
-});
-async function post(raw = payload(), signature: string | null = null, id: string | null = gatewayId) {
+const payload = () =>
+  JSON.stringify({
+    reference: requestId,
+    transaction_id: "synthetic-tx",
+    amount: 100,
+    currency: "SAR",
+    status: "paid",
+  });
+async function post(
+  raw = payload(),
+  signature: string | null = null,
+  id: string | null = gatewayId,
+) {
   if (!state.handler) throw new Error("Webhook handler not loaded");
   const headers = new Headers({ "Content-Type": "application/json" });
   if (signature !== null) headers.set(config.signatureHeader, signature);
-  return state.handler({ request: new Request(
-    "https://receiver.example.org/api/public/payments/webhook" + (id === null ? "" : `?gateway=${id}`),
-    { method: "POST", headers, body: raw },
-  ) });
+  return state.handler({
+    request: new Request(
+      "https://receiver.example.org/api/public/payments/webhook" +
+        (id === null ? "" : `?gateway=${id}`),
+      { method: "POST", headers, body: raw },
+    ),
+  });
 }
-const sign = (raw: string, secret = syntheticSecret) => createHmac("sha256", secret).update(raw).digest("hex");
+const sign = (raw: string, secret = syntheticSecret) =>
+  createHmac("sha256", secret).update(raw).digest("hex");
 beforeEach(() => {
   vi.clearAllMocks();
   state.environment.mockImplementation(() => undefined);
-  state.gateway.mockResolvedValue({ config, credentials: { webhook: syntheticSecret } });
+  state.gateway.mockResolvedValue({
+    config,
+    credentials: { webhook: syntheticSecret },
+  });
   state.paymentRequest.mockResolvedValue({ gateway_id: gatewayId });
   state.confirm.mockResolvedValue({ status: "paid", duplicate: false });
 });
 
 describe("existing webhook readiness (synthetic handler requests; not C-Pay protocol certification)", () => {
-  it.each([null, "not-a-gateway"])('refuses missing/invalid gateway %s before lookup', async id => {
-    expect((await post(payload(), null, id)).status).toBe(400);
-    expect(state.gateway).not.toHaveBeenCalled();
-    expect(state.confirm).not.toHaveBeenCalled();
-  });
-  it.each([null, "bad", "0".repeat(64)])("refuses absent/forged signature %s before payment reads", async signature => {
-    expect((await post(payload(), signature)).status).toBe(401);
-    expect(state.paymentRequest).not.toHaveBeenCalled();
-    expect(state.confirm).not.toHaveBeenCalled();
-  });
+  it.each([null, "not-a-gateway"])(
+    "refuses missing/invalid gateway %s before lookup",
+    async (id) => {
+      expect((await post(payload(), null, id)).status).toBe(400);
+      expect(state.gateway).not.toHaveBeenCalled();
+      expect(state.confirm).not.toHaveBeenCalled();
+    },
+  );
+  it.each([null, "bad", "0".repeat(64)])(
+    "refuses absent/forged signature %s before payment reads",
+    async (signature) => {
+      expect((await post(payload(), signature)).status).toBe(401);
+      expect(state.paymentRequest).not.toHaveBeenCalled();
+      expect(state.confirm).not.toHaveBeenCalled();
+    },
+  );
   it("refuses a signature generated with another merchant's secret", async () => {
-    expect((await post(payload(), sign(payload(), "other-synthetic-merchant-secret"))).status).toBe(401);
+    expect((await post(payload(), sign(payload(), "other-synthetic-merchant-secret"))).status).toBe(
+      401,
+    );
     expect(state.confirm).not.toHaveBeenCalled();
   });
   it("verifies raw body integrity before parsing or confirming", async () => {
-    expect((await post(payload().replace('"amount":100', '"amount":999'), sign(payload()))).status).toBe(401);
+    expect(
+      (await post(payload().replace('"amount":100', '"amount":999'), sign(payload()))).status,
+    ).toBe(401);
     expect(state.confirm).not.toHaveBeenCalled();
   });
   it("refuses unsupported verification rather than trusting a success status", async () => {
-    state.gateway.mockResolvedValue({ config: { ...config, verification: "unsupported" }, credentials: {} });
+    state.gateway.mockResolvedValue({
+      config: { ...config, verification: "unsupported" },
+      credentials: {},
+    });
     expect((await post(payload(), sign(payload()))).status).toBe(400);
     expect(state.confirm).not.toHaveBeenCalled();
   });
@@ -98,7 +127,9 @@ describe("existing webhook readiness (synthetic handler requests; not C-Pay prot
     expect(state.paymentRequest).not.toHaveBeenCalled();
   });
   it("rejects cross-gateway request ownership", async () => {
-    state.paymentRequest.mockResolvedValue({ gateway_id: "00000000-0000-4000-8000-000000000099" });
+    state.paymentRequest.mockResolvedValue({
+      gateway_id: "00000000-0000-4000-8000-000000000099",
+    });
     expect((await post(payload(), sign(payload()))).status).toBe(400);
     expect(state.confirm).not.toHaveBeenCalled();
   });
@@ -120,7 +151,9 @@ describe("existing webhook readiness (synthetic handler requests; not C-Pay prot
     expect(await result.text()).toBe("Payment confirmation refused");
   });
   it("enforces deployment isolation before loading any gateway", async () => {
-    state.environment.mockImplementation(() => { throw new Error("wrong deployment"); });
+    state.environment.mockImplementation(() => {
+      throw new Error("wrong deployment");
+    });
     expect((await post(payload(), sign(payload()))).status).toBe(400);
     expect(state.gateway).not.toHaveBeenCalled();
     expect(state.confirm).not.toHaveBeenCalled();

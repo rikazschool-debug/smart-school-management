@@ -42,7 +42,12 @@ const tools = [
     name: "family_accounts",
     strict: true,
     description: "اقرأ أبناء ولي الأمر وحسابات رسومهم المصرح بها فقط.",
-    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+    parameters: {
+      type: "object",
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
   },
   {
     type: "function" as const,
@@ -117,7 +122,10 @@ const tools = [
       additionalProperties: false,
     },
   },
-  ...SANAD_ACADEMIC_TOOLS.map((tool) => ({ type: "function" as const, ...tool })),
+  ...SANAD_ACADEMIC_TOOLS.map((tool) => ({
+    type: "function" as const,
+    ...tool,
+  })),
   ...SANAD_WRITE_TOOLS.map((tool) => ({ type: "function" as const, ...tool })),
 ];
 
@@ -154,7 +162,11 @@ export async function runSanadAgent(
   db: SupabaseClient,
   messages: SanadMessage[],
   ctx: SanadContext,
-): Promise<{ text: string; tools: SanadToolView[]; action: SanadActionPreview | null }> {
+): Promise<{
+  text: string;
+  tools: SanadToolView[];
+  action: SanadActionPreview | null;
+}> {
   const views: SanadToolView[] = [];
   let action: SanadActionPreview | null = null;
   let input: GeminiChatMessage[] = [
@@ -168,7 +180,11 @@ export async function runSanadAgent(
         messages: input,
         tools: tools.map((tool) => ({
           type: "function" as const,
-          function: { name: tool.name, description: tool.description, parameters: tool.parameters },
+          function: {
+            name: tool.name,
+            description: tool.description,
+            parameters: tool.parameters,
+          },
         })),
         tool_choice: "auto",
       });
@@ -178,7 +194,11 @@ export async function runSanadAgent(
         for (const choice of event.choices) {
           text += choice.delta.content ?? "";
           for (const call of choice.delta.tool_calls ?? []) {
-            const current = pending.get(call.index) ?? { call_id: "", name: "", arguments: "" };
+            const current = pending.get(call.index) ?? {
+              call_id: "",
+              name: "",
+              arguments: "",
+            };
             if (call.id) current.call_id = call.id;
             if (call.function?.name) current.name += call.function.name;
             if (call.function?.arguments) current.arguments += call.function.arguments;
@@ -188,7 +208,11 @@ export async function runSanadAgent(
       }
       const calls = [...pending.values()];
       if (!calls.length)
-        return { text: text.trim() || "لم يصل رد نصي. لم تُنفذ أي عملية.", tools: views, action };
+        return {
+          text: text.trim() || "لم يصل رد نصي. لم تُنفذ أي عملية.",
+          tools: views,
+          action,
+        };
       if (views.length + calls.length > 8) throw new Error("too_many_tools");
       const next: GeminiChatMessage[] = [
         ...input,

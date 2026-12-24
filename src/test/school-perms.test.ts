@@ -13,7 +13,9 @@ describe("flexible school permissions (UI mirror of perm_my_school)", () => {
     expect(canScanWith("teacher", p)).toBe(false);
   });
   it("an explicit deny removes the gate from security", () => {
-    expect(attTabsWith("security", { "gate.operate": false, "gate.scan": true })).not.toContain("gate");
+    expect(attTabsWith("security", { "gate.operate": false, "gate.scan": true })).not.toContain(
+      "gate",
+    );
   });
   it("the owner is never restricted; group creation follows the grant", () => {
     expect(canCreateGroupWith("org_owner", { "groups.create": false })).toBe(true);

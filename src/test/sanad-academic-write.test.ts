@@ -1,11 +1,19 @@
+import { z } from "zod";
 import { describe, expect, it } from "vitest";
 import { parseSanadAcademicWrite, SANAD_PAYLOAD_SCHEMAS } from "../lib/sanad-academic-write";
-import { zodToJsonSchema } from "zod-to-json-schema";
 
 const id = "aabbccdd-1234-4567-8910-aabbccddeeff";
 describe("Sanad academic input safety", () => {
   it("gives Gemini an explicit required exam count and question fields", () => {
-    const model = JSON.parse(JSON.stringify(zodToJsonSchema(SANAD_PAYLOAD_SCHEMAS.exam_save))) as {
+    const model = JSON.parse(
+      JSON.stringify(
+        z.toJSONSchema(SANAD_PAYLOAD_SCHEMAS.exam_save, {
+          io: "input",
+          reused: "inline",
+          target: "draft-7",
+        }),
+      ),
+    ) as {
       required: string[];
       properties: { questions: { items: { required: string[] } } };
     };
@@ -19,7 +27,13 @@ describe("Sanad academic input safety", () => {
       "answer",
     ]);
     const revision = JSON.parse(
-      JSON.stringify(zodToJsonSchema(SANAD_PAYLOAD_SCHEMAS.homework_revision)),
+      JSON.stringify(
+        z.toJSONSchema(SANAD_PAYLOAD_SCHEMAS.homework_revision, {
+          io: "input",
+          reused: "inline",
+          target: "draft-7",
+        }),
+      ),
     ) as { required: string[]; properties: { d: { required: string[] } } };
     expect(revision.required).toContain("note");
     expect(revision.properties.d.required).toEqual(["course_id"]);
@@ -34,7 +48,10 @@ describe("Sanad academic input safety", () => {
       payload,
     );
     expect(() =>
-      parseSanadAcademicWrite({ operation: "homework_save", payload: { id, d: payload.d } }),
+      parseSanadAcademicWrite({
+        operation: "homework_save",
+        payload: { id, d: payload.d },
+      }),
     ).toThrow();
   });
   it("refuses a bulk promotion payload", () => {
@@ -49,7 +66,11 @@ describe("Sanad academic input safety", () => {
     expect(() =>
       parseSanadAcademicWrite({
         operation: "attendance_save",
-        payload: { sheetId: id, reason: null, marks: [{ student_id: id, status: "absent" }] },
+        payload: {
+          sheetId: id,
+          reason: null,
+          marks: [{ student_id: id, status: "absent" }],
+        },
       }),
     ).toThrow();
   });

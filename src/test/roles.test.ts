@@ -1,13 +1,33 @@
 import { describe, expect, it } from "vitest";
-import { NAV_BY_ROLE, attTabs, canCreateGroup, canCreateTask, canEditSchedule, canManageAcademic, canManageUsers, canOrganizeMeeting, canScanAttendance, commTabs, invitableRoles, type Role, scheduleTabs, scheduleLabel, seesStaffDirectory, teachersLabel } from "@/lib/roles";
+import {
+  NAV_BY_ROLE,
+  attTabs,
+  canCreateGroup,
+  canCreateTask,
+  canEditSchedule,
+  canManageAcademic,
+  canManageUsers,
+  canOrganizeMeeting,
+  canScanAttendance,
+  commTabs,
+  invitableRoles,
+  type Role,
+  scheduleTabs,
+  scheduleLabel,
+  seesStaffDirectory,
+  teachersLabel,
+} from "@/lib/roles";
 import { usesSchoolAppearance } from "@/lib/workspace-appearance";
 const ALL = Object.keys(NAV_BY_ROLE) as Role[];
 it("keeps the existing appearance for the organization and platform owners only", () => {
-  expect(ALL.filter((role) => !usesSchoolAppearance(role)).sort()).toEqual(["org_owner", "platform_admin"]);
+  expect(ALL.filter((role) => !usesSchoolAppearance(role)).sort()).toEqual([
+    "org_owner",
+    "platform_admin",
+  ]);
 });
 it("homework authoring includes the verified owner override but not observer roles", async () => {
- const {canAuthorHomework}=await import("@/lib/roles");
- expect(ALL.filter(canAuthorHomework).sort()).toEqual(["org_owner","platform_admin","teacher"]);
+  const { canAuthorHomework } = await import("@/lib/roles");
+  expect(ALL.filter(canAuthorHomework).sort()).toEqual(["org_owner", "platform_admin", "teacher"]);
 });
 it("both owners can open collaboration inside school administration", async () => {
   const { ownerSection, ownerSectionNav } = await import("@/lib/roles");
@@ -21,7 +41,10 @@ it("both owners can open collaboration inside school administration", async () =
 
 describe("attendance roles", () => {
   it("only the owner and principal see attendance settings", () => {
-    expect(ALL.filter((r) => attTabs(r).includes("settings")).sort()).toEqual(["org_owner", "principal"]);
+    expect(ALL.filter((r) => attTabs(r).includes("settings")).sort()).toEqual([
+      "org_owner",
+      "principal",
+    ]);
   });
   it("security runs the gate but never settings or cards; counselor only reads", () => {
     expect(attTabs("security")).toContain("gate");
@@ -39,7 +62,8 @@ describe("attendance roles", () => {
 
 describe("role rules", () => {
   it("nobody can invite an org owner", () => {
-    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[]) expect(invitableRoles(r)).not.toContain("org_owner");
+    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[])
+      expect(invitableRoles(r)).not.toContain("org_owner");
   });
   it("only the organization owner can invite (principal, student affairs and platform admin cannot)", () => {
     for (const r of ALL) if (r !== "org_owner") expect(invitableRoles(r)).toEqual([]);
@@ -56,50 +80,130 @@ describe("role rules", () => {
     expect(invitableRoles("teacher")).toEqual([]);
   });
   it("counselor gets guidance and gifted care without opening them to nurse or security", () => {
-    expect(NAV_BY_ROLE.counselor).toEqual(["home", "attendance", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration", "student_guidance", "gifted_care"]);
-    expect(NAV_BY_ROLE.nurse).toEqual(["home", "health", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"]);
-    expect(NAV_BY_ROLE.security).toEqual(["home", "attendance", "station", "admin", "duties", "meetings", "events", "communication", "notifications", "family_visits", "collaboration"]);
+    expect(NAV_BY_ROLE.counselor).toEqual([
+      "home",
+      "attendance",
+      "admin",
+      "duties",
+      "meetings",
+      "events",
+      "communication",
+      "notifications",
+      "family_visits",
+      "collaboration",
+      "student_guidance",
+      "gifted_care",
+    ]);
+    expect(NAV_BY_ROLE.nurse).toEqual([
+      "home",
+      "health",
+      "admin",
+      "duties",
+      "meetings",
+      "events",
+      "communication",
+      "notifications",
+      "family_visits",
+      "collaboration",
+    ]);
+    expect(NAV_BY_ROLE.security).toEqual([
+      "home",
+      "attendance",
+      "station",
+      "admin",
+      "duties",
+      "meetings",
+      "events",
+      "communication",
+      "notifications",
+      "family_visits",
+      "collaboration",
+    ]);
   });
   it("students get their own chats only — no circulars, groups or management; class groups live in the classroom", () => {
     expect(commTabs("student")).toEqual(["inbox", "archive"]);
     expect(commTabs("student")).not.toContain("circulars");
     expect(commTabs("student")).not.toContain("manage");
-    for (const r of ["teacher", "guardian", "principal", "org_owner"] as const) expect(commTabs(r)).not.toContain("classes");
+    for (const r of ["teacher", "guardian", "principal", "org_owner"] as const)
+      expect(commTabs(r)).not.toContain("classes");
   });
   it("only managers get the communication admin tab", () => {
     expect(commTabs("principal")).toContain("manage");
-    for (const r of ["teacher", "guardian", "dept_head", "supervisor", "student_affairs"] as const) expect(commTabs(r)).not.toContain("manage");
+    for (const r of ["teacher", "guardian", "dept_head", "supervisor", "student_affairs"] as const)
+      expect(commTabs(r)).not.toContain("manage");
   });
   it("duties, meetings and events (unified calendar): every staff role; duties/meetings never for students, families or platform admin", () => {
-    for (const r of ["principal", "vice_principal", "dept_head", "supervisor", "student_affairs", "teacher", "counselor", "nurse", "security"] as const)
-      for (const k of ["duties", "meetings", "events"] as const) expect(NAV_BY_ROLE[r]).toContain(k);
+    for (const r of [
+      "principal",
+      "vice_principal",
+      "dept_head",
+      "supervisor",
+      "student_affairs",
+      "teacher",
+      "counselor",
+      "nurse",
+      "security",
+    ] as const)
+      for (const k of ["duties", "meetings", "events"] as const)
+        expect(NAV_BY_ROLE[r]).toContain(k);
     for (const r of ["student", "guardian", "platform_admin"] as const)
       for (const k of ["duties", "meetings"] as const) expect(NAV_BY_ROLE[r]).not.toContain(k);
-    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[]) expect(NAV_BY_ROLE[r] as string[]).not.toContain("calendar");
+    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[])
+      expect(NAV_BY_ROLE[r] as string[]).not.toContain("calendar");
     expect(NAV_BY_ROLE.org_owner).toContain("admin");
   });
   it("owner sees every school section, duties included (prompt-385)", () => {
-    for (const k of ["meetings", "events", "duties", "classrooms", "homework", "attendance", "pickup", "station", "health", "results"] as const) expect(NAV_BY_ROLE.org_owner).toContain(k);
+    for (const k of [
+      "meetings",
+      "events",
+      "duties",
+      "classrooms",
+      "homework",
+      "attendance",
+      "pickup",
+      "station",
+      "health",
+      "results",
+    ] as const)
+      expect(NAV_BY_ROLE.org_owner).toContain(k);
   });
   it("staff meetings tab in communication never shows for students or guardians", () => {
     expect(commTabs("student")).not.toContain("meetings");
     expect(commTabs("guardian")).not.toContain("meetings");
-    for (const r of ["teacher", "principal", "org_owner", "nurse"] as const) expect(commTabs(r)).toContain("meetings");
+    for (const r of ["teacher", "principal", "org_owner", "nurse"] as const)
+      expect(commTabs(r)).toContain("meetings");
   });
   it("one «الجدول المدرسي» link; only the principal level gets the build/substitutes/settings tabs, others see «جدولي»", () => {
-    for (const r of ["teacher", "student", "guardian", "dept_head", "supervisor", "student_affairs"] as const) {
+    for (const r of [
+      "teacher",
+      "student",
+      "guardian",
+      "dept_head",
+      "supervisor",
+      "student_affairs",
+    ] as const) {
       expect(scheduleTabs(r)).toEqual([]);
       expect(scheduleLabel(r)).toBe("جدولي");
       expect(NAV_BY_ROLE[r]).toContain("schedule");
     }
-    for (const r of ["principal", "org_owner"] as const) expect(scheduleTabs(r)).toEqual(["timetable", "subs", "settings"]);
-    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[]) expect(NAV_BY_ROLE[r].filter((k) => (k as string) === "schoolday" || (k as string) === "substitutions")).toEqual([]);
+    for (const r of ["principal", "org_owner"] as const)
+      expect(scheduleTabs(r)).toEqual(["timetable", "subs", "settings"]);
+    for (const r of Object.keys(NAV_BY_ROLE) as (keyof typeof NAV_BY_ROLE)[])
+      expect(
+        NAV_BY_ROLE[r].filter(
+          (k) => (k as string) === "schoolday" || (k as string) === "substitutions",
+        ),
+      ).toEqual([]);
   });
 });
 
 describe("staff scope rules (package next, item 1)", () => {
   it("vice has section setup without granting central academic or timetable management", () => {
-    expect(ALL.filter(canManageAcademic).sort()).toEqual(["org_owner", "platform_admin", "principal"]);
+    expect(ALL.filter(canManageAcademic).sort()).toEqual([
+      "org_owner",
+      "platform_admin",
+      "principal",
+    ]);
     expect(canEditSchedule("vice_principal")).toBe(false);
     expect(NAV_BY_ROLE.vice_principal).toContain("academic");
   });
@@ -109,7 +213,10 @@ describe("staff scope rules (package next, item 1)", () => {
   });
   it("card scanning and the scanning station are for the gate account only", () => {
     expect(ALL.filter(canScanAttendance)).toEqual(["security"]);
-    expect(ALL.filter((r) => NAV_BY_ROLE[r].includes("station")).sort()).toEqual(["org_owner", "security"]); // owner sees every section (prompt-385)
+    expect(ALL.filter((r) => NAV_BY_ROLE[r].includes("station")).sort()).toEqual([
+      "org_owner",
+      "security",
+    ]); // owner sees every section (prompt-385)
   });
   it("tasks: principal, vice and supervisor create; meetings: principal and owner organize", () => {
     expect(ALL.filter(canCreateTask).sort()).toEqual(["principal", "supervisor", "vice_principal"]);
@@ -175,7 +282,8 @@ describe("guardian visits menu", () => {
     const { ownerSection, ownerSectionNav, NAV_BY_ROLE: N } = await import("@/lib/roles");
     expect(ownerSection("/app/family-visits")).toBe("school_admin");
     expect(ownerSectionNav("school_admin", N.org_owner)).toContain("family_visits");
-    for (const r of ["guardian", "principal", "vice_principal", "security", "teacher"] as const) expect(N[r]).toContain("family_visits");
+    for (const r of ["guardian", "principal", "vice_principal", "security", "teacher"] as const)
+      expect(N[r]).toContain("family_visits");
     expect(N.student).not.toContain("family_visits");
   });
 });
@@ -186,7 +294,8 @@ describe("events menu", () => {
     expect(ownerSection("/app/events")).toBe("school_admin");
     expect(ownerSectionNav("school_admin", N.org_owner)).toContain("events");
     expect(ownerSectionNav("school_admin", N.org_owner)).toContain("family_visits");
-    for (const r of ["principal", "vice_principal", "guardian", "student"] as const) expect(N[r]).toContain("events");
+    for (const r of ["principal", "vice_principal", "guardian", "student"] as const)
+      expect(N[r]).toContain("events");
     expect(N.teacher).toContain("events"); // personal calendar; event tabs still need evt_* perms
   });
 });
@@ -198,7 +307,9 @@ describe("staff directory", () => {
   });
   it("uses the unified menu label without granting the unified HR directory", () => {
     for (const role of ALL) {
-      expect(teachersLabel(role)).toBe(role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري");
+      expect(teachersLabel(role)).toBe(
+        role === "teacher" ? "الكادر التعليمي" : "الكادر التعليمي والإداري",
+      );
     }
     expect(seesStaffDirectory("vice_principal")).toBe(false);
     expect(seesStaffDirectory("teacher")).toBe(false);
@@ -216,9 +327,13 @@ describe("owner finance section «المالية والمحاسبة»", () => {
   });
   it("transport and properties menus follow the requested order", async () => {
     const { ownerSectionNav, NAV_BY_ROLE: N } = await import("@/lib/roles");
-    const ops = ownerSectionNav("operations", N.org_owner).filter((k) => ["bus_fleet", "bus_maintenance", "transport"].includes(k));
+    const ops = ownerSectionNav("operations", N.org_owner).filter((k) =>
+      ["bus_fleet", "bus_maintenance", "transport"].includes(k),
+    );
     expect(ops).toEqual(["bus_fleet", "bus_maintenance", "transport"]);
-    const pr = ownerSectionNav("maintenance", N.org_owner).filter((k) => ["properties", "maintenance"].includes(k));
+    const pr = ownerSectionNav("maintenance", N.org_owner).filter((k) =>
+      ["properties", "maintenance"].includes(k),
+    );
     expect(pr).toEqual(["properties", "maintenance"]);
   });
 });

@@ -82,7 +82,12 @@ const check = (n: string, c: boolean, v?: unknown) => {
 };
 const stamp = Date.now(),
   today = new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10);
-type R = { status?: string; actionId?: string; code?: string; replayed?: boolean };
+type R = {
+  status?: string;
+  actionId?: string;
+  code?: string;
+  replayed?: boolean;
+};
 async function user(role: string) {
   const email = `sanad-boundary-${role}-${stamp}@rikaz.test`;
   const u = must(
@@ -134,7 +139,11 @@ try {
   const subTeacher = must(
     await admin
       .from("teachers")
-      .insert({ school_id: fx.school, user_id: sub.id, full_name: "بديل سند " + stamp })
+      .insert({
+        school_id: fx.school,
+        user_id: sub.id,
+        full_name: "بديل سند " + stamp,
+      })
       .select("id")
       .single(),
     "sub teacher",
@@ -188,7 +197,11 @@ try {
   const cancelled = await prep(
     sub.c,
     "attendance_save",
-    { ...m, rev: fresh.rev, marks: [{ student_id: fx.writes.student, status: "present" }] },
+    {
+      ...m,
+      rev: fresh.rev,
+      marks: [{ student_id: fx.writes.student, status: "present" }],
+    },
     subContext,
   );
   must(
@@ -241,7 +254,10 @@ try {
     allow_resubmit: false,
     max_attempts: 1,
   };
-  const concurrent = await prep(teacher, "homework_save", { id: null, d: draft });
+  const concurrent = await prep(teacher, "homework_save", {
+    id: null,
+    d: draft,
+  });
   const pair = await Promise.all([exec(teacher, concurrent), exec(teacher, concurrent)]);
   check(
     "simultaneous confirmations share one outcome",
@@ -292,7 +308,11 @@ try {
   const promotion = await prep(
     owner,
     "promotion",
-    { studentId: st, toYearId: fx.writes.newYear, sectionId: fx.writes.nextSection },
+    {
+      studentId: st,
+      toYearId: fx.writes.newYear,
+      sectionId: fx.writes.nextSection,
+    },
     { ...ctx, userId: fx.owner.id },
   );
   const cap = must(
@@ -346,7 +366,11 @@ try {
   ).id;
   const refused = await owner.rpc("sanad_academic_prepare", {
     _kind: "promotion",
-    _p: { studentId: real, toYearId: fx.writes.newYear, sectionId: fx.writes.nextSection },
+    _p: {
+      studentId: real,
+      toYearId: fx.writes.newYear,
+      sectionId: fx.writes.nextSection,
+    },
     _school: fx.school,
     _year: fx.year,
   });
@@ -369,7 +393,9 @@ try {
     _school: fx.school,
     _year: fx.year,
   });
-  const displayed = noSelection.data as R & { display?: Array<{ value: string }> };
+  const displayed = noSelection.data as R & {
+    display?: Array<{ value: string }>;
+  };
   check(
     "ignored student IDs cannot leak names in preview",
     !!displayed.actionId && !JSON.stringify(displayed.display).includes("سجل رفض غير اصطناعي"),

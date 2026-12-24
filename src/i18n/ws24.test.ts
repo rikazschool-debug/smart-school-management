@@ -32,7 +32,15 @@ describe("ws24 language-dependent formatting", () => {
     expect(loc("ar")).toBe("ar-u-nu-latn");
     expect(loc("ar-SA-u-ca-gregory-nu-latn")).toBe("ar-SA-u-ca-gregory-nu-latn");
     expect(arw()).toBe("←");
-    expect(new Date("2026-03-01T10:00:00Z").toLocaleString(loc("ar-SA"), { timeZone: "Asia/Riyadh" })).toBe(new Date("2026-03-01T10:00:00Z").toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh" }));
+    expect(
+      new Date("2026-03-01T10:00:00Z").toLocaleString(loc("ar-SA"), {
+        timeZone: "Asia/Riyadh",
+      }),
+    ).toBe(
+      new Date("2026-03-01T10:00:00Z").toLocaleString("ar-SA-u-nu-latn", {
+        timeZone: "Asia/Riyadh",
+      }),
+    );
   });
   it("switches to en-GB and a left-to-right arrow in English", () => {
     setLangMemory("en");

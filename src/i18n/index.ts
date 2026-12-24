@@ -1,6 +1,16 @@
 import { useCallback, useSyncExternalStore } from "react";
 import "./dict";
-import { DEFAULT_LANG, getLang, isLang, isRtlLang, setLangMemory, subscribeLang, translate, type Lang, type Params } from "./core";
+import {
+  DEFAULT_LANG,
+  getLang,
+  isLang,
+  isRtlLang,
+  setLangMemory,
+  subscribeLang,
+  translate,
+  type Lang,
+  type Params,
+} from "./core";
 
 export * from "./core";
 
@@ -12,7 +22,9 @@ export function initLanguage(): Lang {
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (isLang(v)) l = v;
-  } catch { /* العربية افتراضيًا */ }
+  } catch {
+    /* العربية افتراضيًا */
+  }
   setLangMemory(l);
   applyDirection(l);
   return l;
@@ -34,28 +46,60 @@ function syncHardcodedDir(rtl: boolean): void {
   dirObserver?.disconnect();
   dirObserver = null;
   if (rtl) {
-    document.querySelectorAll('[dir="ltr"][data-was-rtl]').forEach((e) => { e.setAttribute("dir", "rtl"); e.removeAttribute("data-was-rtl"); });
+    document.querySelectorAll('[dir="ltr"][data-was-rtl]').forEach((e) => {
+      e.setAttribute("dir", "rtl");
+      e.removeAttribute("data-was-rtl");
+    });
     return;
   }
-  const run = (root: ParentNode) => root.querySelectorAll('[dir="rtl"]:not([data-keep-dir])').forEach((e) => { e.setAttribute("data-was-rtl", ""); e.setAttribute("dir", "ltr"); });
+  const run = (root: ParentNode) =>
+    root.querySelectorAll('[dir="rtl"]:not([data-keep-dir])').forEach((e) => {
+      e.setAttribute("data-was-rtl", "");
+      e.setAttribute("dir", "ltr");
+    });
   run(document.body ?? document);
   dirObserver = new MutationObserver((muts) => {
     for (const m of muts) {
-      if (m.type === "attributes") { const e = m.target as Element; if (e.getAttribute("dir") === "rtl" && !e.hasAttribute("data-keep-dir")) { e.setAttribute("data-was-rtl", ""); e.setAttribute("dir", "ltr"); } }
-      else m.addedNodes.forEach((n) => { if (n instanceof Element) { if (n.getAttribute("dir") === "rtl" && !n.hasAttribute("data-keep-dir")) { n.setAttribute("data-was-rtl", ""); n.setAttribute("dir", "ltr"); } run(n); } });
+      if (m.type === "attributes") {
+        const e = m.target as Element;
+        if (e.getAttribute("dir") === "rtl" && !e.hasAttribute("data-keep-dir")) {
+          e.setAttribute("data-was-rtl", "");
+          e.setAttribute("dir", "ltr");
+        }
+      } else
+        m.addedNodes.forEach((n) => {
+          if (n instanceof Element) {
+            if (n.getAttribute("dir") === "rtl" && !n.hasAttribute("data-keep-dir")) {
+              n.setAttribute("data-was-rtl", "");
+              n.setAttribute("dir", "ltr");
+            }
+            run(n);
+          }
+        });
     }
   });
-  dirObserver.observe(document.body ?? document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ["dir"] });
+  dirObserver.observe(document.body ?? document.documentElement, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["dir"],
+  });
 }
 
 /** يحفظ التفضيل ويغيّر اللغة فورًا. */
 export function setLanguage(l: Lang): void {
-  try { localStorage.setItem(KEY, l); } catch { /* يبقى في الذاكرة لهذه الجلسة */ }
+  try {
+    localStorage.setItem(KEY, l);
+  } catch {
+    /* يبقى في الذاكرة لهذه الجلسة */
+  }
   setLangMemory(l);
   applyDirection(l);
 }
 
-export function useLang(): Lang { return useSyncExternalStore(subscribeLang, getLang, () => DEFAULT_LANG); }
+export function useLang(): Lang {
+  return useSyncExternalStore(subscribeLang, getLang, () => DEFAULT_LANG);
+}
 
 /** const t = useT(); t("auth.welcome"). يعيد الرسم عند تغيّر اللغة. */
 export function useT() {
@@ -72,5 +116,10 @@ export const tr = t;
 export const tl = (s: string) => translate(s);
 /** Wraps a record of Arabic labels so reads are translated at access time (the app remounts on language change). */
 export function trLabels<T extends object>(o: T): T {
-  return new Proxy(o, { get: (target, k, r) => { const v = Reflect.get(target, k, r); return typeof v === "string" ? translate(v) : v; } });
+  return new Proxy(o, {
+    get: (target, k, r) => {
+      const v = Reflect.get(target, k, r);
+      return typeof v === "string" ? translate(v) : v;
+    },
+  });
 }

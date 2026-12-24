@@ -11,8 +11,12 @@ import {
   cpayRecoverRequest,
 } from "@/lib/cpay-test.server";
 const adapters = vi.hoisted(() => ({ rpc: vi.fn(), request: vi.fn() }));
-vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc: adapters.rpc } }));
-vi.mock("@/lib/payment-gateway.server", () => ({ paymentRequest: adapters.request }));
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { rpc: adapters.rpc },
+}));
+vi.mock("@/lib/payment-gateway.server", () => ({
+  paymentRequest: adapters.request,
+}));
 let db: PGlite;
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 const org = id(1),
@@ -158,7 +162,10 @@ describe.sequential(
   "C-Pay durable binding with original _pg_confirm (collector is an isolated local test double)",
   () => {
     it("collects once against the original student and obligation", async () => {
-      expect(await confirm()).toMatchObject({ status: "paid", duplicate: false });
+      expect(await confirm()).toMatchObject({
+        status: "paid",
+        duplicate: false,
+      });
       expect(await count()).toBe(1);
       const row = (
         await db.query<{ details: Record<string, unknown> }>("select details from sf_collections")
@@ -168,7 +175,10 @@ describe.sequential(
     it("nine identical retries preserve one collection", async () => {
       await confirm();
       for (let n = 0; n < 9; n++)
-        expect(await confirm()).toMatchObject({ status: "paid", duplicate: true });
+        expect(await confirm()).toMatchObject({
+          status: "paid",
+          duplicate: true,
+        });
       expect(await count()).toBe(1);
     });
     it("a new GUID for the same transaction still preserves one collection", async () => {
@@ -230,9 +240,13 @@ describe.sequential(
       expect(await count()).toBe(1);
     });
     it("approved does not collect and a subsequent paid Inquiry can collect", async () => {
-      expect(await confirm({ status: 3 })).toMatchObject({ status: "approved" });
+      expect(await confirm({ status: 3 })).toMatchObject({
+        status: "approved",
+      });
       expect(await count()).toBe(0);
-      expect(await confirm({ guid: id(31), status: 10 })).toMatchObject({ status: "paid" });
+      expect(await confirm({ guid: id(31), status: 10 })).toMatchObject({
+        status: "paid",
+      });
       expect(await count()).toBe(1);
     });
     it("settled status 5 is no longer accepted as paid", async () => {
@@ -350,7 +364,10 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
     ProductId: 7,
   };
   function notification(overrides: Record<string, unknown> = {}, forged = false) {
-    const raw = JSON.stringify({ EventTypeId: 1, PaymentInfo: { ...paymentInfo, ...overrides } });
+    const raw = JSON.stringify({
+      EventTypeId: 1,
+      PaymentInfo: { ...paymentInfo, ...overrides },
+    });
     return new Request("http://localhost:8080/api/public/payments/cpay-test/webhook", {
       method: "POST",
       body: raw,
@@ -373,7 +390,10 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
     expect(await count()).toBe(1);
     const body = await first.text();
     expect(cpayVerify(body, first.headers.get("Signature"), "synthetic-product-hmac")).toBe(true);
-    expect(JSON.parse(body)).toMatchObject({ InvoiceNo: "INV1", PaidAmount: 100 });
+    expect(JSON.parse(body)).toMatchObject({
+      InvoiceNo: "INV1",
+      PaidAmount: 100,
+    });
     expect(inquiry).toHaveBeenCalledTimes(1);
     expect(
       (await cpayTestWebhook(notification(), undefined, inquiry)).headers.get("ErrorCode"),
@@ -425,7 +445,9 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
     await db.query("delete from cpay_test_orders where request_id=$1", [request]);
     const transport = vi.fn<typeof fetch>().mockImplementation(async (_url, init) => {
       const h = new Headers(init?.headers);
-      const raw = JSON.stringify({ PaymentInfo: { ...paymentInfo, OrderId: 101 } });
+      const raw = JSON.stringify({
+        PaymentInfo: { ...paymentInfo, OrderId: 101 },
+      });
       return new Response(raw, {
         headers: {
           GUID: h.get("GUID") ?? "",
@@ -439,14 +461,18 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
       status: "paid",
       duplicate: false,
     });
-    expect(await cpayRecoverRequest(request, transport)).toMatchObject({ duplicate: true });
+    expect(await cpayRecoverRequest(request, transport)).toMatchObject({
+      duplicate: true,
+    });
     expect(await count()).toBe(1);
   });
   it("handler: wrong signed Inquiry amount never creates a binding or collection", async () => {
     await db.query("delete from cpay_test_orders where request_id=$1", [request]);
     const transport = vi.fn<typeof fetch>().mockImplementation(async (_url, init) => {
       const h = new Headers(init?.headers);
-      const raw = JSON.stringify({ PaymentInfo: { ...paymentInfo, OrderId: 101, PaidAmount: 99 } });
+      const raw = JSON.stringify({
+        PaymentInfo: { ...paymentInfo, OrderId: 101, PaidAmount: 99 },
+      });
       return new Response(raw, {
         headers: {
           GUID: h.get("GUID") ?? "",

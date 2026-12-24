@@ -136,6 +136,7 @@ class FakeOperations:
         self.event('migrate_first');yield'first'
         self.event('migrate_second');yield'second'
     def switch_application(self):self.event('switch')
+    def storage(self):self.event('storage');return{'passed':True,'created':[]}
     def health(self):self.event('health')
     def rollback_application(self):self.event('rollback_app')
     def health_previous(self):self.event('previous_health')
@@ -147,7 +148,11 @@ class CoordinatorTests(unittest.TestCase):
     def execute(self,ops,m=None,risk=None):
         m=m or self.manifest();r={};return coordinate(ops,m,m['manifest_id'],risk or'',r)
     def test_successful_order(self):
-        o=FakeOperations();r=self.execute(o);self.assertTrue(r['success']);self.assertEqual(o.calls,['preflight','validate','backup','migrate_first','migrate_second','switch','health','restore_worker'])
+        o=FakeOperations();r=self.execute(o);self.assertTrue(r['success']);self.assertEqual(o.calls,['preflight','validate','backup','migrate_first','migrate_second','storage','switch','health','restore_worker'])
+    def test_storage_failure_stops_before_application_switch_and_never_rolls_back_data(self):
+        o=FakeOperations('storage')
+        with self.assertRaises(ReleaseError):self.execute(o)
+        self.assertNotIn('switch',o.calls);self.assertNotIn('rollback_app',o.calls);self.assertEqual(o.saved[-1]['failed_phase'],'private_storage')
     def test_no_write_after_validation_failure(self):
         o=FakeOperations('validate')
         with self.assertRaises(ReleaseError):self.execute(o)

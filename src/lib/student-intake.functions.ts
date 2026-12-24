@@ -7,4 +7,6 @@ import { sendIntakeCode, type IntakeSendResult } from "./student-intake.server";
 export const sendStudentIntakeCode = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => intakeSchema.parse(d))
-  .handler(async ({ data, context }): Promise<IntakeSendResult> => sendIntakeCode(context as never, data));
+  .handler(async ({ data, context }): Promise<IntakeSendResult> =>
+    sendIntakeCode(context as never, data),
+  );

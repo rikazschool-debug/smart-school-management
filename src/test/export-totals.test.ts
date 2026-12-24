@@ -11,7 +11,9 @@ describe("finance export totals row", () => {
   it("sums only the year's part of a receipt shared between two years (1,000 + 9,200 = 10,200)", () => {
     const t = withTotals({ title: "x", filters: [], totals: true }, H, rows).at(-1)!;
     expect(t[0]).toBe("الإجمالي");
-    expect(t[3]).toBe(`${(10200).toLocaleString("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`);
+    expect(t[3]).toBe(
+      `${(10200).toLocaleString("ar-SA-u-nu-latn", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ر.س`,
+    );
   });
   it("never adds up receipt face values (a two-year receipt would be counted twice)", () => {
     const t = withTotals({ title: "x", filters: [], totals: true }, H, rows).at(-1)!;

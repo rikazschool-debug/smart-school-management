@@ -6,7 +6,12 @@ import { runSanadTool } from "../lib/sanad-tools.server";
 const school = "10000000-0000-4000-8000-000000000001";
 const year = "20000000-0000-4000-8000-000000000001";
 const student = "30000000-0000-4000-8000-000000000001";
-const ctx = { schoolId: school, yearId: year, userId: "owner", roleLabel: "مدير النظام" };
+const ctx = {
+  schoolId: school,
+  yearId: year,
+  userId: "owner",
+  roleLabel: "مدير النظام",
+};
 function client({ allowed = true, active = true, available = true } = {}) {
   const filters: Array<[string, string, unknown]> = [];
   const from = vi.fn((table: string) => {
@@ -14,9 +19,19 @@ function client({ allowed = true, active = true, available = true } = {}) {
       table === "schools"
         ? { id: school, name: "اختبار", org_id: "org", is_active: active }
         : table === "academic_years"
-          ? { id: year, available, start_date: "2027-08-01", end_date: "2028-07-31" }
+          ? {
+              id: year,
+              available,
+              start_date: "2027-08-01",
+              end_date: "2028-07-31",
+            }
           : table === "students"
-            ? { id: student, school_id: school, full_name: "طالب اختبار", is_synthetic: true }
+            ? {
+                id: student,
+                school_id: school,
+                full_name: "طالب اختبار",
+                is_synthetic: true,
+              }
             : [];
     const builder = {
       select: () => builder,
@@ -40,9 +55,10 @@ function client({ allowed = true, active = true, available = true } = {}) {
       },
       maybeSingle: async () => ({ data: result, error: null }),
       then: (resolve: (value: unknown) => unknown) =>
-        Promise.resolve({ data: table === "schools" ? [result] : result, error: null }).then(
-          resolve,
-        ),
+        Promise.resolve({
+          data: table === "schools" ? [result] : result,
+          error: null,
+        }).then(resolve),
     };
     return builder;
   });
@@ -65,7 +81,11 @@ function client({ allowed = true, active = true, available = true } = {}) {
                   obligations: [],
                 },
                 {
-                  student: { id: "other", full_name: "ابن فرع آخر", school_id: "another-school" },
+                  student: {
+                    id: "other",
+                    full_name: "ابن فرع آخر",
+                    school_id: "another-school",
+                  },
                   summary: { remaining: 200 },
                   obligations: [],
                 },

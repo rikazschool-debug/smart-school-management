@@ -51,7 +51,10 @@ function usePhase2Filters() {
   const update = (values: Record<string, string>) =>
     void navigate({
       to: search.v === "wafeq" ? "/app/finance" : "/app/integrations",
-      search: ((prev: Record<string, unknown>) => ({ ...prev, ...values })) as never,
+      search: ((prev: Record<string, unknown>) => ({
+        ...prev,
+        ...values,
+      })) as never,
       replace: true,
     });
   return { filters, update };
@@ -80,7 +83,11 @@ export function WafeqPhase2Contacts({
   const setOffset = (value: number) => update({ wf_offset: String(value) });
   const [preview, setPreview] = useState(false);
   const [showStudents, setShowStudents] = useState(true);
-  const [draft, setDraft] = useState<{ student: P2Row; number: string; address: string }>();
+  const [draft, setDraft] = useState<{
+    student: P2Row;
+    number: string;
+    address: string;
+  }>();
   const catalog = useQuery({
     queryKey: ["wafeq", orgId, connectionId, "phase2-catalog"],
     queryFn: async () => p2Row(JSON.parse(await catalogFn({ data: base }))),
@@ -106,30 +113,39 @@ export function WafeqPhase2Contacts({
         duration: 5000,
         closeButton: true,
       }),
-    onSuccess: () => void cache.invalidateQueries({ queryKey: ["wafeq", orgId, connectionId] }),
+    onSuccess: () =>
+      void cache.invalidateQueries({
+        queryKey: ["wafeq", orgId, connectionId],
+      }),
   });
   const run = (work: () => Promise<unknown>) => action.mutate(work);
   const ready = catalog.data?.["studentFieldReady"] === true;
-  const rows = p2Rows(roster.data?.["students"]).filter(s => !filters.wf_school || s["school_id"] === filters.wf_school).filter((s) =>
-    filters.wf_filter === "match:address"
-      ? !String(s["address"] ?? "").trim()
-      : !filters.wf_filter?.startsWith("match:") ||
-        (p2Row(s["match"])["category"] ?? p2Row(s["match"])["state"]) ===
-          filters.wf_filter.slice(6),
-  );
+  const rows = p2Rows(roster.data?.["students"])
+    .filter((s) => !filters.wf_school || s["school_id"] === filters.wf_school)
+    .filter((s) =>
+      filters.wf_filter === "match:address"
+        ? !String(s["address"] ?? "").trim()
+        : !filters.wf_filter?.startsWith("match:") ||
+          (p2Row(s["match"])["category"] ?? p2Row(s["match"])["state"]) ===
+            filters.wf_filter.slice(6),
+    );
   return (
     <div className="space-y-4">
-      <Card title="الطلاب والعملاء" defaultOpen>{filters.wf_school && <p className="text-xs text-muted-foreground">تصفية المدرسة تخص الصفحة الحالية من قائمة الطلاب؛ البحث والترقيم من المصدر الحالي.</p>}
+      <Card title="الطلاب والعملاء" defaultOpen>
+        {filters.wf_school && (
+          <p className="text-xs text-muted-foreground">
+            تصفية المدرسة تخص الصفحة الحالية من قائمة الطلاب؛ البحث والترقيم من المصدر الحالي.
+          </p>
+        )}
         {readiness.isError ? (
           <ErrorState message="تعذر التحقق من عدد الطلاب الجاهزين" />
         ) : (
-          readiness.data && (
-            <WafeqMatchingReadinessValues data={readiness.data} />
-          )
+          readiness.data && <WafeqMatchingReadinessValues data={readiness.data} />
         )}
 
         <p className="text-xs text-muted-foreground">
-          المطابقة برقم C-Smart أو هوية الطالب الموثقة؛ المعاينة لا تنشئ عميلًا ولا تحفظ ربطًا. حفظ الربط داخل ركاز مختلف عن إنشاء جهة اتصال في وافق؛ كل إجراء يحتاج تأكيده المستقل.
+          المطابقة برقم C-Smart أو هوية الطالب الموثقة؛ المعاينة لا تنشئ عميلًا ولا تحفظ ربطًا. حفظ
+          الربط داخل ركاز مختلف عن إنشاء جهة اتصال في وافق؛ كل إجراء يحتاج تأكيده المستقل.
         </p>
         <div className="flex flex-wrap gap-2">
           <Button
@@ -244,7 +260,11 @@ export function WafeqPhase2Contacts({
                                   onClick={() =>
                                     run(async () => {
                                       const result = await lookup({
-                                        data: { ...base, studentId: String(s["id"]), save: false },
+                                        data: {
+                                          ...base,
+                                          studentId: String(s["id"]),
+                                          save: false,
+                                        },
                                       });
                                       toast.info(result.reason, {
                                         duration: 5000,
@@ -273,7 +293,11 @@ export function WafeqPhase2Contacts({
                                       )
                                         return null;
                                       const result = await lookup({
-                                        data: { ...base, studentId: String(s["id"]), save: true },
+                                        data: {
+                                          ...base,
+                                          studentId: String(s["id"]),
+                                          save: true,
+                                        },
                                       });
                                       toast.success(result.reason, {
                                         duration: 5000,
@@ -356,7 +380,10 @@ export function WafeqPhase2Contacts({
                                           const r = p2Row(
                                             JSON.parse(
                                               await simulateContact({
-                                                data: { ...base, studentId: String(s["id"]) },
+                                                data: {
+                                                  ...base,
+                                                  studentId: String(s["id"]),
+                                                },
                                               }),
                                             ),
                                           );
@@ -364,7 +391,10 @@ export function WafeqPhase2Contacts({
                                             r["replayed"]
                                               ? "استُرجعت المحاكاة المحفوظة نفسها؛ لم يُنشأ عميل في وافق"
                                               : "اكتملت المحاكاة المعزولة؛ لا تُعد ربطًا أو إنشاءً فعليًا في وافق",
-                                            { duration: 5000, closeButton: true },
+                                            {
+                                              duration: 5000,
+                                              closeButton: true,
+                                            },
                                           );
                                           return null;
                                         })
@@ -399,7 +429,10 @@ export function WafeqPhase2Contacts({
                                             results.length
                                               ? "استُرجعت نتيجة محاكاة محفوظة؛ لم يُحفظ ربط حقيقي"
                                               : "لا توجد محاكاة محفوظة لهذا الطالب",
-                                            { duration: 5000, closeButton: true },
+                                            {
+                                              duration: 5000,
+                                              closeButton: true,
+                                            },
                                           );
                                           return null;
                                         })
@@ -554,7 +587,9 @@ export function WafeqPhase2Contacts({
                 {String(catalog.data?.["termFieldReason"] ?? "لم يُتحقق من حقل الفصل الدراسي")}
               </p>
               <p className="mt-2 text-sm" role="status">
-                {String(catalog.data?.["academicYearFieldReason"] ?? "لم يُتحقق من حقل العام الدراسي")}
+                {String(
+                  catalog.data?.["academicYearFieldReason"] ?? "لم يُتحقق من حقل العام الدراسي",
+                )}
               </p>
             </>
           )}
@@ -638,7 +673,9 @@ export function WafeqPhase2Contacts({
               e.preventDefault();
               run(async () => {
                 if (!(await ask("محاكاة إنشاء مورد دون إرسال أي بيانات إلى وافق؟"))) return null;
-                const r = await supplierFn({ data: { ...base, name: supplier } });
+                const r = await supplierFn({
+                  data: { ...base, name: supplier },
+                });
                 toast.info(
                   r.outcome === "succeeded"
                     ? r.replayed
@@ -679,7 +716,9 @@ export function WafeqPhase2Items({ orgId, connectionId }: Scope) {
       : "all";
   const setQ = (value: string) => update({ wf_q: value }),
     setFilter = (value: string) => update({ wf_operation: value === "all" ? "" : value });
-  const simulation = useMutation({ mutationFn: () => simulate({ data: { orgId, connectionId } }) });
+  const simulation = useMutation({
+    mutationFn: () => simulate({ data: { orgId, connectionId } }),
+  });
   const query = useQuery({
     queryKey: ["wafeq", orgId, connectionId, "phase2-catalog"],
     queryFn: async () => p2Row(JSON.parse(await get({ data: { orgId, connectionId } }))),

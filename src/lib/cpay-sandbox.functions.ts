@@ -14,7 +14,9 @@ export const saveCpaySandboxMerchant = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { cpayTestEnvironment } = await import("./cpay-test.server");
     const { getRequest } = await import("@tanstack/react-start/server");
@@ -42,7 +44,9 @@ export const inquireCpaySandboxPayment = createServerFn({ method: "POST" })
   .inputValidator(z.object({ requestId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     // This is the same existing request authority used by guardian verification.
-    const permitted = await context.supabase.rpc("pg_request_get", { _request: data.requestId });
+    const permitted = await context.supabase.rpc("pg_request_get", {
+      _request: data.requestId,
+    });
     if (permitted.error || !permitted.data) throw new Error("غير مصرح بقراءة طلب الدفع");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpayRecoverRequest, cpayTestEnvironment } = await import("./cpay-test.server");
@@ -54,7 +58,9 @@ export const cpaySandboxReadiness = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ orgId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { cpaySettings, cpayTestEnvironment } = await import("./cpay-test.server");
     const { getRequest } = await import("@tanstack/react-start/server");

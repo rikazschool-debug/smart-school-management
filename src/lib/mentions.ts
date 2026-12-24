@@ -1,5 +1,9 @@
 /** @mentions in chats: pure helpers (people come from the conversation's own server list). */
-export type MentionPerson = { user_id: string; full_name: string; label?: string | null };
+export type MentionPerson = {
+  user_id: string;
+  full_name: string;
+  label?: string | null;
+};
 
 /** Active "@query" just before the caret (after start/space, same line, ≤ 3 words). */
 export function mentionQuery(text: string, caret: number): { start: number; q: string } | null {
@@ -11,16 +15,22 @@ export function mentionQuery(text: string, caret: number): { start: number; q: s
   return { start: before.length - q.length - 1, q: q.trim() };
 }
 
-const norm = (s: string) => s.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
+const norm = (s: string) =>
+  s.replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي").toLowerCase();
 
 export function filterPeople(list: MentionPerson[], q: string, selfId?: string) {
   const n = norm(q);
-  return list.filter((p) => p.user_id !== selfId && p.full_name && (!n || norm(p.full_name).includes(n))).slice(0, 8);
+  return list
+    .filter((p) => p.user_id !== selfId && p.full_name && (!n || norm(p.full_name).includes(n)))
+    .slice(0, 8);
 }
 
 export function insertMention(body: string, at: { start: number }, caret: number, name: string) {
   const ins = `@${name} `;
-  return { body: body.slice(0, at.start) + ins + body.slice(caret), caret: at.start + ins.length };
+  return {
+    body: body.slice(0, at.start) + ins + body.slice(caret),
+    caret: at.start + ins.length,
+  };
 }
 
 /** Split text into plain / mention pieces for the given known names (longest first). */

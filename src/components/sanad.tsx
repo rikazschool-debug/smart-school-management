@@ -257,7 +257,13 @@ export function Sanad({
     }));
     const next = [
       ...messages,
-      { id: crypto.randomUUID(), role: "user" as const, text, tools: [], action: null },
+      {
+        id: crypto.randomUUID(),
+        role: "user" as const,
+        text,
+        tools: [],
+        action: null,
+      },
     ];
     setMessages(next);
     setBusy(true);

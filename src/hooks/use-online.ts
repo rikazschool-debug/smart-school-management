@@ -5,8 +5,13 @@ export function useOnline() {
   const [on, setOn] = useState(true);
   useEffect(() => {
     const sync = () => setOn(navigator.onLine);
-    sync(); window.addEventListener("online", sync); window.addEventListener("offline", sync);
-    return () => { window.removeEventListener("online", sync); window.removeEventListener("offline", sync); };
+    sync();
+    window.addEventListener("online", sync);
+    window.addEventListener("offline", sync);
+    return () => {
+      window.removeEventListener("online", sync);
+      window.removeEventListener("offline", sync);
+    };
   }, []);
   return on;
 }

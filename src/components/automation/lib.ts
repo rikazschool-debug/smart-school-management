@@ -9,29 +9,109 @@ export type Any = any;
 
 /** Every automation command is a permission-checked Postgres RPC (owner, or tree grant + live scoped delegation); the UI only mirrors au_me. */
 export async function rpc<T>(fn: string, args: Record<string, unknown>): Promise<T> {
-  const r = (await supabase.rpc(fn as never, args as never)) as unknown as { data: T; error: { message: string } | null };
+  const r = (await supabase.rpc(fn as never, args as never)) as unknown as {
+    data: T;
+    error: { message: string } | null;
+  };
   if (r.error) throw r.error;
   return r.data;
 }
-export const fmt = (t?: string | null) => (t ? new Date(t).toLocaleString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }) : "—");
-export const fmtDay = (t?: string | null) => (t ? new Date(t).toLocaleDateString(arLoc("ar-SA"), { timeZone: "Asia/Riyadh", month: "short", day: "numeric" }) : "—");
-export const ms = (v?: number | null) => (v == null ? "—" : v >= 60000 ? tr("au.lib.1", { p1: Math.round(v / 60000) }) : v >= 1000 ? tr("au.lib.2", { p1: (v / 1000).toFixed(1) }) : `${v} ms`);
+export const fmt = (t?: string | null) =>
+  t
+    ? new Date(t).toLocaleString(arLoc("ar-SA"), {
+        timeZone: "Asia/Riyadh",
+        dateStyle: "short",
+        timeStyle: "short",
+      })
+    : "—";
+export const fmtDay = (t?: string | null) =>
+  t
+    ? new Date(t).toLocaleDateString(arLoc("ar-SA"), {
+        timeZone: "Asia/Riyadh",
+        month: "short",
+        day: "numeric",
+      })
+    : "—";
+export const ms = (v?: number | null) =>
+  v == null
+    ? "—"
+    : v >= 60000
+      ? tr("au.lib.1", { p1: Math.round(v / 60000) })
+      : v >= 1000
+        ? tr("au.lib.2", { p1: (v / 1000).toFixed(1) })
+        : `${v} ms`;
 
-export type AuMe = { owner: boolean; full: boolean; perms: Record<string, boolean>; separate_approver: boolean; delegations: Any[] };
+export type AuMe = {
+  owner: boolean;
+  full: boolean;
+  perms: Record<string, boolean>;
+  separate_approver: boolean;
+  delegations: Any[];
+};
 /** Caller's automation permissions (server-computed). `enabled` false skips the call (owner/family contexts). */
 export function useAuMe(orgId: string | null, enabled = true) {
-  return useQuery({ queryKey: ["au-me", orgId], enabled: !!orgId && enabled, staleTime: 60_000, retry: false, queryFn: async () => { try { return await rpc<AuMe>("au_me", { _org: orgId }); } catch { return null; } } });
+  return useQuery({
+    queryKey: ["au-me", orgId],
+    enabled: !!orgId && enabled,
+    staleTime: 60_000,
+    retry: false,
+    queryFn: async () => {
+      try {
+        return await rpc<AuMe>("au_me", { _org: orgId });
+      } catch {
+        return null;
+      }
+    },
+  });
 }
 /** Per-rule capabilities from the server (_au_rule_caps); a UI mirror only. */
-export type Caps = Partial<Record<"owner" | "create" | "edit" | "clone" | "designer" | "simulate" | "submit" | "versions" | "restore" | "archive" | "review" | "approve" | "reject" | "activate" | "pause" | "rerun" | "retry", boolean>>;
+export type Caps = Partial<
+  Record<
+    | "owner"
+    | "create"
+    | "edit"
+    | "clone"
+    | "designer"
+    | "simulate"
+    | "submit"
+    | "versions"
+    | "restore"
+    | "archive"
+    | "review"
+    | "approve"
+    | "reject"
+    | "activate"
+    | "pause"
+    | "rerun"
+    | "retry",
+    boolean
+  >
+>;
 export const can = (me: AuMe | null | undefined, k: string) => !!me && (me.owner || !!me.perms[k]);
 export function useRegistry(orgId: string) {
-  return useQuery({ queryKey: ["au-registry", orgId], staleTime: 300_000, queryFn: () => rpc<Any>("au_registry", { _org: orgId }) });
+  return useQuery({
+    queryKey: ["au-registry", orgId],
+    staleTime: 300_000,
+    queryFn: () => rpc<Any>("au_registry", { _org: orgId }),
+  });
 }
 export function useOrgSchools(orgId: string) {
   return useQuery({
-    queryKey: ["au-schools", orgId], staleTime: 300_000,
-    queryFn: async () => { const r = await supabase.from("schools").select("id,name,is_active").eq("org_id", orgId).order("name"); if (r.error) throw r.error; return (r.data ?? []) as { id: string; name: string; is_active: boolean }[]; },
+    queryKey: ["au-schools", orgId],
+    staleTime: 300_000,
+    queryFn: async () => {
+      const r = await supabase
+        .from("schools")
+        .select("id,name,is_active")
+        .eq("org_id", orgId)
+        .order("name");
+      if (r.error) throw r.error;
+      return (r.data ?? []) as {
+        id: string;
+        name: string;
+        is_active: boolean;
+      }[];
+    },
   });
 }
 
@@ -54,23 +134,66 @@ export const RISK = lazy<Record<string, [string, string, string]>>(() => ({
   high: [tr("au.d_props.46"), "bg-destructive/10 text-destructive", tr("au.lib.26")],
 }));
 export const JOB_ST = lazy<Record<string, [string, string]>>(() => ({
-  queued: [tr("au.channels_tab.2"), "bg-secondary text-secondary-foreground"], done: [tr("au.page.94"), "bg-primary/15 text-primary"],
-  cancelled: [tr("au.page.103"), "bg-muted text-muted-foreground"], dead: [tr("au.lib.27"), "bg-destructive/10 text-destructive"],
+  queued: [tr("au.channels_tab.2"), "bg-secondary text-secondary-foreground"],
+  done: [tr("au.page.94"), "bg-primary/15 text-primary"],
+  cancelled: [tr("au.page.103"), "bg-muted text-muted-foreground"],
+  dead: [tr("au.lib.27"), "bg-destructive/10 text-destructive"],
 }));
 export const SCHED = lazy<Record<string, string>>(() => ({
-  event: tr("au.lib.28"), condition: tr("au.templates.26"), every_5m: tr("au.lib.29"), every_15m: tr("au.lib.30"), every_30m: tr("au.lib.31"),
-  hourly: tr("au.templates.28"), daily: tr("au.templates.23"), weekly: tr("au.templates.24"), monthly: tr("au.templates.25"), at: tr("au.lib.32"), manual: tr("au.lib.33"), on_change: tr("au.lib.34"),
+  event: tr("au.lib.28"),
+  condition: tr("au.templates.26"),
+  every_5m: tr("au.lib.29"),
+  every_15m: tr("au.lib.30"),
+  every_30m: tr("au.lib.31"),
+  hourly: tr("au.templates.28"),
+  daily: tr("au.templates.23"),
+  weekly: tr("au.templates.24"),
+  monthly: tr("au.templates.25"),
+  at: tr("au.lib.32"),
+  manual: tr("au.lib.33"),
+  on_change: tr("au.lib.34"),
 }));
 export const AUDIT_ACT = lazy<Record<string, string>>(() => ({
-  save_draft: tr("au.lib.35"), approve: tr("au.lib.36"), activate: tr("au.d_designer.38"), deactivate: tr("au.d_designer.69"), run_now: tr("au.d_meta.29"), retry: tr("au.lib.37"),
-  kill_switch: tr("au.lib.38"), clone: tr("au.lib.39"), archive: tr("au.templates.110"), unarchive: tr("au.rules.27"), restore_version: tr("au.lib.40"), settings: tr("au.lib.41"),
-  validate: tr("au.d_cond.8"), simulate: tr("au.channels_tab.1"), submit: tr("au.d_designer.68"), review_pass: tr("au.approvals.2"), return: tr("au.approvals.7"), reject: tr("au.approvals.6"), create: tr("au.lib.42"),
-  delegation_create: tr("au.lib.43"), delegation_revoke: tr("au.lib.44"), policy: tr("au.lib.45"), denied: tr("au.lib.46"), platform_kill: tr("au.lib.47"),
+  save_draft: tr("au.lib.35"),
+  approve: tr("au.lib.36"),
+  activate: tr("au.d_designer.38"),
+  deactivate: tr("au.d_designer.69"),
+  run_now: tr("au.d_meta.29"),
+  retry: tr("au.lib.37"),
+  kill_switch: tr("au.lib.38"),
+  clone: tr("au.lib.39"),
+  archive: tr("au.templates.110"),
+  unarchive: tr("au.rules.27"),
+  restore_version: tr("au.lib.40"),
+  settings: tr("au.lib.41"),
+  validate: tr("au.d_cond.8"),
+  simulate: tr("au.channels_tab.1"),
+  submit: tr("au.d_designer.68"),
+  review_pass: tr("au.approvals.2"),
+  return: tr("au.approvals.7"),
+  reject: tr("au.approvals.6"),
+  create: tr("au.lib.42"),
+  delegation_create: tr("au.lib.43"),
+  delegation_revoke: tr("au.lib.44"),
+  policy: tr("au.lib.45"),
+  denied: tr("au.lib.46"),
+  platform_kill: tr("au.lib.47"),
 }));
-const ERR = lazy<[RegExp, string][]>(() => ([
-  [/condition no longer true/, tr("au.lib.48")], [/rule condition false/, tr("au.lib.49")],
-  [/rule inactive\/changed or killed/, tr("au.lib.50")], [/school out of scope/, tr("au.lib.51")],
-  [/event not ready/, tr("au.lib.52")], [/approval authority lost/, tr("au.lib.53")],
-]));
-export const jobError = (e?: string | null) => (e ? ERR.find(([r]) => r.test(e))?.[1] ?? e : "—");
-export const DOW = lazy(() => ([tr("au.templates.30"), tr("au.templates.31"), tr("au.templates.32"), tr("au.templates.33"), tr("au.templates.34"), tr("au.templates.35"), tr("au.templates.36")]));
+const ERR = lazy<[RegExp, string][]>(() => [
+  [/condition no longer true/, tr("au.lib.48")],
+  [/rule condition false/, tr("au.lib.49")],
+  [/rule inactive\/changed or killed/, tr("au.lib.50")],
+  [/school out of scope/, tr("au.lib.51")],
+  [/event not ready/, tr("au.lib.52")],
+  [/approval authority lost/, tr("au.lib.53")],
+]);
+export const jobError = (e?: string | null) => (e ? (ERR.find(([r]) => r.test(e))?.[1] ?? e) : "—");
+export const DOW = lazy(() => [
+  tr("au.templates.30"),
+  tr("au.templates.31"),
+  tr("au.templates.32"),
+  tr("au.templates.33"),
+  tr("au.templates.34"),
+  tr("au.templates.35"),
+  tr("au.templates.36"),
+]);

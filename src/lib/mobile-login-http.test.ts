@@ -11,8 +11,14 @@ const service = () => ({
     phone: "private-phone",
     user_id: "private-user",
   })),
-  verifyIdCode: vi.fn(async () => ({ token: "synthetic-once-only", user_id: "private-user" })),
-  studentSignIn: vi.fn(async () => ({ token: "synthetic-once-only", email: "private-email" })),
+  verifyIdCode: vi.fn(async () => ({
+    token: "synthetic-once-only",
+    user_id: "private-user",
+  })),
+  studentSignIn: vi.fn(async () => ({
+    token: "synthetic-once-only",
+    email: "private-email",
+  })),
 });
 const req = (body: unknown, headers: Record<string, string> = {}) =>
   new Request(origin + "/api/public/auth/student-login", {
@@ -146,7 +152,10 @@ describe("bounded public mobile login HTTP contract", () => {
       const s = service();
       const r = await mobileLoginHandler(req({ nid: student.nid, portal }), "request-code", s);
       expect(r.status).toBe(200);
-      expect(s.requestIdCode).toHaveBeenCalledWith({ nid: student.nid, portal });
+      expect(s.requestIdCode).toHaveBeenCalledWith({
+        nid: student.nid,
+        portal,
+      });
       expect(await r.json()).toEqual({ challenge });
     },
   );
@@ -165,7 +174,11 @@ describe("bounded public mobile login HTTP contract", () => {
       "verify-code",
       s,
     );
-    expect(s.verifyIdCode).toHaveBeenCalledWith({ challenge, code: "123456", portal: "staff" });
+    expect(s.verifyIdCode).toHaveBeenCalledWith({
+      challenge,
+      code: "123456",
+      portal: "staff",
+    });
     expect(await r.json()).toEqual({ token: "synthetic-once-only" });
   });
   it("returns controlled failure without leaking an exception or provider credentials", async () => {

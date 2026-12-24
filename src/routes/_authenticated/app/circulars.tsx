@@ -5,8 +5,11 @@ import { CircularsTab } from "@/components/comm/circulars";
 
 import { useT, tr } from "@/i18n";
 export const Route = createFileRoute("/_authenticated/app/circulars")({
-  validateSearch: (s: Record<string, unknown>): { circular?: string } => (typeof s["circular"] === "string" ? { circular: s["circular"] } : {}),
-  head: () => ({ meta: [{ title: tr("ws23.circ.1") }, { name: "robots", content: "noindex" }] }),
+  validateSearch: (s: Record<string, unknown>): { circular?: string } =>
+    typeof s["circular"] === "string" ? { circular: s["circular"] } : {},
+  head: () => ({
+    meta: [{ title: tr("ws23.circ.1") }, { name: "robots", content: "noindex" }],
+  }),
   component: Page,
 });
 
@@ -19,7 +22,11 @@ function Page() {
       {(ctx) => (
         <>
           <PageHeader title={t("ws23.circ.2")} desc={t("ws23.circ.3")} />
-          <CircularsTab ctx={ctx} focus={search.circular} onFocus={(id) => navigate({ search: id ? { circular: id } : {} })} />
+          <CircularsTab
+            ctx={ctx}
+            focus={search.circular}
+            onFocus={(id) => navigate({ search: id ? { circular: id } : {} })}
+          />
         </>
       )}
     </RequireSchool>

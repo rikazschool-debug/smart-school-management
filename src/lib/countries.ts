@@ -184,8 +184,13 @@ VU|فانواتو|فانواتي
 SB|جزر سليمان|سليماني`;
 
 export type Country = { code: string; country: string; nationality: string };
-export const COUNTRIES: Country[] = RAW.split("\n").map((line) => { const [code = "", country = "", nationality = ""] = line.split("|"); return { code, country, nationality }; });
+export const COUNTRIES: Country[] = RAW.split("\n").map((line) => {
+  const [code = "", country = "", nationality = ""] = line.split("|");
+  return { code, country, nationality };
+});
 const BY_CODE = new Map(COUNTRIES.map((c) => [c.code, c]));
-export const countryName = (code: string | null | undefined) => (code ? BY_CODE.get(code)?.country ?? code : "");
-export const nationalityName = (code: string | null | undefined) => (code ? BY_CODE.get(code)?.nationality ?? code : "");
+export const countryName = (code: string | null | undefined) =>
+  code ? (BY_CODE.get(code)?.country ?? code) : "";
+export const nationalityName = (code: string | null | undefined) =>
+  code ? (BY_CODE.get(code)?.nationality ?? code) : "";
 export const isCountryCode = (code: string) => BY_CODE.has(code);

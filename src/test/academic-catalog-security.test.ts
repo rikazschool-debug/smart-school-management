@@ -38,23 +38,41 @@ beforeAll(async () => {
       ('${uid(7)}','${uid(10)}','${uid(21)}',true,false);
     insert into academic_catalog values('1448/1449'),('الفصل الدراسي الأول');
   `);
-  await db.exec(readFileSync(new URL("../../supabase/migrations/20261115115859_bc5455f8-2d87-4641-9453-5ba5fbe8041a.sql", import.meta.url), "utf8"));
+  await db.exec(
+    readFileSync(
+      new URL(
+        "../../supabase/migrations/20261115115859_bc5455f8-2d87-4641-9453-5ba5fbe8041a.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
 }, 30000);
-afterAll(async () => { await db.close(); });
+afterAll(async () => {
+  await db.close();
+});
 
 async function rows(n: number) {
-  await db.exec(`reset role; select set_config('qa.uid','${uid(n)}',false); set role authenticated;`);
+  await db.exec(
+    `reset role; select set_config('qa.uid','${uid(n)}',false); set role authenticated;`,
+  );
   return (await db.query<{ name: string }>("select name from academic_catalog order by name")).rows;
 }
-it.each([1, 2, 9])("approved owner, school member or platform admin %i reads shared reference values", async n => {
-  expect((await rows(n)).map(row => row.name)).toEqual(["1448/1449", "الفصل الدراسي الأول"]);
-});
+it.each([1, 2, 9])(
+  "approved owner, school member or platform admin %i reads shared reference values",
+  async (n) => {
+    expect((await rows(n)).map((row) => row.name)).toEqual(["1448/1449", "الفصل الدراسي الأول"]);
+  },
+);
 it("authentication without approved membership does not grant catalog access", async () => {
   expect(await rows(8)).toEqual([]);
 });
-it.each([3, 4, 5, 6, 7])("inactive, suspended or invalid organization/school membership %i grants no access", async n => {
-  expect(await rows(n)).toEqual([]);
-});
+it.each([3, 4, 5, 6, 7])(
+  "inactive, suspended or invalid organization/school membership %i grants no access",
+  async (n) => {
+    expect(await rows(n)).toEqual([]);
+  },
+);
 it("anonymous callers have no table privilege", async () => {
   await db.exec("reset role; select set_config('qa.uid','',false); set role anon;");
   await expect(db.query("select * from academic_catalog")).rejects.toThrow(/permission denied/);

@@ -13,13 +13,25 @@ describe("ws17 Arabic output parity", () => {
   it("tm matches the original toLocaleTimeString call", () => {
     setLangMemory("ar");
     const s = "2026-11-30T08:05:00+03:00";
-    expect(tm(s)).toBe(new Date(s).toLocaleTimeString("ar-SA-u-nu-latn", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }));
+    expect(tm(s)).toBe(
+      new Date(s).toLocaleTimeString("ar-SA-u-nu-latn", {
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Riyadh",
+      }),
+    );
     expect(tm(null)).toBe("—");
   });
   it("dtm matches the original toLocaleString call", () => {
     setLangMemory("ar");
     const s = "2026-11-30T08:05:00+03:00";
-    expect(dtm(s)).toBe(new Date(s).toLocaleString("ar-SA-u-nu-latn", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Riyadh" }));
+    expect(dtm(s)).toBe(
+      new Date(s).toLocaleString("ar-SA-u-nu-latn", {
+        dateStyle: "short",
+        timeStyle: "short",
+        timeZone: "Asia/Riyadh",
+      }),
+    );
   });
   it("mins and daysTxt match the original Arabic strings", () => {
     setLangMemory("ar");

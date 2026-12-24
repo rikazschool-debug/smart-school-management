@@ -2,7 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { Row } from "@/components/crud-page";
 import { byCell } from "@/lib/schedule";
 
-const slot = (id: string, day: number, period: string): Row => ({ id, day, period_id: period });
+const slot = (id: string, day: number, period: string): Row => ({
+  id,
+  day,
+  period_id: period,
+});
 
 describe("schedule cell index", () => {
   it("groups slots by day and period without changing their order", () => {

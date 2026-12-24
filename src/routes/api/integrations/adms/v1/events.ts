@@ -11,12 +11,30 @@ const handle = async ({ request }: { request: Request }) =>
     nowMs: () => Date.now(),
     store: async (a) => {
       const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-      const r = await supabaseAdmin.rpc("_adms_ingest" as never, { _key_id: a.keyId, _nonce: a.nonce, _bridge_org: a.bridgeOrg, _rikaz_org: a.rikazOrg, _request_id: a.requestId, _events: a.events } as never);
+      const r = await supabaseAdmin.rpc(
+        "_adms_ingest" as never,
+        {
+          _key_id: a.keyId,
+          _nonce: a.nonce,
+          _bridge_org: a.bridgeOrg,
+          _rikaz_org: a.rikazOrg,
+          _request_id: a.requestId,
+          _events: a.events,
+        } as never,
+      );
       if (r.error) throw new Error("store_failed");
       return r.data as never;
     },
   });
 
 export const Route = createFileRoute("/api/integrations/adms/v1/events")({
-  server: { handlers: { POST: handle, GET: handle, PUT: handle, DELETE: handle, PATCH: handle } },
+  server: {
+    handlers: {
+      POST: handle,
+      GET: handle,
+      PUT: handle,
+      DELETE: handle,
+      PATCH: handle,
+    },
+  },
 });

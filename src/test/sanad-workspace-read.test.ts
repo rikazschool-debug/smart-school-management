@@ -5,7 +5,13 @@ import { runSanadTool } from "../lib/sanad-tools.server";
 const school = "10000000-0000-4000-8000-000000000001";
 const year = "20000000-0000-4000-8000-000000000001";
 const teacher = "30000000-0000-4000-8000-000000000001";
-const ctx = { schoolId: school, yearId: year, orgId: "org", userId: "caller", roleLabel: "معلم" };
+const ctx = {
+  schoolId: school,
+  yearId: year,
+  orgId: "org",
+  userId: "caller",
+  roleLabel: "معلم",
+};
 function client({
   counselor = true,
   canRefer = false,
@@ -19,7 +25,12 @@ function client({
       table === "schools"
         ? { id: school, org_id: "org", name: "مدرسة الاختبار", is_active: true }
         : table === "academic_years"
-          ? { available: true, name: "2027/2028", start_date: "2027-08-01", end_date: "2028-07-31" }
+          ? {
+              available: true,
+              name: "2027/2028",
+              start_date: "2027-08-01",
+              end_date: "2028-07-31",
+            }
           : { id: teacher, full_name: "أحمد" };
     const builder = {
       select: () => builder,

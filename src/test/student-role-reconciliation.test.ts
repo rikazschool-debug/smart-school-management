@@ -15,11 +15,16 @@ it("vice attendance opens only with independent effective grants", () => {
 });
 it("denied attendance does not retain student-affairs read or approval controls", () => {
   const tabs = attTabsWith("student_affairs", {});
-  for (const tab of ["today", "records", "followup", "cards", "pickups", "gate", "calls"] as const) expect(tabs).not.toContain(tab);
+  for (const tab of ["today", "records", "followup", "cards", "pickups", "gate", "calls"] as const)
+    expect(tabs).not.toContain(tab);
   expect(canApproveAttendanceWith("student_affairs", {})).toBe(false);
 });
 it("counselor follow-up does not imply approval or access to pickup decisions", () => {
-  expect(attTabsWith("counselor", { "attendance.follow": true })).toEqual(["today", "records", "followup"]);
+  expect(attTabsWith("counselor", { "attendance.follow": true })).toEqual([
+    "today",
+    "records",
+    "followup",
+  ]);
   expect(canApproveAttendanceWith("counselor", { "attendance.follow": true })).toBe(false);
 });
 it("effective multi-role grant is honored without switching the displayed role", () => {

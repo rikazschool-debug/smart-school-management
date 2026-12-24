@@ -7,13 +7,34 @@ import type { TTInput } from "./timetable-model";
 /** 6 copies of the demo school (30 sections, 66 teachers, own rooms each) — a larger school. */
 function big(n: number): TTInput {
   const base = demoInput();
-  const out: TTInput = { ...base, courses: [], teachers: [], rooms: [], unavailability: [], busy: [], slots: [] };
+  const out: TTInput = {
+    ...base,
+    courses: [],
+    teachers: [],
+    rooms: [],
+    unavailability: [],
+    busy: [],
+    slots: [],
+  };
   for (let k = 0; k < n; k++) {
     const x = (id: string | null) => (id == null ? id : `${id}_${k}`);
-    out.courses.push(...base.courses.map((c) => ({ ...c, id: x(c.id)!, section_id: x(c.section_id)!, teacher_id: x(c.teacher_id), section: `${c.section}-${k}` })));
+    out.courses.push(
+      ...base.courses.map((c) => ({
+        ...c,
+        id: x(c.id)!,
+        section_id: x(c.section_id)!,
+        teacher_id: x(c.teacher_id),
+        section: `${c.section}-${k}`,
+      })),
+    );
     out.teachers.push(...base.teachers.map((t) => ({ ...t, id: x(t.id)! })));
     out.rooms.push(...base.rooms.map((r) => ({ ...r, id: x(r.id)! })));
-    out.unavailability.push(...base.unavailability.map((u) => ({ ...u, teacher_id: x(u.teacher_id)! })));
+    out.unavailability.push(
+      ...base.unavailability.map((u) => ({
+        ...u,
+        teacher_id: x(u.teacher_id)!,
+      })),
+    );
   }
   return out;
 }

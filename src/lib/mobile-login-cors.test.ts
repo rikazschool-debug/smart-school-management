@@ -157,11 +157,7 @@ describe("exact-origin mobile login CORS, with no real identity/provider calls",
       expect(r.headers.get("cache-control")).toBe("no-store");
       expect(loader).toHaveBeenCalledTimes(1);
       const dto = await r.json();
-      expect(dto).toEqual(
-        path === "request-code"
-          ? { challenge }
-          : { token: "synthetic-only" },
-      );
+      expect(dto).toEqual(path === "request-code" ? { challenge } : { token: "synthetic-only" });
       expect(dto).not.toHaveProperty("masked");
       expect(dto).not.toHaveProperty("phone");
     },
@@ -175,7 +171,12 @@ describe("exact-origin mobile login CORS, with no real identity/provider calls",
         [post(path, {}), 400],
         [post(path, bodies[path], { "Content-Type": "text/plain" }), 415],
         [post(path, bodies[path], { "Content-Length": "2049" }), 400],
-        [new Request(`${app}/api/public/auth/${path}`, { headers: { Origin: preview } }), 405],
+        [
+          new Request(`${app}/api/public/auth/${path}`, {
+            headers: { Origin: preview },
+          }),
+          405,
+        ],
       ] as const) {
         const r = await mobileLoginHandler(request, path, loader);
         expect(r.status).toBe(status);
@@ -204,7 +205,10 @@ describe("exact-origin mobile login CORS, with no real identity/provider calls",
     for (const origin of [undefined, app]) {
       const request = new Request(`${app}/api/public/auth/student-login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...(origin ? { Origin: origin } : {}) },
+        headers: {
+          "Content-Type": "application/json",
+          ...(origin ? { Origin: origin } : {}),
+        },
         body: JSON.stringify(bodies["student-login"]),
       });
       const r = await mobileLoginHandler(request, "student-login", s);

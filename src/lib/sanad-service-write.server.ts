@@ -1,6 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
-import { zodToJsonSchema } from "zod-to-json-schema";
 import type { SanadAcademicPreview } from "./sanad-contract";
 import { isConnectionTestBackend } from "./connection-test-policy";
 import {
@@ -28,12 +27,20 @@ export const SANAD_SERVICE_TOOLS = [
         : name === "substitute_available"
           ? "ابحث عن البدلاء المتاحين فقط؛ ركاز يتحقق من تعارض الحصص والغياب والتكليفات والأحمال. المعلم الغائب لا يكون بديلًا"
           : "اقرأ هوية الإحالة أو الحالة أو الجلسة المصرح بها وإصدار الحالة وأهدافها ومواعيدها؛ يقبل رقم السجل أو الجلسة ويحل هوية الجلسة من أجندة الموجّه فقط. لا تُرجع الملاحظات أو الخطط السرية",
-    parameters: zodToJsonSchema(schema, { $refStrategy: "none" }),
+    parameters: z.toJSONSchema(schema, {
+      io: "input",
+      reused: "inline",
+      target: "draft-7",
+    }),
   })),
   ...Object.entries(SANAD_SERVICE_SCHEMAS).map(([kind, schema]) => ({
     name: `prepare_${kind}`,
     description: `${SANAD_SERVICE_LABELS[kind as keyof typeof SANAD_SERVICE_LABELS]}. معاينة فقط في اختبار معزول، استخدم المعرفات من القراءة واطلب المعلومات الناقصة. لا تخمن الملاحظات أو التقدم أو خطط الحالات؛ لا ينفذ إلا بتأكيد مستقل من البطاقة`,
-    parameters: zodToJsonSchema(schema, { $refStrategy: "none" }),
+    parameters: z.toJSONSchema(schema, {
+      io: "input",
+      reused: "inline",
+      target: "draft-7",
+    }),
   })),
 ];
 const object = (v: unknown): Record<string, unknown> =>
@@ -67,7 +74,11 @@ async function guidanceDetail(db: SupabaseClient, id: string, scope: Scope) {
       .slice(0, 10);
     const to = end < scope.end ? end : scope.end;
     const agenda = object(
-      await rpc(db, "edu_guidance_agenda", { _school: scope.school, _from: from, _to: to }),
+      await rpc(db, "edu_guidance_agenda", {
+        _school: scope.school,
+        _from: from,
+        _to: to,
+      }),
     );
     const session = (Array.isArray(agenda["rows"]) ? agenda["rows"] : [])
       .map(object)
@@ -81,7 +92,10 @@ async function guidanceDetail(db: SupabaseClient, id: string, scope: Scope) {
 async function timetable(db: SupabaseClient, scope: Scope, day: string) {
   if (!scope.start || !scope.end || day < scope.start || day > scope.end)
     throw new Error("التاريخ خارج العام الدراسي المحدد");
-  const id = await rpc(db, "current_timetable", { _school: scope.school, _date: day });
+  const id = await rpc(db, "current_timetable", {
+    _school: scope.school,
+    _date: day,
+  });
   const r = await db
     .from("timetables")
     .select("id")
@@ -178,7 +192,13 @@ export async function readSanadService(
     const rows = all.filter((item: unknown) =>
       String(object(item)["full_name"] ?? "").includes("query" in input ? String(input.query) : ""),
     );
-    return { output: { teachers: rows, count: rows.length, checkedBy: "available_substitutes" } };
+    return {
+      output: {
+        teachers: rows,
+        count: rows.length,
+        checkedBy: "available_substitutes",
+      },
+    };
   }
   const absences = await db
     .from("teacher_absences")
@@ -298,7 +318,10 @@ export async function prepareSanadService(
       });
     }
   const shown = fields
-    .map((field) => ({ ...field, value: field.value.replace(/(\d{2}:\d{2}):00/g, "$1") }))
+    .map((field) => ({
+      ...field,
+      value: field.value.replace(/(\d{2}:\d{2}):00/g, "$1"),
+    }))
     .filter(
       (field, i, all) =>
         all.findIndex((x) => x.label === field.label && x.value === field.value) === i,
@@ -311,5 +334,8 @@ export async function prepareSanadService(
     fields: shown,
     executable: true,
   };
-  return { output: { preview: action, execution: "awaiting_confirmation" }, action };
+  return {
+    output: { preview: action, execution: "awaiting_confirmation" },
+    action,
+  };
 }

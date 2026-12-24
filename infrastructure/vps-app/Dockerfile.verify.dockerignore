@@ -6,6 +6,7 @@
 !vitest.config.ts
 !tsconfig.json
 !eslint.config.js
+!.prettierrc
 !src/
 !src/**
 !public/

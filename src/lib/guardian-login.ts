@@ -9,6 +9,7 @@ export function toLoginEmail(input: string) {
   const v = input.trim();
   if (/^[\d\s+-]{6,}$/.test(v)) return guardianLoginEmail(v);
   // staff created by the owner sign in with a username (case-insensitive)
-  if (!v.includes("@") && /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(v)) return `${v.toLowerCase()}@${STAFF_DOMAIN}`;
+  if (!v.includes("@") && /^[A-Za-z0-9][A-Za-z0-9._-]{2,29}$/.test(v))
+    return `${v.toLowerCase()}@${STAFF_DOMAIN}`;
   return v;
 }

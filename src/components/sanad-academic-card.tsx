@@ -8,7 +8,10 @@ import type { SanadAcademicPreview } from "@/lib/sanad-contract";
 export function SanadAcademicCard({ preview }: { preview: SanadAcademicPreview }) {
   const execute = useServerFn(executeSanadAcademic);
   const qc = useQueryClient();
-  const [result, setResult] = useState<{ status: string; message: string } | null>(null);
+  const [result, setResult] = useState<{
+    status: string;
+    message: string;
+  } | null>(null);
   const mutation = useMutation({
     mutationFn: () => execute({ data: { actionId: preview.actionId } }),
     onSuccess: (value) => {

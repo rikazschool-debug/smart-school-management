@@ -3,7 +3,7 @@ import argparse,json,os,pathlib,re,shutil
 from policy import ReleaseError,canonical,digest
 from server import atomic_json,deployment_lock
 
-FILES=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt','banking_paths.py','bank_admin.py','catalog_states.py','empty_data_replay.py','bank_finance_setup.py']
+FILES=['policy.py','database.py','qa.py','server.py','catalog.sql','requirements.txt','banking_paths.py','bank_admin.py','catalog_states.py','empty_data_replay.py','bank_finance_setup.py','storage_prepare.py','automation_prepare.py']
 
 def upgrade(source,expected_current,reviewed_digest,reviewed_commit,*,_system_root=pathlib.Path('/')):
     if os.geteuid()!=0:raise ReleaseError('root_required')
@@ -29,9 +29,18 @@ def upgrade(source,expected_current,reviewed_digest,reviewed_commit,*,_system_ro
         wrapper="#!/usr/bin/python3 -I\nimport sys,runpy\nsys.path[:0]="+repr([str(target),str(dependencies)])+"\nrunpy.run_path("+repr(str(target/'server.py'))+",run_name='__main__')\n"
         temporary=entry.with_name(entry.name+'.upgrade');temporary.write_text(wrapper);temporary.chmod(0o700)
         if config_path.read_bytes()!=config_before:raise ReleaseError('release_configuration_changed')
-        os.replace(temporary,entry)
         updated={**receipt,'runner_code_sha256':actual,'previous_runner_code_sha256':expected_current,'reviewed_runner_commit':reviewed_commit,'application_deployed':False,'mcp_permissions_changed':False,'upgrade_preserved_active_configuration':True}
-        atomic_json(receipt_path,updated)
+        previous_entry=entry.read_bytes();previous_receipt=receipt_path.read_bytes()
+        os.replace(temporary,entry)
+        try:
+            atomic_json(receipt_path,updated)
+        except Exception as exc:
+            # A failed receipt must not leave a new executable paired with an old identity.
+            # No configuration, application, database or dependency is rolled back here.
+            restore=entry.with_name(entry.name+'.restore');restore.write_bytes(previous_entry);restore.chmod(0o700);os.replace(restore,entry)
+            if receipt_path.read_bytes()!=previous_receipt:
+                restore_receipt=receipt_path.with_name(receipt_path.name+'.restore');restore_receipt.write_bytes(previous_receipt);restore_receipt.chmod(0o600);os.replace(restore_receipt,receipt_path)
+            raise ReleaseError('coordinator_upgrade_receipt_failed_previous_runner_restored')from exc
         return {'upgraded':True,'runner_code_sha256':actual,'application_deployed':False,'migrations_applied':False,'secrets_or_permissions_changed':False,'configuration_unchanged':config_path.read_bytes()==config_before}
 
 if __name__=='__main__':

@@ -15,24 +15,87 @@ import { dtm } from "@/components/hr/attendance";
 import { admsSyncNow } from "@/lib/adms.functions";
 import { useT, type Params } from "@/i18n";
 
-type Site = { id: string; name: string; mode: string; active: boolean; removed: boolean; school_id: string | null; admin_site_id: string | null; linked_at: string | null };
-type Dev = { id: string; site_id: string; name: string; serial_no: string; model: string; active: boolean; removed: boolean; last_contact_at: string | null; last_punch_at: string | null; legacy_device_id: string | null; unmatched: number; pins: number };
+type Site = {
+  id: string;
+  name: string;
+  mode: string;
+  active: boolean;
+  removed: boolean;
+  school_id: string | null;
+  admin_site_id: string | null;
+  linked_at: string | null;
+};
+type Dev = {
+  id: string;
+  site_id: string;
+  name: string;
+  serial_no: string;
+  model: string;
+  active: boolean;
+  removed: boolean;
+  last_contact_at: string | null;
+  last_punch_at: string | null;
+  legacy_device_id: string | null;
+  unmatched: number;
+  pins: number;
+};
 type Overview = {
-  bound: boolean; bridge_org_id: string | null; cursor: number | null; last_health_at: string | null; last_sync_at: string | null; last_sync_items: number | null;
-  last_error: string | null; last_error_at: string | null; processing_enabled: boolean; states: Record<string, number>;
-  schools: { id: string; name: string }[]; admin_sites: { id: string; name: string; is_active: boolean }[];
-  legacy_devices: { id: string; name: string; serial_no: string | null; linked: boolean }[]; sites: Site[]; devices: Dev[];
+  bound: boolean;
+  bridge_org_id: string | null;
+  cursor: number | null;
+  last_health_at: string | null;
+  last_sync_at: string | null;
+  last_sync_items: number | null;
+  last_error: string | null;
+  last_error_at: string | null;
+  processing_enabled: boolean;
+  states: Record<string, number>;
+  schools: { id: string; name: string }[];
+  admin_sites: { id: string; name: string; is_active: boolean }[];
+  legacy_devices: {
+    id: string;
+    name: string;
+    serial_no: string | null;
+    linked: boolean;
+  }[];
+  sites: Site[];
+  devices: Dev[];
 };
 const SYNC_MSG: Record<string, string> = {
-  not_configured: "hr.adm.sync.not_configured", not_installed: "hr.adm.sync.not_installed", forbidden: "hr.adm.sync.forbidden",
-  health_org_mismatch: "hr.adm.sync.health_org_mismatch", base_url_not_https: "hr.adm.sync.base_url_not_https",
+  not_configured: "hr.adm.sync.not_configured",
+  not_installed: "hr.adm.sync.not_installed",
+  forbidden: "hr.adm.sync.forbidden",
+  health_org_mismatch: "hr.adm.sync.health_org_mismatch",
+  base_url_not_https: "hr.adm.sync.base_url_not_https",
 };
-const STATE: Record<string, string> = { stored: "hr.adm.state.stored", device_unknown: "hr.adm.state.device_unknown", withdrawn: "hr.adm.state.withdrawn", site_unlinked: "hr.adm.state.site_unlinked", unmatched: "hr.adm.state.unmatched", employee_review: "hr.adm.state.employee_review", time_review: "hr.adm.state.time_review", processed: "hr.adm.state.processed", late: "hr.adm.state.late", dismissed: "hr.adm.state.dismissed" };
+const STATE: Record<string, string> = {
+  stored: "hr.adm.state.stored",
+  device_unknown: "hr.adm.state.device_unknown",
+  withdrawn: "hr.adm.state.withdrawn",
+  site_unlinked: "hr.adm.state.site_unlinked",
+  unmatched: "hr.adm.state.unmatched",
+  employee_review: "hr.adm.state.employee_review",
+  time_review: "hr.adm.state.time_review",
+  processed: "hr.adm.state.processed",
+  late: "hr.adm.state.late",
+  dismissed: "hr.adm.state.dismissed",
+};
 const notInstalled = (e: unknown) => (e as { code?: string } | null)?.code === "PGRST202";
 
 function status(t: (key: string, params?: Params) => string, active: boolean, removed: boolean) {
-  if (removed) return <span className="rounded bg-muted px-1.5 text-xs text-muted-foreground">{t("hr.adm.st.removed")}</span>;
-  return active ? <span className="rounded bg-success/10 px-1.5 text-xs text-success">{t("hr.adm.st.active")}</span> : <span className="rounded bg-warning/15 px-1.5 text-xs">{t("hr.adm.st.inactive")}</span>;
+  if (removed)
+    return (
+      <span className="rounded bg-muted px-1.5 text-xs text-muted-foreground">
+        {t("hr.adm.st.removed")}
+      </span>
+    );
+  return active ? (
+    <span className="rounded bg-success/10 px-1.5 text-xs text-success">
+      {t("hr.adm.st.active")}
+    </span>
+  ) : (
+    <span className="rounded bg-warning/15 px-1.5 text-xs">{t("hr.adm.st.inactive")}</span>
+  );
 }
 
 export function AdmsBridge({ org }: { org: string }) {
@@ -50,7 +113,10 @@ export function AdmsBridge({ org }: { org: string }) {
     mutationFn: () => syncFn({ data: { org } }),
     onSuccess: (r) => {
       if (r.ok) toast.success(t("hr.adm.syncApplied", { n: r.items }));
-      else toast.error(SYNC_MSG[r.code] ? t(SYNC_MSG[r.code]!) : t("hr.adm.syncFailed", { code: r.code }));
+      else
+        toast.error(
+          SYNC_MSG[r.code] ? t(SYNC_MSG[r.code]!) : t("hr.adm.syncFailed", { code: r.code }),
+        );
       inv();
     },
     onError: err,
@@ -97,7 +163,12 @@ export function AdmsBridge({ org }: { org: string }) {
   });
   const addAdm = useMutation({
     mutationFn: () =>
-      rpc("adms_admin_site_save", { _org: org, _id: null, _name: adm, _active: true }),
+      rpc("adms_admin_site_save", {
+        _org: org,
+        _id: null,
+        _name: adm,
+        _active: true,
+      }),
     onSuccess: () => {
       setAdm("");
       inv();
@@ -121,14 +192,13 @@ export function AdmsBridge({ org }: { org: string }) {
       <div className="mt-3 rounded-xl border border-dashed p-3 text-sm">
         <h3 className="font-bold">{t("hr.adm.title")}</h3>
         <p className="mt-1 text-muted-foreground">
-          {notInstalled(q.error)
-            ? t("hr.adm.notInstalled")
-            : arabicError(q.error)}
+          {notInstalled(q.error) ? t("hr.adm.notInstalled") : arabicError(q.error)}
         </p>
       </div>
     );
   const o = q.data!;
-  const siteName = (id: string) => o.sites.find((s) => s.id === id)?.name ?? t("hr.adm.siteUnsynced");
+  const siteName = (id: string) =>
+    o.sites.find((s) => s.id === id)?.name ?? t("hr.adm.siteUnsynced");
   return (
     <div className="mt-3 space-y-3 rounded-xl border p-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -150,7 +220,11 @@ export function AdmsBridge({ org }: { org: string }) {
           <dt className="inline text-muted-foreground">{t("hr.adm.lastSync")}</dt>
           <dd className="inline">
             {o.last_sync_at
-              ? t("hr.adm.syncDetail", { time: dtm(o.last_sync_at), n: o.last_sync_items ?? 0, cursor: o.cursor ?? "" })
+              ? t("hr.adm.syncDetail", {
+                  time: dtm(o.last_sync_at),
+                  n: o.last_sync_items ?? 0,
+                  cursor: o.cursor ?? "",
+                })
               : "—"}
           </dd>
         </div>
@@ -171,7 +245,9 @@ export function AdmsBridge({ org }: { org: string }) {
         </div>
         <div>
           <dt className="inline text-muted-foreground">{t("hr.adm.processing")}</dt>
-          <dd className="inline">{o.processing_enabled ? t("hr.adm.procOn") : t("hr.adm.procOff")}</dd>
+          <dd className="inline">
+            {o.processing_enabled ? t("hr.adm.procOn") : t("hr.adm.procOff")}
+          </dd>
         </div>
       </dl>
       {Object.keys(o.states).length > 0 && (
@@ -206,8 +282,7 @@ export function AdmsBridge({ org }: { org: string }) {
                   disabled={link.isPending}
                   onChange={async (e) => {
                     const v = e.target.value;
-                    if (await ask(t("hr.adm.linkConfirm")))
-                      link.mutate({ site: s.id, v });
+                    if (await ask(t("hr.adm.linkConfirm"))) link.mutate({ site: s.id, v });
                   }}
                 >
                   <option value="">{t("hr.adm.unlinked")}</option>
@@ -300,9 +375,7 @@ export function AdmsBridge({ org }: { org: string }) {
                       const v = e.target.value || null;
                       if (
                         await ask(
-                          v
-                            ? t("hr.adm.legacyLinkConfirm")
-                            : t("hr.adm.legacyUnlinkConfirm"),
+                          v ? t("hr.adm.legacyLinkConfirm") : t("hr.adm.legacyUnlinkConfirm"),
                         )
                       )
                         legacy.mutate({ dev: d.id, legacy: v });
@@ -344,7 +417,14 @@ export function AdmsBridge({ org }: { org: string }) {
             <table className="w-full text-start text-xs">
               <thead>
                 <tr>
-                  {["hr.adm.thDevice", "hr.adm.thPin", "hr.adm.thDeviceTime", "hr.adm.thStored", "hr.c.status", "hr.adm.thReceipt"].map((h) => (
+                  {[
+                    "hr.adm.thDevice",
+                    "hr.adm.thPin",
+                    "hr.adm.thDeviceTime",
+                    "hr.adm.thStored",
+                    "hr.c.status",
+                    "hr.adm.thReceipt",
+                  ].map((h) => (
                     <th key={h} className="p-2">
                       {t(h)}
                     </th>
@@ -382,7 +462,10 @@ export function AdmsBridge({ org }: { org: string }) {
             {t("hr.adm.prev")}
           </Button>
           <span>
-            {t("hr.adm.pageInfo", { total: raw.data?.total ?? 0, page: eventsPage + 1 })}
+            {t("hr.adm.pageInfo", {
+              total: raw.data?.total ?? 0,
+              page: eventsPage + 1,
+            })}
           </span>
           <Button
             size="sm"
@@ -398,43 +481,171 @@ export function AdmsBridge({ org }: { org: string }) {
   );
 }
 
-type Unm = { pin: string; count: number; first_at: string; last_at: string; suggest: { id: string; name: string; employee_no: string } | null };
-type Pin = { pin: string; employee_id: string; employee: string; employee_no: string };
-function DevicePins({ org, d, school, onChange }: { org: string; d: Dev; school: string | null; onChange: () => void }) {
+type Unm = {
+  pin: string;
+  count: number;
+  first_at: string;
+  last_at: string;
+  suggest: { id: string; name: string; employee_no: string } | null;
+};
+type Pin = {
+  pin: string;
+  employee_id: string;
+  employee: string;
+  employee_no: string;
+};
+function DevicePins({
+  org,
+  d,
+  school,
+  onChange,
+}: {
+  org: string;
+  d: Dev;
+  school: string | null;
+  onChange: () => void;
+}) {
   const t = useT();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState<Record<string, string>>({});
-  const unm = useQuery({ enabled: open, queryKey: ["adms-unm", d.id], queryFn: () => rpc<Unm[]>("adms_unmatched_list", { _device: d.id }) });
-  const pins = useQuery({ enabled: open, queryKey: ["adms-pins", d.id], queryFn: () => rpc<Pin[]>("adms_pins_list", { _device: d.id }) });
-  const emps = useQuery({ enabled: open, queryKey: ["hr-list", org, school ?? "", "", "active"], queryFn: () => rpc<HrEmp[]>("hr_employee_list", { _org: org, _school: school, _q: null, _status: "active" }) });
-  const inv = () => { qc.invalidateQueries({ queryKey: ["adms-unm", d.id] }); qc.invalidateQueries({ queryKey: ["adms-pins", d.id] }); onChange(); };
+  const unm = useQuery({
+    enabled: open,
+    queryKey: ["adms-unm", d.id],
+    queryFn: () => rpc<Unm[]>("adms_unmatched_list", { _device: d.id }),
+  });
+  const pins = useQuery({
+    enabled: open,
+    queryKey: ["adms-pins", d.id],
+    queryFn: () => rpc<Pin[]>("adms_pins_list", { _device: d.id }),
+  });
+  const emps = useQuery({
+    enabled: open,
+    queryKey: ["hr-list", org, school ?? "", "", "active"],
+    queryFn: () =>
+      rpc<HrEmp[]>("hr_employee_list", {
+        _org: org,
+        _school: school,
+        _q: null,
+        _status: "active",
+      }),
+  });
+  const inv = () => {
+    qc.invalidateQueries({ queryKey: ["adms-unm", d.id] });
+    qc.invalidateQueries({ queryKey: ["adms-pins", d.id] });
+    onChange();
+  };
   const err = (e: unknown) => toast.error(arabicError(e));
-  const link = useMutation({ mutationFn: (a: { pin: string; emp: string }) => rpc<{ requeued: number }>("adms_pin_link", { _device: d.id, _pin: a.pin, _emp: a.emp }), onSuccess: (r) => { toast.success(t("hr.adm.pinLinked", { n: r.requeued })); inv(); }, onError: err });
-  const unl = useMutation({ mutationFn: (pin: string) => rpc("adms_pin_unlink", { _device: d.id, _pin: pin }), onSuccess: inv, onError: err });
+  const link = useMutation({
+    mutationFn: (a: { pin: string; emp: string }) =>
+      rpc<{ requeued: number }>("adms_pin_link", {
+        _device: d.id,
+        _pin: a.pin,
+        _emp: a.emp,
+      }),
+    onSuccess: (r) => {
+      toast.success(t("hr.adm.pinLinked", { n: r.requeued }));
+      inv();
+    },
+    onError: err,
+  });
+  const unl = useMutation({
+    mutationFn: (pin: string) => rpc("adms_pin_unlink", { _device: d.id, _pin: pin }),
+    onSuccess: inv,
+    onError: err,
+  });
   return (
     <div className="mt-2">
-      <Button size="sm" variant="ghost" onClick={() => setOpen(!open)}>{open ? t("hr.adm.hideMatch") : t("hr.adm.showMatch", { n: d.pins })}</Button>
+      <Button size="sm" variant="ghost" onClick={() => setOpen(!open)}>
+        {open ? t("hr.adm.hideMatch") : t("hr.adm.showMatch", { n: d.pins })}
+      </Button>
       {open && (
         <div className="mt-2 space-y-3">
           <div>
             <h5 className="text-xs font-bold">{t("hr.adm.unmatchedTitle")}</h5>
-            {(unm.data ?? []).length === 0 ? <p className="text-xs text-muted-foreground">{t("hr.adm.unmatchedNone")}</p> : (
-              <ul className="mt-1 space-y-1">{unm.data!.map((u) => (
-                <li key={u.pin} className="flex flex-wrap items-center gap-2 rounded-lg bg-secondary/40 p-2 text-xs">
-                  <span className="font-mono" dir="ltr">#{u.pin}</span><span>{t("hr.adm.pinInfo", { count: u.count, last: dtm(u.last_at) })}</span>
-                  {u.suggest && !pick[u.pin] && <button type="button" className="rounded border px-1.5 hover:border-primary" onClick={() => setPick({ ...pick, [u.pin]: u.suggest!.id })}>{t("hr.adm.suggest", { name: u.suggest.name, no: u.suggest.employee_no })}</button>}
-                  <select aria-label={t("hr.adm.pinEmpAria", { pin: u.pin })} className={selectCls("w-48")} value={pick[u.pin] ?? ""} onChange={(e) => setPick({ ...pick, [u.pin]: e.target.value })}>
-                    <option value="">{t("hr.adm.pickEmp")}</option>{(emps.data ?? []).map((e) => <option key={e.id} value={e.id}>{e.full_name} ({e.employee_no})</option>)}</select>
-                  <Button size="sm" disabled={!pick[u.pin] || link.isPending} onClick={() => link.mutate({ pin: u.pin, emp: pick[u.pin]! })}>{t("hr.adm.link")}</Button>
-                </li>))}</ul>)}
+            {(unm.data ?? []).length === 0 ? (
+              <p className="text-xs text-muted-foreground">{t("hr.adm.unmatchedNone")}</p>
+            ) : (
+              <ul className="mt-1 space-y-1">
+                {unm.data!.map((u) => (
+                  <li
+                    key={u.pin}
+                    className="flex flex-wrap items-center gap-2 rounded-lg bg-secondary/40 p-2 text-xs"
+                  >
+                    <span className="font-mono" dir="ltr">
+                      #{u.pin}
+                    </span>
+                    <span>
+                      {t("hr.adm.pinInfo", {
+                        count: u.count,
+                        last: dtm(u.last_at),
+                      })}
+                    </span>
+                    {u.suggest && !pick[u.pin] && (
+                      <button
+                        type="button"
+                        className="rounded border px-1.5 hover:border-primary"
+                        onClick={() => setPick({ ...pick, [u.pin]: u.suggest!.id })}
+                      >
+                        {t("hr.adm.suggest", {
+                          name: u.suggest.name,
+                          no: u.suggest.employee_no,
+                        })}
+                      </button>
+                    )}
+                    <select
+                      aria-label={t("hr.adm.pinEmpAria", { pin: u.pin })}
+                      className={selectCls("w-48")}
+                      value={pick[u.pin] ?? ""}
+                      onChange={(e) => setPick({ ...pick, [u.pin]: e.target.value })}
+                    >
+                      <option value="">{t("hr.adm.pickEmp")}</option>
+                      {(emps.data ?? []).map((e) => (
+                        <option key={e.id} value={e.id}>
+                          {e.full_name} ({e.employee_no})
+                        </option>
+                      ))}
+                    </select>
+                    <Button
+                      size="sm"
+                      disabled={!pick[u.pin] || link.isPending}
+                      onClick={() => link.mutate({ pin: u.pin, emp: pick[u.pin]! })}
+                    >
+                      {t("hr.adm.link")}
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           <div>
             <h5 className="text-xs font-bold">{t("hr.adm.linkedTitle")}</h5>
-            {(pins.data ?? []).length === 0 ? <p className="text-xs text-muted-foreground">{t("hr.adm.linkedNone")}</p> : (
-              <ul className="mt-1 flex flex-wrap gap-2">{pins.data!.map((p) => (
-                <li key={p.pin} className="flex items-center gap-2 rounded-lg border px-2 py-1 text-xs"><span className="font-mono" dir="ltr">#{p.pin}</span>{p.employee}
-                  <button type="button" className="text-destructive" onClick={async () => { if (await ask(t("hr.adm.unlinkConfirm", { pin: p.pin }))) unl.mutate(p.pin); }}>{t("hr.adm.unlink")}</button></li>))}</ul>)}
+            {(pins.data ?? []).length === 0 ? (
+              <p className="text-xs text-muted-foreground">{t("hr.adm.linkedNone")}</p>
+            ) : (
+              <ul className="mt-1 flex flex-wrap gap-2">
+                {pins.data!.map((p) => (
+                  <li
+                    key={p.pin}
+                    className="flex items-center gap-2 rounded-lg border px-2 py-1 text-xs"
+                  >
+                    <span className="font-mono" dir="ltr">
+                      #{p.pin}
+                    </span>
+                    {p.employee}
+                    <button
+                      type="button"
+                      className="text-destructive"
+                      onClick={async () => {
+                        if (await ask(t("hr.adm.unlinkConfirm", { pin: p.pin }))) unl.mutate(p.pin);
+                      }}
+                    >
+                      {t("hr.adm.unlink")}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       )}

@@ -33,7 +33,8 @@ export const en: Dict = {
   "error.desc": "Something went wrong. Try refreshing or go back home.",
 
   "profile.title": "Profile",
-  "profile.desc": "Your details as recorded by the school. To correct anything, contact the school administration.",
+  "profile.desc":
+    "Your details as recorded by the school. To correct anything, contact the school administration.",
   "profile.noAccount": "No active account",
   "profile.photoAlt": "Profile photo",
   "profile.uploading": "Uploading…",
@@ -71,12 +72,14 @@ export const en: Dict = {
   "auth.titleGuardian": "Sign in to the guardian account",
   "auth.titleStaff": "Sign in to the admin & staff account",
   "auth.descStudent": "With your national ID or iqama and your C-Smart student number",
-  "auth.descGuardian": "With your national ID or iqama and a code sent to the mobile registered at school",
+  "auth.descGuardian":
+    "With your national ID or iqama and a code sent to the mobile registered at school",
   "auth.descStaff": "With your national ID or iqama and a code sent to your registered mobile",
   "auth.nationalId": "National ID or iqama number",
   "auth.studentNo": "Internal student number — C-Smart",
   "auth.codeSentTo": "The code sent on WhatsApp to {masked}",
-  "auth.codeSent": "The verification code was sent to the WhatsApp number registered on your account",
+  "auth.codeSent":
+    "The verification code was sent to the WhatsApp number registered on your account",
   "auth.sendCode": "Send code",
   "auth.confirmSignIn": "Confirm sign-in",
   "auth.resend": "Resend",
@@ -94,7 +97,8 @@ export const en: Dict = {
   "auth.haveAccount": "I have an account",
   "auth.inviteSignUp": "Create the invitation account",
   "auth.forgot": "Forgot your password?",
-  "auth.inviteNote": "Sign up with the same email you were invited with and your membership will appear automatically.",
+  "auth.inviteNote":
+    "Sign up with the same email you were invited with and your membership will appear automatically.",
   "auth.owner": "Platform owner",
   "auth.ownerEmail": "Platform owner email",
   "auth.ownerPassword": "Platform owner password",

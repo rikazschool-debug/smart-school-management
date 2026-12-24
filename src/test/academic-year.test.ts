@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { academicYearOptions, formatAcademicYear, selectedAcademicYearId } from "@/lib/academic-year";
+import {
+  academicYearOptions,
+  formatAcademicYear,
+  selectedAcademicYearId,
+} from "@/lib/academic-year";
 
 describe("academic year format", () => {
   it("unifies the stored variants of the same year", () => {

@@ -2,8 +2,24 @@ import { describe, expect, it } from "vitest";
 import { buildOpenApi, buildPostman, type SpecRes } from "./api-spec";
 
 const cat: SpecRes[] = [
-  { key: "students", label: "الطلاب", area: "school", ops: { read: true }, fields: [{ k: "id", l: "المعرّف" }, { k: "national_id", l: "الهوية", s: true }] },
-  { key: "inbox_requests", label: "طلبات", area: "central", ops: { read: true, cancel: true }, actions: ["cancel"], fields: [{ k: "id", l: "المعرّف" }] },
+  {
+    key: "students",
+    label: "الطلاب",
+    area: "school",
+    ops: { read: true },
+    fields: [
+      { k: "id", l: "المعرّف" },
+      { k: "national_id", l: "الهوية", s: true },
+    ],
+  },
+  {
+    key: "inbox_requests",
+    label: "طلبات",
+    area: "central",
+    ops: { read: true, cancel: true },
+    actions: ["cancel"],
+    fields: [{ k: "id", l: "المعرّف" }],
+  },
 ];
 
 describe("API documents", () => {

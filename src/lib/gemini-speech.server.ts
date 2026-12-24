@@ -56,13 +56,17 @@ export async function geminiSpeech(
         contents: [
           {
             parts: [
-              { text: `انطق الجملة التالية بالعربية الفصحى بوضوح وهدوء، دون إضافة كلمات: ${text}` },
+              {
+                text: `انطق الجملة التالية بالعربية الفصحى بوضوح وهدوء، دون إضافة كلمات: ${text}`,
+              },
             ],
           },
         ],
         generationConfig: {
           responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+          },
         },
       }),
     },
@@ -77,7 +81,9 @@ export async function geminiSpeech(
   if (raw.length > 8_000_000) throw new Error("استجابة الصوت أكبر من الحد المسموح");
   const result = JSON.parse(raw) as {
     candidates?: {
-      content?: { parts?: { inlineData?: { data?: string; mimeType?: string } }[] };
+      content?: {
+        parts?: { inlineData?: { data?: string; mimeType?: string } }[];
+      };
     }[];
   };
   const audio = result.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)?.inlineData;

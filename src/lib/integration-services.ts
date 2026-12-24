@@ -4,7 +4,12 @@
  */
 export type SvcState = "not_configured" | "configured" | "verified" | "failing";
 
-export function serviceState(s: { configured: boolean; lastTestOk?: boolean | null; lastTestAt?: string | null; configuredAt?: string | null }): SvcState {
+export function serviceState(s: {
+  configured: boolean;
+  lastTestOk?: boolean | null;
+  lastTestAt?: string | null;
+  configuredAt?: string | null;
+}): SvcState {
   if (!s.configured) return "not_configured";
   if (s.lastTestOk === false) return "failing";
   if (s.lastTestOk !== true || !s.lastTestAt) return "configured";
@@ -25,7 +30,11 @@ export function safeError(msg: unknown): string {
 /** Host only (no tenant path or query), e.g. "https://live-mt-server.wati.io/1056520" → "live-mt-server.wati.io". */
 export function hostOnly(url: string | undefined | null): string | null {
   if (!url) return null;
-  try { return new URL(url).host || null; } catch { return null; }
+  try {
+    return new URL(url).host || null;
+  } catch {
+    return null;
+  }
 }
 
 export const SERVICES = ["maqsam", "wati", "fingerprint", "wafeq", "cpay"] as const;

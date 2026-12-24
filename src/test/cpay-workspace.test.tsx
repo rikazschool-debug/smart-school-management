@@ -126,7 +126,9 @@ const ready: CpayWorkspaceData = {
   ],
 };
 function ui(node: ReactNode) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
   return render(<QueryClientProvider client={client}>{node}</QueryClientProvider>);
 }
 function Page({ start = "overview" }: { start?: string }) {
@@ -146,7 +148,9 @@ describe("C-Pay connected-service card", () => {
   it("shows logo, status, environment, last test, last payment and last error, and opens management", async () => {
     const manage = vi.fn();
     ui(<CpayCard orgId="org-1" onManage={manage} />);
-    const card = await screen.findByRole("region", { name: "C-Pay – كلاسيرا للدفع الإلكتروني" });
+    const card = await screen.findByRole("region", {
+      name: "C-Pay – كلاسيرا للدفع الإلكتروني",
+    });
     expect(await within(card).findByText("اجتاز آخر اختبار اتصال")).toBeInTheDocument();
     expect(within(card).getByAltText("C-Pay")).toBeInTheDocument();
     expect(within(card).getByText("البيئة التجريبية (Sandbox)")).toBeInTheDocument();
@@ -164,7 +168,11 @@ describe("C-Pay connected-service card", () => {
     fns.workspace.mockResolvedValue({
       ...ready,
       gateways: [
-        { ...ready.gateways[0]!, last_test_ok: false, last_error: "رفض C-Pay طلب المصادقة (401)" },
+        {
+          ...ready.gateways[0]!,
+          last_test_ok: false,
+          last_error: "رفض C-Pay طلب المصادقة (401)",
+        },
       ],
     });
     ui(<CpayCard orgId="org-1" onManage={vi.fn()} />);
@@ -212,14 +220,24 @@ describe("C-Pay management page", () => {
     fns.workspace.mockResolvedValue(empty);
     fns.save.mockResolvedValue({ id: "g1" });
     ui(<Page start="settings" />);
-    const save = await screen.findByRole("button", { name: "حفظ الإعداد التجريبي" });
+    const save = await screen.findByRole("button", {
+      name: "حفظ الإعداد التجريبي",
+    });
     expect(save).toBeDisabled();
     expect(screen.getByRole("button", { name: "اختبار الاتصال" })).toBeDisabled();
     expect(screen.getByRole("option", { name: "البيئة الفعلية غير متاحة هنا" })).toBeDisabled();
-    fireEvent.change(screen.getByLabelText("المدرسة أو الفرع"), { target: { value: "s2" } });
-    fireEvent.change(screen.getByLabelText("معرّف التاجر MerchantId"), { target: { value: "11" } });
-    fireEvent.change(screen.getByLabelText("معرّف المنتج ProductId"), { target: { value: "7" } });
-    fireEvent.change(screen.getByLabelText("اسم التاجر"), { target: { value: "تاجر ب" } });
+    fireEvent.change(screen.getByLabelText("المدرسة أو الفرع"), {
+      target: { value: "s2" },
+    });
+    fireEvent.change(screen.getByLabelText("معرّف التاجر MerchantId"), {
+      target: { value: "11" },
+    });
+    fireEvent.change(screen.getByLabelText("معرّف المنتج ProductId"), {
+      target: { value: "7" },
+    });
+    fireEvent.change(screen.getByLabelText("اسم التاجر"), {
+      target: { value: "تاجر ب" },
+    });
     const key = screen.getByLabelText("TokenKey للتحقق من الإشعارات") as HTMLInputElement;
     expect(key.type).toBe("password");
     fireEvent.change(key, { target: { value: "typed-token" } });
@@ -245,22 +263,31 @@ describe("C-Pay management page", () => {
   it("shows the server's reason when saving is refused and keeps the form", async () => {
     fns.save.mockRejectedValue(new Error("معرّف التاجر مرتبط بمدرسة أخرى"));
     ui(<Page start="settings" />);
-    fireEvent.click(await screen.findByRole("button", { name: "تعديل بيانات التاجر — مدرسة أ" }));
+    fireEvent.click(
+      await screen.findByRole("button", {
+        name: "تعديل بيانات التاجر — مدرسة أ",
+      }),
+    );
     expect((screen.getByLabelText("معرّف التاجر MerchantId") as HTMLInputElement).value).toBe("11");
     fireEvent.click(screen.getByRole("button", { name: "حفظ الإعداد التجريبي" }));
     expect(await screen.findByRole("status")).toHaveTextContent("معرّف التاجر مرتبط بمدرسة أخرى");
     expect((screen.getByLabelText("اسم التاجر") as HTMLInputElement).value).toBe("تاجر أ");
   });
   it("runs the connection test only on a complete setup and reports both outcomes", async () => {
-    fns.test
-      .mockResolvedValueOnce({ ok: true, text: "" })
-      .mockResolvedValueOnce({ ok: false, text: "رفض C-Pay طلب المصادقة (401)" });
+    fns.test.mockResolvedValueOnce({ ok: true, text: "" }).mockResolvedValueOnce({
+      ok: false,
+      text: "رفض C-Pay طلب المصادقة (401)",
+    });
     ui(<Page start="settings" />);
-    const button = await screen.findByRole("button", { name: "اختبار الاتصال" });
+    const button = await screen.findByRole("button", {
+      name: "اختبار الاتصال",
+    });
     expect(button).toBeEnabled();
     fireEvent.click(button);
     expect(await screen.findByText(/اجتاز GenerateToken/)).toBeInTheDocument();
-    expect(fns.test).toHaveBeenCalledWith({ data: { orgId: "org-1", gatewayId: "g1" } });
+    expect(fns.test).toHaveBeenCalledWith({
+      data: { orgId: "org-1", gatewayId: "g1" },
+    });
     fireEvent.click(await screen.findByRole("button", { name: "اختبار الاتصال" }));
     expect(await screen.findByText(/لم يجتز اختبار الاتصال: رفض C-Pay/)).toBeInTheDocument();
   });
@@ -280,7 +307,10 @@ describe("C-Pay management page", () => {
   });
   it("lists both receiver URLs, copies them and reports an unpublished host as unreachable", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
     fns.check.mockResolvedValue({
       callback: { reachable: false, status: null },
       webhook: { reachable: true, status: 503 },
@@ -308,9 +338,14 @@ describe("C-Pay management page", () => {
   });
   it("copies exactly the five saved C-Pay registration values without keys", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
     ui(<Page start="receivers" />);
-    const button = await screen.findByRole("button", { name: "نسخ بيانات التسجيل الخمسة" });
+    const button = await screen.findByRole("button", {
+      name: "نسخ بيانات التسجيل الخمسة",
+    });
     expect(button).toBeEnabled();
     fireEvent.click(button);
     await waitFor(() =>
@@ -341,7 +376,12 @@ describe("C-Pay management page", () => {
     expect(screen.getByText(/احفظ اسم التاجر وبريده وهاتفه/)).toBeInTheDocument();
   });
   it("filters payments by text and status, opens pending links safely and inquires only pending payments", async () => {
-    fns.inquire.mockResolvedValue({ ok: true, status: "paid", duplicate: false, text: "" });
+    fns.inquire.mockResolvedValue({
+      ok: true,
+      status: "paid",
+      duplicate: false,
+      text: "",
+    });
     ui(<Page start="operations" />);
     expect(await screen.findByText("طالب 1")).toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(4);
@@ -353,15 +393,25 @@ describe("C-Pay management page", () => {
     expect(screen.getAllByRole("button", { name: "الاستعلام والمطابقة" })).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "الاستعلام والمطابقة" }));
     await waitFor(() =>
-      expect(fns.inquire).toHaveBeenCalledWith({ data: { orgId: "org-1", requestId: "1" } }),
+      expect(fns.inquire).toHaveBeenCalledWith({
+        data: { orgId: "org-1", requestId: "1" },
+      }),
     );
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "paid" } });
+    fireEvent.change(screen.getByLabelText("الحالة"), {
+      target: { value: "paid" },
+    });
     expect(screen.queryByText("طالب 1")).not.toBeInTheDocument();
     expect(screen.getAllByRole("row")).toHaveLength(3);
-    fireEvent.change(screen.getByLabelText("الحالة"), { target: { value: "" } });
-    fireEvent.change(screen.getByLabelText(/ابحث باسم الطالب/), { target: { value: "INV3" } });
+    fireEvent.change(screen.getByLabelText("الحالة"), {
+      target: { value: "" },
+    });
+    fireEvent.change(screen.getByLabelText(/ابحث باسم الطالب/), {
+      target: { value: "INV3" },
+    });
     expect(screen.getAllByRole("row")).toHaveLength(2);
-    fireEvent.change(screen.getByLabelText(/ابحث باسم الطالب/), { target: { value: "لا يوجد" } });
+    fireEvent.change(screen.getByLabelText(/ابحث باسم الطالب/), {
+      target: { value: "لا يوجد" },
+    });
     expect(screen.getByText("لا توجد عمليات C-Pay محفوظة في بيئة الاختبار.")).toBeInTheDocument();
   });
   it("reconciles only paid payments and flags one with no collection", async () => {
@@ -374,7 +424,13 @@ describe("C-Pay management page", () => {
   it("shows a refund for reconciliation without deleting or changing the original collection", async () => {
     fns.workspace.mockResolvedValue({
       ...ready,
-      operations: [op("4", { status: "paid", collection_id: "c4", provider_status: "refunded" })],
+      operations: [
+        op("4", {
+          status: "paid",
+          collection_id: "c4",
+          provider_status: "refunded",
+        }),
+      ],
     });
     ui(<Page start="reconciliation" />);
     expect(await screen.findByText("مسترد بالكامل")).toBeInTheDocument();

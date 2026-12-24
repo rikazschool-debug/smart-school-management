@@ -6,11 +6,17 @@ export function maqsamCutoff(env: Record<string, string | undefined>): number | 
   return Math.ceil(at / 1000);
 }
 export function maqsamSince(previous: number | undefined, cutoff: number | null) {
-  return cutoff === null ? previous : Math.max(Number.isFinite(previous) ? previous! : cutoff, cutoff);
+  return cutoff === null
+    ? previous
+    : Math.max(Number.isFinite(previous) ? previous! : cutoff, cutoff);
 }
-export function currentMaqsamCalls(calls: Record<string, unknown>[], cutoff: number | null, now = Date.now()) {
+export function currentMaqsamCalls(
+  calls: Record<string, unknown>[],
+  cutoff: number | null,
+  now = Date.now(),
+) {
   if (cutoff === null) return calls;
-  return calls.filter(c => {
+  return calls.filter((c) => {
     const at = Number(c["timestamp"]);
     return Number.isFinite(at) && at >= cutoff && at <= now / 1000 + 300;
   });

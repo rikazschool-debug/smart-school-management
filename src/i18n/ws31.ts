@@ -3,7 +3,8 @@ import { registerDict } from "./core";
 
 const ar: Record<string, string> = {
   "w31.tab": "الخدمات المتصلة",
-  "w31.intro": "إدارة ربط مقسم وواتي من مكان واحد. يواصل الموظفون استخدام المكالمات وواتساب من شاشاتهم المعتادة.",
+  "w31.intro":
+    "إدارة ربط مقسم وواتي من مكان واحد. يواصل الموظفون استخدام المكالمات وواتساب من شاشاتهم المعتادة.",
   "w31.yearNote": "هذه الصفحة لا تتبع العام الدراسي المختار؛ الربط واحد للمجموعة كلها.",
   "w31.maqsam": "مقسم (Maqsam)",
   "w31.maqsam.d": "مركز الاتصال: مزامنة المكالمات ولوحة الاتصال والتسجيلات.",
@@ -29,7 +30,8 @@ const ar: Record<string, string> = {
   "w31.test": "اختبار الاتصال",
   "w31.testing": "جارٍ الاختبار…",
   "w31.testOkWati": "نجح الاتصال — قُرئت قائمة القوالب دون إرسال أي رسالة.",
-  "w31.notBound": "واتساب (WATI) غير مربوط بهذه المجموعة. الربط الحالي مخصص لمجموعة واحدة ويبقى كما هو.",
+  "w31.notBound":
+    "واتساب (WATI) غير مربوط بهذه المجموعة. الربط الحالي مخصص لمجموعة واحدة ويبقى كما هو.",
   "w31.keys": "مفاتيح الربط:",
   "w31.keysSaved": "محفوظة في إعدادات المنصة (لا تُعرض قيمها)",
   "w31.keysMissing": "غير محفوظة",
@@ -41,20 +43,25 @@ const ar: Record<string, string> = {
   "w31.inbox": "محادثات الدعم في هذه البيئة:",
   "w31.on": "مفعلة",
   "w31.off": "غير مفعلة",
-  "w31.keyNote": "مفتاح واتي مشترك مع رموز الدخول، لذلك يبقى في إعدادات المنصة ولا يُستبدل من هذه الصفحة. اختبار الاتصال يقرأ فقط ولا يرسل شيئًا.",
+  "w31.keyNote":
+    "مفتاح واتي مشترك مع رموز الدخول، لذلك يبقى في إعدادات المنصة ولا يُستبدل من هذه الصفحة. اختبار الاتصال يقرأ فقط ولا يرسل شيئًا.",
   "w31.hookNote": "عنوان استقبال الأحداث وتسجيله لدى واتي لم يتغيرا.",
   "w31.envFallback": "يعمل الربط بمفتاح المنصة الاحتياطي لهذه المجموعة حتى يُحفظ مفتاحها الخاص.",
   "w31.callsNotLinked": "لم يُربط مقسم بعد",
-  "w31.callsNotLinkedHint": "يدير مدير النظام ربط مقسم من «التكاملات وواجهات API ← الخدمات المتصلة».",
-  "w31.keepKey": "عند تغيير الرابط الأساسي وحده اترك حقلي المفتاح فارغين: يُختبر المفتاح المحفوظ على الرابط الجديد ويبقى كما هو.",
+  "w31.callsNotLinkedHint":
+    "يدير مدير النظام ربط مقسم من «التكاملات وواجهات API ← الخدمات المتصلة».",
+  "w31.keepKey":
+    "عند تغيير الرابط الأساسي وحده اترك حقلي المفتاح فارغين: يُختبر المفتاح المحفوظ على الرابط الجديد ويبقى كما هو.",
   "w31.baseSaved": "حُفظ الرابط الأساسي وبقي المفتاح المحفوظ كما هو",
   "w31.waLinks": "ربط موظفي وفرق واتساب",
   "w31.loadError": "تعذّر قراءة حالة الخدمات",
 };
 const en: Record<string, string> = {
   "w31.tab": "Connected services",
-  "w31.intro": "Manage the Maqsam and WATI connections in one place. Staff keep using calls and WhatsApp from their usual screens.",
-  "w31.yearNote": "This page does not follow the selected school year; there is one connection for the whole group.",
+  "w31.intro":
+    "Manage the Maqsam and WATI connections in one place. Staff keep using calls and WhatsApp from their usual screens.",
+  "w31.yearNote":
+    "This page does not follow the selected school year; there is one connection for the whole group.",
   "w31.maqsam": "Maqsam",
   "w31.maqsam.d": "Call center: call sync, the call panel and recordings.",
   "w31.wati": "WATI",
@@ -79,7 +86,8 @@ const en: Record<string, string> = {
   "w31.test": "Test connection",
   "w31.testing": "Testing…",
   "w31.testOkWati": "Connection works — the template list was read without sending any message.",
-  "w31.notBound": "WATI is not linked to this group. The current link belongs to one group and stays as it is.",
+  "w31.notBound":
+    "WATI is not linked to this group. The current link belongs to one group and stays as it is.",
   "w31.keys": "Connection keys:",
   "w31.keysSaved": "Saved in platform settings (values are never shown)",
   "w31.keysMissing": "Not saved",
@@ -91,12 +99,16 @@ const en: Record<string, string> = {
   "w31.inbox": "Support chats in this environment:",
   "w31.on": "On",
   "w31.off": "Off",
-  "w31.keyNote": "The WATI key is shared with sign-in codes, so it stays in platform settings and is not replaced from this page. The connection test only reads and sends nothing.",
+  "w31.keyNote":
+    "The WATI key is shared with sign-in codes, so it stays in platform settings and is not replaced from this page. The connection test only reads and sends nothing.",
   "w31.hookNote": "The event receiver address and its registration at WATI are unchanged.",
-  "w31.envFallback": "The connection uses the platform fallback key for this group until its own key is saved.",
+  "w31.envFallback":
+    "The connection uses the platform fallback key for this group until its own key is saved.",
   "w31.callsNotLinked": "Maqsam is not linked yet",
-  "w31.callsNotLinkedHint": "The system manager links Maqsam from «Integrations & API → Connected services».",
-  "w31.keepKey": "To change only the base address, leave both key fields empty: the saved key is tested at the new address and kept.",
+  "w31.callsNotLinkedHint":
+    "The system manager links Maqsam from «Integrations & API → Connected services».",
+  "w31.keepKey":
+    "To change only the base address, leave both key fields empty: the saved key is tested at the new address and kept.",
   "w31.baseSaved": "Base address saved; the saved key was kept",
   "w31.waLinks": "Link WhatsApp staff and teams",
   "w31.loadError": "Could not read the services status",

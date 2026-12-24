@@ -9,7 +9,10 @@ export function useSchoolPerms(schoolId: string | null | undefined) {
     enabled: !!schoolId,
     staleTime: 30_000,
     queryFn: async () => {
-      const { data, error } = await supabase.rpc("perm_my_school" as never, { _school: schoolId } as never);
+      const { data, error } = await supabase.rpc(
+        "perm_my_school" as never,
+        { _school: schoolId } as never,
+      );
       if (error) throw error;
       return (data ?? {}) as SchoolPerms;
     },

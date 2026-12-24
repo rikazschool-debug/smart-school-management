@@ -10,7 +10,9 @@ export const cpayWorkspace = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(org)
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpayWorkspaceRead } = await import("./cpay-management.server");
@@ -40,7 +42,9 @@ export const saveCpayConfiguration = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpaySaveConfiguration } = await import("./cpay-management.server");
@@ -51,7 +55,9 @@ export const testCpayConnection = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(org.extend({ gatewayId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpayRunConnectionTest } = await import("./cpay-management.server");
@@ -62,7 +68,9 @@ export const checkCpayReceivers = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(org)
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpayCheckReceivers } = await import("./cpay-management.server");
@@ -73,7 +81,9 @@ export const inquireCpayPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(org.extend({ requestId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    const own = await context.supabase.rpc("is_org_owner", { _org: data.orgId });
+    const own = await context.supabase.rpc("is_org_owner", {
+      _org: data.orgId,
+    });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
     const { cpayInquire } = await import("./cpay-management.server");

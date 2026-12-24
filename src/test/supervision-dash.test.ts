@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { detailRows, indValue, rowLink, statusCell, summaryRows, type Dash, type Indicator, type IndRow } from "@/components/supervision/dash-model";
+import {
+  detailRows,
+  indValue,
+  rowLink,
+  statusCell,
+  summaryRows,
+  type Dash,
+  type Indicator,
+  type IndRow,
+} from "@/components/supervision/dash-model";
 
 describe("supervision dashboard model", () => {
   it("never shows zero for no data or not measured", () => {
@@ -14,17 +23,65 @@ describe("supervision dashboard model", () => {
     expect(indValue({ state: "value", unit: "hours", num: 2.5, den: null })).toBe("2.50 ساعة");
   });
   it("summary export carries the same value, numerator and denominator", () => {
-    const d: Dash = { scope: "", from: "", to: "", generated_at: "", schools: [], indicators: [{ key: "records", label: "س", definition: "ت", denominator_def: "م", unit: "ratio", num: 3, den: 4, count: 4, state: "value", last_update: null, rows: [], truncated: false }] };
+    const d: Dash = {
+      scope: "",
+      from: "",
+      to: "",
+      generated_at: "",
+      schools: [],
+      indicators: [
+        {
+          key: "records",
+          label: "س",
+          definition: "ت",
+          denominator_def: "م",
+          unit: "ratio",
+          num: 3,
+          den: 4,
+          count: 4,
+          state: "value",
+          last_update: null,
+          rows: [],
+          truncated: false,
+        },
+      ],
+    };
     expect(summaryRows(d, () => "—")[0]!.slice(0, 4)).toEqual(["س", "3 من 4 (75٪)", 3, 4]);
   });
   it("hours rows link to the program, not to a person", () => {
-    expect(rowLink("pd_hours", { id: "att", program_id: "g" })).toEqual({ tab: "pd", pd: "programs", id: "g" });
+    expect(rowLink("pd_hours", { id: "att", program_id: "g" })).toEqual({
+      tab: "pd",
+      pd: "programs",
+      id: "g",
+    });
   });
 });
 
 describe("the measured effect shown with its status", () => {
-  const ind = (key: string, rows: IndRow[]): Indicator => ({ key, label: "ل", definition: "ت", denominator_def: "م", unit: "ratio", num: 1, den: rows.length, count: rows.length, state: "value", last_update: null, rows, truncated: false });
-  const row = (over: Partial<IndRow>): IndRow => ({ id: "a", title: "خطة", school: "فرع", date: "2026-11-20", status: "met", hit: true, upd: null, ...over });
+  const ind = (key: string, rows: IndRow[]): Indicator => ({
+    key,
+    label: "ل",
+    definition: "ت",
+    denominator_def: "م",
+    unit: "ratio",
+    num: 1,
+    den: rows.length,
+    count: rows.length,
+    state: "value",
+    last_update: null,
+    rows,
+    truncated: false,
+  });
+  const row = (over: Partial<IndRow>): IndRow => ({
+    id: "a",
+    title: "خطة",
+    school: "فرع",
+    date: "2026-11-20",
+    status: "met",
+    hit: true,
+    upd: null,
+    ...over,
+  });
   const st = (s: string) => (s === "met" ? "تحقق" : s === "not_measured" ? "لم يٌقس" : s);
   it("an effect measured at +20 points reads «تحقق (+20 نقطة)»", () => {
     expect(statusCell(ind("impact", []), row({ diff: 20 }), st)).toBe("تحقق (+20 نقطة)");
@@ -38,7 +95,10 @@ describe("the measured effect shown with its status", () => {
     expect(statusCell(ind("actions", []), row({ diff: 20 }), st)).toBe("تحقق");
   });
   it("the exported table and the screen cell are the same text", () => {
-    const i = ind("impact", [row({ diff: 20 }), row({ status: "not_measured", hit: false, diff: null })]);
+    const i = ind("impact", [
+      row({ diff: 20 }),
+      row({ status: "not_measured", hit: false, diff: null }),
+    ]);
     expect(detailRows(i, st)).toEqual([
       ["خطة", "فرع", "2026-11-20", "تحقق (+20 نقطة)", "نعم"],
       ["خطة", "فرع", "2026-11-20", "لم يٌقس", "لا"],

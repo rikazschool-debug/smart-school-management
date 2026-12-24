@@ -23,9 +23,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">{t("notFound.title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("notFound.desc")}
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("notFound.desc")}</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -49,12 +47,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold tracking-tight text-foreground">
-          {t("error.title")}
-        </h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("error.desc")}
-        </p>
+        <h1 className="text-xl font-semibold tracking-tight text-foreground">{t("error.title")}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t("error.desc")}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
             onClick={() => {
@@ -83,9 +77,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "ركاز — منصة إدارة المدارس" },
-      { name: "description", content: "منصة عربية لإدارة المدارس والمجموعات التعليمية" },
+      {
+        name: "description",
+        content: "منصة عربية لإدارة المدارس والمجموعات التعليمية",
+      },
       { property: "og:title", content: "ركاز — منصة إدارة المدارس" },
-      { property: "og:description", content: "منصة عربية لإدارة المدارس والمجموعات التعليمية" },
+      {
+        property: "og:description",
+        content: "منصة عربية لإدارة المدارس والمجموعات التعليمية",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -96,7 +96,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -144,7 +147,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Fragment key={lang}><Outlet /></Fragment>
+      <Fragment key={lang}>
+        <Outlet />
+      </Fragment>
       <AppToaster />
     </QueryClientProvider>
   );

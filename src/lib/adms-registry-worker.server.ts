@@ -19,6 +19,9 @@ export async function handleAdmsRegistryWorker(request: Request) {
       changes: results.reduce((n, r) => n + r.items, 0),
       errors: results.filter((r) => !r.ok).map((r) => r.code),
     },
-    { status: results.every((r) => r.ok) ? 200 : 503, headers: { "cache-control": "no-store" } },
+    {
+      status: results.every((r) => r.ok) ? 200 : 503,
+      headers: { "cache-control": "no-store" },
+    },
   );
 }

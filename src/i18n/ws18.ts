@@ -83,8 +83,10 @@ export const ar: Record<string, string> = {
   "ctr.9": "عقد جديد",
   "ctr.10": "تنبيه انتهاء العقود:",
   "ctr.11": "قبل الانتهاء بـ",
-  "ctr.12": "يومًا، ثم عند الانتهاء دون تجديد ساري. يصل لمعدّي العقود ومعتمديها في المدرسة والمالك{p}. لا يتضمن التنبيه أي مبالغ.",
-  "ctr.13": "هذه مواعيد مقترحة فقط وليست سياسة معتمدة. راجعها واحفظها أولًا، ثم فعّل التنبيهات بقرار مستقل.",
+  "ctr.12":
+    "يومًا، ثم عند الانتهاء دون تجديد ساري. يصل لمعدّي العقود ومعتمديها في المدرسة والمالك{p}. لا يتضمن التنبيه أي مبالغ.",
+  "ctr.13":
+    "هذه مواعيد مقترحة فقط وليست سياسة معتمدة. راجعها واحفظها أولًا، ثم فعّل التنبيهات بقرار مستقل.",
   "ctr.14": "آخر تعديل: {p} ·",
   "ctr.15": "موعد تشغيل الفحص التقني: {job_time} — منفصل عن مهلات التنبيه.",
   "ctr.16": "أيام التنبيه قبل الانتهاء (مفصولة بفاصلة، من 1 إلى 365)",
@@ -99,7 +101,8 @@ export const ar: Record<string, string> = {
   "ctr.25": "مسودة تعديل",
   "ctr.26": "العقد",
   "ctr.27": "{p} في",
-  "ctr.28": "المسودة تنتظر تعيين معتمد: لا يوجد من يملك صلاحية الاعتماد غير معدّ المسودة أو الموظف نفسه. امنح صلاحية «مراجعة العقود واعتماد إصدارها» لشخص آخر من الصلاحيات.",
+  "ctr.28":
+    "المسودة تنتظر تعيين معتمد: لا يوجد من يملك صلاحية الاعتماد غير معدّ المسودة أو الموظف نفسه. امنح صلاحية «مراجعة العقود واعتماد إصدارها» لشخص آخر من الصلاحيات.",
   "ctr.29": "أنت أعددت هذه المسودة أو عدّلتها، فيعتمدها شخص آخر.",
   "ctr.30": "مراجعة واعتماد الإصدار {version}",
   "ctr.31": "تجاهل المسودة",
@@ -111,7 +114,8 @@ export const ar: Record<string, string> = {
   "ctr.37": "إنهاء العقد",
   "ctr.38": "الإصدار {version} بانتظار قبول الموظف أو رفضه من «ملفي الوظيفي».",
   "ctr.39": "السبب: {reason}",
-  "ctr.40": "الإصدار الساري يبقى كما هو حتى يُعتمد هذا التعديل ويقرّه الموظف. حدّد تاريخ سريان التعديل وسببه.",
+  "ctr.40":
+    "الإصدار الساري يبقى كما هو حتى يُعتمد هذا التعديل ويقرّه الموظف. حدّد تاريخ سريان التعديل وسببه.",
   "ctr.41": "الموظف:",
   "ctr.42": "الموظف",
   "ctr.43": "{p} — اختيار الموظف يحتاج صلاحية عرض ملفات الموظفين.",
@@ -134,7 +138,8 @@ export const ar: Record<string, string> = {
   "ctr.60": "التعويض",
   "ctr.61": "لا توجد بنود. أضف الأساسي والبدلات كما اتُّفق عليها؛ لا تُقترح مبالغ تلقائيًا.",
   "ctr.62": "إضافة بند",
-  "ctr.63": "الحفظ ينشئ مسودة فقط. الإصدار يحتاج مراجعًا آخر يملك صلاحية الاعتماد، ثم إقرار الموظف.",
+  "ctr.63":
+    "الحفظ ينشئ مسودة فقط. الإصدار يحتاج مراجعًا آخر يملك صلاحية الاعتماد، ثم إقرار الموظف.",
   "ctr.64": "قوالب نصوص العقود",
   "ctr.65": "قالب جديد",
   "ctr.66": "متاح للعقود الجديدة",
@@ -145,7 +150,8 @@ export const ar: Record<string, string> = {
   "ctr.71": "المتغيرات المتاحة:",
   "ctr.72": ". المبالغ لا تُدرج في النص.",
   "ctr.73": "العقود",
-  "ctr.74": "كل عقد مرتبط بملف الموظف. الإصدار المعتمد لا يتغير؛ أي تعديل أو تجديد ينشئ إصدارًا جديدًا يقرّه الموظف. المبالغ تظهر لمن يملك صلاحية التعويض فقط.",
+  "ctr.74":
+    "كل عقد مرتبط بملف الموظف. الإصدار المعتمد لا يتغير؛ أي تعديل أو تجديد ينشئ إصدارًا جديدًا يقرّه الموظف. المبالغ تظهر لمن يملك صلاحية التعويض فقط.",
   "ctr.75": "رقم العقد",
   "ctr.76": "الرقم الوظيفي",
   "ctr.77": "المدرسة",
@@ -208,7 +214,8 @@ export const ar: Record<string, string> = {
   "ctr.134": "بلا بنود",
   "ctr.135": "\nالتعويض: {p}",
   "ctr.136": " · يسري التعديل من {effective_from}",
-  "ctr.137": "اعتماد وإصدار الإصدار {version} من العقد {contract_no} للموظف {employee}؟\nالنوع: {p} · من {start_date} إلى {p2}{p3}{pay}\nبعد الإصدار لا يُعدَّل هذا الإصدار، ويُرسل للموظف لإقراره.",
+  "ctr.137":
+    "اعتماد وإصدار الإصدار {version} من العقد {contract_no} للموظف {employee}؟\nالنوع: {p} · من {start_date} إلى {p2}{p3}{pay}\nبعد الإصدار لا يُعدَّل هذا الإصدار، ويُرسل للموظف لإقراره.",
   "ctr.138": "اعتماد وإصدار",
   "ctr.139": "سبب سحب الإصدار {version}",
   "ctr.140": "سحب",
@@ -291,7 +298,8 @@ export const ar: Record<string, string> = {
   "hou.29": "فيلا/منزل",
   "hou.30": "نقل",
   "hou.31": "السكن",
-  "hou.32": "عقارات ووحدات بسعة محددة. التسكين والنقل والإخلاء بتاريخ سريان، والسجل المغلق لا يُعدّل. لا تتجاوز وحدة سعتها، ولا يُسكَّن موظف في وحدتين.",
+  "hou.32":
+    "عقارات ووحدات بسعة محددة. التسكين والنقل والإخلاء بتاريخ سريان، والسجل المغلق لا يُعدّل. لا تتجاوز وحدة سعتها، ولا يُسكَّن موظف في وحدتين.",
   "hou.33": "امتداد السكن غير مفعّل",
   "hou.34": "فعّله أعلاه بقرار موثق.",
   "hou.35": "يفعّله مالك المؤسسة.",
@@ -383,7 +391,8 @@ export const ar: Record<string, string> = {
   "ins.50": "أم",
   "ins.51": "أخرى",
   "ins.52": "التأمين الطبي",
-  "ins.53": "متابعة التغطية فقط: منفصلة عن احتساب التأمينات الاجتماعية في الرواتب، ولا يُنشأ منها أي مبلغ. هوية التابعين وأرقام العضوية لا تظهر إلا بصلاحية مستقلة.",
+  "ins.53":
+    "متابعة التغطية فقط: منفصلة عن احتساب التأمينات الاجتماعية في الرواتب، ولا يُنشأ منها أي مبلغ. هوية التابعين وأرقام العضوية لا تظهر إلا بصلاحية مستقلة.",
   "ins.54": "امتداد التأمين غير مفعّل",
   "ins.55": "فعّله أعلاه بقرار موثق.",
   "ins.56": "يفعّله مالك المؤسسة.",
@@ -436,7 +445,8 @@ export const ar: Record<string, string> = {
   "ins.103": "السبب",
   "pay.1": "القيد المحاسبي والصرف:",
   "pay.2": "بانتظار إعداد الربط المالي",
-  "pay.3": ". يمكن إعداد المسير ومراجعته واعتماده، ولا يُؤكد قيد أو صرف قبل أن يسجل المالك الربط المعتمد.",
+  "pay.3":
+    ". يمكن إعداد المسير ومراجعته واعتماده، ولا يُؤكد قيد أو صرف قبل أن يسجل المالك الربط المعتمد.",
   "pay.4": "المسير: {p}{p2}",
   "pay.5": "القيد: {p}",
   "pay.6": "الدفع: {p}",
@@ -482,7 +492,8 @@ export const ar: Record<string, string> = {
   "pay.46": "الساعات المعتمدة",
   "pay.47": "يُحسب المبلغ في المسير من سياسة العمل الإضافي، ويُعلّق إن لم تُضبط.",
   "pay.48": "المبلغ",
-  "pay.49": "تغيير الأجر الأساسي أو المسمى يتم بتعديل العقد (إصدار جديد بتاريخ سريان) وتعيين الموظف؛ هذا القرار للفروقات أو البدلات المؤقتة فقط.",
+  "pay.49":
+    "تغيير الأجر الأساسي أو المسمى يتم بتعديل العقد (إصدار جديد بتاريخ سريان) وتعيين الموظف؛ هذا القرار للفروقات أو البدلات المؤقتة فقط.",
   "pay.50": "التكرار",
   "pay.51": "مرة واحدة",
   "pay.52": "شهري",
@@ -521,7 +532,8 @@ export const ar: Record<string, string> = {
   "pay.85": "تأكيد بنود شهر جزئي",
   "pay.86": "إلغاء معالجة",
   "pay.87": "الرواتب والسلف",
-  "pay.88": "الموارد البشرية تُعدّ المسير ← المالية تراجع ← الإدارة العامة تعتمد النسخة التي راجعتها المالية. القيد والصرف حالتان منفصلتان.",
+  "pay.88":
+    "الموارد البشرية تُعدّ المسير ← المالية تراجع ← الإدارة العامة تعتمد النسخة التي راجعتها المالية. القيد والصرف حالتان منفصلتان.",
   "pay.89": "مسيرات الرواتب",
   "pay.90": "القرارات",
   "pay.91": "السلف",
@@ -621,10 +633,12 @@ export const ar: Record<string, string> = {
   "pay.185": "إيقاف",
   "pay.186": "تفعيل",
   "pay.187": "الربط المالي",
-  "pay.188": "يحدده المالك فقط. أنواع الإجازة غير المدفوعة هنا إعداد سابق يُستخدم فقط إن لم تُضبط سياسة الإجازة غير المدفوعة أعلاه.",
+  "pay.188":
+    "يحدده المالك فقط. أنواع الإجازة غير المدفوعة هنا إعداد سابق يُستخدم فقط إن لم تُضبط سياسة الإجازة غير المدفوعة أعلاه.",
   "pay.189": "مثال: النظام المحاسبي المعتمد — اسم الجهة المختصة",
   "pay.190": "مسجل بواسطة {link_by}",
-  "pay.191": "غير مسجل: القيد والدفع «بانتظار إعداد الربط المالي». سجّله فقط بعد اعتماد الربط من الجهة المختصة.",
+  "pay.191":
+    "غير مسجل: القيد والدفع «بانتظار إعداد الربط المالي». سجّله فقط بعد اعتماد الربط من الجهة المختصة.",
   "prf.1": "نموذج",
   "prf.2": "اسم النموذج",
   "prf.3": "الفئة",
@@ -693,7 +707,8 @@ export const ar: Record<string, string> = {
   "prf.66": "اعتراض",
   "prf.67": "تعديل النتيجة بعد الاعتراض",
   "prf.68": "الأداء الوظيفي",
-  "prf.69": "تكليف ← تقييم ← مراجعة من غير المقيّم ← نشر ← إقرار أو اعتراض ← بتّ. النتيجة المنشورة ثابتة، والأدلة لا تظهر إلا للمقيّم ومن يملك صلاحيتها. أي أثر على الراتب أو الخدمة يحتاج قرارًا مستقلًا.",
+  "prf.69":
+    "تكليف ← تقييم ← مراجعة من غير المقيّم ← نشر ← إقرار أو اعتراض ← بتّ. النتيجة المنشورة ثابتة، والأدلة لا تظهر إلا للمقيّم ومن يملك صلاحيتها. أي أثر على الراتب أو الخدمة يحتاج قرارًا مستقلًا.",
   "prf.70": "امتداد الأداء غير مفعّل",
   "prf.71": "فعّله أعلاه بقرار موثق.",
   "prf.72": "يفعّله مالك المؤسسة.",
@@ -815,7 +830,8 @@ export const ar: Record<string, string> = {
   "rec.70": "معلّق",
   "rec.71": "غير ناجح",
   "rec.72": "التوظيف",
-  "rec.73": "احتياج المدرسة ← اعتماد الشاغر ← فرز ومقابلات ← عرض بإصدار يعتمده غير معدّه ← قبول بمرجع ← تحويل إلى موظف مرة واحدة. لا يُنشأ حساب دخول ولا تكليف أكاديمي من هنا.",
+  "rec.73":
+    "احتياج المدرسة ← اعتماد الشاغر ← فرز ومقابلات ← عرض بإصدار يعتمده غير معدّه ← قبول بمرجع ← تحويل إلى موظف مرة واحدة. لا يُنشأ حساب دخول ولا تكليف أكاديمي من هنا.",
   "rec.74": "امتداد التوظيف غير مفعّل",
   "rec.75": "فعّله أعلاه بقرار موثق.",
   "rec.76": "يفعّله مالك المؤسسة.",
@@ -896,7 +912,8 @@ export const ar: Record<string, string> = {
   "emp.20": "تأميني",
   "emp.21": "سكني",
   "emp.22": "خدماتي الوظيفية",
-  "emp.23": "بياناتك وعقودك ومستنداتك وخطاباتك وإجازاتك كما سجّلتها الموارد البشرية. لتصحيح أي بيان تواصل مع الموارد البشرية.",
+  "emp.23":
+    "بياناتك وعقودك ومستنداتك وخطاباتك وإجازاتك كما سجّلتها الموارد البشرية. لتصحيح أي بيان تواصل مع الموارد البشرية.",
   "emp.24": "لا يوجد ملف وظيفي لك في هذه المؤسسة",
   "emp.25": "تنشئه الموارد البشرية وتربطه بحسابك.",
   "emp.26": "ملفك الوظيفي غير مفعّل",
@@ -913,11 +930,13 @@ export const ar: Record<string, string> = {
   "emp.37": "إخفاء",
   "emp.38": "التفاصيل",
   "emp.39": "سُجّل قرارك",
-  "emp.40": "قبول الإصدار {version} من العقد؟ يُسجَّل قبولك ووقته ورقم الإصدار، ولا يُعدّل هذا الإصدار بعده.",
+  "emp.40":
+    "قبول الإصدار {version} من العقد؟ يُسجَّل قبولك ووقته ورقم الإصدار، ولا يُعدّل هذا الإصدار بعده.",
   "emp.41": "سبب الرفض",
   "emp.42": "لا توجد عقود صادرة لك",
   "emp.43": "عقدي",
-  "emp.44": "عقودك فقط. الإقرار هنا إقرار داخلي في ركاز، وليس توقيعًا إلكترونيًا موثقًا من جهة خارجية.",
+  "emp.44":
+    "عقودك فقط. الإقرار هنا إقرار داخلي في ركاز، وليس توقيعًا إلكترونيًا موثقًا من جهة خارجية.",
   "emp.45": "الاسم",
   "emp.46": "الرقم الوظيفي",
   "emp.47": "المسمى الوظيفي",
@@ -935,7 +954,8 @@ export const ar: Record<string, string> = {
   "emp.59": "مستمر",
   "tl.1": "لا شيء بانتظارك.",
   "tl.2": "طلبات فريقي",
-  "tl.3": "أنت المدير المباشر لهؤلاء في تعيين حالي. موافقتك تحيل الطلب إلى الموارد البشرية للاعتماد النهائي.",
+  "tl.3":
+    "أنت المدير المباشر لهؤلاء في تعيين حالي. موافقتك تحيل الطلب إلى الموارد البشرية للاعتماد النهائي.",
   "tl.4": "لا توجد طلبات من فريقك",
   "tl.5": "تظهر هنا طلبات الإجازة لمن أنت مديرهم المباشر.",
   "tl.6": "بانتظار قرارك ({length})",
@@ -1055,7 +1075,8 @@ export const ar: Record<string, string> = {
   "mon.80": "إغلاق",
   "p10.1": "العنوان",
   "p10.2": "إلغاء",
-  "p10.3": "العنوان اختياري ويُستخدم للتواصل الرسمي فقط. لا يراه إلا من له صلاحية البيانات الحساسة؛ يرى غيرهم المدينة فقط. يُسجَّل في السجل أي الحقول تغيّرت دون قيمها.",
+  "p10.3":
+    "العنوان اختياري ويُستخدم للتواصل الرسمي فقط. لا يراه إلا من له صلاحية البيانات الحساسة؛ يرى غيرهم المدينة فقط. يُسجَّل في السجل أي الحقول تغيّرت دون قيمها.",
   "p10.4": "لا يوجد عنوان مسجّل.",
   "p10.5": "(التفاصيل محجوبة لصلاحيتك)",
   "p10.6": "· من {p}",
@@ -1081,7 +1102,8 @@ export const ar: Record<string, string> = {
   "p10.26": "مرجع المصدر",
   "p10.27": "عدد صفوف المصدر",
   "p10.28": "إجمالي المصدر ({unit})",
-  "p10.29": "اكتب إجمالي المصدر كما في النظام السابق (لا تنسخه من هنا). لا يُعتمد إلا إذا طابق الإجمالي المحسوب، ويعتمده شخص غير من أعدّه.",
+  "p10.29":
+    "اكتب إجمالي المصدر كما في النظام السابق (لا تنسخه من هنا). لا يُعتمد إلا إذا طابق الإجمالي المحسوب، ويعتمده شخص غير من أعدّه.",
   "p10.30": "اعتماد",
   "p10.31": "حسب المدرسة:",
   "p10.32": "صف جديد",
@@ -1122,7 +1144,8 @@ export const ar: Record<string, string> = {
   "p10.68": "أُلغي الطلب",
   "p10.69": "لا يوجد ملف وظيفي نشط لك",
   "p10.70": "استئذاناتي",
-  "p10.71": "تأخر صباحي، خروج مبكر، خروج وعودة، مهمة رسمية، أو غياب بعذر. يوافق مديرك المباشر ثم تعتمد الموارد البشرية. لا أثر ماليًا للاستئذان هنا.",
+  "p10.71":
+    "تأخر صباحي، خروج مبكر، خروج وعودة، مهمة رسمية، أو غياب بعذر. يوافق مديرك المباشر ثم تعتمد الموارد البشرية. لا أثر ماليًا للاستئذان هنا.",
   "p10.72": "من تاريخ",
   "p10.73": "التاريخ",
   "p10.74": "ساعة الخروج",
@@ -1167,8 +1190,10 @@ export const ar: Record<string, string> = {
   "p10.123": "خطأ",
   "p10.124": "ترحيل أرصدة الإجازات",
   "p10.125": "ترحيل السلف القائمة",
-  "p10.126": "رصيد افتتاحي لكل موظف ونوع وسنة، يُضاف حركة «افتتاحي» لا تُعدّل. التصحيح لاحقًا بتسوية مسببة.",
-  "p10.127": "سلفة قائمة صُرفت في النظام السابق: يُسجَّل أصلها ومتبقيها فقط ويبدأ الاستقطاع من الشهر المحدد عبر مسير الرواتب. لا يُصرف أي مبلغ جديد.",
+  "p10.126":
+    "رصيد افتتاحي لكل موظف ونوع وسنة، يُضاف حركة «افتتاحي» لا تُعدّل. التصحيح لاحقًا بتسوية مسببة.",
+  "p10.127":
+    "سلفة قائمة صُرفت في النظام السابق: يُسجَّل أصلها ومتبقيها فقط ويبدأ الاستقطاع من الشهر المحدد عبر مسير الرواتب. لا يُصرف أي مبلغ جديد.",
   "p10.128": "ملف الأرصدة",
   "p10.129": "صفوف الملف",
   "p10.130": "مسجّل سابقًا",
@@ -1264,7 +1289,8 @@ export const ar: Record<string, string> = {
   "pp.29": "استثناء الشهر الجزئي الموثق",
   "pp.30": "سجل الإصدارات ({length})",
   "pp.31": "{p} — الإصدار {version} — {p2} — من {p3} — {by} — {reason}",
-  "pp.32": "بدون سياسة احتساب جزئي يبقى الراتب معلقًا. عند السماح، يُسجَّل الاستثناء بسبب، ويظهر أثره للمالية والإدارة العامة في كشف الاستثناءات. قرار المالك فقط.",
+  "pp.32":
+    "بدون سياسة احتساب جزئي يبقى الراتب معلقًا. عند السماح، يُسجَّل الاستثناء بسبب، ويظهر أثره للمالية والإدارة العامة في كشف الاستثناءات. قرار المالك فقط.",
   "pp.33": "الاحتساب الجزئي للشهر",
   "pp.34": "التأمينات الاجتماعية",
   "pp.35": "العمل الإضافي",
@@ -1291,11 +1317,13 @@ export const ar: Record<string, string> = {
   "pp.56": "{p} · اليوم = الأساسي ÷ {divisor}",
   "pp.57": "حُفظت السياسة كإصدار جديد",
   "pp.58": "حُفظ قرار الاستثناء",
-  "pp.59": "السماح باستثناء موثق للشهر الجزئي؟ يمر كل استثناء بمراجعة المالية واعتماد الإدارة العامة ويظهر في كشف الاستثناءات.",
+  "pp.59":
+    "السماح باستثناء موثق للشهر الجزئي؟ يمر كل استثناء بمراجعة المالية واعتماد الإدارة العامة ويظهر في كشف الاستثناءات.",
   "pp.60": "سبب السماح ومرجعه",
   "pp.61": "سبب الإيقاف",
   "pp.62": "سياسات الأجور المؤرخة",
-  "pp.63": "تُطبّق بحسب شهر السريان. ما لم يُضبط يُعلّق المعاملات المتأثرة ولا يُخمَّن. لا يُغيّر شهرًا معتمدًا.",
+  "pp.63":
+    "تُطبّق بحسب شهر السريان. ما لم يُضبط يُعلّق المعاملات المتأثرة ولا يُخمَّن. لا يُغيّر شهرًا معتمدًا.",
   "pp.64": "الإصدار {version}",
   "pp.65": "ضبط {p}",
   "pp.66": "الأجر الخاضع",
@@ -1327,7 +1355,8 @@ export const ar: Record<string, string> = {
   "pd.20": "بحث: {p}",
   "pd.21": "ساعات التطوير المهني الموثقة — إجمالي المعلمين",
   "pd.22": "ساعات التطوير المهني الموثقة — الجلسات",
-  "pd.23": "تُحسب الساعات من الجلسات التي ثبت حضورها فقط، وكل جلسة مرة واحدة. لا تتضمن ملاحظات إشرافية، ولا تحل محل سجل التدريب الإداري.",
+  "pd.23":
+    "تُحسب الساعات من الجلسات التي ثبت حضورها فقط، وكل جلسة مرة واحدة. لا تتضمن ملاحظات إشرافية، ولا تحل محل سجل التدريب الإداري.",
   "pd.24": "عدد البرامج",
   "pd.25": "عدد الجلسات",
   "pd.26": "الساعات",
@@ -1344,7 +1373,8 @@ export const ar: Record<string, string> = {
   "pf.1": "{DEFAULT_MGR} (افتراضي)",
   "pf.2": "{OWNER_MGR} (أي مالك، بدل الموارد البشرية)",
   "pf.3": "حساب المالك: {name}",
-  "pf.4": "«الموارد البشرية»: تذهب الطلبات (إجازات، استئذان) مباشرة إلى الموارد البشرية. «مدير النظام»: تصل للمالك وحده ويبت فيها. «حساب المالك»: يعتمد المالك مسؤولًا مباشرًا ثم تنتقل للموارد البشرية. أو اختر موظفًا بعينه. لا يكون الشخص مسؤولًا عن نفسه.",
+  "pf.4":
+    "«الموارد البشرية»: تذهب الطلبات (إجازات، استئذان) مباشرة إلى الموارد البشرية. «مدير النظام»: تصل للمالك وحده ويبت فيها. «حساب المالك»: يعتمد المالك مسؤولًا مباشرًا ثم تنتقل للموارد البشرية. أو اختر موظفًا بعينه. لا يكون الشخص مسؤولًا عن نفسه.",
   "pf.5": "تلقائي",
   "pf.6": "هجري",
   "pf.7": "ميلادي",
@@ -1407,7 +1437,8 @@ export const ar: Record<string, string> = {
   "cm.3": "العام الدراسي",
   "cm.4": "اختر العام",
   "cm.5": "لا توجد أعوام دراسية لهذه المدرسة — أضفها من «الإعداد الأكاديمي».",
-  "cm.6": "من منصة مدارس، افتح حسابات الطلاب، وحدّد العام الدراسي المطلوب، ثم صدّر كشف الطلاب الكامل للمدرسة. اختر نفس العام الدراسي هنا وارفع ملف Excel لمطابقة العقود برقم الهوية أو الإقامة.",
+  "cm.6":
+    "من منصة مدارس، افتح حسابات الطلاب، وحدّد العام الدراسي المطلوب، ثم صدّر كشف الطلاب الكامل للمدرسة. اختر نفس العام الدراسي هنا وارفع ملف Excel لمطابقة العقود برقم الهوية أو الإقامة.",
   "cm.7": "— لم يُتعرّف على العناوين، حدّدها يدويًا",
   "cm.8": "صف العناوين",
   "cm.9": "{length} صفًا بعد العناوين",
@@ -1423,7 +1454,8 @@ export const ar: Record<string, string> = {
   "cm.19": "قبل (العام · الحالة · النوع)",
   "cm.20": "بعد",
   "cm.21": "يحتاج تحديث · لا يوجد · لا يوجد",
-  "cm.22": "أؤكد أن هذا الملف هو الكشف الكامل لـ{name} للعام {yearName}. سيتغير {length} طالب إلى «يحتاج تحديث / لا يوجد».",
+  "cm.22":
+    "أؤكد أن هذا الملف هو الكشف الكامل لـ{name} للعام {yearName}. سيتغير {length} طالب إلى «يحتاج تحديث / لا يوجد».",
   "cm.23": "لا يوجد ما يتغير.",
   "cm.24": "اعتماد المطابقة ({p} طالب)",
   "cm.25": "أعمدة الملف",
@@ -1532,8 +1564,10 @@ export const en: Record<string, string> = {
   "ctr.9": "New contract",
   "ctr.10": "Contract expiry alerts:",
   "ctr.11": "Before expiry by",
-  "ctr.12": "days, then again at expiry with no active renewal. Sent to the contract preparers and approvers at the school and to the owner{p}. The alert contains no amounts.",
-  "ctr.13": "These are suggested dates only, not an approved policy. Review and save them first, then turn alerts on with a separate decision.",
+  "ctr.12":
+    "days, then again at expiry with no active renewal. Sent to the contract preparers and approvers at the school and to the owner{p}. The alert contains no amounts.",
+  "ctr.13":
+    "These are suggested dates only, not an approved policy. Review and save them first, then turn alerts on with a separate decision.",
   "ctr.14": "Last updated: {p} ·",
   "ctr.15": "Technical check run time: {job_time} — separate from the alert lead times.",
   "ctr.16": "Alert days before expiry (comma-separated, 1 to 365)",
@@ -1548,7 +1582,8 @@ export const en: Record<string, string> = {
   "ctr.25": "Draft amendment",
   "ctr.26": "Contract",
   "ctr.27": "{p} on",
-  "ctr.28": "The draft is waiting for an approver: nobody except the draft's preparer or the employee holds approval permission. Grant the \"Review contracts and approve their issue\" permission to someone else in Permissions.",
+  "ctr.28":
+    'The draft is waiting for an approver: nobody except the draft\'s preparer or the employee holds approval permission. Grant the "Review contracts and approve their issue" permission to someone else in Permissions.',
   "ctr.29": "You prepared or edited this draft, so someone else must approve it.",
   "ctr.30": "Review and approve version {version}",
   "ctr.31": "Discard draft",
@@ -1558,9 +1593,11 @@ export const en: Record<string, string> = {
   "ctr.35": "Renew",
   "ctr.36": "Cancel contract",
   "ctr.37": "Terminate contract",
-  "ctr.38": "Version {version} is awaiting the employee's acceptance or rejection from \"My employment profile\".",
+  "ctr.38":
+    'Version {version} is awaiting the employee\'s acceptance or rejection from "My employment profile".',
   "ctr.39": "Reason: {reason}",
-  "ctr.40": "The active version stays as it is until this amendment is approved and acknowledged by the employee. Set the amendment effective date and reason.",
+  "ctr.40":
+    "The active version stays as it is until this amendment is approved and acknowledged by the employee. Set the amendment effective date and reason.",
   "ctr.41": "Employee:",
   "ctr.42": "Employee",
   "ctr.43": "{p} — choosing an employee requires permission to view employee files.",
@@ -1577,13 +1614,16 @@ export const en: Record<string, string> = {
   "ctr.54": "Text template (optional)",
   "ctr.55": "No template",
   "ctr.56": "{name} (version {version})",
-  "ctr.57": "The template text is saved inside the version when you save; editing the template later does not change an issued contract.",
+  "ctr.57":
+    "The template text is saved inside the version when you save; editing the template later does not change an issued contract.",
   "ctr.58": "Employment terms",
   "ctr.59": "Notes",
   "ctr.60": "Compensation",
-  "ctr.61": "No items. Add the basic salary and allowances as agreed; amounts are never suggested automatically.",
+  "ctr.61":
+    "No items. Add the basic salary and allowances as agreed; amounts are never suggested automatically.",
   "ctr.62": "Add item",
-  "ctr.63": "Saving creates a draft only. Issuing needs another reviewer with approval permission, then the employee's acknowledgement.",
+  "ctr.63":
+    "Saving creates a draft only. Issuing needs another reviewer with approval permission, then the employee's acknowledgement.",
   "ctr.64": "Contract text templates",
   "ctr.65": "New template",
   "ctr.66": "Available for new contracts",
@@ -1594,7 +1634,8 @@ export const en: Record<string, string> = {
   "ctr.71": "Available variables:",
   "ctr.72": ". Amounts are not inserted into the text.",
   "ctr.73": "Contracts",
-  "ctr.74": "Every contract is linked to the employee file. An approved version never changes; any amendment or renewal creates a new version for the employee to acknowledge. Amounts are visible only to those with compensation permission.",
+  "ctr.74":
+    "Every contract is linked to the employee file. An approved version never changes; any amendment or renewal creates a new version for the employee to acknowledge. Amounts are visible only to those with compensation permission.",
   "ctr.75": "Contract no.",
   "ctr.76": "Employee no.",
   "ctr.77": "School",
@@ -1612,7 +1653,7 @@ export const en: Record<string, string> = {
   "ctr.89": "Search by name, employee number or contract number",
   "ctr.90": "Near expiry",
   "ctr.91": "No matching contracts",
-  "ctr.92": "Create a contract from \"New contract\" and pick the employee from the employee files.",
+  "ctr.92": 'Create a contract from "New contract" and pick the employee from the employee files.',
   "ctr.93": "No contracts in your scope.",
   "ctr.94": "Period",
   "ctr.95": "Active",
@@ -1624,7 +1665,8 @@ export const en: Record<string, string> = {
   "ctr.101": "Ended / cancelled",
   "ctr.102": "Contracts report",
   "ctr.103": "Contracts summary",
-  "ctr.104": "Calculated from the contracts you are allowed to view. Click a number to see the contracts it covers.",
+  "ctr.104":
+    "Calculated from the contracts you are allowed to view. Click a number to see the contracts it covers.",
   "ctr.105": "Hide breakdown by school",
   "ctr.106": "Breakdown by school",
   "ctr.107": "Alert settings saved",
@@ -1657,7 +1699,8 @@ export const en: Record<string, string> = {
   "ctr.134": "No items",
   "ctr.135": "\nCompensation: {p}",
   "ctr.136": " · amendment effective from {effective_from}",
-  "ctr.137": "Approve and issue version {version} of contract {contract_no} for {employee}?\nType: {p} · from {start_date} to {p2}{p3}{pay}\nAfter issue this version cannot be edited, and it is sent to the employee for acknowledgement.",
+  "ctr.137":
+    "Approve and issue version {version} of contract {contract_no} for {employee}?\nType: {p} · from {start_date} to {p2}{p3}{pay}\nAfter issue this version cannot be edited, and it is sent to the employee for acknowledgement.",
   "ctr.138": "Approve and issue",
   "ctr.139": "Reason for withdrawing version {version}",
   "ctr.140": "Withdraw",
@@ -1740,7 +1783,8 @@ export const en: Record<string, string> = {
   "hou.29": "Villa / house",
   "hou.30": "Move",
   "hou.31": "Housing",
-  "hou.32": "Properties and units with a fixed capacity. Assigning, moving and vacating take effect on a date, and a closed record cannot be edited. A unit cannot exceed its capacity, and an employee cannot be housed in two units.",
+  "hou.32":
+    "Properties and units with a fixed capacity. Assigning, moving and vacating take effect on a date, and a closed record cannot be edited. A unit cannot exceed its capacity, and an employee cannot be housed in two units.",
   "hou.33": "Housing module is not enabled",
   "hou.34": "Enable it above with a documented decision.",
   "hou.35": "The organisation owner enables it.",
@@ -1832,7 +1876,8 @@ export const en: Record<string, string> = {
   "ins.50": "Mother",
   "ins.51": "Other",
   "ins.52": "Medical insurance",
-  "ins.53": "Coverage tracking only: separate from social insurance calculation in payroll, and no amount is created from it. Dependant IDs and membership numbers are shown only with a separate permission.",
+  "ins.53":
+    "Coverage tracking only: separate from social insurance calculation in payroll, and no amount is created from it. Dependant IDs and membership numbers are shown only with a separate permission.",
   "ins.54": "Insurance module is not enabled",
   "ins.55": "Enable it above with a documented decision.",
   "ins.56": "The organisation owner enables it.",
@@ -1885,7 +1930,8 @@ export const en: Record<string, string> = {
   "ins.103": "Reason",
   "pay.1": "Accounting entry and payment:",
   "pay.2": "Awaiting financial integration setup",
-  "pay.3": ". The run can be prepared, reviewed and approved, but no entry or payment is confirmed until the owner records the approved integration.",
+  "pay.3":
+    ". The run can be prepared, reviewed and approved, but no entry or payment is confirmed until the owner records the approved integration.",
   "pay.4": "Run: {p}{p2}",
   "pay.5": "Entry: {p}",
   "pay.6": "Payment: {p}",
@@ -1918,20 +1964,23 @@ export const en: Record<string, string> = {
   "pay.33": "Exclude with a reason",
   "pay.34": "Cancel handling",
   "pay.35": "Exceptions list ({length})",
-  "pay.36": "Shown to finance and general management so no employee's entitlement drops out of follow-up.",
+  "pay.36":
+    "Shown to finance and general management so no employee's entitlement drops out of follow-up.",
   "pay.37": "Reason: {reason}",
   "pay.38": "Log ({length})",
   "pay.39": "All statuses",
   "pay.40": "New decision",
-  "pay.41": "No active items; add them from \"Items and settings\".",
+  "pay.41": 'No active items; add them from "Items and settings".',
   "pay.42": "Employee",
   "pay.43": "Select",
   "pay.44": "Item",
   "pay.45": "Decision type",
   "pay.46": "Approved hours",
-  "pay.47": "The amount is calculated in the run from the overtime policy, and is held if no policy is set.",
+  "pay.47":
+    "The amount is calculated in the run from the overtime policy, and is held if no policy is set.",
   "pay.48": "Amount",
-  "pay.49": "Changing the basic salary or job title is done by amending the contract (a new version with an effective date) and assigning the employee; this decision is only for differences or temporary allowances.",
+  "pay.49":
+    "Changing the basic salary or job title is done by amending the contract (a new version with an effective date) and assigning the employee; this decision is only for differences or temporary allowances.",
   "pay.50": "Recurrence",
   "pay.51": "One time",
   "pay.52": "Monthly",
@@ -1970,7 +2019,8 @@ export const en: Record<string, string> = {
   "pay.85": "Confirm partial-month items",
   "pay.86": "Cancel handling",
   "pay.87": "Payroll and advances",
-  "pay.88": "HR prepares the run → Finance reviews → General management approves the version Finance reviewed. The accounting entry and the payment are two separate statuses.",
+  "pay.88":
+    "HR prepares the run → Finance reviews → General management approves the version Finance reviewed. The accounting entry and the payment are two separate statuses.",
   "pay.89": "Payroll runs",
   "pay.90": "Decisions",
   "pay.91": "Advances",
@@ -1990,10 +2040,12 @@ export const en: Record<string, string> = {
   "pay.105": "Payroll runs log",
   "pay.106": "Run month",
   "pay.107": "No runs",
-  "pay.108": "Create the month's run to calculate it from active contracts, approved decisions and advance instalments.",
+  "pay.108":
+    "Create the month's run to calculate it from active contracts, approved decisions and advance instalments.",
   "pay.109": " · {blocked} blocked",
   "pay.110": "Reason for excluding the employee from this run",
-  "pay.111": "Reason for the documented exception and its reference (shown to finance and general management)",
+  "pay.111":
+    "Reason for the documented exception and its reference (shown to finance and general management)",
   "pay.112": "Run updated",
   "pay.113": "Employee no.",
   "pay.114": "School",
@@ -2038,7 +2090,8 @@ export const en: Record<string, string> = {
   "pay.153": "Decision status",
   "pay.154": "From month",
   "pay.155": "No decisions",
-  "pay.156": "A decision is prepared by one specialist and approved by another, then enters the run for its month.",
+  "pay.156":
+    "A decision is prepared by one specialist and approved by another, then enters the run for its month.",
   "pay.157": "{hours} hours (calculated by policy)",
   "pay.158": "One time {p}",
   "pay.159": " until {p}",
@@ -2070,14 +2123,17 @@ export const en: Record<string, string> = {
   "pay.185": "Stop",
   "pay.186": "Enable",
   "pay.187": "Financial integration",
-  "pay.188": "Set by the owner only. The unpaid leave types here are an earlier setting, used only if the unpaid leave policy above is not set.",
+  "pay.188":
+    "Set by the owner only. The unpaid leave types here are an earlier setting, used only if the unpaid leave policy above is not set.",
   "pay.189": "Example: the approved accounting system — name of the competent body",
   "pay.190": "Recorded by {link_by}",
-  "pay.191": "Not recorded: the entry and payment stay \"awaiting financial integration setup\". Record it only after the competent body approves the integration.",
+  "pay.191":
+    'Not recorded: the entry and payment stay "awaiting financial integration setup". Record it only after the competent body approves the integration.',
   "prf.1": "Form",
   "prf.2": "Form name",
   "prf.3": "Category",
-  "prf.4": "Weights are relative, and the result is out of 100. The maximum score per criterion is 1 to 10.",
+  "prf.4":
+    "Weights are relative, and the result is out of 100. The maximum score per criterion is 1 to 10.",
   "prf.5": "Criterion",
   "prf.6": "Save",
   "prf.7": "Cancel",
@@ -2098,12 +2154,14 @@ export const en: Record<string, string> = {
   "prf.22": "Form",
   "prf.23": "{name} (version {version})",
   "prf.24": "Evaluator",
-  "prf.25": "Only accounts with evaluation permission at this school appear in the evaluators list.",
+  "prf.25":
+    "Only accounts with evaluation permission at this school appear in the evaluators list.",
   "prf.26": "Assign",
   "prf.27": "· {form} · {cycle} · Evaluator: {evaluator}",
   "prf.28": "(weight {weight}, out of {max})",
   "prf.29": "Notes published to the employee",
-  "prf.30": "Evidence from the current evaluation (approved classroom visits and monthly evaluations)",
+  "prf.30":
+    "Evidence from the current evaluation (approved classroom visits and monthly evaluations)",
   "prf.31": "Save draft",
   "prf.32": "Submit for review",
   "prf.33": "Criterion",
@@ -2142,7 +2200,8 @@ export const en: Record<string, string> = {
   "prf.66": "Objection",
   "prf.67": "Result amended after objection",
   "prf.68": "Job performance",
-  "prf.69": "Assign → Evaluate → Review by someone other than the evaluator → Publish → Acknowledge or object → Decide. The published result is fixed, and evidence is visible only to the evaluator and those with that permission. Any effect on salary or service needs a separate decision.",
+  "prf.69":
+    "Assign → Evaluate → Review by someone other than the evaluator → Publish → Acknowledge or object → Decide. The published result is fixed, and evidence is visible only to the evaluator and those with that permission. Any effect on salary or service needs a separate decision.",
   "prf.70": "Performance module is not enabled",
   "prf.71": "Enable it above with a documented decision.",
   "prf.72": "The organisation owner enables it.",
@@ -2152,7 +2211,8 @@ export const en: Record<string, string> = {
   "prf.76": "Form saved",
   "prf.77": "Cycle added",
   "prf.78": "Evaluation forms",
-  "prf.79": "Any change to the criteria creates a new version. Assigned evaluations keep their own version and are not affected.",
+  "prf.79":
+    "Any change to the criteria creates a new version. Assigned evaluations keep their own version and are not affected.",
   "prf.80": "Evaluation form",
   "prf.81": "Criterion {p}",
   "prf.82": "Criterion weight {p}",
@@ -2264,7 +2324,8 @@ export const en: Record<string, string> = {
   "rec.70": "On hold",
   "rec.71": "Not passed",
   "rec.72": "Recruitment",
-  "rec.73": "School requirement → Vacancy approval → Screening and interviews → Versioned offer approved by someone other than its preparer → Acceptance with a reference → One-time conversion to employee. No login account or academic assignment is created from here.",
+  "rec.73":
+    "School requirement → Vacancy approval → Screening and interviews → Versioned offer approved by someone other than its preparer → Acceptance with a reference → One-time conversion to employee. No login account or academic assignment is created from here.",
   "rec.74": "Recruitment module is not enabled",
   "rec.75": "Enable it above with a documented decision.",
   "rec.76": "The organisation owner enables it.",
@@ -2287,7 +2348,8 @@ export const en: Record<string, string> = {
   "rec.93": " · decision: {decided_by}",
   "rec.94": "Candidate added",
   "rec.95": "Candidates for {job_title}",
-  "rec.96": "ID and contact details are shown and entered only by those with sensitive-data permission.",
+  "rec.96":
+    "ID and contact details are shown and entered only by those with sensitive-data permission.",
   "rec.97": "Name",
   "rec.98": "Education",
   "rec.99": "Experience",
@@ -2304,7 +2366,8 @@ export const en: Record<string, string> = {
   "rec.110": "Reason for declining",
   "rec.111": "Candidate acceptance recorded",
   "rec.112": "Decline recorded",
-  "rec.113": "Convert the candidate to an employee file? This happens once only, without creating a login account or academic assignment.",
+  "rec.113":
+    "Convert the candidate to an employee file? This happens once only, without creating a login account or academic assignment.",
   "rec.114": "Employee file created",
   "rec.115": " — link the candidate to the existing file?",
   "rec.116": "Linked to the existing file",
@@ -2345,11 +2408,13 @@ export const en: Record<string, string> = {
   "emp.20": "My insurance",
   "emp.21": "My housing",
   "emp.22": "My employment services",
-  "emp.23": "Your details, contracts, documents, letters and leave as recorded by HR. To correct any detail, contact HR.",
+  "emp.23":
+    "Your details, contracts, documents, letters and leave as recorded by HR. To correct any detail, contact HR.",
   "emp.24": "You have no employment file in this organisation",
   "emp.25": "HR creates it and links it to your account.",
   "emp.26": "Your employment file is not enabled",
-  "emp.27": "Your file is linked to your account, and HR enables access to it. Contact HR if you need your details.",
+  "emp.27":
+    "Your file is linked to your account, and HR enables access to it. Contact HR if you need your details.",
   "emp.28": "My services",
   "emp.29": "My direct team",
   "emp.30": "Basic details only, for those you directly manage in a current assignment.",
@@ -2362,11 +2427,13 @@ export const en: Record<string, string> = {
   "emp.37": "Hide",
   "emp.38": "Details",
   "emp.39": "Your decision was recorded",
-  "emp.40": "Accept version {version} of the contract? Your acceptance, its time and the version number are recorded, and this version is not edited afterwards.",
+  "emp.40":
+    "Accept version {version} of the contract? Your acceptance, its time and the version number are recorded, and this version is not edited afterwards.",
   "emp.41": "Reason for rejection",
   "emp.42": "No contracts issued to you",
   "emp.43": "My contract",
-  "emp.44": "Your contracts only. Acknowledgement here is an internal acknowledgement in Rikaz, not a verified electronic signature by an outside party.",
+  "emp.44":
+    "Your contracts only. Acknowledgement here is an internal acknowledgement in Rikaz, not a verified electronic signature by an outside party.",
   "emp.45": "Name",
   "emp.46": "Employee no.",
   "emp.47": "Job title",
@@ -2384,7 +2451,8 @@ export const en: Record<string, string> = {
   "emp.59": "ongoing",
   "tl.1": "Nothing is waiting for you.",
   "tl.2": "My team's requests",
-  "tl.3": "You are the direct manager of these people in a current assignment. Your approval passes the request to HR for final approval.",
+  "tl.3":
+    "You are the direct manager of these people in a current assignment. Your approval passes the request to HR for final approval.",
   "tl.4": "No requests from your team",
   "tl.5": "Leave requests appear here for people you directly manage.",
   "tl.6": "Awaiting your decision ({length})",
@@ -2491,7 +2559,8 @@ export const en: Record<string, string> = {
   "mon.67": "Reason for cancelling the request",
   "mon.68": "Request cancelled",
   "mon.69": "My advances and their instalments",
-  "mon.70": "Your request is approved by a specialist other than you, and instalments are not deducted until payment is confirmed.",
+  "mon.70":
+    "Your request is approved by a specialist other than you, and instalments are not deducted until payment is confirmed.",
   "mon.71": "No advances",
   "mon.72": "Your advances appear here with the instalments deducted and the remaining balance.",
   "mon.73": "My custodies",
@@ -2504,7 +2573,8 @@ export const en: Record<string, string> = {
   "mon.80": "Close",
   "p10.1": "Address",
   "p10.2": "Cancel",
-  "p10.3": "The address is optional and used for official communication only. Only those with sensitive-data permission see it; others see the city only. The log records which fields changed, without their values.",
+  "p10.3":
+    "The address is optional and used for official communication only. Only those with sensitive-data permission see it; others see the city only. The log records which fields changed, without their values.",
   "p10.4": "No address recorded.",
   "p10.5": "(details hidden for your permission level)",
   "p10.6": "· from {p}",
@@ -2530,7 +2600,8 @@ export const en: Record<string, string> = {
   "p10.26": "Source reference",
   "p10.27": "Source row count",
   "p10.28": "Source total ({unit})",
-  "p10.29": "Enter the source total as it appears in the previous system (do not copy it from here). It is approved only if it matches the calculated total, and it is approved by someone other than the preparer.",
+  "p10.29":
+    "Enter the source total as it appears in the previous system (do not copy it from here). It is approved only if it matches the calculated total, and it is approved by someone other than the preparer.",
   "p10.30": "Approve",
   "p10.31": "By school:",
   "p10.32": "new rows",
@@ -2571,7 +2642,8 @@ export const en: Record<string, string> = {
   "p10.68": "Request cancelled",
   "p10.69": "You have no active employment file",
   "p10.70": "My permissions",
-  "p10.71": "Late arrival, early exit, exit and return, official mission, or excused absence. Your direct manager approves, then HR approves. A permission here has no financial effect.",
+  "p10.71":
+    "Late arrival, early exit, exit and return, official mission, or excused absence. Your direct manager approves, then HR approves. A permission here has no financial effect.",
   "p10.72": "From date",
   "p10.73": "Date",
   "p10.74": "Exit time",
@@ -2584,12 +2656,13 @@ export const en: Record<string, string> = {
   "p10.81": "No permission requests",
   "p10.82": "Cancel the permission request?",
   "p10.83": "Reason for rejection",
-  "p10.84": "Approve \"{kind_label}\" for {employee}?",
+  "p10.84": 'Approve "{kind_label}" for {employee}?',
   "p10.85": "Decision recorded",
   "p10.86": "My team's permissions",
   "p10.87": "Permission requests",
   "p10.88": "Your approval passes the request to HR.",
-  "p10.89": "HR approves after the direct manager approves. The list is within your permission scope only.",
+  "p10.89":
+    "HR approves after the direct manager approves. The list is within your permission scope only.",
   "p10.90": "Status",
   "p10.91": "No requests",
   "p10.100": "Awaiting approval",
@@ -2603,7 +2676,8 @@ export const en: Record<string, string> = {
   "p10.110": "The file columns do not match the template; download the template and use it",
   "p10.111": "The file has no rows",
   "p10.112": "Batch saved; someone else approves it",
-  "p10.113": "Approve \"{title}\"? {row_count} opening entries are recorded and cannot be edited afterwards.",
+  "p10.113":
+    'Approve "{title}"? {row_count} opening entries are recorded and cannot be edited afterwards.',
   "p10.114": "Reason for cancelling the batch",
   "p10.115": "Cancel batch",
   "p10.116": "Done",
@@ -2616,8 +2690,10 @@ export const en: Record<string, string> = {
   "p10.123": "Error",
   "p10.124": "Leave balances migration",
   "p10.125": "Existing advances migration",
-  "p10.126": "An opening balance per employee, type and year, added as a non-editable \"opening\" entry. Corrections later are made with a documented adjustment.",
-  "p10.127": "An existing advance paid out in the previous system: only its principal and remaining amount are recorded, and deduction starts from the chosen month through payroll. No new amount is paid out.",
+  "p10.126":
+    'An opening balance per employee, type and year, added as a non-editable "opening" entry. Corrections later are made with a documented adjustment.',
+  "p10.127":
+    "An existing advance paid out in the previous system: only its principal and remaining amount are recorded, and deduction starts from the chosen month through payroll. No new amount is paid out.",
   "p10.128": "Balances file",
   "p10.129": "File rows",
   "p10.130": "Already recorded",
@@ -2669,7 +2745,8 @@ export const en: Record<string, string> = {
   "p8.32": "The medical insurance service is not enabled in your organisation",
   "p8.33": "No coverage is recorded for you",
   "p8.34": "My medical insurance",
-  "p8.35": "Your coverage and your dependants' coverage. ID and membership numbers are shown shortened.",
+  "p8.35":
+    "Your coverage and your dependants' coverage. ID and membership numbers are shown shortened.",
   "p8.36": "Me",
   "p8.37": " · annual limit {p}",
   "p8.38": "Your acknowledgement was recorded",
@@ -2713,7 +2790,8 @@ export const en: Record<string, string> = {
   "pp.29": "Documented partial-month exception",
   "pp.30": "Version history ({length})",
   "pp.31": "{p} — version {version} — {p2} — from {p3} — {by} — {reason}",
-  "pp.32": "Without a partial-calculation policy the salary stays on hold. When allowed, the exception is recorded with a reason, and its effect is shown to finance and general management in the exceptions list. The owner's decision only.",
+  "pp.32":
+    "Without a partial-calculation policy the salary stays on hold. When allowed, the exception is recorded with a reason, and its effect is shown to finance and general management in the exceptions list. The owner's decision only.",
   "pp.33": "Partial month calculation",
   "pp.34": "Social insurance",
   "pp.35": "Overtime",
@@ -2740,11 +2818,13 @@ export const en: Record<string, string> = {
   "pp.56": "{p} · day = basic ÷ {divisor}",
   "pp.57": "Policy saved as a new version",
   "pp.58": "Exception decision saved",
-  "pp.59": "Allow a documented exception for the partial month? Every exception goes through finance review and general management approval and appears in the exceptions list.",
+  "pp.59":
+    "Allow a documented exception for the partial month? Every exception goes through finance review and general management approval and appears in the exceptions list.",
   "pp.60": "Reason for allowing and its reference",
   "pp.61": "Reason for stopping",
   "pp.62": "Dated pay policies",
-  "pp.63": "Applied by effective month. Anything not set holds the affected transactions and is never guessed. An approved month is not changed.",
+  "pp.63":
+    "Applied by effective month. Anything not set holds the affected transactions and is never guessed. An approved month is not changed.",
   "pp.64": "Version {version}",
   "pp.65": "Set {p}",
   "pp.66": "Subject wage",
@@ -2776,7 +2856,8 @@ export const en: Record<string, string> = {
   "pd.20": "Search: {p}",
   "pd.21": "Documented professional development hours — total teachers",
   "pd.22": "Documented professional development hours — sessions",
-  "pd.23": "Hours are counted only from sessions with confirmed attendance, each session once. They contain no supervisory notes and do not replace the administrative training record.",
+  "pd.23":
+    "Hours are counted only from sessions with confirmed attendance, each session once. They contain no supervisory notes and do not replace the administrative training record.",
   "pd.24": "Programs",
   "pd.25": "Sessions",
   "pd.26": "Hours",
@@ -2789,16 +2870,18 @@ export const en: Record<string, string> = {
   "pd.33": "Total teachers",
   "pd.34": "Sessions",
   "pd.35": "No documented hours in this period",
-  "pd.36": "This does not mean the teacher did not take part; only sessions with confirmed attendance appear here.",
+  "pd.36":
+    "This does not mean the teacher did not take part; only sessions with confirmed attendance appear here.",
   "pf.1": "{DEFAULT_MGR} (default)",
   "pf.2": "{OWNER_MGR} (any owner, instead of HR)",
   "pf.3": "Owner account: {name}",
-  "pf.4": "\"Human Resources\": requests (leave, permissions) go directly to HR. \"System administrator\": they reach the owner alone, who decides on them. \"Owner account\": the owner approves as direct manager, then they move to HR. Or pick a specific employee. A person cannot be their own manager.",
+  "pf.4":
+    '"Human Resources": requests (leave, permissions) go directly to HR. "System administrator": they reach the owner alone, who decides on them. "Owner account": the owner approves as direct manager, then they move to HR. Or pick a specific employee. A person cannot be their own manager.',
   "pf.5": "Automatic",
   "pf.6": "Hijri",
   "pf.7": "Gregorian",
   "pf.8": "{p}/{max} chars",
-  "pf.9": "Some fields in this group need \"sensitive data\" permission.",
+  "pf.9": 'Some fields in this group need "sensitive data" permission.',
   "pf.10": "Human Resources",
   "pf.11": "System administrator",
   "pf.12": "Direct manager",
@@ -2830,7 +2913,8 @@ export const en: Record<string, string> = {
   "vc.4": "Employment terms:",
   "vc.5": "Compensation items are hidden (viewing compensation needs permission).",
   "vc.6": "No compensation items.",
-  "vc.7": "Acknowledgement here is an internal acknowledgement in Rikaz, not a verified electronic signature by an outside party.",
+  "vc.7":
+    "Acknowledgement here is an internal acknowledgement in Rikaz, not a verified electronic signature by an outside party.",
   "vc.8": "Hide",
   "vc.9": "Show",
   "vc.10": "Type",
@@ -2855,8 +2939,9 @@ export const en: Record<string, string> = {
   "cm.2": "School",
   "cm.3": "Academic year",
   "cm.4": "Select the year",
-  "cm.5": "This school has no academic years — add them from \"Academic setup\".",
-  "cm.6": "From the Madaris platform, open student accounts, choose the academic year you need, then export the school's full student list. Select the same academic year here and upload the Excel file to match contracts by national ID or residence number.",
+  "cm.5": 'This school has no academic years — add them from "Academic setup".',
+  "cm.6":
+    "From the Madaris platform, open student accounts, choose the academic year you need, then export the school's full student list. Select the same academic year here and upload the Excel file to match contracts by national ID or residence number.",
   "cm.7": "— headers not recognised, set them manually",
   "cm.8": "Header row",
   "cm.9": "{length} rows after the headers",
@@ -2864,7 +2949,8 @@ export const en: Record<string, string> = {
   "cm.11": "Scope:",
   "cm.12": "— year",
   "cm.13": "The file is empty or has no ID numbers — it cannot be approved.",
-  "cm.14": "The year in the file ({p}) does not match the selected year ({year}) — approval is blocked.",
+  "cm.14":
+    "The year in the file ({p}) does not match the selected year ({year}) — approval is blocked.",
   "cm.15": "Errors (will not be applied to their owners)",
   "cm.16": "Line {line}:",
   "cm.17": "IDs not found in Rikaz (no student will be created)",
@@ -2872,7 +2958,8 @@ export const en: Record<string, string> = {
   "cm.19": "Before (year · status · type)",
   "cm.20": "After",
   "cm.21": "Needs update · none · none",
-  "cm.22": "I confirm this file is the full list for {name} for the year {yearName}. {length} students will change to \"Needs update / None\".",
+  "cm.22":
+    'I confirm this file is the full list for {name} for the year {yearName}. {length} students will change to "Needs update / None".',
   "cm.23": "Nothing to change.",
   "cm.24": "Approve the matching ({p} students)",
   "cm.25": "File columns",
@@ -2923,7 +3010,10 @@ type Loose = Record<string, unknown>;
 const norm = (p?: Loose): Params | undefined => {
   if (!p) return undefined;
   const o: Params = {};
-  for (const k of Object.keys(p)) { const v = p[k]; o[k] = typeof v === "string" || typeof v === "number" ? v : v == null ? "—" : String(v); }
+  for (const k of Object.keys(p)) {
+    const v = p[k];
+    o[k] = typeof v === "string" || typeof v === "number" ? v : v == null ? "—" : String(v);
+  }
   return o;
 };
 /** Same as tr()/useT() but accepts nullable values (shown as an em dash). */

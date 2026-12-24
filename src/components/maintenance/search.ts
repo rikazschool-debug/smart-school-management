@@ -1,5 +1,12 @@
 /** Maintenance page search params — plain module so the route file stays code-split. */
-export type MtSearch = { tab?: "requests" | "buses"; r?: string; new?: "1"; status?: string; mine?: string; overdue?: string };
+export type MtSearch = {
+  tab?: "requests" | "buses";
+  r?: string;
+  new?: "1";
+  status?: string;
+  mine?: string;
+  overdue?: string;
+};
 
 export function validateMtSearch(s: Record<string, unknown>): MtSearch {
   return {

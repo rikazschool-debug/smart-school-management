@@ -4,7 +4,13 @@ import { validateMtSearch } from "@/components/maintenance/search";
 import { tr } from "@/i18n";
 
 export const Route = createFileRoute("/_authenticated/app/bus-maintenance")({
-  head: () => ({ meta: [{ title: tr("ws22.rt.busmaintenance.1") }, { name: "description", content: tr("ws22.rt.busmaintenance.2") }, { name: "robots", content: "noindex" }] }),
+  head: () => ({
+    meta: [
+      { title: tr("ws22.rt.busmaintenance.1") },
+      { name: "description", content: tr("ws22.rt.busmaintenance.2") },
+      { name: "robots", content: "noindex" },
+    ],
+  }),
   validateSearch: validateMtSearch,
   component: Page,
 });

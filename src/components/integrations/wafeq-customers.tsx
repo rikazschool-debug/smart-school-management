@@ -1,6 +1,6 @@
 import { WafeqSection as Card, WafeqActions, WafeqDetailPanel } from "./wafeq-ui";
-import { useNavigate, useSearch } from '@tanstack/react-router';
-import { wafeqSearch } from '@/lib/wafeq-model';
+import { useNavigate, useSearch } from "@tanstack/react-router";
+import { wafeqSearch } from "@/lib/wafeq-model";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -51,10 +51,22 @@ export function WafeqCustomerMatching({
   title?: string;
 }) {
   const qc = useQueryClient();
-  const filters = wafeqSearch(useSearch({strict:false}) as Record<string,unknown>), navigate = useNavigate();
-  const q = filters.wf_q ?? '', filter = filters.wf_filter?.startsWith('customer:') ? filters.wf_filter.slice(9) : 'all', page = Math.max(0,Math.floor((Number(filters.wf_offset)||0)/50));
-  const update = (values: Record<string,string>) => void navigate({to:'/app/finance',search:((prev:Record<string,unknown>)=>({...prev,...values})) as never});
-  const setQ = (v:string) => update({wf_q:v,wf_offset:''}), setFilter = (v:string) => update({wf_filter:`customer:${v}`,wf_offset:''}), setPage = (v:number) => update({wf_offset:String(v*50)});
+  const filters = wafeqSearch(useSearch({ strict: false }) as Record<string, unknown>),
+    navigate = useNavigate();
+  const q = filters.wf_q ?? "",
+    filter = filters.wf_filter?.startsWith("customer:") ? filters.wf_filter.slice(9) : "all",
+    page = Math.max(0, Math.floor((Number(filters.wf_offset) || 0) / 50));
+  const update = (values: Record<string, string>) =>
+    void navigate({
+      to: "/app/finance",
+      search: ((prev: Record<string, unknown>) => ({
+        ...prev,
+        ...values,
+      })) as never,
+    });
+  const setQ = (v: string) => update({ wf_q: v, wf_offset: "" }),
+    setFilter = (v: string) => update({ wf_filter: `customer:${v}`, wf_offset: "" }),
+    setPage = (v: number) => update({ wf_offset: String(v * 50) });
   const [showStudents, setShowStudents] = useState(!title);
   const key = ["wafeq", orgId, connectionId, "customer-matches", q, filter, page];
   const list = useQuery({
@@ -73,7 +85,9 @@ export function WafeqCustomerMatching({
     mutationFn: ({ fn, args }: { fn: string; args: Row }) => rpc(fn, args),
     onSuccess: () => {
       toast.success("تم الحفظ");
-      void qc.invalidateQueries({ queryKey: ["wafeq", orgId, connectionId, "customer-matches"] });
+      void qc.invalidateQueries({
+        queryKey: ["wafeq", orgId, connectionId, "customer-matches"],
+      });
     },
     onError: (e) => toast.error(arabicError(e)),
   });
@@ -81,7 +95,9 @@ export function WafeqCustomerMatching({
   const link = async (r: Row, contact: string, basis: string) => {
     let reason: string | null = null;
     if (basis === "manual") {
-      reason = await askText("سبب الربط اليدوي (لا يكفي تطابق الاسم)", { ok: "ربط" });
+      reason = await askText("سبب الربط اليدوي (لا يكفي تطابق الاسم)", {
+        ok: "ربط",
+      });
       if (!reason) return;
     } else if (!(await ask(`ربط «${r["name"]}» بعميل وافق؟ أساس الربط: ${BASIS[basis]}`))) return;
     m.mutate({
@@ -98,8 +114,11 @@ export function WafeqCustomerMatching({
     });
   };
   return (
-    <Card title={title ?? 'مطابقة وربط العملاء'} defaultOpen={!title}>
-      <p className="text-xs text-muted-foreground">{d ? `${String(d['total'] ?? 0)} طالبًا ضمن النطاق المصرح` : 'جارٍ قراءة الطلاب'} · نموذج العميل المحاسبي: الطالب</p>
+    <Card title={title ?? "مطابقة وربط العملاء"} defaultOpen={!title}>
+      <p className="text-xs text-muted-foreground">
+        {d ? `${String(d["total"] ?? 0)} طالبًا ضمن النطاق المصرح` : "جارٍ قراءة الطلاب"} · نموذج
+        العميل المحاسبي: الطالب
+      </p>
       <div className="space-y-3 p-4 pt-0">
         <p className="text-xs text-muted-foreground">
           عميل مستقل لكل طالب؛ المطابقة بمرجع ركاز أو هوية الطالب فقط، لا بالاسم أو بيانات ولي
@@ -114,9 +133,11 @@ export function WafeqCustomerMatching({
             <span className="rounded-full bg-muted px-3 py-1">
               الطلاب: {String(d["total"] ?? 0)}
             </span>
-            {!owner && <span className="rounded-full bg-muted px-3 py-1">
-              جاهزون من حيث البيانات: {String((d["counts"] as Row)?.["ready"] ?? "—")}
-            </span>}
+            {!owner && (
+              <span className="rounded-full bg-muted px-3 py-1">
+                جاهزون من حيث البيانات: {String((d["counts"] as Row)?.["ready"] ?? "—")}
+              </span>
+            )}
             <span className="rounded-full bg-muted px-3 py-1">
               مرتبطون فعليًا: {String((d["counts"] as Row)?.["linked"] ?? 0)}
             </span>
@@ -220,11 +241,17 @@ export function WafeqCustomerMatching({
                           busy={m.isPending}
                           onLink={link}
                           onUnlink={async () => {
-                            const reason = await askText("سبب فك الربط", { ok: "فك الربط" });
+                            const reason = await askText("سبب فك الربط", {
+                              ok: "فك الربط",
+                            });
                             if (reason)
                               m.mutate({
                                 fn: "wf_customer_unlink",
-                                args: { _org: orgId, _link: r["link_id"], _reason: reason },
+                                args: {
+                                  _org: orgId,
+                                  _link: r["link_id"],
+                                  _reason: reason,
+                                },
                               });
                           }}
                         />

@@ -186,7 +186,10 @@ try {
     await admin.from("sections").select("grade_id,grades(stage_id)").eq("id", section).single(),
     "grade",
   );
-  const subject = await ins("subjects", { school_id: fx.school, name: "رياضيات سند " + stamp });
+  const subject = await ins("subjects", {
+    school_id: fx.school,
+    name: "رياضيات سند " + stamp,
+  });
   const course = await ins("courses", {
     school_id: fx.school,
     year_id: fx.year,
@@ -303,7 +306,13 @@ try {
   await run(
     teacher.c,
     "grade_save",
-    { submissionId: sub, rev: null, score: 7, criteria: [], feedback: "درجة أولى" },
+    {
+      submissionId: sub,
+      rev: null,
+      score: 7,
+      criteria: [],
+      feedback: "درجة أولى",
+    },
     teacherCtx,
   );
   let grade = must(
@@ -318,7 +327,13 @@ try {
   await run(
     teacher.c,
     "grade_save",
-    { submissionId: sub, rev: grade.rev, score: 8, criteria: [], feedback: "تصحيح موثق" },
+    {
+      submissionId: sub,
+      rev: grade.rev,
+      score: 8,
+      criteria: [],
+      feedback: "تصحيح موثق",
+    },
     teacherCtx,
   );
   grade = must(
@@ -438,7 +453,13 @@ try {
   await run(
     teacher.c,
     "grade_save",
-    { submissionId: exSub, rev: null, score: 9, criteria: [], feedback: "نتيجة أولية" },
+    {
+      submissionId: exSub,
+      rev: null,
+      score: 9,
+      criteria: [],
+      feedback: "نتيجة أولية",
+    },
     teacherCtx,
   );
   let eg = must(
@@ -518,7 +539,12 @@ try {
   );
   const tt = await ins(
     "timetables",
-    { school_id: fx.school, year_id: fx.year, name: "جدول سند " + stamp, created_by: fx.owner.id },
+    {
+      school_id: fx.school,
+      year_id: fx.year,
+      name: "جدول سند " + stamp,
+      created_by: fx.owner.id,
+    },
     owner,
   );
   const slot = await ins(
@@ -559,7 +585,9 @@ try {
     teacherCtx,
   );
   const sheet = opened.r.sheetId!;
-  let sh = must(await teacher.c.rpc("la_get", { _id: sheet }), "sheet") as { rev: number };
+  let sh = must(await teacher.c.rpc("la_get", { _id: sheet }), "sheet") as {
+    rev: number;
+  };
   await run(
     teacher.c,
     "attendance_save",
@@ -571,7 +599,9 @@ try {
     },
     teacherCtx,
   );
-  sh = must(await teacher.c.rpc("la_get", { _id: sheet }), "sheet saved") as { rev: number };
+  sh = must(await teacher.c.rpc("la_get", { _id: sheet }), "sheet saved") as {
+    rev: number;
+  };
   await run(teacher.c, "attendance_approve", { sheetId: sheet, rev: sh.rev }, teacherCtx);
   check(
     "approved absence appears in daily register",
@@ -659,7 +689,13 @@ try {
     );
     const g = await u.c.rpc("sanad_academic_prepare", {
       _kind: "grade_save",
-      _p: { submissionId: sub, rev: grade.rev, score: 8, criteria: [], feedback: "فحص الدور" },
+      _p: {
+        submissionId: sub,
+        rev: grade.rev,
+        score: 8,
+        criteria: [],
+        feedback: "فحص الدور",
+      },
       _school: fx.school,
       _year: fx.year,
     });
@@ -673,7 +709,13 @@ try {
   const stale = await prepare(
     teacher.c,
     "grade_save",
-    { submissionId: sub, rev: grade.rev, score: 6, criteria: [], feedback: "معاينة قديمة" },
+    {
+      submissionId: sub,
+      rev: grade.rev,
+      score: 6,
+      criteria: [],
+      feedback: "معاينة قديمة",
+    },
     teacherCtx,
   );
   must(
@@ -814,7 +856,10 @@ try {
     owner,
   );
   must(
-    await owner.rpc("school_year_approve", { _school: branch, _year: branchYear }),
+    await owner.rpc("school_year_approve", {
+      _school: branch,
+      _year: branchYear,
+    }),
     "branch current year",
   );
   const bs = await ins("stages", { school_id: branch, name: "الابتدائية" }, owner);
@@ -829,7 +874,13 @@ try {
   );
   const bsection = await ins(
     "sections",
-    { school_id: branch, year_id: branchYear, grade_id: bg, name: "استقبال سند", capacity: 30 },
+    {
+      school_id: branch,
+      year_id: branchYear,
+      grade_id: bg,
+      name: "استقبال سند",
+      capacity: 30,
+    },
     owner,
   );
   const moving = await ins("students", {

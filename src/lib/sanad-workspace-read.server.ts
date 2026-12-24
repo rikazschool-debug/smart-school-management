@@ -2,7 +2,12 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import type { sanadScope } from "./sanad-scope.server";
 
-const empty = { type: "object", properties: {}, required: [], additionalProperties: false };
+const empty = {
+  type: "object",
+  properties: {},
+  required: [],
+  additionalProperties: false,
+};
 export const SANAD_WORKSPACE_READ_TOOLS = [
   {
     name: "school_teachers",
@@ -74,7 +79,14 @@ export async function readSanadWorkspace(
       .order("full_name")
       .limit(50);
     if (r.error) throw new Error("تعذرت قراءة المعلمين المصرح بهم");
-    return { output: { ...identity, teachers: r.data, count: r.data.length, limitedTo: 50 } };
+    return {
+      output: {
+        ...identity,
+        teachers: r.data,
+        count: r.data.length,
+        limitedTo: 50,
+      },
+    };
   }
   if (name === "teacher_schedule") {
     const teacher = z.string().uuid().parse(args["teacherId"]);

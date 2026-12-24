@@ -9,23 +9,36 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/session", () => ({
-  useSession: () => ({ active: { orgId: "org-a", schoolId: "school-a", role: mocks.role }, user: { id: "user-a" } }),
+  useSession: () => ({
+    active: { orgId: "org-a", schoolId: "school-a", role: mocks.role },
+    user: { id: "user-a" },
+  }),
   arabicError: () => "Error",
 }));
 vi.mock("@tanstack/react-query", async (original) => ({
-  ...await original<typeof import("@tanstack/react-query")>(),
+  ...(await original<typeof import("@tanstack/react-query")>()),
   useQueryClient: () => ({ invalidateQueries: vi.fn() }),
-  useQuery: ({ queryKey }: { queryKey: string[] }) => queryKey[0] === "family-requests"
-    ? { data: { rows: [], count: 0 }, isLoading: false, error: null }
-    : { data: [], isLoading: false, error: null },
+  useQuery: ({ queryKey }: { queryKey: string[] }) =>
+    queryKey[0] === "family-requests"
+      ? { data: { rows: [], count: 0 }, isLoading: false, error: null }
+      : { data: [], isLoading: false, error: null },
 }));
 vi.mock("@/components/admissions/shared", () => ({
-  useAdMe: () => ({ data: { caps: { view: [], view_branch: [], export: [], decide: [] } } }),
+  useAdMe: () => ({
+    data: { caps: { view: [], view_branch: [], export: [], decide: [] } },
+  }),
 }));
-vi.mock("@/components/family/continuation", () => ({ FamilyContinuation: mocks.guardianContinuation }));
-vi.mock("@/components/family/continuation-school", () => ({ SchoolContinuation: mocks.schoolContinuation }));
+vi.mock("@/components/family/continuation", () => ({
+  FamilyContinuation: mocks.guardianContinuation,
+}));
+vi.mock("@/components/family/continuation-school", () => ({
+  SchoolContinuation: mocks.schoolContinuation,
+}));
 
-afterEach(() => { cleanup(); vi.clearAllMocks(); });
+afterEach(() => {
+  cleanup();
+  vi.clearAllMocks();
+});
 
 it("keeps guardian self-service requests without rendering the continuation form", () => {
   mocks.role = "guardian";

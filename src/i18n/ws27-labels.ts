@@ -31,15 +31,29 @@ const EN_DAY_STATUS: Record<string, string> = {
   excused: "Excused",
   in_school_absent: "Entered school and did not attend class",
 };
-export const dayStatusL = (s: string) => (isAr() ? DAY_STATUS[s] ?? s : EN_DAY_STATUS[s] ?? DAY_STATUS[s] ?? s);
+export const dayStatusL = (s: string) =>
+  isAr() ? (DAY_STATUS[s] ?? s) : (EN_DAY_STATUS[s] ?? DAY_STATUS[s] ?? s);
 
-const EN_DAY_SOURCE: Record<string, string> = { scan: "Scan", manual: "Manual", review: "Review", class: "Class sheet" };
+const EN_DAY_SOURCE: Record<string, string> = {
+  scan: "Scan",
+  manual: "Manual",
+  review: "Review",
+  class: "Class sheet",
+};
 
-const EN_MOVE_KIND: Record<string, string> = { in: "Entry", out: "Exit", return: "Return" };
-export const moveKindL = (k: string) => (isAr() ? MOVE_KIND[k] ?? k : EN_MOVE_KIND[k] ?? MOVE_KIND[k] ?? k);
+const EN_MOVE_KIND: Record<string, string> = {
+  in: "Entry",
+  out: "Exit",
+  return: "Return",
+};
+export const moveKindL = (k: string) =>
+  isAr() ? (MOVE_KIND[k] ?? k) : (EN_MOVE_KIND[k] ?? MOVE_KIND[k] ?? k);
 
-const EN_KIND: Record<string, string> = { quick: "Quick pickup", permission: "Permission" };
-export const pickupKindL = (k: string) => (isAr() ? KIND[k] ?? k : EN_KIND[k] ?? KIND[k] ?? k);
+const EN_KIND: Record<string, string> = {
+  quick: "Quick pickup",
+  permission: "Permission",
+};
+export const pickupKindL = (k: string) => (isAr() ? (KIND[k] ?? k) : (EN_KIND[k] ?? KIND[k] ?? k));
 
 const EN_PICKUP_STATUS: Record<string, string> = {
   submitted: "Submitted",
@@ -52,14 +66,25 @@ const EN_PICKUP_STATUS: Record<string, string> = {
   handed_over: "Handed over",
   cancelled: "Cancelled",
 };
-export const pickupStatusL = (s: string) => (isAr() ? PICKUP_STATUS[s] ?? s : EN_PICKUP_STATUS[s] ?? PICKUP_STATUS[s] ?? s);
+export const pickupStatusL = (s: string) =>
+  isAr() ? (PICKUP_STATUS[s] ?? s) : (EN_PICKUP_STATUS[s] ?? PICKUP_STATUS[s] ?? s);
 
 /** hh:mm in Asia/Riyadh. ar: exactly the shared hm(); en: English 24h clock. */
 export const hmL = (t?: string | null) =>
-  isAr() ? hmAr(t) : t ? new Date(t).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Riyadh" }) : "—";
+  isAr()
+    ? hmAr(t)
+    : t
+      ? new Date(t).toLocaleTimeString("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          timeZone: "Asia/Riyadh",
+        })
+      : "—";
 
 export const recordHeadersL = () =>
-  isAr() ? RECORD_HEADERS : ["Date", "Student", "Section", "Status", "Late minutes", "Entry time", "Source", "Note"];
+  isAr()
+    ? RECORD_HEADERS
+    : ["Date", "Student", "Section", "Status", "Late minutes", "Entry time", "Source", "Note"];
 
 type DayRow = Parameters<typeof recordRowAr>[0];
 /** Same row shape as the shared recordRow(); ar delegates to it unchanged. */
@@ -89,7 +114,9 @@ const EN_UNAV_KIND: Record<string, string> = {
   last2: "Last two periods",
 };
 export const unavKindL = (k: string) =>
-  isAr() ? (UNAV_KIND as Record<string, string>)[k] ?? k : EN_UNAV_KIND[k] ?? (UNAV_KIND as Record<string, string>)[k] ?? k;
+  isAr()
+    ? ((UNAV_KIND as Record<string, string>)[k] ?? k)
+    : (EN_UNAV_KIND[k] ?? (UNAV_KIND as Record<string, string>)[k] ?? k);
 
 /** Shared slotLabel(); under en the "no subject" fallback becomes English. DB subject names pass through unchanged. */
 export const slotLabelL = (s: Parameters<typeof slotLabelAr>[0]) => {
