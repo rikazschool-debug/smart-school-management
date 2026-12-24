@@ -4,6 +4,9 @@ import { ROLE_LABELS, type Role } from "@/lib/roles";
 export function sanadIdentity(memberships: readonly { role: string }[]) {
   const roles = [...new Set(memberships.map((row) => row.role))];
   const staff = roles.some((role) => role !== "guardian" && role !== "student") || !roles.length;
-  const roleLabel = roles.map((role) => ROLE_LABELS[role as Role] ?? "").filter(Boolean).join("، ");
+  const roleLabel = roles
+    .map((role) => ROLE_LABELS[role as Role] ?? "")
+    .filter(Boolean)
+    .join("، ");
   return { roles, staff, roleLabel: roleLabel || "مستخدم" };
 }

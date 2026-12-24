@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { localeOf, setLangMemory } from "./core";
-import { DAY_STATUS, KIND, MOVE_KIND, PICKUP_STATUS, RECORD_HEADERS, hm, recordRow } from "@/lib/attendance";
+import {
+  DAY_STATUS,
+  KIND,
+  MOVE_KIND,
+  PICKUP_STATUS,
+  RECORD_HEADERS,
+  hm,
+  recordRow,
+} from "@/lib/attendance";
 import { DAY_NAMES } from "@/lib/schedule";
 import { UNAV_KIND } from "@/lib/timetable-model";
 import {
@@ -26,7 +34,8 @@ describe("ws/27 label adapters: Arabic output stays identical to the shared orig
     for (const k of Object.keys(MOVE_KIND)) expect(moveKindL(k)).toBe(MOVE_KIND[k]);
     for (const k of Object.keys(KIND)) expect(pickupKindL(k)).toBe(KIND[k]);
     for (const k of Object.keys(PICKUP_STATUS)) expect(pickupStatusL(k)).toBe(PICKUP_STATUS[k]);
-    for (const k of Object.keys(UNAV_KIND)) expect(unavKindL(k)).toBe((UNAV_KIND as Record<string, string>)[k]);
+    for (const k of Object.keys(UNAV_KIND))
+      expect(unavKindL(k)).toBe((UNAV_KIND as Record<string, string>)[k]);
   });
   it("time formatting delegates to the shared hm()", () => {
     expect(hmL(TS)).toBe(hm(TS));
@@ -34,7 +43,16 @@ describe("ws/27 label adapters: Arabic output stays identical to the shared orig
   });
   it("record export headers and rows are the shared ones", () => {
     expect(recordHeadersL()).toBe(RECORD_HEADERS);
-    const row = { date: "2026-11-30", student_name: "Test", section: "5-A", status: "late", late_minutes: 7, first_in_at: TS, source: "scan", note: "n" };
+    const row = {
+      date: "2026-11-30",
+      student_name: "Test",
+      section: "5-A",
+      status: "late",
+      late_minutes: 7,
+      first_in_at: TS,
+      source: "scan",
+      note: "n",
+    };
     expect(recordRowL(row)).toEqual(recordRow(row));
   });
   it("weekday names keep the shared order and text", () => {
@@ -45,9 +63,16 @@ describe("ws/27 label adapters: Arabic output stays identical to the shared orig
     expect(localeOf(undefined, true)).toBe("ar-SA-u-ca-gregory-nu-latn");
     expect(localeArSA()).toBe("ar-SA-u-nu-latn");
     // Call sites that used plain "ar-SA" must format identically through localeArSA().
-    const opts: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit" };
-    expect(new Date(TS).toLocaleTimeString(localeArSA(), opts)).toBe(new Date(TS).toLocaleTimeString("ar-SA-u-nu-latn", opts));
-    expect(new Date(TS).toLocaleString(localeArSA())).toBe(new Date(TS).toLocaleString("ar-SA-u-nu-latn"));
+    const opts: Intl.DateTimeFormatOptions = {
+      hour: "2-digit",
+      minute: "2-digit",
+    };
+    expect(new Date(TS).toLocaleTimeString(localeArSA(), opts)).toBe(
+      new Date(TS).toLocaleTimeString("ar-SA-u-nu-latn", opts),
+    );
+    expect(new Date(TS).toLocaleString(localeArSA())).toBe(
+      new Date(TS).toLocaleString("ar-SA-u-nu-latn"),
+    );
   });
 });
 

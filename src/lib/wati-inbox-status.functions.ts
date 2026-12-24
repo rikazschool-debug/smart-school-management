@@ -9,5 +9,9 @@ export const waInboxRuntime = createServerFn({ method: "GET" })
     if (!policy.enabled) return { enabled: false, notBefore: null, history: false };
     const can = await context.supabase.rpc("wa_org_ok" as never, { _org: policy.org } as never);
     if (can.error || can.data !== true) throw new Error("غير مصرح");
-    return { enabled: true, notBefore: policy.notBefore, history: policy.history };
+    return {
+      enabled: true,
+      notBefore: policy.notBefore,
+      history: policy.history,
+    };
   });

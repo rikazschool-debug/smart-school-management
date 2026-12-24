@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { buildRows, countText, guessField, mapProblems, meanText, pctChangeText, type Compare } from "@/components/supervision/lo-model";
+import {
+  buildRows,
+  countText,
+  guessField,
+  mapProblems,
+  meanText,
+  pctChangeText,
+  type Compare,
+} from "@/components/supervision/lo-model";
 
 describe("learning outcomes import mapping", () => {
   it("guesses identity, score, status and item columns from Arabic headers", () => {
@@ -10,12 +18,26 @@ describe("learning outcomes import mapping", () => {
     expect(guessField("q3", ["q3"])).toBe("item:q3");
   });
   it("refuses a map without an identity column (never by name alone)", () => {
-    expect(mapProblems(["name", "score"])).toContain("حدد عمود رقم الهوية أو رقم سي سمارت؛ لا يُطابق الطالب بالاسم وحده");
+    expect(mapProblems(["name", "score"])).toContain(
+      "حدد عمود رقم الهوية أو رقم سي سمارت؛ لا يُطابق الطالب بالاسم وحده",
+    );
     expect(mapProblems(["national_id", "score"])).toEqual([]);
   });
   it("keeps spreadsheet row numbers, drops blank rows and leaves empty scores empty (not zero)", () => {
-    const rows = buildRows([["رقم الهوية", "الدرجة", "q1"], ["1001", "12", "ب"], ["", "", ""], ["1002", "", ""]], 0, ["national_id", "score", "item:q1"]);
-    expect(rows).toEqual([{ row: 2, national_id: "1001", score: "12", items: { q1: "ب" } }, { row: 4, national_id: "1002" }]);
+    const rows = buildRows(
+      [
+        ["رقم الهوية", "الدرجة", "q1"],
+        ["1001", "12", "ب"],
+        ["", "", ""],
+        ["1002", "", ""],
+      ],
+      0,
+      ["national_id", "score", "item:q1"],
+    );
+    expect(rows).toEqual([
+      { row: 2, national_id: "1001", score: "12", items: { q1: "ب" } },
+      { row: 4, national_id: "1002" },
+    ]);
   });
 });
 

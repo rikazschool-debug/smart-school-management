@@ -3,7 +3,12 @@ import { expect, it, vi } from "vitest";
 import { QuestionFields } from "@/components/homework/question-fields";
 import { blankQuestion } from "@/components/homework/exam-model";
 it("the teacher sets the correct answer with the «صحيحة» control, and a question without one is flagged", () => {
-  const q = { ...blankQuestion(), prompt: "س", options: ["أ", "ب", "ج"], correct: [] as number[] };
+  const q = {
+    ...blankQuestion(),
+    prompt: "س",
+    options: ["أ", "ب", "ج"],
+    correct: [] as number[],
+  };
   const onChange = vi.fn();
   render(<QuestionFields questions={[q]} onChange={onChange} />);
   expect(screen.getByRole("alert").textContent).toContain("لم تحدد الإجابة الصحيحة");

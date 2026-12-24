@@ -258,7 +258,10 @@ try {
       { kind: "case", query: "SN-READ-01", offset: 0 },
       ctx,
     );
-    const value = read.output as { records: Array<{ id: string }>; total: number };
+    const value = read.output as {
+      records: Array<{ id: string }>;
+      total: number;
+    };
     check(
       "populated guidance read matches canonical record",
       value.total === 1 && value.records[0]?.id === saved,
@@ -294,9 +297,13 @@ try {
     ] as const) {
       const u = await user("workspace-" + role);
       must(
-        await admin
-          .from("memberships")
-          .insert({ user_id: u.id, org_id: a.org, school_id: a.school, role, is_active: true }),
+        await admin.from("memberships").insert({
+          user_id: u.id,
+          org_id: a.org,
+          school_id: a.school,
+          role,
+          is_active: true,
+        }),
       );
       const caps = must(await u.db.rpc("edu_guidance_me", { _school: a.school })) as {
         counselor?: boolean;
@@ -322,7 +329,13 @@ try {
           u.db,
           "guidance_records",
           { kind: "case", query: "", offset: 0 },
-          { ...ctx, orgId: b.org, schoolId: b.school, yearId: b.year, userId: u.id },
+          {
+            ...ctx,
+            orgId: b.org,
+            schoolId: b.school,
+            yearId: b.year,
+            userId: u.id,
+          },
         );
       } catch {
         foreign = null;

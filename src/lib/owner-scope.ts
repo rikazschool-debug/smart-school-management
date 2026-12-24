@@ -9,5 +9,9 @@ export function setOwnerInSchool(v: boolean) {
   subs.forEach((f) => f());
 }
 export function useOwnerInSchool() {
-  return useSyncExternalStore((f) => (subs.add(f), () => subs.delete(f)), () => inSchool, () => false);
+  return useSyncExternalStore(
+    (f) => (subs.add(f), () => subs.delete(f)),
+    () => inSchool,
+    () => false,
+  );
 }

@@ -9,7 +9,12 @@ export const SANAD_ACADEMIC_TOOLS = [
   {
     name: "school_sections",
     description: "اقرأ الشعب المتاحة في المدرسة والعام الحاليين قبل اختيار شعبة للتسكين.",
-    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+    parameters: {
+      type: "object",
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
   },
   {
     name: "student_placement",
@@ -35,7 +40,12 @@ export const SANAD_ACADEMIC_TOOLS = [
     name: "guidance_summary",
     description:
       "اقرأ إحصاءات الإرشاد المسموح بها فقط؛ القيم -1 محجوبة ولا يجوز استنتاجها. لا تقرأ الحالات السرية.",
-    parameters: { type: "object", properties: {}, required: [], additionalProperties: false },
+    parameters: {
+      type: "object",
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
   },
   {
     name: "prepare_placement",
@@ -43,7 +53,10 @@ export const SANAD_ACADEMIC_TOOLS = [
       "جهز معاينة تسكين/تغيير شعبة لطالب اصطناعي في نفس المدرسة والعام. حدد الطالب والشعبة من أدوات القراءة دون تخمين. التنفيذ من زر تأكيد مستقل فقط.",
     parameters: {
       type: "object",
-      properties: { studentId: { type: "string" }, sectionId: { type: "string" } },
+      properties: {
+        studentId: { type: "string" },
+        sectionId: { type: "string" },
+      },
       required: ["studentId", "sectionId"],
       additionalProperties: false,
     },
@@ -68,7 +81,9 @@ export async function runSanadAcademic(
       .order("name")
       .limit(50);
     if (r.error) throw new Error("تعذرت قراءة الشعب المصرح بها");
-    return { output: { sections: r.data, count: r.data.length, limitedTo: 50 } };
+    return {
+      output: { sections: r.data, count: r.data.length, limitedTo: 50 },
+    };
   }
   if (name === "guidance_summary") {
     const r = await db.rpc("edu_guidance_stats", {
@@ -101,7 +116,13 @@ export async function runSanadAcademic(
     .eq("status", "active");
   if (e.error) throw new Error("تعذرت قراءة تسكين الطالب");
   if (name === "student_placement")
-    return { output: { student: st.data.full_name, placements: e.data, count: e.data.length } };
+    return {
+      output: {
+        student: st.data.full_name,
+        placements: e.data,
+        count: e.data.length,
+      },
+    };
   if (name === "student_schedule") {
     if (e.data.length !== 1) throw new Error("لا يوجد تسكين واحد واضح للطالب في العام المحدد");
     const r = await db
@@ -157,5 +178,8 @@ export async function runSanadAcademic(
         .join("، ") || "غير مسكن",
     executable: true,
   };
-  return { output: { preview: action, execution: "awaiting_confirmation" }, action };
+  return {
+    output: { preview: action, execution: "awaiting_confirmation" },
+    action,
+  };
 }

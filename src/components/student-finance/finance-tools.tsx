@@ -20,227 +20,1173 @@ import { WafeqReceiptRegister } from "./wafeq-receipt-register";
 import { t as tx, tl, useT } from "@/i18n";
 import { PreviousDetail, type PrevTarget } from "./previous-detail";
 
-const STATE: Record<string, string> = lazyMap(() => ({ new: tx("sf.230"), exists: tx("sf.231"), partial: tx("sf.232"), no_price: tx("sf.233") }));
-
+const STATE: Record<string, string> = lazyMap(() => ({
+  new: tx("sf.230"),
+  exists: tx("sf.231"),
+  partial: tx("sf.232"),
+  no_price: tx("sf.233"),
+}));
 
 /** «تهيئة مستحقات الطلاب»: server preview first; creation only after the owner confirms (sf_bulk_apply). */
-export function BulkSetup({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
+export function BulkSetup({ schoolId, yearId }: { schoolId: string; yearId: string }) {
+  const tx = useT();
   const qc = useQueryClient();
   const [grade, setGrade] = useState("");
   // grade choices follow the year's offered structure (same source as the academic setup)
   const structure = useYearStructure(schoolId, yearId);
-  const grades = { data: (structure.data?.grades ?? []).map((g) => ({ id: g.id, name: g.name, stages: { name: structure.data?.stages.find((st) => st.id === g.stage_id)?.name } })) as Row[] };
-  const pv = useQuery({ enabled: !!yearId, queryKey: [...SF_KEY, "bulk", schoolId, yearId, grade], queryFn: async () => { const { data, error } = await db.rpc("sf_bulk_preview", { _school: schoolId, _year: yearId, _grade: grade || null, _students: null }); if (error) throw error; return data as Row; }, retry: false });
+  const grades = {
+    data: (structure.data?.grades ?? []).map((g) => ({
+      id: g.id,
+      name: g.name,
+      stages: {
+        name: structure.data?.stages.find((st) => st.id === g.stage_id)?.name,
+      },
+    })) as Row[],
+  };
+  const pv = useQuery({
+    enabled: !!yearId,
+    queryKey: [...SF_KEY, "bulk", schoolId, yearId, grade],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_bulk_preview", {
+        _school: schoolId,
+        _year: yearId,
+        _grade: grade || null,
+        _students: null,
+      });
+      if (error) throw error;
+      return data as Row;
+    },
+    retry: false,
+  });
   const [busy, setBusy] = useState(false);
   const rows = (pv.data?.["rows"] ?? []) as Row[];
   const newCount = rows.filter((r) => r["state"] === "new").length;
   const apply = async () => {
     if (!(await ask(tx("sf.t23", { p0: newCount, p1: money(pv.data?.["new_total"]) })))) return;
-    setBusy(true); const { data, error } = await db.rpc("sf_bulk_apply", { _school: schoolId, _year: yearId, _grade: grade || null, _students: null }); setBusy(false);
-    if (error) toast.error(arabicError(error)); else { toast.success(tx("sf.t24", { p0: (data as Row)["obligations"], p1: (data as Row)["students"] })); void qc.invalidateQueries({ queryKey: SF_KEY }); }
+    setBusy(true);
+    const { data, error } = await db.rpc("sf_bulk_apply", {
+      _school: schoolId,
+      _year: yearId,
+      _grade: grade || null,
+      _students: null,
+    });
+    setBusy(false);
+    if (error) toast.error(arabicError(error));
+    else {
+      toast.success(
+        tx("sf.t24", {
+          p0: (data as Row)["obligations"],
+          p1: (data as Row)["students"],
+        }),
+      );
+      void qc.invalidateQueries({ queryKey: SF_KEY });
+    }
   };
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold">{tx("sf.228")}</h2>
       <div className="flex flex-wrap gap-2">
-        <select aria-label={tx("sf.124")} className={selectCls("min-w-40", true)} value={grade} onChange={(e) => setGrade(e.target.value)}><option value="">{tx("sf.342")}</option>{(grades.data ?? []).map((g) => <option key={g["id"]} value={g["id"]}>{g["stages"]?.name} — {g["name"]}</option>)}</select>
+        <select
+          aria-label={tx("sf.124")}
+          className={selectCls("min-w-40", true)}
+          value={grade}
+          onChange={(e) => setGrade(e.target.value)}
+        >
+          <option value="">{tx("sf.342")}</option>
+          {(grades.data ?? []).map((g) => (
+            <option key={g["id"]} value={g["id"]}>
+              {g["stages"]?.name} — {g["name"]}
+            </option>
+          ))}
+        </select>
       </div>
-      {pv.error ? <p className="text-sm text-muted-foreground">{arabicError(pv.error)}</p> : pv.data && <>
-        <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
-          {[[tx("sf.234"), String(pv.data["selected"])], [tx("sf.235"), String(pv.data["existing"])], [tx("sf.236"), String(pv.data["no_price"])], [tx("sf.237"), String(newCount)], [tx("sf.238"), money(pv.data["new_total"])]].map(([l, v]) => <div key={l} className="rounded-xl border bg-card p-3"><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold">{v}</div></div>)}
-        </div>
-        <p className="text-xs text-muted-foreground">{pv.data["note"]} {tx("sf.m_nochange")}</p>
-        <div className="max-h-80 overflow-auto rounded-2xl border bg-card">
-          <table className="w-full text-sm"><thead className="sticky top-0 bg-muted/80 text-xs"><tr>{[tx("sf.000"), tx("sf.124"), tx("sf.239"), tx("sf.240"), tx("sf.241"), tx("sf.242")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-            <tbody>{rows.map((r) => <tr key={r["student_id"]} className="border-t"><td className="p-2">{r["name"]}</td><td className="p-2">{r["grade"]}</td><td className="p-2">{r["section"]}</td><td className="p-2">{(r["terms"] as number[]).map((t) => t === 1 ? tx("sf.119") : tx("sf.120")).join(tx("sf.011")) || "—"}</td><td className="p-2">{money(r["price"])}</td><td className="p-2">{STATE[r["state"]]}</td></tr>)}</tbody></table>
-          {!rows.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.343")}</p>}
-        </div>
-        <Button disabled={!newCount || busy} onClick={apply}>{tx("sf.m06", { p0: newCount })}</Button>
-      </>}
+      {pv.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(pv.error)}</p>
+      ) : (
+        pv.data && (
+          <>
+            <div className="grid grid-cols-2 gap-2 md:grid-cols-5">
+              {[
+                [tx("sf.234"), String(pv.data["selected"])],
+                [tx("sf.235"), String(pv.data["existing"])],
+                [tx("sf.236"), String(pv.data["no_price"])],
+                [tx("sf.237"), String(newCount)],
+                [tx("sf.238"), money(pv.data["new_total"])],
+              ].map(([l, v]) => (
+                <div key={l} className="rounded-xl border bg-card p-3">
+                  <div className="text-xs text-muted-foreground">{l}</div>
+                  <div className="mt-1 font-bold">{v}</div>
+                </div>
+              ))}
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {pv.data["note"]} {tx("sf.m_nochange")}
+            </p>
+            <div className="max-h-80 overflow-auto rounded-2xl border bg-card">
+              <table className="w-full text-sm">
+                <thead className="sticky top-0 bg-muted/80 text-xs">
+                  <tr>
+                    {[
+                      tx("sf.000"),
+                      tx("sf.124"),
+                      tx("sf.239"),
+                      tx("sf.240"),
+                      tx("sf.241"),
+                      tx("sf.242"),
+                    ].map((h) => (
+                      <th key={h} className="p-2 text-start">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r) => (
+                    <tr key={r["student_id"]} className="border-t">
+                      <td className="p-2">{r["name"]}</td>
+                      <td className="p-2">{r["grade"]}</td>
+                      <td className="p-2">{r["section"]}</td>
+                      <td className="p-2">
+                        {(r["terms"] as number[])
+                          .map((t) => (t === 1 ? tx("sf.119") : tx("sf.120")))
+                          .join(tx("sf.011")) || "—"}
+                      </td>
+                      <td className="p-2">{money(r["price"])}</td>
+                      <td className="p-2">{STATE[r["state"]]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {!rows.length && (
+                <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.343")}</p>
+              )}
+            </div>
+            <Button disabled={!newCount || busy} onClick={apply}>
+              {tx("sf.m06", { p0: newCount })}
+            </Button>
+          </>
+        )
+      )}
     </section>
   );
 }
 
 /** Bus seats per direction from the actual subscriptions (sf_bus_occupancy). */
-export function BusOccupancy({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
-  const [term, setTerm] = useState(1); const [bus, setBus] = useState<Row | null>(null);
-  const q = useQuery({ enabled: !!yearId, queryKey: [...SF_KEY, "buses", schoolId, yearId, term], queryFn: async () => { const { data, error } = await db.rpc("sf_bus_occupancy", { _school: schoolId, _year: yearId, _term: term }); if (error) throw error; return data as Row[]; }, retry: false });
+export function BusOccupancy({ schoolId, yearId }: { schoolId: string; yearId: string }) {
+  const tx = useT();
+  const [term, setTerm] = useState(1);
+  const [bus, setBus] = useState<Row | null>(null);
+  const q = useQuery({
+    enabled: !!yearId,
+    queryKey: [...SF_KEY, "buses", schoolId, yearId, term],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_bus_occupancy", {
+        _school: schoolId,
+        _year: yearId,
+        _term: term,
+      });
+      if (error) throw error;
+      return data as Row[];
+    },
+    retry: false,
+  });
   return (
     <section className="space-y-3">
       <h2 className="text-lg font-bold">{tx("sf.344")}</h2>
       <div className="flex flex-wrap gap-2">
-        <select aria-label={tx("sf.113")} className={selectCls("min-w-32", true)} value={term} onChange={(e) => setTerm(Number(e.target.value))}><option value={1}>{tx("sf.095")}</option><option value={2}>{tx("sf.096")}</option></select>
+        <select
+          aria-label={tx("sf.113")}
+          className={selectCls("min-w-32", true)}
+          value={term}
+          onChange={(e) => setTerm(Number(e.target.value))}
+        >
+          <option value={1}>{tx("sf.095")}</option>
+          <option value={2}>{tx("sf.096")}</option>
+        </select>
       </div>
-      {q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <div className="overflow-x-auto rounded-2xl border bg-card">
-        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.243"), tx("sf.244"), tx("sf.034"), tx("sf.245"), tx("sf.246"), tx("sf.247"), tx("sf.248"), tx("sf.249"), tx("sf.250")].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-          <tbody>{(q.data ?? []).map((b) => <tr key={b["bus_id"]} className="cursor-pointer border-t hover:bg-muted/40" onClick={() => setBus(b)}><td className="p-2">{b["code"]} <span className="text-xs text-muted-foreground">{b["plate"]}</span></td><td className="p-2">{b["capacity"]}</td><td className="p-2">{b["students"]}</td><td className="p-2">{b["round_trip"]}</td><td className="p-2">{b["outbound"]}</td><td className="p-2">{b["return"]}</td><td className="p-2">{b["free_out"]}</td><td className="p-2">{b["free_ret"]}</td><td className="p-2 font-semibold">{b["occupancy"]}%</td></tr>)}</tbody></table>
-        {!q.isLoading && !(q.data ?? []).length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.345")}</p>}
-      </div>}
+      {q.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-2xl border bg-card">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/50 text-xs">
+              <tr>
+                {[
+                  tx("sf.243"),
+                  tx("sf.244"),
+                  tx("sf.034"),
+                  tx("sf.245"),
+                  tx("sf.246"),
+                  tx("sf.247"),
+                  tx("sf.248"),
+                  tx("sf.249"),
+                  tx("sf.250"),
+                ].map((h) => (
+                  <th key={h} className="p-2 text-start">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(q.data ?? []).map((b) => (
+                <tr
+                  key={b["bus_id"]}
+                  className="cursor-pointer border-t hover:bg-muted/40"
+                  onClick={() => setBus(b)}
+                >
+                  <td className="p-2">
+                    {b["code"]} <span className="text-xs text-muted-foreground">{b["plate"]}</span>
+                  </td>
+                  <td className="p-2">{b["capacity"]}</td>
+                  <td className="p-2">{b["students"]}</td>
+                  <td className="p-2">{b["round_trip"]}</td>
+                  <td className="p-2">{b["outbound"]}</td>
+                  <td className="p-2">{b["return"]}</td>
+                  <td className="p-2">{b["free_out"]}</td>
+                  <td className="p-2">{b["free_ret"]}</td>
+                  <td className="p-2 font-semibold">{b["occupancy"]}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!q.isLoading && !(q.data ?? []).length && (
+            <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.345")}</p>
+          )}
+        </div>
+      )}
       {bus && <BusRoster bus={bus} yearId={yearId} term={term} onClose={() => setBus(null)} />}
     </section>
   );
 }
 
 const TERM_AR = (t: number) => (t === 1 ? tx("sf.095") : tx("sf.096"));
-const KIND_AR: Record<string, string> = lazyMap(() => ({ tuition: tx("sf.052"), transport: tx("sf.257") }));
+const KIND_AR: Record<string, string> = lazyMap(() => ({
+  tuition: tx("sf.052"),
+  transport: tx("sf.257"),
+}));
 
 export function ReceiptButtons({ r }: { r: Row }) {
-  const snapshot = (r["snapshot"] ?? {}) as Row, student = (snapshot["student"] ?? {}) as Row;
-  const id = String(r["student_id"] ?? student["id"] ?? '');
-  return <WafeqAccountDocuments mode="receipts" students={id?[{id,name:String(student["name"]??'')}]:[]} label="عرض السند من وافق" />;
+  const snapshot = (r["snapshot"] ?? {}) as Row,
+    student = (snapshot["student"] ?? {}) as Row;
+  const id = String(r["student_id"] ?? student["id"] ?? "");
+  return (
+    <WafeqAccountDocuments
+      mode="receipts"
+      students={id ? [{ id, name: String(student["name"] ?? "") }] : []}
+      label="عرض السند من وافق"
+    />
+  );
 }
 
 /** Receipts register with search by number/reference/name and date/method filters. */
-export function ReceiptsList({ schoolId }: { schoolId: string; yearId: string; yearName: string; allYears?: boolean; onAllYearsChange: (value: boolean) => void }) {
+export function ReceiptsList({
+  schoolId,
+}: {
+  schoolId: string;
+  yearId: string;
+  yearName: string;
+  allYears?: boolean;
+  onAllYearsChange: (value: boolean) => void;
+}) {
   const students = useStudentSearch(schoolId);
-  return <section className="space-y-3"><h2 className="text-lg font-bold">سندات القبض من وافق</h2><p className="text-sm text-muted-foreground">جميع سندات الطلاب المصرح بها من وافق مباشرة، دون اختيار طالب، وفي كل الفترات.</p>{students.error?<p role="alert">تعذر قراءة الطلاب المصرح لك بعرضهم.</p>:students.pending?<p role="status">جارٍ قراءة الطلاب المصرح بهم…</p>:<WafeqReceiptRegister schoolId={schoolId} students={students.identities.filter(s=>!s.is_synthetic)} matches={students} />}</section>;
-}
-
-const PENDING_REASON: Record<string, string> = lazyMap(() => ({ no_price: tx("sf.286"), failed: tx("sf.287"), not_created: tx("sf.288") }));
-/** «طلاب لم تُنشأ مستحقاتهم» with individual or group retry through the same creation service. */
-export function PendingCreation({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
-  const qc = useQueryClient();
-  const q = useQuery({ enabled: !!yearId, queryKey: [...SF_KEY, "pending", schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_pending_creation", { _school: schoolId, _year: yearId }); if (error) throw error; return data as Row[]; }, retry: false });
-  const retry = async (ids: string[]) => { const { data, error } = await db.rpc("sf_bulk_apply", { _school: schoolId, _year: yearId, _grade: null, _students: ids }); if (error) toast.error(arabicError(error)); else { toast.success(tx("sf.t28", { p0: (data as Row)["obligations"] })); void qc.invalidateQueries({ queryKey: SF_KEY }); } };
-  const ready = (q.data ?? []).filter((r) => r["reason"] !== "no_price").map((r) => String(r["student_id"]));
   return (
     <section className="space-y-3">
-      <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.227")}</h2>
-        {ready.length > 0 && <Button size="sm" onClick={() => void retry(ready)}>{tx("sf.m07", { p0: ready.length })}</Button>}</div>
-      {q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : (q.data ?? []).length ? <div className="overflow-x-auto rounded-2xl border bg-card">
-        <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{[tx("sf.000"), tx("sf.124"), tx("sf.239"), tx("sf.038"), ""].map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-          <tbody>{(q.data ?? []).map((r) => <tr key={r["student_id"]} className="border-t"><td className="p-2">{r["name"]}</td><td className="p-2">{r["grade"]}</td><td className="p-2">{r["section"]}</td><td className="p-2">{PENDING_REASON[r["reason"]]}{r["error"] ? ` — ${r["error"]}` : ""}</td><td className="p-2">{r["reason"] !== "no_price" && <Button size="sm" variant="ghost" onClick={() => void retry([r["student_id"]])}>{tx("sf.360")}</Button>}</td></tr>)}</tbody></table>
-      </div> : !q.isLoading && <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">{tx("sf.361")}</p>}
+      <h2 className="text-lg font-bold">سندات القبض من وافق</h2>
+      <p className="text-sm text-muted-foreground">
+        جميع سندات الطلاب المصرح بها من وافق مباشرة، دون اختيار طالب، وفي كل الفترات.
+      </p>
+      {students.error ? (
+        <p role="alert">تعذر قراءة الطلاب المصرح لك بعرضهم.</p>
+      ) : students.pending ? (
+        <p role="status">جارٍ قراءة الطلاب المصرح بهم…</p>
+      ) : (
+        <WafeqReceiptRegister
+          schoolId={schoolId}
+          students={students.identities.filter((s) => !s.is_synthetic)}
+          matches={students}
+        />
+      )}
     </section>
   );
 }
 
-function BusRoster({ bus, yearId, term, onClose }: { bus: Row; yearId: string; term: number; onClose: () => void }) { const tx = useT();
-  const q = useQuery({ queryKey: [...SF_KEY, "bus-roster", bus["bus_id"], yearId, term], queryFn: async () => { const { data, error } = await db.rpc("sf_bus_roster", { _bus: bus["bus_id"], _year: yearId, _term: term }); if (error) throw error; return data as Row[]; }, retry: false });
-  const [s, setS] = useState(""); const [t, setT] = useState("");
-  const rows = (q.data ?? []).filter((r) => (!s || String(r["name"]).includes(s)) && (!t || r["transport_type"] === t));
-  const H = [tx("sf.000"), tx("sf.289"), tx("sf.290"), tx("sf.291"), tx("sf.292"), tx("sf.004"), tx("sf.080"), tx("sf.084")];
-  const data = rows.map((r) => { const b = (r["balance"] ?? null) as Row | null; const rem = Number(b?.["remaining"] ?? 0);
-    const st = r["exempt"] ? tx("sf.293") : !b ? tx("sf.294") : rem <= 0 ? tx("sf.295") : Number(b["recorded"] ?? 0) > 0 ? tx("sf.296") : tx("sf.297");
-    return [String(r["name"]), TRANSPORT_LABEL[String(r["transport_type"])] ?? "—", b ? money(b["original"] ?? b["amount"] ?? b["gross"] ?? Number(b["net"] ?? 0) + Number(b["discount"] ?? 0)) : "—", b ? money(b["discount"] ?? 0) : "—", b ? money(b["net"]) : "—", b ? money(b["recorded"]) : "—", b ? money(b["remaining"]) : "—", st]; });
-  const meta = { title: tx("sf.t29", { p0: String(bus["code"]) }), totals: true, filters: [TERM_AR(term), t ? TRANSPORT_LABEL[t] ?? "" : "", s].filter(Boolean) };
-  return <section className="space-y-2 rounded-2xl border bg-card p-3">
-    <div className="flex flex-wrap items-center gap-2"><h3 className="font-semibold">{tx("sf.t29", { p0: String(bus["code"]) })}</h3>
-      <Input className="w-40" placeholder={tx("sf.298")} value={s} onChange={(e) => setS(e.target.value)} />
-      <select aria-label={tx("sf.128")} className={selectCls("min-w-32", true)} value={t} onChange={(e) => setT(e.target.value)}><option value="">{tx("sf.362")}</option>{TRANSPORT_TYPES.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}</select>
-      <Button size="sm" variant="outline" onClick={() => void exportPdf(meta, H, data).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
-      <Button size="sm" variant="outline" onClick={() => exportXlsx(meta, H, data)}>Excel</Button>
-      <Button size="sm" variant="outline" onClick={() => printReport(meta, H, data)}>{tx("sf.045")}</Button>
-      <Button size="sm" variant="ghost" onClick={onClose}>{tx("sf.363")}</Button></div>
-    {q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <div className="overflow-x-auto rounded-xl border">
-      <table className="w-full text-sm"><thead className="bg-muted/50 text-xs"><tr>{H.map((h) => <th key={h} className="p-2 text-start">{h}</th>)}</tr></thead>
-        <tbody>{data.map((r, i) => <tr key={i} className="border-t">{r.map((c, j) => <td key={j} className={"p-2 tabular-nums " + (j === 6 && c !== "—" && c !== money(0) ? "font-semibold text-destructive" : j === 7 && c === tx("sf.295") ? "font-semibold text-primary" : "")}>{j === 1 ? <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-primary">{c}</span> : c}</td>)}</tr>)}</tbody></table>
-      {!q.isLoading && !data.length && <p className="p-3 text-center text-sm text-muted-foreground">{tx("sf.364")}</p>}</div>}
-  </section>;
+const PENDING_REASON: Record<string, string> = lazyMap(() => ({
+  no_price: tx("sf.286"),
+  failed: tx("sf.287"),
+  not_created: tx("sf.288"),
+}));
+/** «طلاب لم تُنشأ مستحقاتهم» with individual or group retry through the same creation service. */
+export function PendingCreation({ schoolId, yearId }: { schoolId: string; yearId: string }) {
+  const tx = useT();
+  const qc = useQueryClient();
+  const q = useQuery({
+    enabled: !!yearId,
+    queryKey: [...SF_KEY, "pending", schoolId, yearId],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_pending_creation", {
+        _school: schoolId,
+        _year: yearId,
+      });
+      if (error) throw error;
+      return data as Row[];
+    },
+    retry: false,
+  });
+  const retry = async (ids: string[]) => {
+    const { data, error } = await db.rpc("sf_bulk_apply", {
+      _school: schoolId,
+      _year: yearId,
+      _grade: null,
+      _students: ids,
+    });
+    if (error) toast.error(arabicError(error));
+    else {
+      toast.success(tx("sf.t28", { p0: (data as Row)["obligations"] }));
+      void qc.invalidateQueries({ queryKey: SF_KEY });
+    }
+  };
+  const ready = (q.data ?? [])
+    .filter((r) => r["reason"] !== "no_price")
+    .map((r) => String(r["student_id"]));
+  return (
+    <section className="space-y-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-lg font-bold">{tx("sf.227")}</h2>
+        {ready.length > 0 && (
+          <Button size="sm" onClick={() => void retry(ready)}>
+            {tx("sf.m07", { p0: ready.length })}
+          </Button>
+        )}
+      </div>
+      {q.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p>
+      ) : (q.data ?? []).length ? (
+        <div className="overflow-x-auto rounded-2xl border bg-card">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/50 text-xs">
+              <tr>
+                {[tx("sf.000"), tx("sf.124"), tx("sf.239"), tx("sf.038"), ""].map((h) => (
+                  <th key={h} className="p-2 text-start">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {(q.data ?? []).map((r) => (
+                <tr key={r["student_id"]} className="border-t">
+                  <td className="p-2">{r["name"]}</td>
+                  <td className="p-2">{r["grade"]}</td>
+                  <td className="p-2">{r["section"]}</td>
+                  <td className="p-2">
+                    {PENDING_REASON[r["reason"]]}
+                    {r["error"] ? ` — ${r["error"]}` : ""}
+                  </td>
+                  <td className="p-2">
+                    {r["reason"] !== "no_price" && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        onClick={() => void retry([r["student_id"]])}
+                      >
+                        {tx("sf.360")}
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        !q.isLoading && (
+          <p className="rounded-xl border bg-card p-4 text-sm text-muted-foreground">
+            {tx("sf.361")}
+          </p>
+        )
+      )}
+    </section>
+  );
 }
 
-const ARREAR_STATE: Record<string, string> = lazyMap(() => ({ overdue: tx("sf.299"), upcoming: tx("sf.300"), no_due: tx("sf.301") }));
+function BusRoster({
+  bus,
+  yearId,
+  term,
+  onClose,
+}: {
+  bus: Row;
+  yearId: string;
+  term: number;
+  onClose: () => void;
+}) {
+  const tx = useT();
+  const q = useQuery({
+    queryKey: [...SF_KEY, "bus-roster", bus["bus_id"], yearId, term],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_bus_roster", {
+        _bus: bus["bus_id"],
+        _year: yearId,
+        _term: term,
+      });
+      if (error) throw error;
+      return data as Row[];
+    },
+    retry: false,
+  });
+  const [s, setS] = useState("");
+  const [t, setT] = useState("");
+  const rows = (q.data ?? []).filter(
+    (r) => (!s || String(r["name"]).includes(s)) && (!t || r["transport_type"] === t),
+  );
+  const H = [
+    tx("sf.000"),
+    tx("sf.289"),
+    tx("sf.290"),
+    tx("sf.291"),
+    tx("sf.292"),
+    tx("sf.004"),
+    tx("sf.080"),
+    tx("sf.084"),
+  ];
+  const data = rows.map((r) => {
+    const b = (r["balance"] ?? null) as Row | null;
+    const rem = Number(b?.["remaining"] ?? 0);
+    const st = r["exempt"]
+      ? tx("sf.293")
+      : !b
+        ? tx("sf.294")
+        : rem <= 0
+          ? tx("sf.295")
+          : Number(b["recorded"] ?? 0) > 0
+            ? tx("sf.296")
+            : tx("sf.297");
+    return [
+      String(r["name"]),
+      TRANSPORT_LABEL[String(r["transport_type"])] ?? "—",
+      b
+        ? money(
+            b["original"] ??
+              b["amount"] ??
+              b["gross"] ??
+              Number(b["net"] ?? 0) + Number(b["discount"] ?? 0),
+          )
+        : "—",
+      b ? money(b["discount"] ?? 0) : "—",
+      b ? money(b["net"]) : "—",
+      b ? money(b["recorded"]) : "—",
+      b ? money(b["remaining"]) : "—",
+      st,
+    ];
+  });
+  const meta = {
+    title: tx("sf.t29", { p0: String(bus["code"]) }),
+    totals: true,
+    filters: [TERM_AR(term), t ? (TRANSPORT_LABEL[t] ?? "") : "", s].filter(Boolean),
+  };
+  return (
+    <section className="space-y-2 rounded-2xl border bg-card p-3">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="font-semibold">{tx("sf.t29", { p0: String(bus["code"]) })}</h3>
+        <Input
+          className="w-40"
+          placeholder={tx("sf.298")}
+          value={s}
+          onChange={(e) => setS(e.target.value)}
+        />
+        <select
+          aria-label={tx("sf.128")}
+          className={selectCls("min-w-32", true)}
+          value={t}
+          onChange={(e) => setT(e.target.value)}
+        >
+          <option value="">{tx("sf.362")}</option>
+          {TRANSPORT_TYPES.map((x) => (
+            <option key={x.value} value={x.value}>
+              {x.label}
+            </option>
+          ))}
+        </select>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => void exportPdf(meta, H, data).catch((e) => toast.error(arabicError(e)))}
+        >
+          PDF
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => exportXlsx(meta, H, data)}>
+          Excel
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => printReport(meta, H, data)}>
+          {tx("sf.045")}
+        </Button>
+        <Button size="sm" variant="ghost" onClick={onClose}>
+          {tx("sf.363")}
+        </Button>
+      </div>
+      {q.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-xl border">
+          <table className="w-full text-sm">
+            <thead className="bg-muted/50 text-xs">
+              <tr>
+                {H.map((h) => (
+                  <th key={h} className="p-2 text-start">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((r, i) => (
+                <tr key={i} className="border-t">
+                  {r.map((c, j) => (
+                    <td
+                      key={j}
+                      className={
+                        "p-2 tabular-nums " +
+                        (j === 6 && c !== "—" && c !== money(0)
+                          ? "font-semibold text-destructive"
+                          : j === 7 && c === tx("sf.295")
+                            ? "font-semibold text-primary"
+                            : "")
+                      }
+                    >
+                      {j === 1 ? (
+                        <span className="rounded-full bg-secondary px-2 py-0.5 text-xs font-semibold text-primary">
+                          {c}
+                        </span>
+                      ) : (
+                        c
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!q.isLoading && !data.length && (
+            <p className="p-3 text-center text-sm text-muted-foreground">{tx("sf.364")}</p>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+const ARREAR_STATE: Record<string, string> = lazyMap(() => ({
+  overdue: tx("sf.299"),
+  upcoming: tx("sf.300"),
+  no_due: tx("sf.301"),
+}));
 /** «المستحقات والمتأخرات»: overdue only after an approved due date has passed (server computes days late). */
-export function Arrears({ schoolId, yearId }: { schoolId: string; yearId: string }) { const tx = useT();
-  const q = useQuery({ queryKey: [...SF_KEY, "arrears", schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_arrears", { _school: schoolId, _year: yearId }); if (error) throw error; return data as Row[]; }, retry: false });
+export function Arrears({ schoolId, yearId }: { schoolId: string; yearId: string }) {
+  const tx = useT();
+  const q = useQuery({
+    queryKey: [...SF_KEY, "arrears", schoolId, yearId],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_arrears", {
+        _school: schoolId,
+        _year: yearId,
+      });
+      if (error) throw error;
+      return data as Row[];
+    },
+    retry: false,
+  });
   const match = useStudentSearch(schoolId);
-  const [s, setS] = useState(""); const [st, setSt] = useState(""); const [kind, setKind] = useState(""); const [term, setTerm] = useState(0); const [origin, setOrigin] = useState(""); const [open, setOpen] = useState<Row | null>(null);
-  const rows = (q.data ?? []).filter((r) => match(s, r["student_id"], r["name"]) && (!st || r["state"] === st) && (!kind || r["kind"] === kind) && (!term || r["term"] === term) && (!origin || (origin === "prev") === !!r["previous"]));
-  const H = [tx("sf.000"), tx("sf.124"), tx("sf.076"), tx("sf.113"), tx("sf.131"), tx("sf.302"), tx("sf.004"), tx("sf.080"), tx("sf.303"), tx("sf.304"), tx("sf.084")];
-  const data = rows.map((r) => { const b = r["balance"] as Row; return [String(r["name"]), [r["grade"], r["section"]].filter(Boolean).join(" / "), `${fy(String(r["year"] ?? ""))}${r["previous"] ? " · " + tx("sf.547") : ""}`, TERM_AR(Number(r["term"])), KIND_AR[String(r["kind"])] ?? "", money(b["net"]), money(b["recorded"]), money(b["remaining"]), String(r["due_date"] ?? "—"), r["days_late"] == null ? "—" : String(r["days_late"]), ARREAR_STATE[String(r["state"])] ?? ""]; });
-  const meta = { title: tx("sf.220"), totals: true, filters: [s, ARREAR_STATE[st] ?? "", KIND_AR[kind] ?? "", term ? TERM_AR(term) : "", origin === "prev" ? tx("sf.305") : origin === "cur" ? tx("sf.306") : ""].filter(Boolean) };
-  const total = rows.filter((r) => r["state"] === "overdue").reduce((a, r) => a + Number((r["balance"] as Row)["remaining"] ?? 0), 0);
-  const overdueIds = rows.filter((r) => r["state"] === "overdue").map((r) => String(r["obligation_id"])).slice(0, 500);
+  const [s, setS] = useState("");
+  const [st, setSt] = useState("");
+  const [kind, setKind] = useState("");
+  const [term, setTerm] = useState(0);
+  const [origin, setOrigin] = useState("");
+  const [open, setOpen] = useState<Row | null>(null);
+  const rows = (q.data ?? []).filter(
+    (r) =>
+      match(s, r["student_id"], r["name"]) &&
+      (!st || r["state"] === st) &&
+      (!kind || r["kind"] === kind) &&
+      (!term || r["term"] === term) &&
+      (!origin || (origin === "prev") === !!r["previous"]),
+  );
+  const H = [
+    tx("sf.000"),
+    tx("sf.124"),
+    tx("sf.076"),
+    tx("sf.113"),
+    tx("sf.131"),
+    tx("sf.302"),
+    tx("sf.004"),
+    tx("sf.080"),
+    tx("sf.303"),
+    tx("sf.304"),
+    tx("sf.084"),
+  ];
+  const data = rows.map((r) => {
+    const b = r["balance"] as Row;
+    return [
+      String(r["name"]),
+      [r["grade"], r["section"]].filter(Boolean).join(" / "),
+      `${fy(String(r["year"] ?? ""))}${r["previous"] ? " · " + tx("sf.547") : ""}`,
+      TERM_AR(Number(r["term"])),
+      KIND_AR[String(r["kind"])] ?? "",
+      money(b["net"]),
+      money(b["recorded"]),
+      money(b["remaining"]),
+      String(r["due_date"] ?? "—"),
+      r["days_late"] == null ? "—" : String(r["days_late"]),
+      ARREAR_STATE[String(r["state"])] ?? "",
+    ];
+  });
+  const meta = {
+    title: tx("sf.220"),
+    totals: true,
+    filters: [
+      s,
+      ARREAR_STATE[st] ?? "",
+      KIND_AR[kind] ?? "",
+      term ? TERM_AR(term) : "",
+      origin === "prev" ? tx("sf.305") : origin === "cur" ? tx("sf.306") : "",
+    ].filter(Boolean),
+  };
+  const total = rows
+    .filter((r) => r["state"] === "overdue")
+    .reduce((a, r) => a + Number((r["balance"] as Row)["remaining"] ?? 0), 0);
+  const overdueIds = rows
+    .filter((r) => r["state"] === "overdue")
+    .map((r) => String(r["obligation_id"]))
+    .slice(0, 500);
   const [busy, setBusy] = useState(false);
   // In-app reminder to verified guardians of the shown overdue rows; the server re-checks overdue state and sends at most once per item per day.
   async function remind() {
-    if (!(await ask(tx("sf.t30", { p0: overdueIds.length }), { ok: tx("sf.307") }))) return;
+    if (
+      !(await ask(tx("sf.t30", { p0: overdueIds.length }), {
+        ok: tx("sf.307"),
+      }))
+    )
+      return;
     setBusy(true);
     try {
-      const { data, error } = await db.rpc("sf_remind", { _school: schoolId, _obligations: overdueIds }); if (error) throw error;
-      const d = data as Row; const n = Number(d["obligations"] ?? 0);
+      const { data, error } = await db.rpc("sf_remind", {
+        _school: schoolId,
+        _obligations: overdueIds,
+      });
+      if (error) throw error;
+      const d = data as Row;
+      const n = Number(d["obligations"] ?? 0);
       if (n) toast.success(tx("sf.t31", { p0: String(d["guardians"]), p1: n }));
       else toast.info(tx("sf.308"));
-    } catch (e) { toast.error(arabicError(e)); } finally { setBusy(false); }
+    } catch (e) {
+      toast.error(arabicError(e));
+    } finally {
+      setBusy(false);
+    }
   }
-  return <section className="space-y-3">
-    <h2 className="text-lg font-bold">{tx("sf.220")}</h2>
-    <p className="text-sm">{tx("sf.365")} <b>{money(total)}</b> {tx("sf.366")}</p>
-    <div className="flex flex-wrap gap-2">
-      <Input className="w-40" placeholder={tx("sf.532")} value={s} onChange={(e) => setS(e.target.value)} />
-      <select aria-label={tx("sf.084")} className={selectCls("min-w-32", true)} value={st} onChange={(e) => setSt(e.target.value)}><option value="">{tx("sf.102")}</option>{Object.entries(ARREAR_STATE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-      <select aria-label={tx("sf.131")} className={selectCls("min-w-32", true)} value={kind} onChange={(e) => setKind(e.target.value)}><option value="">{tx("sf.367")}</option><option value="tuition">{tx("sf.052")}</option><option value="transport">{tx("sf.257")}</option></select>
-      <select aria-label={tx("sf.113")} className={selectCls("min-w-32", true)} value={term} onChange={(e) => setTerm(Number(e.target.value))}><option value={0}>{tx("sf.139")}</option><option value={1}>{tx("sf.095")}</option><option value={2}>{tx("sf.096")}</option></select>
-      <select aria-label={tx("sf.271")} className={selectCls("min-w-36", true)} value={origin} onChange={(e) => setOrigin(e.target.value)}><option value="">{tx("sf.368")}</option><option value="cur">{tx("sf.369")}</option><option value="prev">{tx("sf.370")}</option></select>
-      <Button size="sm" variant="outline" onClick={() => void exportPdf(meta, H, data).catch((e) => toast.error(arabicError(e)))}>PDF</Button>
-      <Button size="sm" variant="outline" onClick={() => exportXlsx(meta, H, data)}>Excel</Button>
-      <Button size="sm" variant="outline" onClick={() => printReport(meta, H, data)}>{tx("sf.045")}</Button>
-      <Button size="sm" disabled={busy || !overdueIds.length} onClick={() => void remind()}>{tx("sf.m08", { p0: overdueIds.length })}</Button>
-    </div>
-    {q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <div className="overflow-x-auto rounded-2xl border bg-card"><table className="w-full text-xs"><thead className="bg-muted/50"><tr>{H.map((h) => <th key={h} className="p-2 text-start">{h}</th>)}<th className="p-2" /></tr></thead>
-      <tbody>{data.map((r, i) => <tr key={i} className="border-t">{r.map((c, j) => <td key={j} className="p-2">{c}</td>)}<td className="p-2"><Button size="sm" variant="outline" onClick={() => setOpen(rows[i] ?? null)}>{tx("sf.371")}</Button></td></tr>)}</tbody></table>
-      {!q.isLoading && !data.length && <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.372")}</p>}</div>}
-    <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
-      <DialogContent dir="rtl" className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"><DialogHeader><DialogTitle>{String(open?.["name"] ?? "")}</DialogTitle></DialogHeader>{open && <StudentFinance studentId={String(open["student_id"])} initialYear={yearId} />}</DialogContent>
-    </Dialog>
-  </section>;
+  return (
+    <section className="space-y-3">
+      <h2 className="text-lg font-bold">{tx("sf.220")}</h2>
+      <p className="text-sm">
+        {tx("sf.365")} <b>{money(total)}</b> {tx("sf.366")}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Input
+          className="w-40"
+          placeholder={tx("sf.532")}
+          value={s}
+          onChange={(e) => setS(e.target.value)}
+        />
+        <select
+          aria-label={tx("sf.084")}
+          className={selectCls("min-w-32", true)}
+          value={st}
+          onChange={(e) => setSt(e.target.value)}
+        >
+          <option value="">{tx("sf.102")}</option>
+          {Object.entries(ARREAR_STATE).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+        <select
+          aria-label={tx("sf.131")}
+          className={selectCls("min-w-32", true)}
+          value={kind}
+          onChange={(e) => setKind(e.target.value)}
+        >
+          <option value="">{tx("sf.367")}</option>
+          <option value="tuition">{tx("sf.052")}</option>
+          <option value="transport">{tx("sf.257")}</option>
+        </select>
+        <select
+          aria-label={tx("sf.113")}
+          className={selectCls("min-w-32", true)}
+          value={term}
+          onChange={(e) => setTerm(Number(e.target.value))}
+        >
+          <option value={0}>{tx("sf.139")}</option>
+          <option value={1}>{tx("sf.095")}</option>
+          <option value={2}>{tx("sf.096")}</option>
+        </select>
+        <select
+          aria-label={tx("sf.271")}
+          className={selectCls("min-w-36", true)}
+          value={origin}
+          onChange={(e) => setOrigin(e.target.value)}
+        >
+          <option value="">{tx("sf.368")}</option>
+          <option value="cur">{tx("sf.369")}</option>
+          <option value="prev">{tx("sf.370")}</option>
+        </select>
+        <Button
+          size="sm"
+          variant="outline"
+          onClick={() => void exportPdf(meta, H, data).catch((e) => toast.error(arabicError(e)))}
+        >
+          PDF
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => exportXlsx(meta, H, data)}>
+          Excel
+        </Button>
+        <Button size="sm" variant="outline" onClick={() => printReport(meta, H, data)}>
+          {tx("sf.045")}
+        </Button>
+        <Button size="sm" disabled={busy || !overdueIds.length} onClick={() => void remind()}>
+          {tx("sf.m08", { p0: overdueIds.length })}
+        </Button>
+      </div>
+      {q.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p>
+      ) : (
+        <div className="overflow-x-auto rounded-2xl border bg-card">
+          <table className="w-full text-xs">
+            <thead className="bg-muted/50">
+              <tr>
+                {H.map((h) => (
+                  <th key={h} className="p-2 text-start">
+                    {h}
+                  </th>
+                ))}
+                <th className="p-2" />
+              </tr>
+            </thead>
+            <tbody>
+              {data.map((r, i) => (
+                <tr key={i} className="border-t">
+                  {r.map((c, j) => (
+                    <td key={j} className="p-2">
+                      {c}
+                    </td>
+                  ))}
+                  <td className="p-2">
+                    <Button size="sm" variant="outline" onClick={() => setOpen(rows[i] ?? null)}>
+                      {tx("sf.371")}
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          {!q.isLoading && !data.length && (
+            <p className="p-6 text-center text-sm text-muted-foreground">{tx("sf.372")}</p>
+          )}
+        </div>
+      )}
+      <Dialog open={!!open} onOpenChange={(o) => !o && setOpen(null)}>
+        <DialogContent
+          dir="rtl"
+          className="max-h-[92vh] w-[96vw] max-w-6xl overflow-y-auto sm:max-w-6xl"
+        >
+          <DialogHeader>
+            <DialogTitle>{String(open?.["name"] ?? "")}</DialogTitle>
+          </DialogHeader>
+          {open && <StudentFinance studentId={String(open["student_id"])} initialYear={yearId} />}
+        </DialogContent>
+      </Dialog>
+    </section>
+  );
 }
 
 /** Finance KPIs from sf_dashboard for the chosen year (same balances as every other finance screen; previous balances kept apart). */
-export function FinanceDashboard({ schoolId, yearId, yearName }: { schoolId: string; yearId: string; yearName: string }) { const tx = useT();
-  const q = useQuery({ queryKey: [...SF_KEY, "dashboard", schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_dashboard", { _school: schoolId, _year: yearId }); if (error) throw error; return data as Row; }, retry: false });
-  const pend = useQuery({ queryKey: [...SF_KEY, "pending-count", schoolId, yearId], queryFn: async () => { const { data, error } = await db.rpc("sf_pending_creation", { _school: schoolId, _year: yearId }); if (error) throw error; return (data as Row[]).length; }, retry: false });
-  const d = q.data ?? {}; const n = (k: string) => Number(d[k] ?? 0);
-  const pct = (a: number, b: number) => (b > 0 ? `${Math.round((Math.min(a, b) * 100) / b)}%` : "—");
+export function FinanceDashboard({
+  schoolId,
+  yearId,
+  yearName,
+}: {
+  schoolId: string;
+  yearId: string;
+  yearName: string;
+}) {
+  const tx = useT();
+  const q = useQuery({
+    queryKey: [...SF_KEY, "dashboard", schoolId, yearId],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_dashboard", {
+        _school: schoolId,
+        _year: yearId,
+      });
+      if (error) throw error;
+      return data as Row;
+    },
+    retry: false,
+  });
+  const pend = useQuery({
+    queryKey: [...SF_KEY, "pending-count", schoolId, yearId],
+    queryFn: async () => {
+      const { data, error } = await db.rpc("sf_pending_creation", {
+        _school: schoolId,
+        _year: yearId,
+      });
+      if (error) throw error;
+      return (data as Row[]).length;
+    },
+    retry: false,
+  });
+  const d = q.data ?? {};
+  const n = (k: string) => Number(d[k] ?? 0);
+  const pct = (a: number, b: number) =>
+    b > 0 ? `${Math.round((Math.min(a, b) * 100) / b)}%` : "—";
   const prevBase = n("previous_remaining") + n("previous_collected");
-  const groups: { title: string; tone: string; items: [string, string, string?][] }[] = [
-    { title: tx("sf.309"), tone: "border-s-primary", items: [[tx("sf.052"), money(n("tuition"))], [tx("sf.053"), money(n("transport"))], [tx("sf.310"), money(n("tuition") + n("transport"))], [tx("sf.054"), money(n("discount"))], [tx("sf.055"), money(n("sibling"))], [tx("sf.056"), money(n("net"))], [tx("sf.311"), money(n("previous_remaining")), "previous"], [tx("sf.312"), money(n("remaining") + n("previous_remaining"))]] },
-    { title: tx("sf.313"), tone: "border-s-primary", items: [[tx("sf.057"), money(n("recorded"))], [tx("sf.314"), money(n("previous_collected"))], [tx("sf.315"), money(n("cash") + n("previous_collected"))], [tx("sf.316"), money(n("today"))], [tx("sf.317"), money(n("month"))], [tx("sf.318"), pct(n("recorded"), n("net"))], [tx("sf.319"), pct(n("previous_collected"), prevBase)]] },
-    { title: tx("sf.320"), tone: "border-s-destructive", items: [[tx("sf.058"), money(n("remaining")), "arrears"], [tx("sf.321"), money(n("previous_remaining")), "previous"], [tx("sf.075"), money(n("remaining") + n("previous_remaining"))], [tx("sf.322"), money(n("overdue") + n("previous_overdue")), "arrears"], [tx("sf.061"), money(n("credit") + n("previous_credit"))]] },
-    { title: tx("sf.323"), tone: "border-s-muted-foreground", items: [[tx("sf.324"), String(n("paid_full"))], [tx("sf.325"), String(n("paid_partial"))], [tx("sf.326"), String(n("unpaid"))], [tx("sf.327"), String(n("exempt"))], [tx("sf.328"), pend.isLoading ? "…" : String(pend.data ?? 0), "pending"], [tx("sf.329"), String(n("previous_students")), "previous"]] },
+  const groups: {
+    title: string;
+    tone: string;
+    items: [string, string, string?][];
+  }[] = [
+    {
+      title: tx("sf.309"),
+      tone: "border-s-primary",
+      items: [
+        [tx("sf.052"), money(n("tuition"))],
+        [tx("sf.053"), money(n("transport"))],
+        [tx("sf.310"), money(n("tuition") + n("transport"))],
+        [tx("sf.054"), money(n("discount"))],
+        [tx("sf.055"), money(n("sibling"))],
+        [tx("sf.056"), money(n("net"))],
+        [tx("sf.311"), money(n("previous_remaining")), "previous"],
+        [tx("sf.312"), money(n("remaining") + n("previous_remaining"))],
+      ],
+    },
+    {
+      title: tx("sf.313"),
+      tone: "border-s-primary",
+      items: [
+        [tx("sf.057"), money(n("recorded"))],
+        [tx("sf.314"), money(n("previous_collected"))],
+        [tx("sf.315"), money(n("cash") + n("previous_collected"))],
+        [tx("sf.316"), money(n("today"))],
+        [tx("sf.317"), money(n("month"))],
+        [tx("sf.318"), pct(n("recorded"), n("net"))],
+        [tx("sf.319"), pct(n("previous_collected"), prevBase)],
+      ],
+    },
+    {
+      title: tx("sf.320"),
+      tone: "border-s-destructive",
+      items: [
+        [tx("sf.058"), money(n("remaining")), "arrears"],
+        [tx("sf.321"), money(n("previous_remaining")), "previous"],
+        [tx("sf.075"), money(n("remaining") + n("previous_remaining"))],
+        [tx("sf.322"), money(n("overdue") + n("previous_overdue")), "arrears"],
+        [tx("sf.061"), money(n("credit") + n("previous_credit"))],
+      ],
+    },
+    {
+      title: tx("sf.323"),
+      tone: "border-s-muted-foreground",
+      items: [
+        [tx("sf.324"), String(n("paid_full"))],
+        [tx("sf.325"), String(n("paid_partial"))],
+        [tx("sf.326"), String(n("unpaid"))],
+        [tx("sf.327"), String(n("exempt"))],
+        [tx("sf.328"), pend.isLoading ? "…" : String(pend.data ?? 0), "pending"],
+        [tx("sf.329"), String(n("previous_students")), "previous"],
+      ],
+    },
   ];
   const meta = { title: tx("sf.330"), filters: [fy(yearName)] };
   const [tab, setTab] = useState<string>("overview");
   const [prev, setPrev] = useState<PrevTarget | null>(null);
-  const TABS: [string, string][] = [["overview", tx("sf.331")], ...groups.map((g) => [g.title, g.title] as [string, string])];
-  const hero: [string, string, string][] = [[tx("sf.056"), money(n("net")), tx("sf.t32", { p0: money(n("tuition") + n("transport")) })], [tx("sf.332"), money(n("cash") + n("previous_collected")), tx("sf.t33", { p0: pct(n("recorded"), n("net")) })], [tx("sf.075"), money(n("remaining") + n("previous_remaining")), tx("sf.t34", { p0: money(n("previous_remaining")) })], [tx("sf.t90"), money(n("previous_remaining")), tx("sf.t91", { p0: money(n("previous_collected")) })], [tx("sf.333"), money(n("overdue") + n("previous_overdue")), tx("sf.t35", { p0: money(n("today")) })]];
-  const daily = ((d["daily"] as Row[] | undefined) ?? []).slice().reverse(), monthly = ((d["monthly"] as Row[] | undefined) ?? []).slice().reverse();
-  const exp = (kind: "pdf" | "xlsx" | "print") => { const H = [tx("sf.334"), tx("sf.335"), tx("sf.132")]; const rows = [...groups.flatMap((g) => g.items.map(([l, v]) => [g.title, l, v])), ...monthly.map((m) => [tx("sf.336"), String(m["month"]), money(m["amount"])]), ...daily.map((x) => [tx("sf.337"), String(x["day"]), money(x["amount"])])]; if (kind === "pdf") void exportPdf(meta, H, rows).catch((e) => toast.error(arabicError(e))); else if (kind === "xlsx") exportXlsx(meta, H, rows); else printReport(meta, H, rows); };
-  const compare: [string, number][] = [[tx("sf.056"), n("net")], [tx("sf.004"), n("recorded")], [tx("sf.080"), n("remaining")], [tx("sf.098"), n("previous_remaining")]];
-  const status: [string, number, string][] = [[tx("sf.338"), n("paid_full"), "bg-primary"], [tx("sf.296"), n("paid_partial"), "bg-accent-foreground/60"], [tx("sf.297"), n("unpaid"), "bg-destructive"], [tx("sf.293"), n("exempt"), "bg-muted-foreground/50"]];
-  return <section className="space-y-4">
-    <div className="flex flex-wrap items-center gap-2"><h2 className="text-lg font-bold">{tx("sf.t36", { p0: fy(yearName) })}</h2>
-      <span className="ms-auto flex gap-2"><Button size="sm" variant="outline" onClick={() => exp("pdf")}>PDF</Button><Button size="sm" variant="outline" onClick={() => exp("xlsx")}>Excel</Button><Button size="sm" variant="outline" onClick={() => exp("print")}>{tx("sf.045")}</Button></span></div>
-    <div role="tablist" aria-label={tx("sf.339")} className="flex flex-wrap gap-1 rounded-xl border bg-card p-1">{TABS.map(([k, l]) => <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={"min-h-9 rounded-lg px-3 text-sm font-semibold transition-colors " + (tab === k ? "bg-primary text-primary-foreground shadow-sm" : "text-muted-foreground hover:bg-muted hover:text-foreground")}>{l}</button>)}</div>
-    {q.isLoading ? <p className="text-sm text-muted-foreground">{tx("sf.373")}</p> : q.error ? <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p> : <>
-      {tab === "overview" && <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">{hero.map(([l, v, sub], i) => { const cls = "rounded-2xl border p-4 shadow-sm " + (i === 0 ? "border-primary bg-primary text-primary-foreground" : i === 3 ? "border-amber-500/40 bg-amber-500/5" : i === 4 ? "border-destructive/30 bg-destructive/5" : "bg-card");
-        const inner = <><div className={"text-xs font-medium " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{l}</div>
-        <div className={"mt-1.5 font-display text-2xl font-bold tabular-nums " + (i === 3 ? "underline decoration-dotted underline-offset-4" : "")}>{v}</div>
-        <div className={"mt-1 text-xs " + (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")}>{sub}</div></>;
-        // «الرصيد السابق المتبقي» opens its breakdown by student for the same school and year
-        return i === 3 ? <button key={l} type="button" data-testid="kpi-previous-remaining" aria-label={`${l}: ${tl("عرض التفاصيل")}`} onClick={() => setPrev({ studentId: null, amount: n("previous_remaining") })} className={cls + " text-start transition-colors hover:border-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"}>{inner}</button> : <div key={l} className={cls}>{inner}</div>; })}</div>}
-      <PreviousDetail source={{ mode: "staff", schoolId, yearId }} target={prev} onClose={() => setPrev(null)} />
-      {groups.filter((g) => tab === "overview" ? false : g.title === tab).map((g) => <div key={g.title} className="space-y-2"><h3 className="text-sm font-semibold text-muted-foreground">{g.title}</h3>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">{g.items.map(([l, v, to]) => { const inner = <><div className="text-xs text-muted-foreground">{l}</div><div className="mt-1 font-bold tabular-nums">{v}</div></>;
-          return to ? <Link key={l} to="/app/finance" search={(p: Record<string, unknown>) => ({ ...p, v: to }) as never} className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3 transition-colors hover:bg-muted/40`}>{inner}</Link> : <div key={l} className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3`}>{inner}</div>; })}</div></div>)}
-      {tab === "overview" && <>      <div className="grid gap-3 lg:grid-cols-2">
-        <Bars title={tx("sf.336")} rows={monthly.map((m) => [String(m["month"]), Number(m["amount"] ?? 0)])} />
-        <Bars title={tx("sf.340")} rows={daily.map((x) => [String(x["day"]).slice(5), Number(x["amount"] ?? 0)])} />
-        <Bars title={tx("sf.341")} rows={compare} />
-        <div className="rounded-xl border bg-card p-3"><h3 className="mb-2 text-sm font-semibold">{tx("sf.374")}</h3>
-          {status.every(([, v]) => !v) ? <p className="text-sm text-muted-foreground">{tx("sf.375")}</p> : <>
-            <div className="flex h-4 overflow-hidden rounded-full bg-muted">{status.map(([l, v, c]) => v ? <div key={l} className={c} style={{ width: `${(v * 100) / status.reduce((a, [, x]) => a + x, 0)}%` }} title={`${l}: ${v}`} /> : null)}</div>
-            <ul className="mt-2 grid grid-cols-2 gap-1 text-xs">{status.map(([l, v, c]) => <li key={l} className="flex items-center gap-2"><span className={`size-3 rounded-sm ${c}`} />{l}: <b>{v}</b></li>)}</ul></>}
-        </div>
-      </div></>}
-      <p className="text-xs text-muted-foreground">{tx("sf.376")}</p></>}
-  </section>;
+  const TABS: [string, string][] = [
+    ["overview", tx("sf.331")],
+    ...groups.map((g) => [g.title, g.title] as [string, string]),
+  ];
+  const hero: [string, string, string][] = [
+    [tx("sf.056"), money(n("net")), tx("sf.t32", { p0: money(n("tuition") + n("transport")) })],
+    [
+      tx("sf.332"),
+      money(n("cash") + n("previous_collected")),
+      tx("sf.t33", { p0: pct(n("recorded"), n("net")) }),
+    ],
+    [
+      tx("sf.075"),
+      money(n("remaining") + n("previous_remaining")),
+      tx("sf.t34", { p0: money(n("previous_remaining")) }),
+    ],
+    [
+      tx("sf.t90"),
+      money(n("previous_remaining")),
+      tx("sf.t91", { p0: money(n("previous_collected")) }),
+    ],
+    [
+      tx("sf.333"),
+      money(n("overdue") + n("previous_overdue")),
+      tx("sf.t35", { p0: money(n("today")) }),
+    ],
+  ];
+  const daily = ((d["daily"] as Row[] | undefined) ?? []).slice().reverse(),
+    monthly = ((d["monthly"] as Row[] | undefined) ?? []).slice().reverse();
+  const exp = (kind: "pdf" | "xlsx" | "print") => {
+    const H = [tx("sf.334"), tx("sf.335"), tx("sf.132")];
+    const rows = [
+      ...groups.flatMap((g) => g.items.map(([l, v]) => [g.title, l, v])),
+      ...monthly.map((m) => [tx("sf.336"), String(m["month"]), money(m["amount"])]),
+      ...daily.map((x) => [tx("sf.337"), String(x["day"]), money(x["amount"])]),
+    ];
+    if (kind === "pdf") void exportPdf(meta, H, rows).catch((e) => toast.error(arabicError(e)));
+    else if (kind === "xlsx") exportXlsx(meta, H, rows);
+    else printReport(meta, H, rows);
+  };
+  const compare: [string, number][] = [
+    [tx("sf.056"), n("net")],
+    [tx("sf.004"), n("recorded")],
+    [tx("sf.080"), n("remaining")],
+    [tx("sf.098"), n("previous_remaining")],
+  ];
+  const status: [string, number, string][] = [
+    [tx("sf.338"), n("paid_full"), "bg-primary"],
+    [tx("sf.296"), n("paid_partial"), "bg-accent-foreground/60"],
+    [tx("sf.297"), n("unpaid"), "bg-destructive"],
+    [tx("sf.293"), n("exempt"), "bg-muted-foreground/50"],
+  ];
+  return (
+    <section className="space-y-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h2 className="text-lg font-bold">{tx("sf.t36", { p0: fy(yearName) })}</h2>
+        <span className="ms-auto flex gap-2">
+          <Button size="sm" variant="outline" onClick={() => exp("pdf")}>
+            PDF
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => exp("xlsx")}>
+            Excel
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => exp("print")}>
+            {tx("sf.045")}
+          </Button>
+        </span>
+      </div>
+      <div
+        role="tablist"
+        aria-label={tx("sf.339")}
+        className="flex flex-wrap gap-1 rounded-xl border bg-card p-1"
+      >
+        {TABS.map(([k, l]) => (
+          <button
+            key={k}
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={
+              "min-h-9 rounded-lg px-3 text-sm font-semibold transition-colors " +
+              (tab === k
+                ? "bg-primary text-primary-foreground shadow-sm"
+                : "text-muted-foreground hover:bg-muted hover:text-foreground")
+            }
+          >
+            {l}
+          </button>
+        ))}
+      </div>
+      {q.isLoading ? (
+        <p className="text-sm text-muted-foreground">{tx("sf.373")}</p>
+      ) : q.error ? (
+        <p className="text-sm text-muted-foreground">{arabicError(q.error)}</p>
+      ) : (
+        <>
+          {tab === "overview" && (
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
+              {hero.map(([l, v, sub], i) => {
+                const cls =
+                  "rounded-2xl border p-4 shadow-sm " +
+                  (i === 0
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : i === 3
+                      ? "border-amber-500/40 bg-amber-500/5"
+                      : i === 4
+                        ? "border-destructive/30 bg-destructive/5"
+                        : "bg-card");
+                const inner = (
+                  <>
+                    <div
+                      className={
+                        "text-xs font-medium " +
+                        (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")
+                      }
+                    >
+                      {l}
+                    </div>
+                    <div
+                      className={
+                        "mt-1.5 font-display text-2xl font-bold tabular-nums " +
+                        (i === 3 ? "underline decoration-dotted underline-offset-4" : "")
+                      }
+                    >
+                      {v}
+                    </div>
+                    <div
+                      className={
+                        "mt-1 text-xs " +
+                        (i === 0 ? "text-primary-foreground/80" : "text-muted-foreground")
+                      }
+                    >
+                      {sub}
+                    </div>
+                  </>
+                );
+                // «الرصيد السابق المتبقي» opens its breakdown by student for the same school and year
+                return i === 3 ? (
+                  <button
+                    key={l}
+                    type="button"
+                    data-testid="kpi-previous-remaining"
+                    aria-label={`${l}: ${tl("عرض التفاصيل")}`}
+                    onClick={() =>
+                      setPrev({
+                        studentId: null,
+                        amount: n("previous_remaining"),
+                      })
+                    }
+                    className={
+                      cls +
+                      " text-start transition-colors hover:border-amber-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    }
+                  >
+                    {inner}
+                  </button>
+                ) : (
+                  <div key={l} className={cls}>
+                    {inner}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <PreviousDetail
+            source={{ mode: "staff", schoolId, yearId }}
+            target={prev}
+            onClose={() => setPrev(null)}
+          />
+          {groups
+            .filter((g) => (tab === "overview" ? false : g.title === tab))
+            .map((g) => (
+              <div key={g.title} className="space-y-2">
+                <h3 className="text-sm font-semibold text-muted-foreground">{g.title}</h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8">
+                  {g.items.map(([l, v, to]) => {
+                    const inner = (
+                      <>
+                        <div className="text-xs text-muted-foreground">{l}</div>
+                        <div className="mt-1 font-bold tabular-nums">{v}</div>
+                      </>
+                    );
+                    return to ? (
+                      <Link
+                        key={l}
+                        to="/app/finance"
+                        search={(p: Record<string, unknown>) => ({ ...p, v: to }) as never}
+                        className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3 transition-colors hover:bg-muted/40`}
+                      >
+                        {inner}
+                      </Link>
+                    ) : (
+                      <div key={l} className={`rounded-xl border border-s-4 ${g.tone} bg-card p-3`}>
+                        {inner}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          {tab === "overview" && (
+            <>
+              {" "}
+              <div className="grid gap-3 lg:grid-cols-2">
+                <Bars
+                  title={tx("sf.336")}
+                  rows={monthly.map((m) => [String(m["month"]), Number(m["amount"] ?? 0)])}
+                />
+                <Bars
+                  title={tx("sf.340")}
+                  rows={daily.map((x) => [String(x["day"]).slice(5), Number(x["amount"] ?? 0)])}
+                />
+                <Bars title={tx("sf.341")} rows={compare} />
+                <div className="rounded-xl border bg-card p-3">
+                  <h3 className="mb-2 text-sm font-semibold">{tx("sf.374")}</h3>
+                  {status.every(([, v]) => !v) ? (
+                    <p className="text-sm text-muted-foreground">{tx("sf.375")}</p>
+                  ) : (
+                    <>
+                      <div className="flex h-4 overflow-hidden rounded-full bg-muted">
+                        {status.map(([l, v, c]) =>
+                          v ? (
+                            <div
+                              key={l}
+                              className={c}
+                              style={{
+                                width: `${(v * 100) / status.reduce((a, [, x]) => a + x, 0)}%`,
+                              }}
+                              title={`${l}: ${v}`}
+                            />
+                          ) : null,
+                        )}
+                      </div>
+                      <ul className="mt-2 grid grid-cols-2 gap-1 text-xs">
+                        {status.map(([l, v, c]) => (
+                          <li key={l} className="flex items-center gap-2">
+                            <span className={`size-3 rounded-sm ${c}`} />
+                            {l}: <b>{v}</b>
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+          <p className="text-xs text-muted-foreground">{tx("sf.376")}</p>
+        </>
+      )}
+    </section>
+  );
 }
 
 /** Simple horizontal bars from real amounts; shows an empty note when there is no data. */
-function Bars({ title, rows }: { title: string; rows: [string, number][] }) { const tx = useT();
+function Bars({ title, rows }: { title: string; rows: [string, number][] }) {
+  const tx = useT();
   const max = Math.max(0, ...rows.map(([, v]) => v));
-  return <div className="rounded-xl border bg-card p-3"><h3 className="mb-2 text-sm font-semibold">{title}</h3>
-    {!rows.length || max === 0 ? <p className="text-sm text-muted-foreground">{tx("sf.377")}</p> : <ul className="max-h-56 space-y-1.5 overflow-y-auto text-xs">{rows.map(([l, v]) => <li key={l} className="grid grid-cols-[5.5rem_1fr_7rem] items-center gap-2"><span className="truncate text-muted-foreground">{l}</span><span className="h-2.5 rounded-full bg-muted"><span className="block h-full rounded-full bg-primary" style={{ width: `${(v * 100) / max}%` }} /></span><span className="text-end tabular-nums">{money(v)}</span></li>)}</ul>}
-  </div>;
+  return (
+    <div className="rounded-xl border bg-card p-3">
+      <h3 className="mb-2 text-sm font-semibold">{title}</h3>
+      {!rows.length || max === 0 ? (
+        <p className="text-sm text-muted-foreground">{tx("sf.377")}</p>
+      ) : (
+        <ul className="max-h-56 space-y-1.5 overflow-y-auto text-xs">
+          {rows.map(([l, v]) => (
+            <li key={l} className="grid grid-cols-[5.5rem_1fr_7rem] items-center gap-2">
+              <span className="truncate text-muted-foreground">{l}</span>
+              <span className="h-2.5 rounded-full bg-muted">
+                <span
+                  className="block h-full rounded-full bg-primary"
+                  style={{ width: `${(v * 100) / max}%` }}
+                />
+              </span>
+              <span className="text-end tabular-nums">{money(v)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }

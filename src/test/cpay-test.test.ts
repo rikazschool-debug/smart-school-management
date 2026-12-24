@@ -17,9 +17,14 @@ const db = vi.hoisted(() => ({
   outcome: { status: "paid" } as { status: string },
   rpc: vi.fn(),
 }));
-vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc: db.rpc } }));
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { rpc: db.rpc },
+}));
 const origin = "http://localhost:8080/api/public/payments/cpay-test";
-const settings = { productKey: "synthetic-product-hmac", token: "synthetic-token" };
+const settings = {
+  productKey: "synthetic-product-hmac",
+  token: "synthetic-token",
+};
 const info = {
   MerchantId: 1,
   InvoiceNo: "INV123",
@@ -77,7 +82,11 @@ beforeEach(() => {
       return { data: db.rows.length === 1 ? db.rows[0] : null, error: null };
     if (name === "_cpay_test_notification_order")
       return {
-        data: { order_id: 123, request_id: "synthetic-request", replay: db.replay },
+        data: {
+          order_id: 123,
+          request_id: "synthetic-request",
+          replay: db.replay,
+        },
         error: null,
       };
     if (name === "_cpay_test_confirm") return { data: db.outcome, error: null };
@@ -149,7 +158,10 @@ describe("Classera C-Pay official isolated contract", () => {
     );
     expect(result.headers.get("ErrorCode")).toBe("1");
     const raw = await result.text();
-    expect(JSON.parse(raw)).toMatchObject({ InvoiceNo: "INV123", PaidAmount: 100 });
+    expect(JSON.parse(raw)).toMatchObject({
+      InvoiceNo: "INV123",
+      PaidAmount: 100,
+    });
     expect(cpayVerify(raw, result.headers.get("Signature"), settings.productKey)).toBe(true);
   });
   it.each([
@@ -283,7 +295,12 @@ describe("official Callback canonical JSON and display-only return", () => {
     vi.stubEnv("CPAY_TEST_GATEWAY_ID", "");
     expect((await cpayTestCallback(callbackRequest(), settings)).status).toBe(503);
     expect(
-      (await cpayTestCallback(callbackRequest(), { ...settings, productKey: "" })).status,
+      (
+        await cpayTestCallback(callbackRequest(), {
+          ...settings,
+          productKey: "",
+        })
+      ).status,
     ).toBe(503);
     expect(db.rpc).not.toHaveBeenCalledWith("_cpay_test_order_get", expect.anything());
   });

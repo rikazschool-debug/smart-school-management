@@ -4,20 +4,41 @@ import type { AuTab } from "./page";
 import { tr, useLang } from "@/i18n";
 
 type NavigationTab = { k: AuTab; l: string; i: LucideIcon };
-export type NavigationGroup = { l: string; d: string; i: LucideIcon; tabs: NavigationTab[] };
+export type NavigationGroup = {
+  l: string;
+  d: string;
+  i: LucideIcon;
+  tabs: NavigationTab[];
+};
 
 /** Compact two-level navigation; permissions and route state remain owned by AutomationPage. */
-export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGroup[]; tab: AuTab; onSelect: (tab: AuTab) => void }) { useLang();
-  const currentGroupLabel = groups.find((group) => group.tabs.some((item) => item.k === tab))?.l ?? groups[0]?.l ?? "";
+export function AutomationNav({
+  groups,
+  tab,
+  onSelect,
+}: {
+  groups: NavigationGroup[];
+  tab: AuTab;
+  onSelect: (tab: AuTab) => void;
+}) {
+  useLang();
+  const currentGroupLabel =
+    groups.find((group) => group.tabs.some((item) => item.k === tab))?.l ?? groups[0]?.l ?? "";
   const [openGroup, setOpenGroup] = useState(currentGroupLabel);
 
   useEffect(() => setOpenGroup(currentGroupLabel), [currentGroupLabel]);
 
-  const selected = groups.find((group) => group.l === openGroup) ?? groups.find((group) => group.l === currentGroupLabel) ?? groups[0];
+  const selected =
+    groups.find((group) => group.l === openGroup) ??
+    groups.find((group) => group.l === currentGroupLabel) ??
+    groups[0];
   if (!selected) return null;
 
   return (
-    <nav aria-label={tr("au.navigation.1")} className="overflow-hidden rounded-2xl border bg-card shadow-sm">
+    <nav
+      aria-label={tr("au.navigation.1")}
+      className="overflow-hidden rounded-2xl border bg-card shadow-sm"
+    >
       <div className="grid grid-cols-2 gap-2 p-2 md:grid-cols-4" aria-label={tr("au.navigation.2")}>
         {groups.map((group) => {
           const active = selected.l === group.l;
@@ -31,14 +52,21 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
               onClick={() => setOpenGroup(group.l)}
               className={`group grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border p-2.5 text-start transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:p-3 ${active ? "border-primary/30 bg-primary/5" : "border-transparent hover:border-border hover:bg-muted/50"}`}
             >
-              <span className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"}`}>
+              <span
+                className={`grid size-9 shrink-0 place-items-center rounded-lg transition-colors ${active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground group-hover:bg-primary/10 group-hover:text-primary"}`}
+              >
                 <group.i className="size-4" aria-hidden="true" />
               </span>
               <span className="min-w-0">
                 <span className="block truncate text-sm font-bold">{group.l}</span>
-                <span className="mt-0.5 block truncate text-[11px] font-normal text-muted-foreground">{group.d}</span>
+                <span className="mt-0.5 block truncate text-[11px] font-normal text-muted-foreground">
+                  {group.d}
+                </span>
               </span>
-              <span className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${containsCurrent ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`} aria-label={tr("au.navigation.3", { p1: group.tabs.length })}>
+              <span
+                className={`grid size-5 shrink-0 place-items-center rounded-full text-[10px] font-bold ${containsCurrent ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground"}`}
+                aria-label={tr("au.navigation.3", { p1: group.tabs.length })}
+              >
                 {group.tabs.length}
               </span>
             </button>
@@ -48,10 +76,17 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
 
       <div id="automation-group-sections" className="border-t bg-muted/25 p-2.5 sm:p-3">
         <div className="mb-2 flex items-center justify-between gap-3 px-1">
-          <h2 className="truncate text-xs font-bold text-muted-foreground">{tr("au.navigation.4", { p1: selected.l })}</h2>
-          <span className="shrink-0 text-[11px] text-muted-foreground">{tr("au.navigation.5")}</span>
+          <h2 className="truncate text-xs font-bold text-muted-foreground">
+            {tr("au.navigation.4", { p1: selected.l })}
+          </h2>
+          <span className="shrink-0 text-[11px] text-muted-foreground">
+            {tr("au.navigation.5")}
+          </span>
         </div>
-        <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap" aria-label={tr("au.navigation.4", { p1: selected.l })}>
+        <div
+          className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap"
+          aria-label={tr("au.navigation.4", { p1: selected.l })}
+        >
           {selected.tabs.map((item) => {
             const current = tab === item.k;
             return (
@@ -64,7 +99,12 @@ export function AutomationNav({ groups, tab, onSelect }: { groups: NavigationGro
               >
                 <item.i className="size-4 shrink-0" aria-hidden="true" />
                 <span className="min-w-0 truncate">{item.l}</span>
-                {current && <ChevronLeft className="ms-auto hidden size-3.5 ltr:rotate-180 shrink-0 opacity-70 sm:block" aria-hidden="true" />}
+                {current && (
+                  <ChevronLeft
+                    className="ms-auto hidden size-3.5 ltr:rotate-180 shrink-0 opacity-70 sm:block"
+                    aria-hidden="true"
+                  />
+                )}
               </button>
             );
           })}

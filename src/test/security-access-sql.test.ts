@@ -5,9 +5,22 @@ import { readFileSync } from "node:fs";
 
 let db: PGlite;
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const org = id(1), school = id(2), owner = id(3), platform = id(4), teacher = id(5), student = id(6), teacherRow = id(7), section = id(8), year = id(9), course = id(10), enrollment = id(11), assignment = id(12);
+const org = id(1),
+  school = id(2),
+  owner = id(3),
+  platform = id(4),
+  teacher = id(5),
+  student = id(6),
+  teacherRow = id(7),
+  section = id(8),
+  year = id(9),
+  course = id(10),
+  enrollment = id(11),
+  assignment = id(12);
 async function actor(user: string | null, role = "authenticated") {
-  await db.exec(`reset role;select set_config('request.jwt.claim.sub','${user ?? ""}',false);set role ${role};`);
+  await db.exec(
+    `reset role;select set_config('request.jwt.claim.sub','${user ?? ""}',false);set role ${role};`,
+  );
 }
 beforeAll(async () => {
   db = new PGlite();
@@ -37,34 +50,61 @@ beforeAll(async () => {
     insert into courses values('${course}','${section}','${year}');insert into enrollments values('${enrollment}','${student}','${section}','${year}','active');
     insert into teacher_assignments values('${assignment}','${course}','${teacherRow}','approved',null,null);
   `);
-  await db.exec(readFileSync("supabase/migrations/20261218215534_392f5731-f5cf-4035-8f09-bd859b6b2707.sql", "utf8"));
+  await db.exec(
+    readFileSync(
+      "supabase/migrations/20261218215534_392f5731-f5cf-4035-8f09-bd859b6b2707.sql",
+      "utf8",
+    ),
+  );
 }, 30000);
-afterAll(async () => { await db?.close(); });
+afterAll(async () => {
+  await db?.close();
+});
 
 describe.sequential("selected organization and teacher access SQL", () => {
   it("lets an owner edit details but not reactivate the organization", async () => {
     await actor(owner);
     await db.query("update organizations set name='اسم محدث' where id=$1", [org]);
-    await expect(db.query("update organizations set is_active=false where id=$1", [org])).rejects.toThrow("مدير المنصة");
+    await expect(
+      db.query("update organizations set is_active=false where id=$1", [org]),
+    ).rejects.toThrow("مدير المنصة");
     await actor(platform);
     await db.query("update organizations set is_active=false where id=$1", [org]);
-    const rows = await db.query<{ is_active: boolean; name: string }>("select is_active,name from organizations where id=$1", [org]);
+    const rows = await db.query<{ is_active: boolean; name: string }>(
+      "select is_active,name from organizations where id=$1",
+      [org],
+    );
     expect(rows.rows[0]).toEqual({ is_active: false, name: "اسم محدث" });
   });
   it("removes teacher student visibility as soon as membership is deactivated", async () => {
     await actor(teacher);
-    expect((await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student])).rows[0]?.ok).toBe(true);
-    expect((await db.query<{ id: string }>("select public._student_read_ids() as id")).rows.map((row) => row.id)).toContain(student);
+    expect(
+      (await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student]))
+        .rows[0]?.ok,
+    ).toBe(true);
+    expect(
+      (await db.query<{ id: string }>("select public._student_read_ids() as id")).rows.map(
+        (row) => row.id,
+      ),
+    ).toContain(student);
     await actor(owner, "service_role");
     await db.query("update memberships set is_active=false where user_id=$1", [teacher]);
     await actor(teacher);
-    expect((await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student])).rows[0]?.ok).toBe(false);
+    expect(
+      (await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student]))
+        .rows[0]?.ok,
+    ).toBe(false);
     expect((await db.query("select public._student_read_ids() as id")).rows).toHaveLength(0);
   });
   it("also treats a suspended branch membership as no access", async () => {
     await actor(owner, "service_role");
-    await db.query("update memberships set is_active=true,branch_suspended=true where user_id=$1", [teacher]);
+    await db.query("update memberships set is_active=true,branch_suspended=true where user_id=$1", [
+      teacher,
+    ]);
     await actor(teacher);
-    expect((await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student])).rows[0]?.ok).toBe(false);
+    expect(
+      (await db.query<{ ok: boolean }>("select public.is_teacher_of_student($1) as ok", [student]))
+        .rows[0]?.ok,
+    ).toBe(false);
   });
 });

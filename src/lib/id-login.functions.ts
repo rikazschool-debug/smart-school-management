@@ -5,10 +5,17 @@ import { getRequestHeader } from "@tanstack/react-start/server";
 // per-device limit key: hash of Cloudflare's client address only (a forged X-Forwarded-For cannot rotate it)
 async function conn(): Promise<string | undefined> {
   let raw: string | undefined;
-  try { raw = getRequestHeader("cf-connecting-ip") ?? undefined; } catch { raw = undefined; }
+  try {
+    raw = getRequestHeader("cf-connecting-ip") ?? undefined;
+  } catch {
+    raw = undefined;
+  }
   if (!raw) return undefined;
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("idl:" + raw.trim()));
-  return Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 40);
+  return Array.from(new Uint8Array(b))
+    .map((x) => x.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 40);
 }
 
 type Portal = "guardian" | "staff";

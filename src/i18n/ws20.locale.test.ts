@@ -7,7 +7,13 @@ describe("ws20 locale", () => {
   it("Arabic output equals the original ar-SA formatting", () => {
     setLangMemory("ar");
     const iso = "2026-03-05T09:30:00Z";
-    expect(fmt(iso)).toBe(new Date(iso).toLocaleString("ar-SA-u-nu-latn", { timeZone: "Asia/Riyadh", dateStyle: "short", timeStyle: "short" }));
+    expect(fmt(iso)).toBe(
+      new Date(iso).toLocaleString("ar-SA-u-nu-latn", {
+        timeZone: "Asia/Riyadh",
+        dateStyle: "short",
+        timeStyle: "short",
+      }),
+    );
     expect(arLoc("ar-SA-u-nu-latn")).toBe("ar-SA-u-nu-latn");
     expect(flowArrow()).toBe("←");
   });

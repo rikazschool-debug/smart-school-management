@@ -42,7 +42,10 @@ async function get(url = callbackUrl) {
 beforeEach(() => {
   vi.clearAllMocks();
   state.environment.mockImplementation(() => undefined);
-  state.paymentRequest.mockResolvedValue({ gateway_id: gatewayId, request_key: returnKey });
+  state.paymentRequest.mockResolvedValue({
+    gateway_id: gatewayId,
+    request_key: returnKey,
+  });
 });
 
 describe("payment browser callback (synthetic requests; no provider protocol assumed)", () => {

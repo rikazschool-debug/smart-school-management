@@ -1,3 +1,4 @@
+import { mockedServerHandler } from "@/test/server-handler";
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -20,11 +21,14 @@ import { requestIdCode, studentSignIn, verifyIdCode } from "./id-login.functions
 describe("existing web sign-in delegates without changing validators", () => {
   beforeEach(() => vi.clearAllMocks());
   it("keeps legacy identity normalization and the staff default portal", async () => {
-    await (requestIdCode as any)({ nid: "1 012345678" });
-    expect(service.requestIdCode).toHaveBeenCalledWith({ nid: "1012345678", portal: "staff" });
+    await mockedServerHandler(requestIdCode)({ nid: "1 012345678" });
+    expect(service.requestIdCode).toHaveBeenCalledWith({
+      nid: "1012345678",
+      portal: "staff",
+    });
   });
   it("keeps the guardian portal and six-digit web OTP normalization", async () => {
-    await (verifyIdCode as any)({
+    await mockedServerHandler(verifyIdCode)({
       challenge: "existing-challenge",
       code: "12 34567",
       portal: "guardian",
@@ -36,7 +40,10 @@ describe("existing web sign-in delegates without changing validators", () => {
     });
   });
   it("preserves the C-Smart value and delegates to the same student verifier", async () => {
-    await (studentSignIn as any)({ nid: "1 012345678", csmart: " 00Ab-7 " });
-    expect(service.studentSignIn).toHaveBeenCalledWith({ nid: "1012345678", csmart: "00Ab-7" });
+    await mockedServerHandler(studentSignIn)({ nid: "1 012345678", csmart: " 00Ab-7 " });
+    expect(service.studentSignIn).toHaveBeenCalledWith({
+      nid: "1012345678",
+      csmart: "00Ab-7",
+    });
   });
 });

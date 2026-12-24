@@ -9,7 +9,9 @@ export const Route = createFileRoute("/api/public/payments/cpay-test/webhook")({
             await import("@/lib/cpay-management.server");
           return await cpayTestWebhook(request, await cpayReceiverSettings(), cpayReceiverInquiry);
         } catch {
-          return new Response("C-Pay test receiver unavailable", { status: 403 });
+          return new Response("C-Pay test receiver unavailable", {
+            status: 403,
+          });
         }
       },
     },

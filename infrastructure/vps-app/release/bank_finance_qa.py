@@ -29,6 +29,8 @@ with Sandbox(src)as s:
  try:s.db.sql("BEGIN;SET LOCAL request.jwt.claim.sub='71000000-0000-0000-0000-000000000001';"+fixture+'COMMIT;')
  except Exception:
   print(json.dumps({'passed':False,'stage':'fixture','error':'fixture_requires_current_schema_adaptation'}));raise
+ numbers=s.db.json("SELECT jsonb_build_object('students',count(*),'numbers',count(DISTINCT student_no),'registered',(SELECT count(*)FROM student_number_registry WHERE reservation_kind='assigned'))FROM students")
+ if numbers!={'students':4,'numbers':4,'registered':4}:raise RuntimeError('synthetic_student_number_registration_incomplete')
  from bank_finance_setup import initialize_financial_acceptance
  initialize_financial_acceptance(s.db)
  def run(sql,database='p7_synthetic',user=None,fail=False):

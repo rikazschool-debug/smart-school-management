@@ -11,7 +11,10 @@ export function lazy<T extends object>(build: () => T): T {
   let cache: T = shape;
   const cur = (): T => {
     const l = getLang();
-    if (l !== lang) { lang = l; cache = build(); }
+    if (l !== lang) {
+      lang = l;
+      cache = build();
+    }
     return cache;
   };
   return new Proxy(shape, {
@@ -28,6 +31,7 @@ export function lazy<T extends object>(build: () => T): T {
 }
 
 /** Preserve language and calendar; display Western digits everywhere. */
-export const arLoc = (arabic: string): string => (getLang() === "ar" ? latinNumberLocale(arabic) : "en-GB");
+export const arLoc = (arabic: string): string =>
+  getLang() === "ar" ? latinNumberLocale(arabic) : "en-GB";
 /** Arrow that points from the title toward its target in the current reading direction. */
 export const flowArrow = (): string => (getLang() === "ar" ? "←" : "→");

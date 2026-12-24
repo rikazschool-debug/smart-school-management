@@ -3,8 +3,20 @@ import { groupCount, overlaps, periodBounds } from "@/lib/report-builder";
 
 describe("report builder", () => {
   it("counts students per grade and section with a total row", () => {
-    const t = groupCount([{ g: "الأول", s: "أ" }, { g: "الأول", s: "أ" }, { g: "الأول", s: "ب" }], ["الصف", "الشعبة"], (r) => [r.g, r.s]);
-    expect(t.rows).toEqual([["الأول", "أ", 2], ["الأول", "ب", 1], ["الإجمالي", "", 3]]);
+    const t = groupCount(
+      [
+        { g: "الأول", s: "أ" },
+        { g: "الأول", s: "أ" },
+        { g: "الأول", s: "ب" },
+      ],
+      ["الصف", "الشعبة"],
+      (r) => [r.g, r.s],
+    );
+    expect(t.rows).toEqual([
+      ["الأول", "أ", 2],
+      ["الأول", "ب", 1],
+      ["الإجمالي", "", 3],
+    ]);
   });
   it("rejects a start date after the end date", () => {
     expect(periodBounds("2026-11-10", "2026-11-01").error).toBeTruthy();

@@ -34,10 +34,18 @@ INSERT INTO public.perm_role_grants(role_id,section,action,scope) VALUES
  ('74000000-0000-0000-0000-000000000001','student_finance','collect','school'),
  ('74000000-0000-0000-0000-000000000001','student_finance','reverse','school');
 INSERT INTO public.bank_match_settings(org_id,auto_run) VALUES ('72000000-0000-0000-0000-000000000001',false);
-INSERT INTO public.students(id,school_id,full_name,status,created_at,updated_at,display_name_manual)
- SELECT ('75000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,
- CASE WHEN n=4 THEN '73000000-0000-0000-0000-000000000002'::uuid ELSE '73000000-0000-0000-0000-000000000001'::uuid END,
- 'طالب اصطناعي '||n,'active',now(),now(),false FROM generate_series(1,4) n;
+-- Match the application's row-wise import contract: each AFTER INSERT number registration
+-- completes before the next student is allocated. Keep the real uniqueness trigger enabled.
+DO $fixture_students$
+DECLARE n integer;
+BEGIN
+ FOR n IN 1..4 LOOP
+  INSERT INTO public.students(id,school_id,full_name,status,created_at,updated_at,display_name_manual)
+  VALUES (('75000000-0000-0000-0000-'||lpad(n::text,12,'0'))::uuid,
+   CASE WHEN n=4 THEN '73000000-0000-0000-0000-000000000002'::uuid ELSE '73000000-0000-0000-0000-000000000001'::uuid END,
+   'طالب اصطناعي '||n,'active',now(),now(),false);
+ END LOOP;
+END $fixture_students$;
 INSERT INTO public.guardians(id,school_id,user_id,full_name,created_at,updated_at,display_name_manual) VALUES
  ('76000000-0000-0000-0000-000000000001','73000000-0000-0000-0000-000000000001','71000000-0000-0000-0000-000000000005','ولي أمر اصطناعي',now(),now(),false);
 INSERT INTO public.student_guardians(id,school_id,student_id,guardian_id,relationship,can_follow,can_pickup,verified,created_at,updated_at)

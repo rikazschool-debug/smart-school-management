@@ -29,7 +29,10 @@ const infoSchema = z.object({
   // Not required by the documented PaymentInfo shape; when supplied it must agree with Rikaz SAR requests.
   CurrencyCode: z.literal("SAR").optional(),
 });
-const notificationSchema = z.object({ EventTypeId: z.literal(1), PaymentInfo: infoSchema });
+const notificationSchema = z.object({
+  EventTypeId: z.literal(1),
+  PaymentInfo: infoSchema,
+});
 export const CPAY_PAYMENT_STATUSES = {
   3: "approved",
   4: "rejected",
@@ -116,7 +119,9 @@ export function cpayTestCallbackSignature(request: Request, key = cpaySettings()
 export async function cpayTestCallback(request: Request, settings = cpaySettings()) {
   cpayTestEnvironment(request.url);
   if (!settings.productKey)
-    return new Response("C-Pay test signature is not configured", { status: 503 });
+    return new Response("C-Pay test signature is not configured", {
+      status: 503,
+    });
   try {
     if (!cpayTestCallbackSignature(request, settings.productKey))
       return new Response("Invalid C-Pay return signature", { status: 401 });
@@ -128,7 +133,10 @@ export async function cpayTestCallback(request: Request, settings = cpaySettings
   const url = new URL(request.url);
   const orderId = integer(url.searchParams.get("OrderId") ?? "");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const result = await supabaseAdmin.rpc("_cpay_test_order_get", { _gateway: id, _order: orderId });
+  const result = await supabaseAdmin.rpc("_cpay_test_order_get", {
+    _gateway: id,
+    _order: orderId,
+  });
   if (result.error || !result.data)
     return new Response("Payment return unavailable", { status: 400 });
   return new Response(
@@ -156,7 +164,9 @@ export async function cpayTestWebhook(
   const raw = await request.text();
   if (Buffer.byteLength(raw) > 100000) return new Response("Payload too large", { status: 413 });
   if (!settings.productKey || !settings.token)
-    return new Response("C-Pay test credentials are not configured", { status: 503 });
+    return new Response("C-Pay test credentials are not configured", {
+      status: 503,
+    });
   const h = request.headers;
   const guid = h.get("GUID") ?? "";
   if (
@@ -197,7 +207,10 @@ export async function cpayTestWebhook(
           _hash: createHash("sha256").update(raw).digest("hex"),
         });
         if (binding.error || !binding.data) throw new Error("Notification binding refused");
-        const bound = binding.data as { order_id: number; replay: { status?: string } | null };
+        const bound = binding.data as {
+          order_id: number;
+          replay: { status?: string } | null;
+        };
         let outcome: { status?: string };
         if (bound.replay) {
           // A byte-identical GUID replay returns the stored result without another Inquiry or collection.
@@ -299,7 +312,9 @@ export function cpayInquiryResult(
   )
     throw new Error("Unverified inquiry response");
   const result = z
-    .object({ PaymentInfo: infoSchema.extend({ OrderId: z.number().int().positive() }) })
+    .object({
+      PaymentInfo: infoSchema.extend({ OrderId: z.number().int().positive() }),
+    })
     .parse(JSON.parse(raw));
   if (result.PaymentInfo.OrderId !== orderId) throw new Error("Inquiry order mismatch");
   return result;
@@ -355,7 +370,11 @@ export async function cpayApplyVerifiedPayment(
     _hash: hash,
   });
   if (result.error) throw new Error("C-Pay payment confirmation refused");
-  return result.data as { status: string; duplicate?: boolean; collection_id?: string };
+  return result.data as {
+    status: string;
+    duplicate?: boolean;
+    collection_id?: string;
+  };
 }
 export async function cpayRecoverRequest(
   requestId: string,

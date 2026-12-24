@@ -5,9 +5,15 @@ import type { TTInput } from "./timetable-model";
 
 self.onmessage = (e: MessageEvent<{ input: TTInput; opt: Omit<SolveOptions, "onProgress"> }>) => {
   try {
-    const res = solve(e.data.input, { ...e.data.opt, onProgress: (p) => (self as unknown as Worker).postMessage({ type: "progress", ...p }) });
+    const res = solve(e.data.input, {
+      ...e.data.opt,
+      onProgress: (p) => (self as unknown as Worker).postMessage({ type: "progress", ...p }),
+    });
     (self as unknown as Worker).postMessage({ type: "result", res });
   } catch (err) {
-    (self as unknown as Worker).postMessage({ type: "error", message: String((err as Error)?.message ?? err) });
+    (self as unknown as Worker).postMessage({
+      type: "error",
+      message: String((err as Error)?.message ?? err),
+    });
   }
 };

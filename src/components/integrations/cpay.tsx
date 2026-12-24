@@ -469,7 +469,11 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
   const field = (
     k: keyof typeof EMPTY,
     label: string,
-    props: { type?: string; ltr?: boolean; inputMode?: "numeric" | "email" | "tel" } = {},
+    props: {
+      type?: string;
+      ltr?: boolean;
+      inputMode?: "numeric" | "email" | "tel";
+    } = {},
   ) => (
     <div className="space-y-1">
       <Label htmlFor={`cpay-${k}`}>{label}</Label>
@@ -534,8 +538,14 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
               ))}
             </select>
           </div>
-          {field("merchantId", t("cpay.merchantId"), { ltr: true, inputMode: "numeric" })}
-          {field("productId", t("cpay.productId"), { ltr: true, inputMode: "numeric" })}
+          {field("merchantId", t("cpay.merchantId"), {
+            ltr: true,
+            inputMode: "numeric",
+          })}
+          {field("productId", t("cpay.productId"), {
+            ltr: true,
+            inputMode: "numeric",
+          })}
           {field("merchantName", t("cpay.merchantName"))}
           {field("merchantEmail", t("cpay.merchantEmail"), {
             type: "email",
@@ -602,9 +612,11 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
     fn = useServerFn(checkCpayReceivers);
   const [busy, setBusy] = useState(false);
   const [merchantKey, setMerchantKey] = useState("");
-  const [res, setRes] = useState<{ callback: Probe; webhook: Probe; checkedAt: string } | null>(
-    null,
-  );
+  const [res, setRes] = useState<{
+    callback: Probe;
+    webhook: Probe;
+    checkedAt: string;
+  } | null>(null);
   const merchants = gateway?.merchants ?? [];
   const merchant = merchants.find((m) => m.school_id === merchantKey) ?? merchants[0];
   const registrationComplete = !!(

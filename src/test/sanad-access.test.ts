@@ -16,7 +16,12 @@ function client(owner: boolean, roles: string[] = [], broken = false) {
       }).then(resolve),
   };
   const rpc = vi.fn(async () => ({ data: owner, error: null }));
-  return { db: { from: () => q, rpc } as unknown as SupabaseClient, eq, or, rpc };
+  return {
+    db: { from: () => q, rpc } as unknown as SupabaseClient,
+    eq,
+    or,
+    rpc,
+  };
 }
 describe("Sanad authoritative entry", () => {
   it("allows the existing platform/organization authority without requiring a membership", async () => {
@@ -48,7 +53,10 @@ describe("Sanad authoritative entry", () => {
   });
   it("does not trust memberships when the authority check itself fails", async () => {
     const c = client(false, ["org_owner"]);
-    c.rpc.mockResolvedValueOnce({ data: false, error: { code: "network" } } as never);
+    c.rpc.mockResolvedValueOnce({
+      data: false,
+      error: { code: "network" },
+    } as never);
     await expect(resolveSanadIdentity(c.db, "actor", "org", null)).rejects.toThrow("تعذر التحقق");
   });
 });

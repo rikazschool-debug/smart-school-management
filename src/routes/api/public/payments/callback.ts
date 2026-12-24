@@ -16,14 +16,20 @@ export const Route = createFileRoute("/api/public/payments/callback")({
         const requestId = url.searchParams.get("request") ?? "";
         const returnKey = url.searchParams.get("state") ?? "";
         if (!UUID.test(gatewayId) || !UUID.test(requestId) || !UUID.test(returnKey)) {
-          return new Response("Invalid payment return", { status: 400, headers });
+          return new Response("Invalid payment return", {
+            status: 400,
+            headers,
+          });
         }
         try {
           const payments = await import("@/lib/payment-gateway.server");
           payments.paymentEnvironment();
           const saved = await payments.paymentRequest(requestId);
           if (saved.gateway_id !== gatewayId || saved.request_key !== returnKey) {
-            return new Response("Invalid payment return", { status: 400, headers });
+            return new Response("Invalid payment return", {
+              status: 400,
+              headers,
+            });
           }
           // A browser return is not evidence of payment. Only the signed webhook
           // or authenticated server-side query may call the canonical confirmer.
@@ -32,7 +38,10 @@ export const Route = createFileRoute("/api/public/payments/callback")({
             headers: { ...headers, Location: "/app/family-finance" },
           });
         } catch {
-          return new Response("Payment return unavailable", { status: 400, headers });
+          return new Response("Payment return unavailable", {
+            status: 400,
+            headers,
+          });
         }
       },
       POST: async () =>

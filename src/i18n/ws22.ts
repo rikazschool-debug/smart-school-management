@@ -16,7 +16,8 @@ const ar: Record<string, string> = {
   "ws22.mt.needpanel.11": "أُنشئ احتياج الشراء؛ اعتمده من شاشة المشتريات",
   "ws22.mt.needpanel.12": "التقدير: {estimate} · المصروف المعتمد: {spent}",
   "ws22.mt.needpanel.13": "فتح في المشتريات",
-  "ws22.mt.needpanel.14": "لا يوجد احتياج شراء مرتبط. الصيانة لا تتعامل مع المال؛ الشراء يتم عبر المشتريات بعد اعتماد المدير.",
+  "ws22.mt.needpanel.14":
+    "لا يوجد احتياج شراء مرتبط. الصيانة لا تتعامل مع المال؛ الشراء يتم عبر المشتريات بعد اعتماد المدير.",
   "ws22.mt.needpanel.15": "البنود المقترحة من فريق الصيانة",
   "ws22.mt.needpanel.16": "وصف البند {p}",
   "ws22.mt.needpanel.17": "الصنف أو القطعة",
@@ -48,7 +49,8 @@ const ar: Record<string, string> = {
   "ws22.mt.opshome.18": "عهدك وفواتيرها وطلبات الشراء المسندة إليك.",
   "ws22.mt.opshome.19": "فتح المشتريات",
   "ws22.mt.page.1": "إدارة العقارات وصيانة المباني",
-  "ws22.mt.page.2": "طلبات صيانة مباني المدارس ومتابعتها حتى اعتماد الإنجاز؛ ما تراه محدد بصلاحياتك وفروعك.",
+  "ws22.mt.page.2":
+    "طلبات صيانة مباني المدارس ومتابعتها حتى اعتماد الإنجاز؛ ما تراه محدد بصلاحياتك وفروعك.",
   "ws22.mt.page.3": "إدارة المواصلات وصيانة المركبات",
   "ws22.mt.page.4": "سجلات المركبات وحالة تشغيلها وطلبات صيانتها حتى الفحص والعودة للخدمة.",
   "ws22.mt.page.5": "طلبات صيانة المركبات",
@@ -68,7 +70,8 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.12": "إلى {to}",
   "ws22.mt.requests.13": "بحث: {p}",
   "ws22.mt.requests.14": "أعطال المباني والمرافق والأجهزة في الفروع ومتابعتها حتى اعتماد الإنجاز.",
-  "ws22.mt.requests.15": "أعطال المركبات وصيانتها الدورية؛ حالة المركبة التشغيلية منفصلة عن حالة الطلب.",
+  "ws22.mt.requests.15":
+    "أعطال المركبات وصيانتها الدورية؛ حالة المركبة التشغيلية منفصلة عن حالة الطلب.",
   "ws22.mt.requests.16": "طلب صيانة جديد",
   "ws22.mt.requests.17": "سجل الطلبات",
   "ws22.mt.requests.18": "تجهيز التصدير",
@@ -110,7 +113,8 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.54": "اختر",
   "ws22.mt.requests.55": "التصنيف الفرعي",
   "ws22.mt.requests.56": "صف نوع العطل (مطلوب مع «أخرى»)",
-  "ws22.mt.requests.57": "للحالات الخطرة (حريق، تماس كهربائي، تسرب غاز، خطر على الطلاب) اتبع إجراءات الطوارئ المباشرة واتصل بالجهات المختصة فورًا؛ هذا الطلب لا يغني عنها.",
+  "ws22.mt.requests.57":
+    "للحالات الخطرة (حريق، تماس كهربائي، تسرب غاز، خطر على الطلاب) اتبع إجراءات الطوارئ المباشرة واتصل بالجهات المختصة فورًا؛ هذا الطلب لا يغني عنها.",
   "ws22.mt.requests.58": "المبنى",
   "ws22.mt.requests.59": "الطابق",
   "ws22.mt.requests.60": "نوع المكان",
@@ -196,7 +200,8 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.140": "استُلمت المركبة: {bus_received_at}",
   "ws22.mt.requests.141": "استلام المركبة",
   "ws22.mt.requests.142": "سُجل استلام المركبة",
-  "ws22.mt.requests.143": "الخطوة الأولى: استلام المركبة، ثم الصيانة مع الملاحظات، ثم تسليمه للمدرسة.",
+  "ws22.mt.requests.143":
+    "الخطوة الأولى: استلام المركبة، ثم الصيانة مع الملاحظات، ثم تسليمه للمدرسة.",
   "ws22.mt.requests.144": "الأعمال المنفذة أو العوائق",
   "ws22.mt.requests.145": "تسجيل التحديث",
   "ws22.mt.requests.146": "سُجل التحديث",
@@ -236,7 +241,8 @@ const ar: Record<string, string> = {
   "ws22.mt.requests.180": "سبب تغيير حالة المركبة",
   "ws22.mt.requests.181": "حُدّثت حالة المركبة",
   "ws22.mt.requests.182": "المركبات",
-  "ws22.mt.requests.183": "البيانات الأساسية اللازمة لطلبات الصيانة فقط، وحالة كل مركبة التشغيلية والصيانة القادمة.",
+  "ws22.mt.requests.183":
+    "البيانات الأساسية اللازمة لطلبات الصيانة فقط، وحالة كل مركبة التشغيلية والصيانة القادمة.",
   "ws22.mt.requests.184": "إضافة مركبة",
   "ws22.mt.requests.185": "لا توجد مركبات مسجلة",
   "ws22.mt.requests.186": "يضيف مركبات الفرع من مُنح صلاحية إدارة بيانات المركبات.",
@@ -386,7 +392,8 @@ const ar: Record<string, string> = {
   "ws22.pc.custody.41": "اطلب من مالك المؤسسة منحك صلاحية الإنشاء.",
   "ws22.pc.custody.42": "تعديل {ref}",
   "ws22.pc.custody.43": "طلب عهدة جديدة",
-  "ws22.pc.custody.44": "حدّد الجهة المستفيدة ومستلم العهدة؛ تُعتمد العهدة فور الحفظ ثم تُصرف بإثبات، والرصيد يبدأ عند الصرف الفعلي.",
+  "ws22.pc.custody.44":
+    "حدّد الجهة المستفيدة ومستلم العهدة؛ تُعتمد العهدة فور الحفظ ثم تُصرف بإثبات، والرصيد يبدأ عند الصرف الفعلي.",
   "ws22.pc.custody.45": "تُرسل للاعتماد ثم تُصرف بإثبات؛ الرصيد يبدأ عند الصرف الفعلي.",
   "ws22.pc.custody.46": "الجهة المستفيدة",
   "ws22.pc.custody.47": "الفروع",
@@ -489,7 +496,8 @@ const ar: Record<string, string> = {
   "ws22.pc.expensegrid.34": "صف",
   "ws22.pc.expensegrid.35": "جارٍ الحفظ…",
   "ws22.pc.expensegrid.36": "إنهاء وإرسال للمراجعة",
-  "ws22.pc.expensegrid.37": "«حفظ» يحفظ الصفوف ويبقيها ظاهرة (الصفوف المحفوظة مظللة)، و«إنهاء وإرسال للمراجعة» يرسلها كلها. المرفق اختياري. لربط فاتورة بطلب احتياج استخدم زر «فاتورة» من صفحة الطلب.",
+  "ws22.pc.expensegrid.37":
+    "«حفظ» يحفظ الصفوف ويبقيها ظاهرة (الصفوف المحفوظة مظللة)، و«إنهاء وإرسال للمراجعة» يرسلها كلها. المرفق اختياري. لربط فاتورة بطلب احتياج استخدم زر «فاتورة» من صفحة الطلب.",
   "ws22.pc.expense.1": "سجل المصروفات والفواتير",
   "ws22.pc.expense.2": "الإجمالي: {total} (قبل الضريبة {net} + ضريبة {vat})",
   "ws22.pc.expense.3": "تاريخ الشراء",
@@ -539,7 +547,8 @@ const ar: Record<string, string> = {
   "ws22.pc.expense.47": "— اختر من المرفقات —",
   "ws22.pc.expense.48": "احفظ ثم ارفع الملف ضمن المرفقات واختره هنا عند التعديل.",
   "ws22.pc.expense.49": "طلب احتياج مسند إليك",
-  "ws22.pc.expense.50": "اربط كل بند ببند الاحتياج وكميته؛ يمكن تنفيذ الطلب على أكثر من فاتورة، ولا تتجاوز الكمية المتبقي.",
+  "ws22.pc.expense.50":
+    "اربط كل بند ببند الاحتياج وكميته؛ يمكن تنفيذ الطلب على أكثر من فاتورة، ولا تتجاوز الكمية المتبقي.",
   "ws22.pc.expense.51": "طلب شراء مسبق معتمد",
   "ws22.pc.expense.52": " (إلزامي فوق {threshold})",
   "ws22.pc.expense.53": " (اختياري)",
@@ -606,7 +615,8 @@ const ar: Record<string, string> = {
   "ws22.pc.formbuilder.15": "نشر",
   "ws22.pc.formbuilder.16": "حذف المسودة",
   "ws22.pc.formbuilder.17": "حذف المسودة؟ الإصدار المنشور لا يتأثر.",
-  "ws22.pc.formbuilder.18": "الحقول المالية والروابط (البيان، المورد، تاريخ الشراء، البنود، الضريبة، الفرع المستفيد) محمية: يمكن تسميتها وترتيبها ووصفها فقط، وباقي الحقول يمكن حذفها من النموذج أو إعادتها، ويمكن إضافة حقول جديدة. لا تُقبل الرموز أو الصيغ. النموذج لا يمنح صلاحيات ولا يتجاوز الاعتماد.",
+  "ws22.pc.formbuilder.18":
+    "الحقول المالية والروابط (البيان، المورد، تاريخ الشراء، البنود، الضريبة، الفرع المستفيد) محمية: يمكن تسميتها وترتيبها ووصفها فقط، وباقي الحقول يمكن حذفها من النموذج أو إعادتها، ويمكن إضافة حقول جديدة. لا تُقبل الرموز أو الصيغ. النموذج لا يمنح صلاحيات ولا يتجاوز الاعتماد.",
   "ws22.pc.formbuilder.19": "الحقول الأساسية",
   "ws22.pc.formbuilder.20": "أعلى",
   "ws22.pc.formbuilder.21": "أسفل",
@@ -640,7 +650,8 @@ const ar: Record<string, string> = {
   "ws22.pc.needs.8": "لم يُستلم",
   "ws22.pc.needs.9": "طلب احتياج",
   "ws22.pc.needs.10": "المرجع أو الغرض",
-  "ws22.pc.needs.11": "مدير المدرسة يكتب الاحتياج ويعتمده، فيصل إلى مسؤول المشتريات المرتبط بالمدرسة. اعتماد الفاتورة والصرف خطوة مستقلة لدى معتمد آخر.",
+  "ws22.pc.needs.11":
+    "مدير المدرسة يكتب الاحتياج ويعتمده، فيصل إلى مسؤول المشتريات المرتبط بالمدرسة. اعتماد الفاتورة والصرف خطوة مستقلة لدى معتمد آخر.",
   "ws22.pc.needs.12": "لا توجد طلبات احتياج",
   "ws22.pc.needs.13": "ستظهر هنا طلبات مدرستك أو المسندة إليك.",
   "ws22.pc.needs.14": " · استلمه: {assigned_name}",
@@ -729,14 +740,17 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.9": "المرجع أو الغرض أو العهدة",
   "ws22.pc.requests.10": "كل الأنواع",
   "ws22.pc.requests.11": "لا توجد طلبات",
-  "ws22.pc.requests.12": "التعزيز والتسوية والشراء المسبق ومعالجة الفروق ونقل العهدة تُطلب من هنا أو من داخل العهدة.",
+  "ws22.pc.requests.12":
+    "التعزيز والتسوية والشراء المسبق ومعالجة الفروق ونقل العهدة تُطلب من هنا أو من داخل العهدة.",
   "ws22.pc.requests.13": "طلب",
   "ws22.pc.requests.14": "حُفظت المسودة — يمكنك إرفاق المستندات قبل الإرسال",
   "ws22.pc.requests.15": "يزيد الرصيد فقط بعد الاعتماد ثم الصرف الفعلي بإثبات.",
-  "ws22.pc.requests.16": "تتحول العهدة إلى «تحت التسوية». الإغلاق لاحقًا بعد المطابقة وتصفير المتبقي.",
+  "ws22.pc.requests.16":
+    "تتحول العهدة إلى «تحت التسوية». الإغلاق لاحقًا بعد المطابقة وتصفير المتبقي.",
   "ws22.pc.requests.17": "اعتماده لا يخصم من الرصيد ولا يُعد إثبات دفع.",
   "ws22.pc.requests.18": "عجز (سالب) أو زيادة (موجبة) بسبب واضح، ويُنفذ كقيد بعد اعتماد شخص آخر.",
-  "ws22.pc.requests.19": "يُعتمد ثم يتسلّمها الشخص الجديد؛ تُغلق العهدة الحالية وتُفتح له عهدة بالرصيد نفسه.",
+  "ws22.pc.requests.19":
+    "يُعتمد ثم يتسلّمها الشخص الجديد؛ تُغلق العهدة الحالية وتُفتح له عهدة بالرصيد نفسه.",
   "ws22.pc.requests.20": "عهدة جديدة",
   "ws22.pc.requests.21": "الرصيد {book} · المعلّق {pending} · المتاح {available}",
   "ws22.pc.requests.22": "المبلغ التقديري (ريال)",
@@ -791,19 +805,22 @@ const ar: Record<string, string> = {
   "ws22.pc.requests.71": "تأكيد استلام {amount} نقدًا/تحويلًا من {holder}؟",
   "ws22.pc.requests.72": "سُجّل الاستلام",
   "ws22.pc.requests.73": "ترحيل إلى عهدة أخرى للمستلم نفسه (حركتان متقابلتان)",
-  "ws22.pc.requests.74": "لا توجد عهدة معتمدة أو مفتوحة أخرى لـ {holder}. اطلب له عهدة جديدة أولًا.",
+  "ws22.pc.requests.74":
+    "لا توجد عهدة معتمدة أو مفتوحة أخرى لـ {holder}. اطلب له عهدة جديدة أولًا.",
   "ws22.pc.requests.75": "العهدة الجديدة",
   "ws22.pc.requests.76": "المبلغ (حتى {available})",
   "ws22.pc.requests.77": "اعتماد الترحيل",
   "ws22.pc.requests.78": "ترحيل {amount}؟",
   "ws22.pc.requests.79": "تم الترحيل",
   "ws22.pc.requests.80": "أُغلقت بالنقل لشخص آخر",
-  "ws22.pc.requests.81": "نُقل الرصيد كاملًا بحركتين متقابلتين إلى عهدة جديدة للمستلم، فلا تحتاج هذه العهدة طلب تسوية. المصروفات المعتمدة قبل النقل تبقى مسجلة عليها.",
+  "ws22.pc.requests.81":
+    "نُقل الرصيد كاملًا بحركتين متقابلتين إلى عهدة جديدة للمستلم، فلا تحتاج هذه العهدة طلب تسوية. المصروفات المعتمدة قبل النقل تبقى مسجلة عليها.",
   "ws22.pc.requests.82": "عرض طلب النقل {ref}",
   "ws22.pc.requests.83": "أُغلقت {closed_at} — {closed_by}",
   "ws22.pc.requests.84": "التسوية (مغلقة)",
   "ws22.pc.requests.85": "مطابقة التسوية",
-  "ws22.pc.requests.86": "المصروفات المعتمدة: {approved} · قبل الضريبة {net} · الضريبة {vat} · الإجمالي {total} · المعاد {returned} · المرحّل {carried} · الفروق المعالجة {adjusted}",
+  "ws22.pc.requests.86":
+    "المصروفات المعتمدة: {approved} · قبل الضريبة {net} · الضريبة {vat} · الإجمالي {total} · المعاد {returned} · المرحّل {carried} · الفروق المعالجة {adjusted}",
   "ws22.pc.requests.87": "إغلاق العهدة",
   "ws22.pc.requests.88": "ملاحظة الإغلاق (المطابقة الفعلية)",
   "ws22.pc.requests.89": "أُغلقت العهدة",
@@ -824,7 +841,8 @@ const ar: Record<string, string> = {
   "ws22.pc.settlementsheet.13": "منها معتمد ({approved})",
   "ws22.pc.settlementsheet.14": "توجد مسودات لم يرسلها مسؤول المشتريات",
   "ws22.pc.settlementsheet.15": "بانتظار القرار: {pending}",
-  "ws22.pc.settlementsheet.16": "«تعديل» يغيّر بيانات الفاتورة مباشرة مع سبب يُحفظ في السجل (القيم قبل وبعد) ويُبلَّغ به مسؤول المشتريات؛ المبلغ يُعدّل للفاتورة ذات البند الواحد. «إعادة للتعديل» ترجعها له ليعدّلها بنفسه. ولا يمكنك البت في فاتورة أنشأتها أو على عهدتك.",
+  "ws22.pc.settlementsheet.16":
+    "«تعديل» يغيّر بيانات الفاتورة مباشرة مع سبب يُحفظ في السجل (القيم قبل وبعد) ويُبلَّغ به مسؤول المشتريات؛ المبلغ يُعدّل للفاتورة ذات البند الواحد. «إعادة للتعديل» ترجعها له ليعدّلها بنفسه. ولا يمكنك البت في فاتورة أنشأتها أو على عهدتك.",
   "ws22.pc.shared.1": "بانتظار الاعتماد",
   "ws22.pc.shared.2": "معتمدة بانتظار الصرف",
   "ws22.pc.shared.3": "مصروفة — مفتوحة",
@@ -942,20 +960,24 @@ const ar: Record<string, string> = {
   "ws22.rt.procurement.15": "العهد النقدية والمصروفات والفواتير بضريبة القيمة المضافة.",
   "ws22.rt.procurement.16": "المالية والمحاسبة",
   "ws22.rt.procurement.17": "العهد والمشتريات",
-  "ws22.rt.procurement.18": "عهد نقدية واحتياجات وفواتير بضريبة القيمة المضافة، بمسار اعتماد مستقل لكل خطوة.",
+  "ws22.rt.procurement.18":
+    "عهد نقدية واحتياجات وفواتير بضريبة القيمة المضافة، بمسار اعتماد مستقل لكل خطوة.",
   "ws22.rt.operations.1": "المواصلات والصيانة — ركاز",
   "ws22.rt.operations.2": "بوابة المواصلات والصيانة: صيانة المباني والمركبات.",
   "ws22.rt.operations.3": "المواصلات والصيانة",
-  "ws22.rt.operations.4": "الصيانة والطلبات متاحة الآن. تشغيل النقل (المسارات والتوزيع والتتبع) مؤجل.",
+  "ws22.rt.operations.4":
+    "الصيانة والطلبات متاحة الآن. تشغيل النقل (المسارات والتوزيع والتتبع) مؤجل.",
   "ws22.rt.operations.5": "المواصلات",
   "ws22.rt.operations.6": "(تحت الإنشاء)",
-  "ws22.rt.operations.7": "المسارات وتوزيع الطلاب والتتبع مؤجلة. بيانات المركبات الأساسية متاحة داخل الصيانة.",
+  "ws22.rt.operations.7":
+    "المسارات وتوزيع الطلاب والتتبع مؤجلة. بيانات المركبات الأساسية متاحة داخل الصيانة.",
   "ws22.rt.operations.8": "طلبات صيانة مباني المدارس من الطلب حتى اعتماد الإنجاز.",
   "ws22.rt.operations.9": "سجلات المركبات وحالة التشغيل وطلبات صيانتها حتى العودة للخدمة.",
   "ws22.rt.transport.1": "المواصلات — ركاز",
   "ws22.rt.transport.2": "المواصلات — تحت الإنشاء.",
   "ws22.rt.transport.3": "تشغيل المواصلات",
-  "ws22.rt.transport.4": "المسارات وتوزيع الطلاب والتتبع وتطبيق السائق مؤجلة. بيانات المركبات وصيانتها متاحة في «الصيانة والطلبات».",
+  "ws22.rt.transport.4":
+    "المسارات وتوزيع الطلاب والتتبع وتطبيق السائق مؤجلة. بيانات المركبات وصيانتها متاحة في «الصيانة والطلبات».",
   "ws22.rt.maintenance.1": "إدارة العقارات وصيانة المباني — ركاز",
   "ws22.rt.maintenance.2": "طلبات صيانة المباني ومتابعتها حتى اعتماد الإنجاز.",
   "ws22.rt.busmaintenance.1": "إدارة المواصلات وصيانة المركبات — ركاز",
@@ -975,7 +997,8 @@ const en: Record<string, string> = {
   "ws22.mt.needpanel.11": "The purchase need was created; approve it from the Procurement screen",
   "ws22.mt.needpanel.12": "Estimate: {estimate} · Approved spend: {spent}",
   "ws22.mt.needpanel.13": "Open in Procurement",
-  "ws22.mt.needpanel.14": "No linked purchase need. Maintenance does not handle money; purchases go through Procurement after the principal approves.",
+  "ws22.mt.needpanel.14":
+    "No linked purchase need. Maintenance does not handle money; purchases go through Procurement after the principal approves.",
   "ws22.mt.needpanel.15": "Items proposed by the maintenance team",
   "ws22.mt.needpanel.16": "Item {p} description",
   "ws22.mt.needpanel.17": "Item or part",
@@ -996,7 +1019,8 @@ const en: Record<string, string> = {
   "ws22.mt.opshome.7": "Overdue",
   "ws22.mt.opshome.8": "Completed",
   "ws22.mt.opshome.9": "You receive requests, carry them out, then send them for follow-up.",
-  "ws22.mt.opshome.10": "You create requests and follow current and past ones, then confirm completion or send it back with notes.",
+  "ws22.mt.opshome.10":
+    "You create requests and follow current and past ones, then confirm completion or send it back with notes.",
   "ws22.mt.opshome.11": "You can view requests within your permissions.",
   "ws22.mt.opshome.12": ", ",
   "ws22.mt.opshome.13": "{role} Branches: {name}",
@@ -1007,9 +1031,11 @@ const en: Record<string, string> = {
   "ws22.mt.opshome.18": "Your custodies, their invoices and the purchase requests assigned to you.",
   "ws22.mt.opshome.19": "Open Procurement",
   "ws22.mt.page.1": "School building maintenance",
-  "ws22.mt.page.2": "School building maintenance requests, followed until completion is approved; what you see depends on your permissions and branches.",
+  "ws22.mt.page.2":
+    "School building maintenance requests, followed until completion is approved; what you see depends on your permissions and branches.",
   "ws22.mt.page.3": "Bus operations and maintenance",
-  "ws22.mt.page.4": "Bus records, operating status and maintenance requests, through inspection and return to service.",
+  "ws22.mt.page.4":
+    "Bus records, operating status and maintenance requests, through inspection and return to service.",
   "ws22.mt.page.5": "Bus maintenance requests",
   "ws22.mt.page.6": "Buses and operating status",
   "ws22.mt.page.7": "School transport and vehicle maintenance",
@@ -1026,8 +1052,10 @@ const en: Record<string, string> = {
   "ws22.mt.requests.11": "From {from}",
   "ws22.mt.requests.12": "To {to}",
   "ws22.mt.requests.13": "Search: {p}",
-  "ws22.mt.requests.14": "Faults in buildings, facilities and equipment across branches, followed until completion is approved.",
-  "ws22.mt.requests.15": "Bus faults and periodic maintenance; a bus's operating status is separate from the request status.",
+  "ws22.mt.requests.14":
+    "Faults in buildings, facilities and equipment across branches, followed until completion is approved.",
+  "ws22.mt.requests.15":
+    "Bus faults and periodic maintenance; a bus's operating status is separate from the request status.",
   "ws22.mt.requests.16": "New maintenance request",
   "ws22.mt.requests.17": "Request log",
   "ws22.mt.requests.18": "Preparing export",
@@ -1064,12 +1092,14 @@ const en: Record<string, string> = {
   "ws22.mt.requests.49": "The organization owner decides who can submit requests for each branch.",
   "ws22.mt.requests.50": "Request sent",
   "ws22.mt.requests.51": "New {kind} request",
-  "ws22.mt.requests.52": "The reference number, creation time, your identity and your branch are recorded by the server.",
+  "ws22.mt.requests.52":
+    "The reference number, creation time, your identity and your branch are recorded by the server.",
   "ws22.mt.requests.53": "Main category",
   "ws22.mt.requests.54": "Select",
   "ws22.mt.requests.55": "Subcategory",
-  "ws22.mt.requests.56": "Describe the type of fault (required with \"Other\")",
-  "ws22.mt.requests.57": "For dangerous situations (fire, electrical short, gas leak, danger to students) follow the emergency procedures and call the authorities immediately; this request is not a substitute.",
+  "ws22.mt.requests.56": 'Describe the type of fault (required with "Other")',
+  "ws22.mt.requests.57":
+    "For dangerous situations (fire, electrical short, gas leak, danger to students) follow the emergency procedures and call the authorities immediately; this request is not a substitute.",
   "ws22.mt.requests.58": "Building",
   "ws22.mt.requests.59": "Floor",
   "ws22.mt.requests.60": "Place type",
@@ -1087,7 +1117,8 @@ const en: Record<string, string> = {
   "ws22.mt.requests.72": "e.g. after the fifth period",
   "ws22.mt.requests.73": "Internal contact method",
   "ws22.mt.requests.74": "Extension, office, or through the request",
-  "ws22.mt.requests.75": "Attachments (photos of the fault) are added from the request page after sending.",
+  "ws22.mt.requests.75":
+    "Attachments (photos of the fault) are added from the request page after sending.",
   "ws22.mt.requests.76": "Send request",
   "ws22.mt.requests.77": "Confirm",
   "ws22.mt.requests.78": "Back to list",
@@ -1137,7 +1168,8 @@ const en: Record<string, string> = {
   "ws22.mt.requests.122": "Contact: {contact}",
   "ws22.mt.requests.123": "Work carried out ({completed_by})",
   "ws22.mt.requests.124": "Approve completion",
-  "ws22.mt.requests.125": "Review the work and evidence. Sending it back for completion requires notes.",
+  "ws22.mt.requests.125":
+    "Review the work and evidence. Sending it back for completion requires notes.",
   "ws22.mt.requests.126": "Actual approved cost (optional)",
   "ws22.mt.requests.127": "Completion approved and the request closed",
   "ws22.mt.requests.128": "Confirm: maintenance done",
@@ -1155,7 +1187,8 @@ const en: Record<string, string> = {
   "ws22.mt.requests.140": "Bus received: {bus_received_at}",
   "ws22.mt.requests.141": "Receive bus",
   "ws22.mt.requests.142": "Bus receipt recorded",
-  "ws22.mt.requests.143": "First step: receive the bus, then do the maintenance with notes, then hand it back to the school.",
+  "ws22.mt.requests.143":
+    "First step: receive the bus, then do the maintenance with notes, then hand it back to the school.",
   "ws22.mt.requests.144": "Work carried out or obstacles",
   "ws22.mt.requests.145": "Record update",
   "ws22.mt.requests.146": "Update recorded",
@@ -1163,10 +1196,12 @@ const en: Record<string, string> = {
   "ws22.mt.requests.148": "Completion approval request sent",
   "ws22.mt.requests.149": "Hand the bus back to the school",
   "ws22.mt.requests.150": "Finish and send for follow-up",
-  "ws22.mt.requests.151": "100% progress does not close the request; it is closed only when the follow-up officer approves.",
+  "ws22.mt.requests.151":
+    "100% progress does not close the request; it is closed only when the follow-up officer approves.",
   "ws22.mt.requests.152": "Reassign",
   "ws22.mt.requests.153": "Assign request",
-  "ws22.mt.requests.154": "No maintenance officer is authorized for this branch. Assign the role from the permissions page.",
+  "ws22.mt.requests.154":
+    "No maintenance officer is authorized for this branch. Assign the role from the permissions page.",
   "ws22.mt.requests.155": "{name} — {open} open",
   "ws22.mt.requests.156": "Assign",
   "ws22.mt.requests.157": "Reason for reassigning",
@@ -1195,10 +1230,12 @@ const en: Record<string, string> = {
   "ws22.mt.requests.180": "Reason for changing the bus status",
   "ws22.mt.requests.181": "Bus status updated",
   "ws22.mt.requests.182": "Buses",
-  "ws22.mt.requests.183": "Only the basic data needed for maintenance requests, plus each bus's operating status and next maintenance.",
+  "ws22.mt.requests.183":
+    "Only the basic data needed for maintenance requests, plus each bus's operating status and next maintenance.",
   "ws22.mt.requests.184": "Add bus",
   "ws22.mt.requests.185": "No buses registered",
-  "ws22.mt.requests.186": "Branch buses are added by whoever has been granted permission to manage bus data.",
+  "ws22.mt.requests.186":
+    "Branch buses are added by whoever has been granted permission to manage bus data.",
   "ws22.mt.requests.187": "Bus",
   "ws22.mt.requests.188": "Number",
   "ws22.mt.requests.189": "Plate",
@@ -1290,7 +1327,8 @@ const en: Record<string, string> = {
   "ws22.pc.archive.10": "Approved spend",
   "ws22.pc.archive.11": "Settlement",
   "ws22.pc.archive.12": "No archived custodies",
-  "ws22.pc.archive.13": "A custody moves to the archive after its settlement is approved and closed.",
+  "ws22.pc.archive.13":
+    "A custody moves to the archive after its settlement is approved and closed.",
   "ws22.pc.archive.14": "Amount {amount} · Spent {spent}",
   "ws22.pc.branchoverview.1": "Open needs",
   "ws22.pc.branchoverview.2": "Fulfilled needs",
@@ -1345,8 +1383,10 @@ const en: Record<string, string> = {
   "ws22.pc.custody.41": "Ask the organization owner to grant you the create permission.",
   "ws22.pc.custody.42": "Edit {ref}",
   "ws22.pc.custody.43": "Request new custody",
-  "ws22.pc.custody.44": "Specify the beneficiary and the custody recipient; the custody is approved on save, then disbursed with proof, and the balance starts at actual disbursement.",
-  "ws22.pc.custody.45": "Sent for approval, then disbursed with proof; the balance starts at actual disbursement.",
+  "ws22.pc.custody.44":
+    "Specify the beneficiary and the custody recipient; the custody is approved on save, then disbursed with proof, and the balance starts at actual disbursement.",
+  "ws22.pc.custody.45":
+    "Sent for approval, then disbursed with proof; the balance starts at actual disbursement.",
   "ws22.pc.custody.46": "Beneficiary",
   "ws22.pc.custody.47": "Branches",
   "ws22.pc.custody.48": "Maintenance departments",
@@ -1371,11 +1411,14 @@ const en: Record<string, string> = {
   "ws22.pc.custody.67": "Proof",
   "ws22.pc.custody.68": "— Select the proof file —",
   "ws22.pc.custody.69": "Confirm disbursement",
-  "ws22.pc.custody.70": "Confirm disbursing {amount} to {holder}? The transaction cannot be undone.",
+  "ws22.pc.custody.70":
+    "Confirm disbursing {amount} to {holder}? The transaction cannot be undone.",
   "ws22.pc.custody.71": "Disbursement recorded",
   "ws22.pc.custody.72": "State the reason",
-  "ws22.pc.custody.73": "The recipient has {overdue_count} custodies overdue for settlement. Write the exception reason for approval:",
-  "ws22.pc.custody.74": "Approve custody {amount} for {holder}? Approval does not mean disbursement.",
+  "ws22.pc.custody.73":
+    "The recipient has {overdue_count} custodies overdue for settlement. Write the exception reason for approval:",
+  "ws22.pc.custody.74":
+    "Approve custody {amount} for {holder}? Approval does not mean disbursement.",
   "ws22.pc.custody.75": "The custody was approved",
   "ws22.pc.custody.76": "Custody account statement {ref}",
   "ws22.pc.custody.77": "Recipient: {holder}",
@@ -1398,7 +1441,8 @@ const en: Record<string, string> = {
   "ws22.pc.custody.94": "Cancelled",
   "ws22.pc.custody.95": "Record expense",
   "ws22.pc.custody.96": "Overdue custody exception: {overdue_exception}",
-  "ws22.pc.custody.97": "You cannot decide on this (you are its requester or recipient, or it exceeds your limit",
+  "ws22.pc.custody.97":
+    "You cannot decide on this (you are its requester or recipient, or it exceeds your limit",
   "ws22.pc.custody.98": "{amount} was disbursed to you. Confirm that you received it.",
   "ws22.pc.custody.99": "Confirm receipt of {amount}",
   "ws22.pc.custody.100": "Receipt confirmed",
@@ -1415,7 +1459,8 @@ const en: Record<string, string> = {
   "ws22.pc.expensegrid.1": "Select the custody first",
   "ws22.pc.expensegrid.2": "Enter at least one invoice",
   "ws22.pc.expensegrid.3": "Could not save",
-  "ws22.pc.expensegrid.4": "{ok} invoices saved. The statement stays as is until \"Finish and send for review\"",
+  "ws22.pc.expensegrid.4":
+    '{ok} invoices saved. The statement stays as is until "Finish and send for review"',
   "ws22.pc.expensegrid.5": "{bad} were not saved. Review the highlighted rows",
   "ws22.pc.expensegrid.6": "{sent} invoices sent for review",
   "ws22.pc.expensegrid.7": "Entry statement",
@@ -1448,7 +1493,8 @@ const en: Record<string, string> = {
   "ws22.pc.expensegrid.34": "row",
   "ws22.pc.expensegrid.35": "Saving…",
   "ws22.pc.expensegrid.36": "Finish and send for review",
-  "ws22.pc.expensegrid.37": "\"Save\" saves the rows and keeps them visible (saved rows are highlighted), and \"Finish and send for review\" sends them all. The attachment is optional. To link an invoice to a purchase need, use the \"Invoice\" button on the request page.",
+  "ws22.pc.expensegrid.37":
+    '"Save" saves the rows and keeps them visible (saved rows are highlighted), and "Finish and send for review" sends them all. The attachment is optional. To link an invoice to a purchase need, use the "Invoice" button on the request page.',
   "ws22.pc.expense.1": "Expenses and invoices log",
   "ws22.pc.expense.2": "Total: {total} (before tax {net} + tax {vat})",
   "ws22.pc.expense.3": "Purchase date",
@@ -1458,7 +1504,8 @@ const en: Record<string, string> = {
   "ws22.pc.expense.7": "Supplier, invoice or description",
   "ws22.pc.expense.8": "All categories",
   "ws22.pc.expense.9": "No expenses",
-  "ws22.pc.expense.10": "Record a purchase invoice with the button above, or from inside a custody disbursed to you.",
+  "ws22.pc.expense.10":
+    "Record a purchase invoice with the button above, or from inside a custody disbursed to you.",
   "ws22.pc.expense.11": "Invoices you save from the entry grid appear here.",
   "ws22.pc.expense.12": "Invoice",
   "ws22.pc.expense.13": "Before tax {net}",
@@ -1471,7 +1518,8 @@ const en: Record<string, string> = {
   "ws22.pc.expense.20": "(VAT",
   "ws22.pc.expense.21": "Amounts before tax",
   "ws22.pc.expense.22": "Amounts include tax",
-  "ws22.pc.expense.23": "Choosing \"Tax invoice\" does not prove the invoice is valid or that its tax is recoverable.",
+  "ws22.pc.expense.23":
+    'Choosing "Tax invoice" does not prove the invoice is valid or that its tax is recoverable.',
   "ws22.pc.expense.24": "{p} / receipt",
   "ws22.pc.expense.25": "Invoice date",
   "ws22.pc.expense.26": "None",
@@ -1496,19 +1544,23 @@ const en: Record<string, string> = {
   "ws22.pc.expense.45": "From employee's own money (a separate path that needs approval)",
   "ws22.pc.expense.46": "Available now: {available}",
   "ws22.pc.expense.47": "— Select from attachments —",
-  "ws22.pc.expense.48": "Save, then upload the file under attachments and select it here when editing.",
+  "ws22.pc.expense.48":
+    "Save, then upload the file under attachments and select it here when editing.",
   "ws22.pc.expense.49": "Purchase need assigned to you",
-  "ws22.pc.expense.50": "Link each item to the need item and its quantity; the request can be fulfilled across several invoices, and the quantity cannot exceed what remains.",
+  "ws22.pc.expense.50":
+    "Link each item to the need item and its quantity; the request can be fulfilled across several invoices, and the quantity cannot exceed what remains.",
   "ws22.pc.expense.51": "Approved advance purchase request",
   "ws22.pc.expense.52": " (required above {threshold})",
   "ws22.pc.expense.53": " (optional)",
   "ws22.pc.expense.54": "Expenses above {threshold} need an approved advance purchase request.",
-  "ws22.pc.expense.55": "The invoice attachment is optional; you can upload it after saving from the attachments section.",
+  "ws22.pc.expense.55":
+    "The invoice attachment is optional; you can upload it after saving from the attachments section.",
   "ws22.pc.expense.56": "Refund amount",
   "ws22.pc.expense.57": "Reason",
   "ws22.pc.expense.58": "Returned item, later discount…",
   "ws22.pc.expense.59": "Request refund",
-  "ws22.pc.expense.60": "The refund request was recorded. It does not raise the balance until confirmed",
+  "ws22.pc.expense.60":
+    "The refund request was recorded. It does not raise the balance until confirmed",
   "ws22.pc.expense.61": "Approve {total}? It will be deducted from the custody balance once.",
   "ws22.pc.expense.62": "The expense was approved",
   "ws22.pc.expense.63": "Invoices",
@@ -1528,7 +1580,8 @@ const en: Record<string, string> = {
   "ws22.pc.expense.77": "Notes: {notes}",
   "ws22.pc.expense.78": "Earlier note about the attachment: {no_attachment_reason}",
   "ws22.pc.expense.79": "Decision reason: {decision_reason}",
-  "ws22.pc.expense.80": "Warning: the supplier and invoice number match {dup_ref}. Do not approve a duplicate.",
+  "ws22.pc.expense.80":
+    "Warning: the supplier and invoice number match {dup_ref}. Do not approve a duplicate.",
   "ws22.pc.expense.81": "Invoice items",
   "ws22.pc.expense.82": "Item",
   "ws22.pc.expense.83": "Yes",
@@ -1554,7 +1607,8 @@ const en: Record<string, string> = {
   "ws22.pc.formbuilder.4": "Date",
   "ws22.pc.formbuilder.5": "Choice list",
   "ws22.pc.formbuilder.6": "Attachment",
-  "ws22.pc.formbuilder.7": "Reason for publishing (saved in the log). It affects new invoices only.",
+  "ws22.pc.formbuilder.7":
+    "Reason for publishing (saved in the log). It affects new invoices only.",
   "ws22.pc.formbuilder.8": "The new version was published",
   "ws22.pc.formbuilder.9": "Invoice entry form",
   "ws22.pc.formbuilder.10": "Published: version {version} ({published_at}, {published_by})",
@@ -1565,7 +1619,8 @@ const en: Record<string, string> = {
   "ws22.pc.formbuilder.15": "Publish",
   "ws22.pc.formbuilder.16": "Delete draft",
   "ws22.pc.formbuilder.17": "Delete the draft? The published version is not affected.",
-  "ws22.pc.formbuilder.18": "The financial and link fields (description, supplier, purchase date, items, tax, beneficiary branch) are protected: they can only be renamed, reordered and described. The other fields can be removed from the form or restored, and new fields can be added. Symbols and formulas are not accepted. The form does not grant permissions or bypass approval.",
+  "ws22.pc.formbuilder.18":
+    "The financial and link fields (description, supplier, purchase date, items, tax, beneficiary branch) are protected: they can only be renamed, reordered and described. The other fields can be removed from the form or restored, and new fields can be added. Symbols and formulas are not accepted. The form does not grant permissions or bypass approval.",
   "ws22.pc.formbuilder.19": "Core fields",
   "ws22.pc.formbuilder.20": "Up",
   "ws22.pc.formbuilder.21": "Down",
@@ -1599,14 +1654,16 @@ const en: Record<string, string> = {
   "ws22.pc.needs.8": "Not received",
   "ws22.pc.needs.9": "Purchase need",
   "ws22.pc.needs.10": "Reference or purpose",
-  "ws22.pc.needs.11": "The school principal writes and approves the need, and it reaches the procurement officer linked to the school. Invoice approval and disbursement is a separate step with another approver.",
+  "ws22.pc.needs.11":
+    "The school principal writes and approves the need, and it reaches the procurement officer linked to the school. Invoice approval and disbursement is a separate step with another approver.",
   "ws22.pc.needs.12": "No purchase needs",
   "ws22.pc.needs.13": "Your school's requests, or those assigned to you, will appear here.",
   "ws22.pc.needs.14": " · Received by: {assigned_name}",
   "ws22.pc.needs.15": " · Not received yet",
   "ws22.pc.needs.16": "The purchase need was saved. Review it, then approve it",
   "ws22.pc.needs.17": "New purchase need",
-  "ws22.pc.needs.18": "After saving, review the request and approve it so it reaches the procurement officer.",
+  "ws22.pc.needs.18":
+    "After saving, review the request and approve it so it reaches the procurement officer.",
   "ws22.pc.needs.19": "School",
   "ws22.pc.needs.20": "e.g. Second semester stationery",
   "ws22.pc.needs.21": "Items requested",
@@ -1633,7 +1690,8 @@ const en: Record<string, string> = {
   "ws22.pc.needs.42": "Closing note (optional)",
   "ws22.pc.needs.43": "Awaiting assignment: the organization owner was notified",
   "ws22.pc.needs.44": ", and a procurement officer authorized for the branch can take it",
-  "ws22.pc.needs.45": "; grant someone the \"procurement officer\" role for this branch from the permissions page",
+  "ws22.pc.needs.45":
+    '; grant someone the "procurement officer" role for this branch from the permissions page',
   "ws22.pc.needs.46": "Assign to a procurement officer",
   "ws22.pc.needs.47": "Note (optional)",
   "ws22.pc.needs.48": "Items and remainder",
@@ -1676,7 +1734,8 @@ const en: Record<string, string> = {
   "ws22.pc.reports.29": "No data within the filters",
   "ws22.pc.reports.30": "· before tax",
   "ws22.pc.reports.31": "In {in} · Out {out} · Net {net}",
-  "ws22.pc.reports.32": "Disbursed {disbursed} · Approved {spent} · Pending {pending} · Balance {book}",
+  "ws22.pc.reports.32":
+    "Disbursed {disbursed} · Approved {spent} · Pending {pending} · Balance {book}",
   "ws22.pc.requests.1": "Custody top-up",
   "ws22.pc.requests.2": "Custody settlement",
   "ws22.pc.requests.3": "Advance purchase",
@@ -1688,14 +1747,20 @@ const en: Record<string, string> = {
   "ws22.pc.requests.9": "Reference, purpose or custody",
   "ws22.pc.requests.10": "All types",
   "ws22.pc.requests.11": "No requests",
-  "ws22.pc.requests.12": "Top-ups, settlements, advance purchases, variance adjustments and custody transfers are requested from here or from inside the custody.",
+  "ws22.pc.requests.12":
+    "Top-ups, settlements, advance purchases, variance adjustments and custody transfers are requested from here or from inside the custody.",
   "ws22.pc.requests.13": "requests",
   "ws22.pc.requests.14": "The draft was saved. You can attach documents before sending",
-  "ws22.pc.requests.15": "Raises the balance only after approval and then actual disbursement with proof.",
-  "ws22.pc.requests.16": "The custody becomes \"Under settlement\". It is closed later, after reconciliation and zeroing the remainder.",
-  "ws22.pc.requests.17": "Its approval does not deduct from the balance and is not proof of payment.",
-  "ws22.pc.requests.18": "A shortfall (negative) or surplus (positive) with a clear reason; it is posted as an entry after another person approves.",
-  "ws22.pc.requests.19": "It is approved and then the new person receives it; the current custody is closed and a custody with the same balance is opened for them.",
+  "ws22.pc.requests.15":
+    "Raises the balance only after approval and then actual disbursement with proof.",
+  "ws22.pc.requests.16":
+    'The custody becomes "Under settlement". It is closed later, after reconciliation and zeroing the remainder.',
+  "ws22.pc.requests.17":
+    "Its approval does not deduct from the balance and is not proof of payment.",
+  "ws22.pc.requests.18":
+    "A shortfall (negative) or surplus (positive) with a clear reason; it is posted as an entry after another person approves.",
+  "ws22.pc.requests.19":
+    "It is approved and then the new person receives it; the current custody is closed and a custody with the same balance is opened for them.",
   "ws22.pc.requests.20": "New custody",
   "ws22.pc.requests.21": "Balance {book} · Pending {pending} · Available {available}",
   "ws22.pc.requests.22": "Estimated amount (SAR)",
@@ -1724,14 +1789,17 @@ const en: Record<string, string> = {
   "ws22.pc.requests.45": "The request was approved",
   "ws22.pc.requests.46": "Disburse top-up",
   "ws22.pc.requests.47": "Receive the custody",
-  "ws22.pc.requests.48": "Receive custody {custody_ref} with balance {book}? You will become responsible for it.",
+  "ws22.pc.requests.48":
+    "Receive custody {custody_ref} with balance {book}? You will become responsible for it.",
   "ws22.pc.requests.49": "You received the custody",
   "ws22.pc.requests.50": "You declined the handover",
   "ws22.pc.requests.51": "Reason for declining",
-  "ws22.pc.requests.52": "You cannot decide on this (it is your request or your custody, or it exceeds your limit)",
+  "ws22.pc.requests.52":
+    "You cannot decide on this (it is your request or your custody, or it exceeds your limit)",
   "ws22.pc.requests.53": "Approved, awaiting handover",
   "ws22.pc.requests.54": ". The custody stays with its current holder until handover.",
-  "ws22.pc.requests.55": "An approved advance purchase request does not deduct from the balance; link it to the invoice when recording the expense.",
+  "ws22.pc.requests.55":
+    "An approved advance purchase request does not deduct from the balance; link it to the invoice when recording the expense.",
   "ws22.pc.requests.56": "Custody purchase statement {custody_ref} — {school}",
   "ws22.pc.requests.57": "Attach a document",
   "ws22.pc.requests.58": "Linked invoices",
@@ -1749,30 +1817,36 @@ const en: Record<string, string> = {
   "ws22.pc.requests.70": "— Select the voucher —",
   "ws22.pc.requests.71": "Confirm receiving {amount} in cash/transfer from {holder}?",
   "ws22.pc.requests.72": "The receipt was recorded",
-  "ws22.pc.requests.73": "Carry over to another custody of the same recipient (two opposite entries)",
-  "ws22.pc.requests.74": "There is no other approved or open custody for {holder}. Request a new custody for them first.",
+  "ws22.pc.requests.73":
+    "Carry over to another custody of the same recipient (two opposite entries)",
+  "ws22.pc.requests.74":
+    "There is no other approved or open custody for {holder}. Request a new custody for them first.",
   "ws22.pc.requests.75": "The new custody",
   "ws22.pc.requests.76": "Amount (up to {available})",
   "ws22.pc.requests.77": "Approve the carry-over",
   "ws22.pc.requests.78": "Carry over {amount}?",
   "ws22.pc.requests.79": "Carry-over done",
   "ws22.pc.requests.80": "Closed by transfer to another person",
-  "ws22.pc.requests.81": "The whole balance was moved by two opposite entries to a new custody for the recipient, so this custody does not need a settlement request. Expenses approved before the transfer stay recorded on it.",
+  "ws22.pc.requests.81":
+    "The whole balance was moved by two opposite entries to a new custody for the recipient, so this custody does not need a settlement request. Expenses approved before the transfer stay recorded on it.",
   "ws22.pc.requests.82": "View transfer request {ref}",
   "ws22.pc.requests.83": "Closed {closed_at} by {closed_by}",
   "ws22.pc.requests.84": "Settlement (closed)",
   "ws22.pc.requests.85": "Settlement reconciliation",
-  "ws22.pc.requests.86": "Approved expenses: {approved} · before tax {net} · tax {vat} · total {total} · returned {returned} · carried over {carried} · adjusted variances {adjusted}",
+  "ws22.pc.requests.86":
+    "Approved expenses: {approved} · before tax {net} · tax {vat} · total {total} · returned {returned} · carried over {carried} · adjusted variances {adjusted}",
   "ws22.pc.requests.87": "Close the custody",
   "ws22.pc.requests.88": "Closing note (actual reconciliation)",
   "ws22.pc.requests.89": "The custody was closed",
-  "ws22.pc.requests.90": "Closing is for an approver who is neither the custody recipient nor the requester.",
+  "ws22.pc.requests.90":
+    "Closing is for an approver who is neither the custody recipient nor the requester.",
   "ws22.pc.requests.91": "Custody requests",
   "ws22.pc.settlementsheet.1": "Approve {ref} for {total}?",
   "ws22.pc.settlementsheet.2": "What needs to change in the invoice?",
   "ws22.pc.settlementsheet.3": "The invoice was approved",
   "ws22.pc.settlementsheet.4": "Returned to the procurement officer for correction",
-  "ws22.pc.settlementsheet.5": "Reason for the change (saved in the log and the procurement officer is notified)",
+  "ws22.pc.settlementsheet.5":
+    "Reason for the change (saved in the log and the procurement officer is notified)",
   "ws22.pc.settlementsheet.6": "The change was saved",
   "ws22.pc.settlementsheet.7": "Approved total",
   "ws22.pc.settlementsheet.8": " · {pending} awaiting decision",
@@ -1783,7 +1857,8 @@ const en: Record<string, string> = {
   "ws22.pc.settlementsheet.13": "of which approved ({approved})",
   "ws22.pc.settlementsheet.14": "There are drafts the procurement officer has not sent",
   "ws22.pc.settlementsheet.15": "Awaiting decision: {pending}",
-  "ws22.pc.settlementsheet.16": "\"Edit\" changes the invoice data directly with a reason that is saved in the log (values before and after) and the procurement officer is notified; the amount can be edited for single-item invoices. \"Return for correction\" sends it back for them to edit themselves. You cannot decide on an invoice you created or one on your own custody.",
+  "ws22.pc.settlementsheet.16":
+    '"Edit" changes the invoice data directly with a reason that is saved in the log (values before and after) and the procurement officer is notified; the amount can be edited for single-item invoices. "Return for correction" sends it back for them to edit themselves. You cannot decide on an invoice you created or one on your own custody.',
   "ws22.pc.shared.1": "Awaiting approval",
   "ws22.pc.shared.2": "Approved, awaiting disbursement",
   "ws22.pc.shared.3": "Disbursed, open",
@@ -1835,7 +1910,8 @@ const en: Record<string, string> = {
   "ws22.pc.ui.8": "Next",
   "ws22.pc.ui.9": "Back",
   "ws22.pc.workspace.1": "No tasks awaiting you",
-  "ws22.pc.workspace.2": "Custodies and invoices that need your decision or completion will appear here.",
+  "ws22.pc.workspace.2":
+    "Custodies and invoices that need your decision or completion will appear here.",
   "ws22.pc.workspace.3": "Awaiting you",
   "ws22.pc.workspace.4": "Awaiting your receipt confirmation",
   "ws22.pc.workspace.5": "{amount} was disbursed to you · {at}",
@@ -1860,7 +1936,8 @@ const en: Record<string, string> = {
   "ws22.pc.workspace.24": "By recipient / branch",
   "ws22.pc.workspace.25": "Balances and amounts",
   "ws22.pc.workspace.26": "All branches within your scope",
-  "ws22.pc.workspace.27": "Figures are calculated only from approved custody transactions within your permission scope.",
+  "ws22.pc.workspace.27":
+    "Figures are calculated only from approved custody transactions within your permission scope.",
   "ws22.pc.workspace.28": "By recipient",
   "ws22.pc.workspace.29": "By branch",
   "ws22.pc.workspace.30": "Reason for the change (saved in the log)",
@@ -1872,7 +1949,8 @@ const en: Record<string, string> = {
   "ws22.pc.workspace.36": "Alert before the settlement date (days)",
   "ws22.pc.workspace.37": "Default entry includes tax",
   "ws22.pc.workspace.38": "Block a new custody for anyone with an overdue custody unless excepted",
-  "ws22.pc.workspace.39": "Currency: Saudi riyal. Changing the rate does not change saved invoices.",
+  "ws22.pc.workspace.39":
+    "Currency: Saudi riyal. Changing the rate does not change saved invoices.",
   "ws22.pc.workspace.40": "Expense categories",
   "ws22.pc.workspace.41": "New category",
   "ws22.pc.workspace.42": "Archive",
@@ -1888,33 +1966,44 @@ const en: Record<string, string> = {
   "ws22.rt.procurement.2": "Record purchases",
   "ws22.rt.procurement.3": "Recorded invoices",
   "ws22.rt.procurement.4": "Settings",
-  "ws22.rt.procurement.5": "Your pending tasks, branch follow-up, balances and reports in one place.",
-  "ws22.rt.procurement.6": "School needs approved by the principal and their fulfilment with linked invoices.",
-  "ws22.rt.procurement.7": "Cash custodies and their balances. The balance is calculated from approved transactions only.",
+  "ws22.rt.procurement.5":
+    "Your pending tasks, branch follow-up, balances and reports in one place.",
+  "ws22.rt.procurement.6":
+    "School needs approved by the principal and their fulfilment with linked invoices.",
+  "ws22.rt.procurement.7":
+    "Cash custodies and their balances. The balance is calculated from approved transactions only.",
   "ws22.rt.procurement.8": "Enter purchase invoices row by row, then send them for review.",
   "ws22.rt.procurement.9": "All recorded invoices and their statuses with totals and tax.",
-  "ws22.rt.procurement.10": "Top-ups, settlements, advance purchases, variance adjustments and custody transfers.",
+  "ws22.rt.procurement.10":
+    "Top-ups, settlements, advance purchases, variance adjustments and custody transfers.",
   "ws22.rt.procurement.11": "Purchase and custody reports by period and branch, with export.",
-  "ws22.rt.procurement.12": "Custodies that were settled and closed, arranged by branch and settlement date.",
+  "ws22.rt.procurement.12":
+    "Custodies that were settled and closed, arranged by branch and settlement date.",
   "ws22.rt.procurement.13": "Tax, alerts, categories and the invoice entry form.",
   "ws22.rt.procurement.14": "Procurement and financial custody — Rikaz",
   "ws22.rt.procurement.15": "Cash custodies, expenses and invoices with value added tax.",
   "ws22.rt.procurement.16": "Finance and accounting",
   "ws22.rt.procurement.17": "Custodies and procurement",
-  "ws22.rt.procurement.18": "Cash custodies, needs and invoices with VAT, with a separate approval path for each step.",
+  "ws22.rt.procurement.18":
+    "Cash custodies, needs and invoices with VAT, with a separate approval path for each step.",
   "ws22.rt.operations.1": "School transport and maintenance — Rikaz",
   "ws22.rt.operations.2": "School transport and maintenance portal: school and bus maintenance.",
   "ws22.rt.operations.3": "School transport and maintenance",
-  "ws22.rt.operations.4": "Maintenance and requests are available now. Transport operations (routes, allocation and tracking) are postponed.",
+  "ws22.rt.operations.4":
+    "Maintenance and requests are available now. Transport operations (routes, allocation and tracking) are postponed.",
   "ws22.rt.operations.5": "School transport",
   "ws22.rt.operations.6": "(under construction)",
-  "ws22.rt.operations.7": "Routes, student allocation and tracking are postponed. Basic bus data is available inside Maintenance.",
-  "ws22.rt.operations.8": "School building maintenance requests, from the request until completion is approved.",
-  "ws22.rt.operations.9": "Bus records, operating status and maintenance requests until return to service.",
+  "ws22.rt.operations.7":
+    "Routes, student allocation and tracking are postponed. Basic bus data is available inside Maintenance.",
+  "ws22.rt.operations.8":
+    "School building maintenance requests, from the request until completion is approved.",
+  "ws22.rt.operations.9":
+    "Bus records, operating status and maintenance requests until return to service.",
   "ws22.rt.transport.1": "School transport — Rikaz",
   "ws22.rt.transport.2": "School transport — under construction.",
   "ws22.rt.transport.3": "School transport operations",
-  "ws22.rt.transport.4": "Routes, student allocation, tracking and the driver app are postponed. Bus data and maintenance are available under \"Maintenance and requests\".",
+  "ws22.rt.transport.4":
+    'Routes, student allocation, tracking and the driver app are postponed. Bus data and maintenance are available under "Maintenance and requests".',
   "ws22.rt.maintenance.1": "School building maintenance — Rikaz",
   "ws22.rt.maintenance.2": "School maintenance requests, followed until completion is approved.",
   "ws22.rt.busmaintenance.1": "Bus operations and maintenance — Rikaz",
@@ -1931,10 +2020,18 @@ registerDict("en", en);
 export function lazyI18n<T extends object>(build: () => T): T {
   const target = build();
   return new Proxy(target, {
-    get: (_t, p) => { const v = Reflect.get(build() as object, p); return typeof v === "function" ? v.bind(build()) : v; },
+    get: (_t, p) => {
+      const v = Reflect.get(build() as object, p);
+      return typeof v === "function" ? v.bind(build()) : v;
+    },
     has: (_t, p) => Reflect.has(build(), p),
     ownKeys: () => Reflect.ownKeys(build()),
-    getOwnPropertyDescriptor: (t0, p) => { const own = Reflect.getOwnPropertyDescriptor(t0, p); if (own && own.configurable === false) return own; const d = Reflect.getOwnPropertyDescriptor(build(), p); return d ? { ...d, configurable: true } : d; },
+    getOwnPropertyDescriptor: (t0, p) => {
+      const own = Reflect.getOwnPropertyDescriptor(t0, p);
+      if (own && own.configurable === false) return own;
+      const d = Reflect.getOwnPropertyDescriptor(build(), p);
+      return d ? { ...d, configurable: true } : d;
+    },
   }) as T;
 }
 

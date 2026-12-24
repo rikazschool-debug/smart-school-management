@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_LANG, fmtNumber, isolate, isRtlLang, localeOf, registerDict, setLangMemory, translate } from "./core";
+import {
+  DEFAULT_LANG,
+  fmtNumber,
+  isolate,
+  isRtlLang,
+  localeOf,
+  registerDict,
+  setLangMemory,
+  translate,
+} from "./core";
 
-registerDict("ar", { "t.hello": "مرحبا {name}", "t.onlyAr": "بالعربية فقط", "t.plain": "نص" });
+registerDict("ar", {
+  "t.hello": "مرحبا {name}",
+  "t.onlyAr": "بالعربية فقط",
+  "t.plain": "نص",
+});
 registerDict("en", { "t.hello": "Hello {name}", "t.plain": "Text" });
 
 describe("i18n core", () => {

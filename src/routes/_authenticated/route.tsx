@@ -30,8 +30,19 @@ function Gate() {
     queryKey: ["account-setup-self"],
     queryFn: async () => {
       const { data: u } = await supabase.auth.getUser();
-      const { data } = await supabase.from("account_setup" as never).select("need_password, need_phone, completed_at").eq("user_id", u.user?.id ?? "").maybeSingle();
-      return { row: data as { need_password: boolean; need_phone: boolean; completed_at: string | null } | null, phoneConfirmed: !!u.user?.phone_confirmed_at };
+      const { data } = await supabase
+        .from("account_setup" as never)
+        .select("need_password, need_phone, completed_at")
+        .eq("user_id", u.user?.id ?? "")
+        .maybeSingle();
+      return {
+        row: data as {
+          need_password: boolean;
+          need_phone: boolean;
+          completed_at: string | null;
+        } | null,
+        phoneConfirmed: !!u.user?.phone_confirmed_at,
+      };
     },
     staleTime: 60_000,
   });
@@ -39,17 +50,30 @@ function Gate() {
   const pending = q.data?.row && !q.data.row.completed_at ? q.data.row : null;
   useEffect(() => {
     if (pending?.need_phone && !pending.need_password && q.data?.phoneConfirmed) {
-      phoneDone().then(() => { qc.invalidateQueries(); }).catch((e) => toast.error(arabicError(e)));
+      phoneDone()
+        .then(() => {
+          qc.invalidateQueries();
+        })
+        .catch((e) => toast.error(arabicError(e)));
     }
   }, [pending, q.data?.phoneConfirmed, phoneDone, qc]);
   if (q.isLoading) return null;
   if (pending?.need_password) return <FirstPassword onDone={() => qc.invalidateQueries()} />;
-  if (pending?.need_phone) return <Center><p>جارٍ تفعيل حسابك بعد تأكيد جوالك…</p></Center>;
+  if (pending?.need_phone)
+    return (
+      <Center>
+        <p>جارٍ تفعيل حسابك بعد تأكيد جوالك…</p>
+      </Center>
+    );
   return <Outlet />;
 }
 
 function Center({ children }: { children: React.ReactNode }) {
-  return <main dir="rtl" className="grid min-h-dvh place-items-center bg-background p-4"><div className="w-full max-w-sm space-y-4 rounded-2xl border bg-card p-6">{children}</div></main>;
+  return (
+    <main dir="rtl" className="grid min-h-dvh place-items-center bg-background p-4">
+      <div className="w-full max-w-sm space-y-4 rounded-2xl border bg-card p-6">{children}</div>
+    </main>
+  );
 }
 
 function FirstPassword({ onDone }: { onDone: () => void }) {
@@ -63,19 +87,58 @@ function FirstPassword({ onDone }: { onDone: () => void }) {
     if (err) return void toast.error(err);
     if (p1 !== p2) return void toast.error("كلمتا المرور غير متطابقتين");
     setBusy(true);
-    try { const em = (await supabase.auth.getUser()).data.user?.email; await run({ data: { password: p1 } }); if (em) await supabase.auth.signInWithPassword({ email: em, password: p1 }); toast.success("حُفظت كلمة المرور الجديدة"); onDone(); }
-    catch (e2) { toast.error(arabicError(e2)); } finally { setBusy(false); }
+    try {
+      const em = (await supabase.auth.getUser()).data.user?.email;
+      await run({ data: { password: p1 } });
+      if (em) await supabase.auth.signInWithPassword({ email: em, password: p1 });
+      toast.success("حُفظت كلمة المرور الجديدة");
+      onDone();
+    } catch (e2) {
+      toast.error(arabicError(e2));
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <Center>
       <h1 className="text-lg font-bold">غيّر كلمة المرور الأولية</h1>
-      <p className="text-sm text-muted-foreground">هذه كلمة مرور مؤقتة. لن تصل إلى ركاز قبل اختيار كلمة مرور جديدة خاصة بك.</p>
+      <p className="text-sm text-muted-foreground">
+        هذه كلمة مرور مؤقتة. لن تصل إلى ركاز قبل اختيار كلمة مرور جديدة خاصة بك.
+      </p>
       <form onSubmit={submit} className="space-y-3">
-        <div className="space-y-1"><Label htmlFor="np1">كلمة المرور الجديدة</Label><PasswordInput id="np1" autoComplete="new-password" value={p1} onChange={(e) => setP1(e.target.value)} /></div>
-        <div className="space-y-1"><Label htmlFor="np2">تأكيد كلمة المرور</Label><PasswordInput id="np2" autoComplete="new-password" value={p2} onChange={(e) => setP2(e.target.value)} /></div>
+        <div className="space-y-1">
+          <Label htmlFor="np1">كلمة المرور الجديدة</Label>
+          <PasswordInput
+            id="np1"
+            autoComplete="new-password"
+            value={p1}
+            onChange={(e) => setP1(e.target.value)}
+          />
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="np2">تأكيد كلمة المرور</Label>
+          <PasswordInput
+            id="np2"
+            autoComplete="new-password"
+            value={p2}
+            onChange={(e) => setP2(e.target.value)}
+          />
+        </div>
         <p className="text-xs text-muted-foreground">8 أحرف على الأقل، حروف وأرقام معًا.</p>
-        <Button type="submit" className="w-full" disabled={busy}>{busy ? "جارٍ الحفظ…" : "حفظ والمتابعة"}</Button>
-        <Button type="button" variant="ghost" className="w-full" onClick={async () => { await supabase.auth.signOut(); location.href = "/auth"; }}>تسجيل الخروج</Button>
+        <Button type="submit" className="w-full" disabled={busy}>
+          {busy ? "جارٍ الحفظ…" : "حفظ والمتابعة"}
+        </Button>
+        <Button
+          type="button"
+          variant="ghost"
+          className="w-full"
+          onClick={async () => {
+            await supabase.auth.signOut();
+            location.href = "/auth";
+          }}
+        >
+          تسجيل الخروج
+        </Button>
       </form>
     </Center>
   );

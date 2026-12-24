@@ -123,7 +123,9 @@ export function WafeqPhase2ServiceBindings({
   });
   const bulkMutation = useMutation({
     mutationFn: () =>
-      approveMatches({ data: { orgId, connectionId, schoolId: school, yearId: year } }),
+      approveMatches({
+        data: { orgId, connectionId, schoolId: school, yearId: year },
+      }),
     onSuccess: async (result) => {
       onDirty(false);
       await cache.invalidateQueries({
@@ -153,7 +155,10 @@ export function WafeqPhase2ServiceBindings({
   const names = (key: string, id: unknown) =>
     String(p2Rows(query.data?.[key]).find((r) => r["id"] === id)?.["name"] ?? "غير متحقق");
   return (
-    <WafeqSection title="ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل" description="حفظ المسودة لا يفعّلها؛ تظل المراجع والروابط ظاهرة للمراجعة.">
+    <WafeqSection
+      title="ربط الخدمات حسب الفرع والمرحلة والصف وخيار النقل"
+      description="حفظ المسودة لا يفعّلها؛ تظل المراجع والروابط ظاهرة للمراجعة."
+    >
       <div className="space-y-3">
         <p className="text-xs text-muted-foreground">
           اربط مصدر الخدمة بصنف معتمد؛ حفظ المسودة لا يفعّلها.
@@ -201,9 +206,21 @@ export function WafeqPhase2ServiceBindings({
                       value={school}
                       required
                       onChange={(e) => {
-                        const next=e.target.value;
-                        void (async()=>{ if(dirty&&!await ask("ترك مسودة الخدمة وتغيير المدرسة؟ لن تنتقل القيم إلى المدرسة الأخرى."))return;
-                          setSchool(next);setYear("");setStage("");setGrade("");setSku("");change();
+                        const next = e.target.value;
+                        void (async () => {
+                          if (
+                            dirty &&
+                            !(await ask(
+                              "ترك مسودة الخدمة وتغيير المدرسة؟ لن تنتقل القيم إلى المدرسة الأخرى.",
+                            ))
+                          )
+                            return;
+                          setSchool(next);
+                          setYear("");
+                          setStage("");
+                          setGrade("");
+                          setSku("");
+                          change();
                         })();
                       }}
                     >

@@ -111,9 +111,15 @@ def target_migrations(manifest,target):
     return ordered
 
 def normalized_ast(value):
-    if isinstance(value,dict):return {k:normalized_ast(v)for k,v in value.items()if k not in {'location','arg_location','stmt_location','stmt_len','list_start','list_end'}}
+    if isinstance(value,dict):return {k:normalized_ast(v)for k,v in value.items()if k not in {'location','arg_location','stmt_location','stmt_len','list_start','list_end','payload_location'}}
     if isinstance(value,list):return [normalized_ast(v)for v in value]
     return value
+
+# Only these immutable cloud operations have a reviewed independent VPS schema suffix.
+REVIEWED_SCHEMA_SUFFIXES={
+    '20261215095905':'afc6ffb61eb561a567b419ade26f4076349330b3148a9b001e4201690bcc9248',
+    '20261217092505':'57df9edb499a54e47356cf2bea67bceff0b3dfa38e5f76f85a5d342985086f6e',
+}
 
 def operational_cloud_overlays(root,files,frozen):
     path=root/'infrastructure/vps-app/operational-cloud-migrations.json'
@@ -122,19 +128,27 @@ def operational_cloud_overlays(root,files,frozen):
     rows=json.loads(path.read_text());by_version={m['version']:m for m in files};seen=set()
     if not isinstance(rows,list):raise ReleaseError('operational_migration_format_invalid')
     for rule in rows:
-        if not isinstance(rule,dict)or set(rule)!={'version','source_sha256','schema_replacement','schema_sha256','schema_statements'}:
+        fields={'version','source_sha256','schema_replacement','schema_sha256','schema_statements'}
+        if not isinstance(rule,dict)or set(rule)not in(fields,fields|{'schema_offset'}):
             raise ReleaseError('operational_migration_format_invalid')
-        old=by_version.get(rule['version']);replacement=by_version.get(rule['schema_replacement']);n=rule['schema_statements']
-        if not old or not replacement or old is replacement or old['version']in frozen or replacement['version']in frozen or old.get('scope','shared')!='shared'or replacement.get('scope','shared')!='shared'or old['version']in seen:
+        old=by_version.get(rule['version']);replacement=by_version.get(rule['schema_replacement']);n=rule['schema_statements'];offset=rule.get('schema_offset',0)
+        suffix=offset==1 and rule['version']in REVIEWED_SCHEMA_SUFFIXES and rule['source_sha256']==REVIEWED_SCHEMA_SUFFIXES[rule['version']]
+        if (not isinstance(offset,int)or isinstance(offset,bool)or offset not in(0,1)or offset==1 and not suffix
+            or not old or not replacement or old is replacement or old['version']in frozen or replacement['version']in frozen
+            or old.get('scope','shared')!='shared'or replacement.get('scope','shared')!=('vps'if suffix else'shared')or old['version']in seen):
             raise ReleaseError('operational_migration_reference_invalid')
         if old['sha256']!=rule['source_sha256']or replacement['sha256']!=rule['schema_sha256']:
             raise ReleaseError('operational_migration_source_changed')
         original=json.loads(parser.parse_sql_json(read_sql(root/old['path'])))['stmts']
         declarative=json.loads(parser.parse_sql_json(read_sql(root/replacement['path'])))['stmts']
-        if not isinstance(n,int)or isinstance(n,bool)or not 0<n<len(original)or len(declarative)!=n or normalized_ast(original[:n])!=normalized_ast(declarative):
+        selected=original[offset:offset+n]if isinstance(n,int)and not isinstance(n,bool)else[]
+        if not isinstance(n,int)or isinstance(n,bool)or not 0<n<len(original)or offset+n>len(original)or len(declarative)!=n or normalized_ast(selected)!=normalized_ast(declarative):
             raise ReleaseError('operational_schema_replacement_changed')
-        if any(next(iter(x['stmt']))not in{'CreateFunctionStmt','DoStmt','GrantStmt','CommentStmt'}for x in declarative):
+        allowed={'CreateFunctionStmt','GrantStmt','RenameStmt','NotifyStmt'}if suffix else{'CreateFunctionStmt','DoStmt','GrantStmt','CommentStmt'}
+        if any(next(iter(x['stmt']))not in allowed for x in declarative):
             raise ReleaseError('operational_schema_replacement_not_declarative')
+        if suffix and(set(original[0]['stmt'])!={'DoStmt'}or offset+n!=len(original)):
+            raise ReleaseError('operational_schema_suffix_boundary_changed')
         old['scope']='cloud';old['qa_replay_path']=replacement['path'];old['qa_replay_sha256']=replacement['sha256'];seen.add(old['version'])
     return rows
 

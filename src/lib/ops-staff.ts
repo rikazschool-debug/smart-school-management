@@ -33,7 +33,8 @@ export function pcTitle(caps: Record<string, string | null> | null | undefined):
 }
 
 export function opsTitles(me: MtMe | undefined, pc: boolean | string, ad = false): string[] {
-  const c = me?.caps; const out: string[] = [];
+  const c = me?.caps;
+  const out: string[] = [];
   if (c?.school.execute.length) out.push("مدير صيانة المباني");
   if (c?.bus.execute.length) out.push("مدير صيانة المركبات");
   if (c?.school.follow.length && !c.school.execute.length) out.push("مسؤول متابعة صيانة المباني");
@@ -45,7 +46,8 @@ export function opsTitles(me: MtMe | undefined, pc: boolean | string, ad = false
 }
 
 /** Administrative assistant: school timetable / attendance permissions without a teacher record (template «مساعد إداري»). */
-export const hasAssistantPerms = (p?: Record<string, boolean>) => !!p && !!(p["school_schedule.view"] || p["attendance.view"] || p["attendance.record"]);
+export const hasAssistantPerms = (p?: Record<string, boolean>) =>
+  !!p && !!(p["school_schedule.view"] || p["attendance.view"] || p["attendance.record"]);
 
 export function useOpsStaff(active: AppContext | null, userId: string | undefined) {
   // central administration: staff membership without a school (HR director); capabilities come from hr_me on the server
@@ -53,17 +55,23 @@ export function useOpsStaff(active: AppContext | null, userId: string | undefine
   const isTeacherType = active?.role === "teacher" && !!active.schoolId && !!userId;
   const sp = useSchoolPerms(isTeacherType ? active?.schoolId : null);
   const teachRow = useQuery({
-    enabled: isTeacherType, staleTime: 60_000,
+    enabled: isTeacherType,
+    staleTime: 60_000,
     queryKey: ["my-teacher-row", active?.schoolId, userId],
     queryFn: async () => {
-      const { count } = await db.from("teachers").select("id", { count: "exact", head: true }).eq("school_id", active!.schoolId!).eq("user_id", userId!);
+      const { count } = await db
+        .from("teachers")
+        .select("id", { count: "exact", head: true })
+        .eq("school_id", active!.schoolId!)
+        .eq("user_id", userId!);
       return (count ?? 0) > 0;
     },
   });
   const mt = useMtMe(active?.orgId ?? null, isTeacherType);
   const pc = usePcMe(active?.orgId ?? null, isTeacherType);
   const ad = useAdMe(active?.orgId ?? null, isTeacherType);
-  const loading = isTeacherType && (teachRow.isLoading || mt.isLoading || pc.isLoading || ad.isLoading);
+  const loading =
+    isTeacherType && (teachRow.isLoading || mt.isLoading || pc.isLoading || ad.isLoading);
   const hasMt = hasKind(mt.data, "school") || hasKind(mt.data, "bus") || canFleet(mt.data);
   const hasPc = !!pc.data?.enabled && !!pc.data.caps?.view;
   const hasAd = hasAdmissions(ad.data);
@@ -72,9 +80,48 @@ export function useOpsStaff(active: AppContext | null, userId: string | undefine
   const cs = !!sp?.["customer_service.handle"];
   const hasOps = hasMt || hasPc || hasAd || asst || cs;
   const opsOnly = central || (isTeacherType && teachRow.data === false && hasOps);
-  if (central) return { loading: false, opsOnly: true, central: true, asst: false, title: "الإدارة المركزية — الموارد البشرية", jobs: ["مدير إدارة الموارد البشرية"], cs: false, hasPc: false, me: undefined };
-  const jobs = opsOnly ? [...opsTitles(mt.data, hasPc ? pcTitle(pc.data?.caps) : false, hasAd), ...(asst ? ["مساعد إداري"] : []), ...(cs ? ["مسؤول خدمة العملاء"] : [])] : [];
+  if (central)
+    return {
+      loading: false,
+      opsOnly: true,
+      central: true,
+      asst: false,
+      title: "الإدارة المركزية — الموارد البشرية",
+      jobs: ["مدير إدارة الموارد البشرية"],
+      cs: false,
+      hasPc: false,
+      me: undefined,
+    };
+  const jobs = opsOnly
+    ? [
+        ...opsTitles(mt.data, hasPc ? pcTitle(pc.data?.caps) : false, hasAd),
+        ...(asst ? ["مساعد إداري"] : []),
+        ...(cs ? ["مسؤول خدمة العملاء"] : []),
+      ]
+    : [];
   // several jobs on one account → one neutral «لوحة عملي», never one role's name over the others
-  const title = !opsOnly ? null : jobs.length > 1 ? "عملي" : hasMt ? opsTitle(mt.data) : hasPc ? pcTitle(pc.data?.caps) : hasAd ? "مسؤول القبول والتسجيل" : asst ? "مساعد إداري" : "مسؤول خدمة العملاء";
-  return { loading, opsOnly, central: false, asst: opsOnly && asst, cs: opsOnly && cs, title, jobs, hasPc, me: mt.data };
+  const title = !opsOnly
+    ? null
+    : jobs.length > 1
+      ? "عملي"
+      : hasMt
+        ? opsTitle(mt.data)
+        : hasPc
+          ? pcTitle(pc.data?.caps)
+          : hasAd
+            ? "مسؤول القبول والتسجيل"
+            : asst
+              ? "مساعد إداري"
+              : "مسؤول خدمة العملاء";
+  return {
+    loading,
+    opsOnly,
+    central: false,
+    asst: opsOnly && asst,
+    cs: opsOnly && cs,
+    title,
+    jobs,
+    hasPc,
+    me: mt.data,
+  };
 }

@@ -6,8 +6,14 @@ const db = new PGlite();
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
 function fn(file: string, name: string) {
   const sql = readFileSync(new URL(`../../supabase/migrations/${file}`, import.meta.url), "utf8");
-  const match = sql.match(new RegExp(`CREATE (?:OR REPLACE )?FUNCTION ${name.replaceAll(".", "\\.")}\\([\\s\\S]*?\\$\\$;`, "i"));
-  if (!match) throw new Error(`Missing function ${name}`); return match[0];
+  const match = sql.match(
+    new RegExp(
+      `CREATE (?:OR REPLACE )?FUNCTION ${name.replaceAll(".", "\\.")}\\([\\s\\S]*?\\$\\$;`,
+      "i",
+    ),
+  );
+  if (!match) throw new Error(`Missing function ${name}`);
+  return match[0];
 }
 beforeAll(async () => {
   await db.exec(`create schema private; create schema auth;
@@ -31,36 +37,97 @@ beforeAll(async () => {
   const first = "20261116090411_00771652-dc11-4c4f-9d39-f7a3445d53af.sql";
   await db.exec(fn(first, "private.exam_config_save"));
   await db.exec(fn(first, "private.exam_get"));
-  await db.exec(fn(first, "public.exam_result_action").replace("public.exam_result_action", "private.exam_result_action"));
-  await db.exec(fn(first, "public.grade_submission").replace("public.grade_submission", "private.grade_submission"));
+  await db.exec(
+    fn(first, "public.exam_result_action").replace(
+      "public.exam_result_action",
+      "private.exam_result_action",
+    ),
+  );
+  await db.exec(
+    fn(first, "public.grade_submission").replace(
+      "public.grade_submission",
+      "private.grade_submission",
+    ),
+  );
 }, 30000);
-afterAll(async () => { await db.close(); });
+afterAll(async () => {
+  await db.close();
+});
 it("stores two fixed models with correctly remapped alternatives", async () => {
   await db.exec(`select private.exam_config_save('${id(4)}','paper',45,2)`);
-  const result = await db.query<{ forms: { id: string; questions: { prompt: string; options: string[]; correct: number[] }[] }[] }>("select forms from exam_papers");
-  const forms = result.rows[0]?.forms; expect(forms?.map(f => f.id)).toEqual(["A", "B"]);
-  for (const form of forms ?? []) for (const q of form.questions) expect(q.options[q.correct[0] ?? -1]).toBe(q.prompt === "first" ? "right" : "yes");
+  const result = await db.query<{
+    forms: {
+      id: string;
+      questions: { prompt: string; options: string[]; correct: number[] }[];
+    }[];
+  }>("select forms from exam_papers");
+  const forms = result.rows[0]?.forms;
+  expect(forms?.map((f) => f.id)).toEqual(["A", "B"]);
+  for (const form of forms ?? [])
+    for (const q of form.questions)
+      expect(q.options[q.correct[0] ?? -1]).toBe(q.prompt === "first" ? "right" : "yes");
 });
 it("non-teacher reads no answer keys in base or variant questions", async () => {
   await db.exec(`select set_config('qa.uid','${id(3)}',false)`);
-  const r = await db.query<{ paper: { questions: object[]; forms: { questions: object[] }[] } }>(`select private.exam_get('${id(4)}') paper`);
-  const paper = r.rows[0]?.paper; expect(paper).toBeDefined();
-  for (const q of [...(paper?.questions ?? []), ...(paper?.forms.flatMap(f => f.questions) ?? [])]) { expect(q).not.toHaveProperty("correct"); expect(q).not.toHaveProperty("answer"); }
+  const r = await db.query<{
+    paper: { questions: object[]; forms: { questions: object[] }[] };
+  }>(`select private.exam_get('${id(4)}') paper`);
+  const paper = r.rows[0]?.paper;
+  expect(paper).toBeDefined();
+  for (const q of [
+    ...(paper?.questions ?? []),
+    ...(paper?.forms.flatMap((f) => f.questions) ?? []),
+  ]) {
+    expect(q).not.toHaveProperty("correct");
+    expect(q).not.toHaveProperty("answer");
+  }
 });
 it("student cannot configure models or approve grades", async () => {
-  await expect(db.exec(`select private.exam_config_save('${id(4)}','paper',45,2)`)).rejects.toThrow();
-  await expect(db.exec(`select private.exam_result_action('${id(6)}','approve',1)`)).rejects.toThrow();
+  await expect(
+    db.exec(`select private.exam_config_save('${id(4)}','paper',45,2)`),
+  ).rejects.toThrow();
+  await expect(
+    db.exec(`select private.exam_result_action('${id(6)}','approve',1)`),
+  ).rejects.toThrow();
 });
 it("test grade stays hidden until review and approval; homework stays immediate", async () => {
-  await db.exec(`select set_config('qa.uid','${id(1)}',false); select private.grade_submission('${id(6)}',5,'[]','',true,null); select private.grade_submission('${id(7)}',4,'[]','',true,null);`);
-  const rows = (await db.query<{ homework_id: string; status: string; published_at: string | null }>("select homework_id,status,published_at from homework_grades order by homework_id")).rows;
-  expect(rows[0]?.status).toBe("in_progress"); expect(rows[0]?.published_at).toBeNull(); expect(rows[1]?.status).toBe("published"); expect(rows[1]?.published_at).not.toBeNull();
-  await expect(db.exec(`select private.exam_result_action('${id(6)}','approve',1)`)).rejects.toThrow();
-  await db.exec(`select private.exam_result_action('${id(6)}','review',1);select private.exam_result_action('${id(6)}','approve',2)`);
-  const grade = (await db.query<{ status: string; published_at: string | null; rev: number }>(`select status,published_at,rev from homework_grades where submission_id='${id(6)}'`)).rows[0];
+  await db.exec(
+    `select set_config('qa.uid','${id(1)}',false); select private.grade_submission('${id(6)}',5,'[]','',true,null); select private.grade_submission('${id(7)}',4,'[]','',true,null);`,
+  );
+  const rows = (
+    await db.query<{
+      homework_id: string;
+      status: string;
+      published_at: string | null;
+    }>("select homework_id,status,published_at from homework_grades order by homework_id")
+  ).rows;
+  expect(rows[0]?.status).toBe("in_progress");
+  expect(rows[0]?.published_at).toBeNull();
+  expect(rows[1]?.status).toBe("published");
+  expect(rows[1]?.published_at).not.toBeNull();
+  await expect(
+    db.exec(`select private.exam_result_action('${id(6)}','approve',1)`),
+  ).rejects.toThrow();
+  await db.exec(
+    `select private.exam_result_action('${id(6)}','review',1);select private.exam_result_action('${id(6)}','approve',2)`,
+  );
+  const grade = (
+    await db.query<{
+      status: string;
+      published_at: string | null;
+      rev: number;
+    }>(`select status,published_at,rev from homework_grades where submission_id='${id(6)}'`)
+  ).rows[0];
   expect(grade).toMatchObject({ status: "graded", published_at: null, rev: 3 });
-  await expect(db.exec(`select private.grade_submission('${id(6)}',2,'[]','edit',false,1)`)).rejects.toThrow();
+  await expect(
+    db.exec(`select private.grade_submission('${id(6)}',2,'[]','edit',false,1)`),
+  ).rejects.toThrow();
   await db.exec(`select private.grade_submission('${id(6)}',2,'[]','edit',false,3)`);
-  const edited = (await db.query<{ status: string; exam_approved_at: string | null }>(`select status,exam_approved_at from homework_grades where submission_id='${id(6)}'`)).rows[0]; expect(edited).toEqual({ status: "in_progress", exam_approved_at: null });
+  const edited = (
+    await db.query<{ status: string; exam_approved_at: string | null }>(
+      `select status,exam_approved_at from homework_grades where submission_id='${id(6)}'`,
+    )
+  ).rows[0];
+  expect(edited).toEqual({ status: "in_progress", exam_approved_at: null });
   expect((await db.query("select * from homework_grade_history")).rows).toHaveLength(1);
 });

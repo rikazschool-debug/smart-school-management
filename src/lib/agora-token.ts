@@ -7,16 +7,40 @@ export const RTC_PUBLISH_DATA = 4;
 
 class Buf {
   private parts: number[] = [];
-  u16(v: number) { this.parts.push(v & 0xff, (v >>> 8) & 0xff); return this; }
-  u32(v: number) { v = v >>> 0; this.parts.push(v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff); return this; }
-  bytes(b: Uint8Array) { this.u16(b.length); for (const x of b) this.parts.push(x); return this; }
-  str(s: string) { return this.bytes(new TextEncoder().encode(s)); }
-  raw(b: Uint8Array) { for (const x of b) this.parts.push(x); return this; }
-  out() { return new Uint8Array(this.parts); }
+  u16(v: number) {
+    this.parts.push(v & 0xff, (v >>> 8) & 0xff);
+    return this;
+  }
+  u32(v: number) {
+    v = v >>> 0;
+    this.parts.push(v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff);
+    return this;
+  }
+  bytes(b: Uint8Array) {
+    this.u16(b.length);
+    for (const x of b) this.parts.push(x);
+    return this;
+  }
+  str(s: string) {
+    return this.bytes(new TextEncoder().encode(s));
+  }
+  raw(b: Uint8Array) {
+    for (const x of b) this.parts.push(x);
+    return this;
+  }
+  out() {
+    return new Uint8Array(this.parts);
+  }
 }
 
 async function hmac(key: Uint8Array, msg: Uint8Array) {
-  const k = await crypto.subtle.importKey("raw", key as BufferSource, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const k = await crypto.subtle.importKey(
+    "raw",
+    key as BufferSource,
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
   return new Uint8Array(await crypto.subtle.sign("HMAC", k, msg as BufferSource));
 }
 
@@ -48,13 +72,16 @@ export type RtcTokenInput = {
 };
 
 export async function buildRtcToken(i: RtcTokenInput): Promise<string> {
-  if (!/^[0-9a-f]{32}$/i.test(i.appId) || !/^[0-9a-f]{32}$/i.test(i.appCertificate)) throw new Error("Agora app id/certificate malformed");
+  if (!/^[0-9a-f]{32}$/i.test(i.appId) || !/^[0-9a-f]{32}$/i.test(i.appCertificate))
+    throw new Error("Agora app id/certificate malformed");
   const issueTs = i.issueTs ?? Math.floor(Date.now() / 1000);
-  const salt = i.salt ?? (Math.floor(Math.random() * 99999999) + 1);
+  const salt = i.salt ?? Math.floor(Math.random() * 99999999) + 1;
   const enc = new TextEncoder();
   let signing = await hmac(new Buf().u32(issueTs).out(), enc.encode(i.appCertificate));
   signing = await hmac(new Buf().u32(salt).out(), signing);
-  const keys = Object.keys(i.privileges).map(Number).sort((a, b) => a - b);
+  const keys = Object.keys(i.privileges)
+    .map(Number)
+    .sort((a, b) => a - b);
   const svc = new Buf().u16(1).u16(keys.length);
   for (const k of keys) svc.u16(k).u32(i.privileges[k]!);
   svc.str(i.channel).str(i.uid === 0 ? "" : String(i.uid));

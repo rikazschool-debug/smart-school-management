@@ -4,7 +4,10 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { verifySanadServiceResult } from "./sanad-service-write";
 import type { SanadReply } from "./sanad-contract";
 
-const messageSchema = z.object({ role: z.enum(["user", "model"]), text: z.string().max(5000) });
+const messageSchema = z.object({
+  role: z.enum(["user", "model"]),
+  text: z.string().max(5000),
+});
 const askSchema = z.object({
   orgId: z.string().uuid(),
   schoolId: z.string().uuid().nullable(),
@@ -116,10 +119,19 @@ export const executeSanadPlacement = createServerFn({ method: "POST" })
     const { isConnectionTestBackend } = await import("./connection-test-policy");
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
       throw new Error("التنفيذ متاح في بيئة الاختبار فقط");
-    const r = await context.supabase.rpc("sanad_placement_execute", { _action: data.actionId });
+    const r = await context.supabase.rpc("sanad_placement_execute", {
+      _action: data.actionId,
+    });
     if (r.error)
-      return { status: "failed", message: "رُفض التسكين؛ تحقق من الصلاحية والعام وبيانات الطالب." };
-    const value = r.data as { status: string; enrollmentId?: string; replayed?: boolean };
+      return {
+        status: "failed",
+        message: "رُفض التسكين؛ تحقق من الصلاحية والعام وبيانات الطالب.",
+      };
+    const value = r.data as {
+      status: string;
+      enrollmentId?: string;
+      replayed?: boolean;
+    };
     if (value.status !== "succeeded" || !value.enrollmentId)
       return {
         status: "failed",
@@ -149,7 +161,9 @@ export const executeSanadAcademic = createServerFn({ method: "POST" })
     const { isConnectionTestBackend } = await import("./connection-test-policy");
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
       throw new Error("التنفيذ متاح في بيئة الاختبار فقط");
-    const r = await context.supabase.rpc("sanad_academic_execute", { _action: data.actionId });
+    const r = await context.supabase.rpc("sanad_academic_execute", {
+      _action: data.actionId,
+    });
     const value = r.data as {
       status?: string;
       replayed?: boolean;
@@ -197,7 +211,9 @@ export const executeSanadAcademic = createServerFn({ method: "POST" })
                   .eq("id", value.sheetId)
                   .maybeSingle()
               : value.transferId
-                ? await context.supabase.rpc("ad_transfer_get", { _id: value.transferId })
+                ? await context.supabase.rpc("ad_transfer_get", {
+                    _id: value.transferId,
+                  })
                 : await context.supabase
                     .from("students")
                     .select("id")

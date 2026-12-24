@@ -272,7 +272,11 @@ export async function cpayRunConnectionTest(
       throw new Error("تغيّر إعداد C-Pay أثناء الاختبار؛ أعد المحاولة");
     await supabaseAdmin.rpc(
       "_cpay_test_event" as never,
-      { _actor: actor, _gateway: gatewayId, _event: "cpay_connection_test_passed" } as never,
+      {
+        _actor: actor,
+        _gateway: gatewayId,
+        _event: "cpay_connection_test_passed",
+      } as never,
     );
     return { ok: true, text: "" };
   } catch (e) {
@@ -284,7 +288,11 @@ export async function cpayRunConnectionTest(
     });
     await supabaseAdmin.rpc(
       "_cpay_test_event" as never,
-      { _actor: actor, _gateway: gatewayId, _event: "cpay_connection_test_failed" } as never,
+      {
+        _actor: actor,
+        _gateway: gatewayId,
+        _event: "cpay_connection_test_failed",
+      } as never,
     );
     return { ok: false, text: message };
   }
@@ -331,7 +339,12 @@ export async function cpayInquire(orgId: string, requestId: string, requestUrl: 
       token: accessToken,
       gatewayId: r.gateway_id,
     });
-    return { ok: true, status: String(outcome.status), duplicate: !!outcome.duplicate, text: "" };
+    return {
+      ok: true,
+      status: String(outcome.status),
+      duplicate: !!outcome.duplicate,
+      text: "",
+    };
   } catch (e) {
     return {
       ok: false,

@@ -6,7 +6,10 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const db = new PGlite();
 const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
-const org = id(1), school = id(2), otherSchool = id(3), otherOrg = id(4);
+const org = id(1),
+  school = id(2),
+  otherSchool = id(3),
+  otherOrg = id(4);
 beforeAll(async () => {
   await db.exec(`
     create role anon; create role authenticated; create role service_role;
@@ -37,11 +40,23 @@ beforeAll(async () => {
       ('${id(25)}','${id(15)}','${otherOrg}','${school}','accepted',now(),'O'),
       ('${id(26)}','${id(16)}','${org}','${otherSchool}','accepted',now(),'X');
   `);
-  await db.exec(readFileSync(new URL("../../supabase/migrations/20261115075851_d2b1c82b-f72e-4619-9721-3f6fbad78438.sql", import.meta.url), "utf8"));
+  await db.exec(
+    readFileSync(
+      new URL(
+        "../../supabase/migrations/20261115075851_d2b1c82b-f72e-4619-9721-3f6fbad78438.sql",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
 }, 30000);
-afterAll(async () => { await db.close(); });
+afterAll(async () => {
+  await db.close();
+});
 async function list(filters = {}) {
-  const result = await db.query<{ value: { total: number; rows: { id: string; app_ref: string }[] } }>("select ad_students($1::uuid,$2::jsonb,25,0) value", [org, JSON.stringify(filters)]);
+  const result = await db.query<{
+    value: { total: number; rows: { id: string; app_ref: string }[] };
+  }>("select ad_students($1::uuid,$2::jsonb,25,0) value", [org, JSON.stringify(filters)]);
   return result.rows[0]?.value;
 }
 describe("admissions current students", () => {
@@ -58,15 +73,24 @@ describe("admissions current students", () => {
     expect((await list({ export: true }))?.rows.map((r) => r.id)).toEqual([id(10)]);
   });
   it("a re-opened request no longer qualifies without changing the student", async () => {
-    await db.exec(`begin; update ad_applications set status='following' where student_id='${id(10)}';`);
-    try { expect((await list())?.total).toBe(0); }
-    finally { await db.exec("rollback;"); }
+    await db.exec(
+      `begin; update ad_applications set status='following' where student_id='${id(10)}';`,
+    );
+    try {
+      expect((await list())?.total).toBe(0);
+    } finally {
+      await db.exec("rollback;");
+    }
     expect((await list())?.total).toBe(1);
   });
   it("academic student records remain intact", async () => {
-    expect((await db.query<{ n: number }>("select count(*)::int n from students")).rows[0]?.n).toBe(7);
+    expect((await db.query<{ n: number }>("select count(*)::int n from students")).rows[0]?.n).toBe(
+      7,
+    );
   });
   it("an unauthorized organization is refused", async () => {
-    await expect(db.query("select ad_students($1::uuid)", [otherOrg])).rejects.toThrow("لا تملك عرض الطلاب الحاليين");
+    await expect(db.query("select ad_students($1::uuid)", [otherOrg])).rejects.toThrow(
+      "لا تملك عرض الطلاب الحاليين",
+    );
   });
 });

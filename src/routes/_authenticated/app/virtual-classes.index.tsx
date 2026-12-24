@@ -6,7 +6,9 @@ import { NAV_BY_ROLE } from "@/lib/roles";
 
 import { useT, tr } from "@/i18n";
 export const Route = createFileRoute("/_authenticated/app/virtual-classes/")({
-  head: () => ({ meta: [{ title: tr("ws23.vci.1") }, { name: "description", content: tr("ws23.vci.2") }] }),
+  head: () => ({
+    meta: [{ title: tr("ws23.vci.1") }, { name: "description", content: tr("ws23.vci.2") }],
+  }),
   component: Page,
 });
 
@@ -19,7 +21,11 @@ function Page() {
   return (
     <>
       <PageHeader title={t("ws23.vci.5")} desc={t("ws23.vci.6")} />
-      <VirtualClasses school={active.schoolId} canManage={manage} isStudent={active.role === "student"} />
+      <VirtualClasses
+        school={active.schoolId}
+        canManage={manage}
+        isStudent={active.role === "student"}
+      />
     </>
   );
 }

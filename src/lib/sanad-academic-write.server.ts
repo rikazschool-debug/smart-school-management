@@ -4,8 +4,7 @@ import {
   prepareSanadService,
 } from "./sanad-service-write.server";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { zodToJsonSchema } from "zod-to-json-schema";
-import type { ZodTypeAny } from "zod";
+import { z } from "zod";
 import type { SanadContext } from "./sanad-tools.server";
 import type { SanadAcademicPreview } from "./sanad-contract";
 import { sanadScope } from "./sanad-scope.server";
@@ -17,7 +16,8 @@ import {
   SANAD_PAYLOAD_SCHEMAS,
 } from "./sanad-academic-write";
 
-const parameters = (schema: ZodTypeAny) => zodToJsonSchema(schema, { $refStrategy: "none" });
+const parameters = (schema: z.ZodType) =>
+  z.toJSONSchema(schema, { io: "input", reused: "inline", target: "draft-7" });
 
 export const SANAD_WRITE_TOOLS = [
   ...SANAD_SERVICE_TOOLS,
@@ -160,19 +160,31 @@ export async function runSanadWrite(
       const sheet = await db.rpc("la_get", { _id: payload["sheetId"] });
       const row = sheet.data as { section?: string; date?: string } | null;
       if (sheet.error || !row) throw new Error("تعذر عرض كشف الحضور؛ لم يُنفذ التغيير");
-      fields.push({ label: "كشف الحضور", value: `${row.section ?? ""} · ${row.date ?? ""}` });
+      fields.push({
+        label: "كشف الحضور",
+        value: `${row.section ?? ""} · ${row.date ?? ""}`,
+      });
     }
     if (typeof payload["transferId"] === "string") {
-      const transfer = await db.rpc("ad_transfer_get", { _id: payload["transferId"] });
+      const transfer = await db.rpc("ad_transfer_get", {
+        _id: payload["transferId"],
+      });
       const row = (
         transfer.data as {
-          transfer?: { student_name?: string; from_school_name?: string; to_school_name?: string };
+          transfer?: {
+            student_name?: string;
+            from_school_name?: string;
+            to_school_name?: string;
+          };
         } | null
       )?.transfer;
       if (transfer.error || !row) throw new Error("تعذر عرض هوية طلب النقل؛ لم يُنفذ التغيير");
       fields.push(
         { label: "الطالب", value: row.student_name ?? "غير متاح" },
-        { label: "النقل", value: `${row.from_school_name ?? ""} ← ${row.to_school_name ?? ""}` },
+        {
+          label: "النقل",
+          value: `${row.from_school_name ?? ""} ← ${row.to_school_name ?? ""}`,
+        },
       );
     }
     if (Array.isArray(payload["questions"]))
@@ -219,7 +231,10 @@ export async function runSanadWrite(
       if (row?.homework) fields.push({ label: "الواجب أو الاختبار", value: row.homework.title });
     }
     if (Array.isArray(payload["marks"]) && !v.display?.length) {
-      for (const mark of payload["marks"] as Array<{ student_id: string; status: string }>) {
+      for (const mark of payload["marks"] as Array<{
+        student_id: string;
+        status: string;
+      }>) {
         const st = await db
           .from("students")
           .select("full_name")
@@ -230,10 +245,12 @@ export async function runSanadWrite(
           label: st.data.full_name,
           value:
             (
-              { present: "حاضر", absent: "غائب", late: "متأخر", excused: "بعذر" } as Record<
-                string,
-                string
-              >
+              {
+                present: "حاضر",
+                absent: "غائب",
+                late: "متأخر",
+                excused: "بعذر",
+              } as Record<string, string>
             )[mark.status] ?? mark.status,
         });
       }
@@ -254,7 +271,10 @@ export async function runSanadWrite(
       ),
       executable: true,
     };
-    return { output: { preview: action, execution: "awaiting_confirmation" }, action };
+    return {
+      output: { preview: action, execution: "awaiting_confirmation" },
+      action,
+    };
   }
   const category = String(args["category"] ?? "");
   const id = typeof args["id"] === "string" ? args["id"] : "";
@@ -285,7 +305,9 @@ export async function runSanadWrite(
       .eq("year_id", scope.year!)
       .maybeSingle();
     if (!h.data) throw new Error("الواجب خارج النطاق أو الصلاحية");
-    const teacher = await db.rpc("is_course_teacher", { _course: h.data.course_id });
+    const teacher = await db.rpc("is_course_teacher", {
+      _course: h.data.course_id,
+    });
     if (teacher.error || teacher.data !== true)
       throw new Error("تفاصيل التصحيح متاحة لمعلم المقرر المخول فقط");
     const details = await db.rpc("exam_get", { _hw: id });
@@ -305,9 +327,12 @@ export async function runSanadWrite(
         submissions: subs.data.map((sub) => ({
           ...sub,
           studentName:
-            (roster.data as Array<{ student_id: string; full_name: string }> | null)?.find(
-              (st) => st.student_id === sub.student_id,
-            )?.full_name ?? null,
+            (
+              roster.data as Array<{
+                student_id: string;
+                full_name: string;
+              }> | null
+            )?.find((st) => st.student_id === sub.student_id)?.full_name ?? null,
         })),
         count: subs.data.length,
       },
@@ -358,7 +383,10 @@ export async function runSanadWrite(
       _offset: 0,
     });
     if (list.error) throw new Error("تعذرت قراءة طلبات النقل المصرح بها");
-    const data = list.data as { rows: Array<Record<string, unknown>>; total: number };
+    const data = list.data as {
+      rows: Array<Record<string, unknown>>;
+      total: number;
+    };
     const rows = data.rows.filter(
       (row) =>
         row["to_school_id"] === scope.school &&
@@ -367,5 +395,10 @@ export async function runSanadWrite(
     return { output: { records: rows, count: rows.length, limitedTo: 200 } };
   } else throw new Error("نوع القراءة غير مدعوم");
   if (r.error) throw new Error("تعذرت قراءة السجلات المصرح بها");
-  return { output: { records: r.data, count: Array.isArray(r.data) ? r.data.length : 1 } };
+  return {
+    output: {
+      records: r.data,
+      count: Array.isArray(r.data) ? r.data.length : 1,
+    },
+  };
 }

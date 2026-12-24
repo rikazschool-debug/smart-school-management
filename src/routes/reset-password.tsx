@@ -14,7 +14,10 @@ export const Route = createFileRoute("/reset-password")({
       { title: "تعيين كلمة مرور جديدة — ركاز" },
       { name: "description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
       { property: "og:title", content: "تعيين كلمة مرور جديدة — ركاز" },
-      { property: "og:description", content: "تعيين كلمة مرور جديدة لحسابك في ركاز." },
+      {
+        property: "og:description",
+        content: "تعيين كلمة مرور جديدة لحسابك في ركاز.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -22,7 +25,8 @@ export const Route = createFileRoute("/reset-password")({
   component: Reset,
 });
 
-function Reset() { const t = useT();
+function Reset() {
+  const t = useT();
   const [pw, setPw] = useState("");
   const navigate = useNavigate();
   return (
@@ -41,7 +45,13 @@ function Reset() { const t = useT();
         <h1 className="font-display text-2xl">{t("w28.2373")}</h1>
         <div className="space-y-1.5">
           <Label htmlFor="pw">{t("w28.2374")}</Label>
-          <Input id="pw" type="password" dir="ltr" value={pw} onChange={(e) => setPw(e.target.value)} />
+          <Input
+            id="pw"
+            type="password"
+            dir="ltr"
+            value={pw}
+            onChange={(e) => setPw(e.target.value)}
+          />
         </div>
         <Button className="w-full">{t("w28.985")}</Button>
       </form>

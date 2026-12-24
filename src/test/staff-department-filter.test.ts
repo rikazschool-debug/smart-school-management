@@ -3,8 +3,11 @@ import { matchesStaffDepartment } from "@/components/staff-department-filter";
 
 it("matches either selected HR department, not an unselected department", () => {
   const selected = new Set(["الشؤون التعليمية", "الموارد البشرية"]);
-  expect(["الموارد البشرية", "المالية", "الشؤون التعليمية", null].filter((department) => matchesStaffDepartment(department, selected)))
-    .toEqual(["الموارد البشرية", "الشؤون التعليمية"]);
+  expect(
+    ["الموارد البشرية", "المالية", "الشؤون التعليمية", null].filter((department) =>
+      matchesStaffDepartment(department, selected),
+    ),
+  ).toEqual(["الموارد البشرية", "الشؤون التعليمية"]);
 });
 
 it("can select employees with no assigned department, without treating them as all departments", () => {

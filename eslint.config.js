@@ -18,6 +18,9 @@ export default tseslint.config(
       "**/.wrangler/**",
       "src/routeTree.gen.ts",
       "src/integrations/supabase/types.ts",
+      // Immutable pre-upgrade evidence, checked byte-for-byte by the release guard.
+      // Keep the historical snapshot intact; the current MCP implementation is linted.
+      "infrastructure/vps-app/release/mcp-review/fixtures/gateway-before.mjs",
       "bridge/service/web/vendor/xlsx.full.min.js",
       "bridge/service/web/vendor/jspdf.umd.min.js",
       "bridge/service/web/vendor/html-to-image.js",

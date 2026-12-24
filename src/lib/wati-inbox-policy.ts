@@ -1,5 +1,10 @@
 /** Explicit, independent inbox policy. OTP/outbox receipts never depend on this switch. */
-export type InboxPolicy = { enabled: boolean; org: string; notBefore: string; history: boolean };
+export type InboxPolicy = {
+  enabled: boolean;
+  org: string;
+  notBefore: string;
+  history: boolean;
+};
 export function inboxPolicy(env: Record<string, string | undefined>): InboxPolicy {
   const org = env["WATI_INBOX_ORG_ID"] ?? "";
   const notBefore = env["WATI_INBOX_NOT_BEFORE"] ?? "";

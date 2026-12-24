@@ -1,9 +1,22 @@
 type Portal = "guardian" | "staff";
 type Result = { error?: string; token?: string; challenge?: string };
 type Service = {
-  requestIdCode: (data: { nid: string; portal: Portal; conn?: string | undefined }) => Promise<Result>;
-  verifyIdCode: (data: { challenge: string; code: string; portal: Portal; conn?: string | undefined }) => Promise<Result>;
-  studentSignIn: (data: { nid: string; csmart: string; conn?: string | undefined }) => Promise<Result>;
+  requestIdCode: (data: {
+    nid: string;
+    portal: Portal;
+    conn?: string | undefined;
+  }) => Promise<Result>;
+  verifyIdCode: (data: {
+    challenge: string;
+    code: string;
+    portal: Portal;
+    conn?: string | undefined;
+  }) => Promise<Result>;
+  studentSignIn: (data: {
+    nid: string;
+    csmart: string;
+    conn?: string | undefined;
+  }) => Promise<Result>;
 };
 type Path = "request-code" | "verify-code" | "student-login";
 type ServiceSource = Service | (() => Promise<Service>);
@@ -119,7 +132,13 @@ async function handleMobileLoginPost(
   // per-device limit: only Cloudflare's client address counts (a forged X-Forwarded-For is ignored here)
   const raw = request.headers.get("cf-connecting-ip");
   let conn: string | undefined;
-  if (raw) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("idl:" + raw.trim())); conn = Array.from(new Uint8Array(b)).map((x) => x.toString(16).padStart(2, "0")).join("").slice(0, 40); }
+  if (raw) {
+    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("idl:" + raw.trim()));
+    conn = Array.from(new Uint8Array(b))
+      .map((x) => x.toString(16).padStart(2, "0"))
+      .join("")
+      .slice(0, 40);
+  }
   try {
     if (path === "student-login") {
       if (

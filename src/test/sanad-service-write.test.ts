@@ -39,7 +39,10 @@ describe("Sanad confirmed native service inputs", () => {
   });
   it("cancellation needs an explicit reason", () => {
     expect(() =>
-      parseSanadService("substitute_cancel", { substitutionId: id, reason: "" }),
+      parseSanadService("substitute_cancel", {
+        substitutionId: id,
+        reason: "",
+      }),
     ).toThrow();
   });
   it("does not allow counselor-only fields or invented referral states", () => {
@@ -88,7 +91,12 @@ describe("Sanad confirmed native service inputs", () => {
   it("refuses a foreign school record even when native detail is readable", async () => {
     const db = {
       rpc: async () => ({
-        data: { id, kind: "case", school_id: "foreign", record_date: "2026-12-22" },
+        data: {
+          id,
+          kind: "case",
+          school_id: "foreign",
+          record_date: "2026-12-22",
+        },
         error: null,
       }),
     } as unknown as SupabaseClient;
@@ -111,7 +119,10 @@ describe("Sanad confirmed native service inputs", () => {
   });
   it("does not mask permission denial as an empty list", async () => {
     const db = {
-      rpc: async () => ({ data: null, error: { code: "42501", message: "غير مصرح" } }),
+      rpc: async () => ({
+        data: null,
+        error: { code: "42501", message: "غير مصرح" },
+      }),
     } as unknown as SupabaseClient;
     await expect(
       readSanadService(

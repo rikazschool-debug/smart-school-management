@@ -1,8 +1,12 @@
 """Exact historical banking paths. No administrative SQL enters an application release."""
 import json,re,hashlib
 
-FINANCE_VERSIONS={'20261210153333','20261210153446','20261210153801','20261210153920','20261210154105','20261210154152','20261210154450','20261210154804','20261210160804'}
+FINANCE_VERSIONS={'20261210153333','20261210153446','20261210153801','20261210153920','20261210154105','20261210154152','20261210154450','20261210154804','20261210160804','20261215081021','20261215084948','20261215090511'}
 ADMIN_VERSIONS={'20261210142533','20261210142706'}
+TEST_AUTH_SOURCES={
+ '20261216182136':'6d29e89ea3675832b14ef4306a00d5fc3ae5ec81ffe1eb5cb0a348ccb1b29ed3',
+ '20261216183715':'fcf8943e681c8f9689acab034255d2dd0899b3eb36320d98855ce1b370159c1a',
+}
 INSTALL_GUARD="DO $$ BEGIN IF current_database()<>'postgres' OR NOT EXISTS(SELECT 1 FROM private.bank_test_environment WHERE id AND project_ref='czoaudsfbinpkwqsmhrd') THEN RAISE EXCEPTION 'Authorized test environment required'; END IF; END $$;"
 CLOSED_GUARD="DO $$ BEGIN IF current_database()<>'postgres' OR to_regprocedure('public._bank_fin_gate()') IS NULL OR EXISTS(SELECT 1 FROM private.bank_test_environment WHERE ready) OR EXISTS(SELECT 1 FROM public.bank_connections WHERE environment='production' AND enabled) THEN RAISE EXCEPTION 'Closed bank schema installation required'; END IF; END $$;"
 INSTALL_PATCH_GUARD="IF current_database()<>'postgres' OR NOT EXISTS(SELECT 1 FROM private.bank_test_environment WHERE id AND project_ref='czoaudsfbinpkwqsmhrd') THEN RAISE EXCEPTION 'Approved test environment required'; END IF;"
@@ -35,9 +39,13 @@ def configure(root,files,frozen):
         elif row['kind']=='cloud_finance_closed_replay'and version in FINANCE_VERSIONS:
             if not row['replay_path'].startswith('supabase/vps-migrations/')or replacement!=source.replace(INSTALL_GUARD,CLOSED_GUARD).replace(INSTALL_PATCH_GUARD,CLOSED_PATCH_GUARD):raise ReleaseError('bank_finance_runtime_guard_changed')
             if sql_analysis(replacement)['blocked']:raise ReleaseError('banking_replay_forbidden')
+        elif row['kind']=='cloud_one_time_financial_authorization'and version in TEST_AUTH_SOURCES:
+            # Fixed cloud test permissions never enter the VPS migration stream.
+            if item['sha256']!=TEST_AUTH_SOURCES[version]or row['replay_path']!=item['path']or replacement!=source:
+                raise ReleaseError('cloud_test_authorization_changed')
         else:raise ReleaseError('unreviewed_banking_path')
         item['scope']='cloud';item['qa_replay_path']=row['replay_path'];item['qa_replay_sha256']=row['replay_sha256'];item['banking_path_kind']=row['kind'];seen.add(version)
-    if seen!=FINANCE_VERSIONS|ADMIN_VERSIONS:raise ReleaseError('banking_paths_incomplete')
+    if seen!=FINANCE_VERSIONS|ADMIN_VERSIONS|set(TEST_AUTH_SOURCES):raise ReleaseError('banking_paths_incomplete')
     lineage_path=root/'infrastructure/vps-app/migration-lineage.json'
     lineage=json.loads(lineage_path.read_text())
     if len(lineage)!=2:raise ReleaseError('banking_lineage_incomplete')

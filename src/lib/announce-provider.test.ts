@@ -1,11 +1,18 @@
+import { mockedServerHandler } from "@/test/server-handler";
 import { afterEach, describe, expect, it, vi } from "vitest";
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => {
-    const b: any = { middleware: () => b, inputValidator: () => b, handler: (f: unknown) => f };
+    const b = {
+      middleware: () => b,
+      inputValidator: () => b,
+      handler: (f: unknown) => f,
+    };
     return b;
   },
 }));
-vi.mock("@/integrations/supabase/auth-middleware", () => ({ requireSupabaseAuth: {} }));
+vi.mock("@/integrations/supabase/auth-middleware", () => ({
+  requireSupabaseAuth: {},
+}));
 import { speakArabic } from "./announce.functions";
 const school = "00000000-0000-4000-8000-000000000001",
   pickup = "00000000-0000-4000-8000-000000000002";
@@ -19,9 +26,12 @@ describe("VPS speech permissions", () => {
     const f = vi.fn();
     vi.stubGlobal("fetch", f);
     await expect(
-      (speakArabic as any)({
+      mockedServerHandler(speakArabic)({
         data: { text: "اختبار", school, pickup },
-        context: { userId: "qa", supabase: { rpc: vi.fn().mockResolvedValue({ data: false }) } },
+        context: {
+          userId: "qa",
+          supabase: { rpc: vi.fn().mockResolvedValue({ data: false }) },
+        },
       }),
     ).rejects.toThrow("غير مصرح");
     expect(f).not.toHaveBeenCalled();
@@ -32,7 +42,7 @@ describe("VPS speech permissions", () => {
     vi.stubGlobal("fetch", f);
     const rpc = vi.fn().mockResolvedValueOnce({ data: true }).mockResolvedValueOnce({ data: [] });
     await expect(
-      (speakArabic as any)({
+      mockedServerHandler(speakArabic)({
         data: { text: "اختبار", school, pickup },
         context: { userId: "qa", supabase: { rpc } },
       }),
@@ -42,19 +52,24 @@ describe("VPS speech permissions", () => {
   it("generates only the current server-authorized student call, ignoring injected client text", async () => {
     vi.stubEnv("RIKAZ_TTS_PROVIDER", "gemini");
     vi.stubEnv("GEMINI_API_KEY", "synthetic-key");
-    const f = vi
-      .fn()
-      .mockResolvedValue(
-        Response.json({
-          candidates: [
-            {
-              content: {
-                parts: [{ inlineData: { data: btoa("00"), mimeType: "audio/L16;rate=24000" } }],
-              },
+    const f = vi.fn().mockResolvedValue(
+      Response.json({
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  inlineData: {
+                    data: btoa("00"),
+                    mimeType: "audio/L16;rate=24000",
+                  },
+                },
+              ],
             },
-          ],
-        }),
-      );
+          },
+        ],
+      }),
+    );
     vi.stubGlobal("fetch", f);
     const rpc = vi
       .fn()
@@ -64,7 +79,7 @@ describe("VPS speech permissions", () => {
       });
     expect(
       (
-        await (speakArabic as any)({
+        await mockedServerHandler(speakArabic)({
           data: { text: "client injected private text", school, pickup },
           context: { userId: "qa-authorized", supabase: { rpc } },
         })

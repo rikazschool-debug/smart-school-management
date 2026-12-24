@@ -53,18 +53,39 @@ export function useSlots(timetableId: string | null | undefined) {
       const page = async () => {
         const all: Row[] = [];
         for (let from = 0; ; from += 1000) {
-          const { data, error } = await db.from("timetable_slots").select(SLOT_SELECT).eq("timetable_id", timetableId).order("id").range(from, from + 999);
+          const { data, error } = await db
+            .from("timetable_slots")
+            .select(SLOT_SELECT)
+            .eq("timetable_id", timetableId)
+            .order("id")
+            .range(from, from + 999);
           if (error) return { data: null, error };
           all.push(...(data as Row[]));
           if ((data as Row[]).length < 1000) return { data: all, error: null };
         }
       };
-      const [{ data, error }, names, subs] = await Promise.all([page(), db.rpc("schedule_teacher_names", { _timetable: timetableId }), db.rpc("schedule_slot_subjects" as never, { _timetable: timetableId } as never)]);
+      const [{ data, error }, names, subs] = await Promise.all([
+        page(),
+        db.rpc("schedule_teacher_names", { _timetable: timetableId }),
+        db.rpc("schedule_slot_subjects" as never, { _timetable: timetableId } as never),
+      ]);
       if (error) throw error;
-      const nm = new Map(((names.data ?? []) as Row[]).map((n) => [n["teacher_id"], n["full_name"]]));
+      const nm = new Map(
+        ((names.data ?? []) as Row[]).map((n) => [n["teacher_id"], n["full_name"]]),
+      );
       // subject names for viewers who may see the slot but not the course record (e.g. administrative assistant)
-      const sn = new Map(((subs.data ?? []) as unknown as Row[]).map((n) => [n["slot_id"], n["subject"]]));
-      return (data as Row[]).map((s): Row => ({ ...s, courses: s["courses"] ?? (sn.has(s["id"]) ? { subjects: { name: sn.get(s["id"]) } } : null), teachers: { ...(s["teachers"] ?? {}), full_name: s["teachers"]?.full_name ?? nm.get(s["teacher_id"]) ?? "" }, _names: nm }));
+      const sn = new Map(
+        ((subs.data ?? []) as unknown as Row[]).map((n) => [n["slot_id"], n["subject"]]),
+      );
+      return (data as Row[]).map((s): Row => ({
+        ...s,
+        courses: s["courses"] ?? (sn.has(s["id"]) ? { subjects: { name: sn.get(s["id"]) } } : null),
+        teachers: {
+          ...(s["teachers"] ?? {}),
+          full_name: s["teachers"]?.full_name ?? nm.get(s["teacher_id"]) ?? "",
+        },
+        _names: nm,
+      }));
     },
   });
 }
@@ -76,10 +97,18 @@ export function useCurrentTimetable(schoolId: string, date: string) {
     queryKey: ["current-tt", schoolId, date, year],
     queryFn: async () => {
       if (scope && !year) return null;
-      const { data, error } = await db.rpc("current_timetable", { _school: schoolId, _date: date });
+      const { data, error } = await db.rpc("current_timetable", {
+        _school: schoolId,
+        _date: date,
+      });
       if (error) throw error;
       if (year && data) {
-        const result = await db.from("timetables").select("id").eq("id", data).eq("year_id", year).maybeSingle();
+        const result = await db
+          .from("timetables")
+          .select("id")
+          .eq("id", data)
+          .eq("year_id", year)
+          .maybeSingle();
         if (result.error) throw result.error;
         return (result.data?.id as string | undefined) ?? null;
       }

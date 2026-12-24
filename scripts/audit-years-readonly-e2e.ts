@@ -65,7 +65,11 @@ if (process.argv.includes("--verify")) {
       _actor: owner,
       _org: state.org,
       _id: null,
-      _p: { name: "قراءة عمليات الفحص", environment: "demo", auth_method: "api_key" },
+      _p: {
+        name: "قراءة عمليات الفحص",
+        environment: "demo",
+        auth_method: "api_key",
+      },
       _api_key: "synthetic-no-provider-call",
     }),
     "isolated connection",
@@ -86,12 +90,22 @@ if (process.argv.includes("--verify")) {
   );
   check(
     "direct internal search refused",
-    !!(await c.rpc("_wf_operations_search", { _org: state.org, _connection: connection })).error,
+    !!(
+      await c.rpc("_wf_operations_search", {
+        _org: state.org,
+        _connection: connection,
+      })
+    ).error,
   );
   check(
     "legacy list remains callable",
-    must(await c.rpc("wf_operations_list", { _org: state.org, _connection: connection }), "legacy")
-      .total === 0,
+    must(
+      await c.rpc("wf_operations_list", {
+        _org: state.org,
+        _connection: connection,
+      }),
+      "legacy",
+    ).total === 0,
   );
   const password = "Test-" + crypto.randomUUID(),
     email = `audit45-principal-${Date.now()}@rikaz.test`;
@@ -130,7 +144,12 @@ if (process.argv.includes("--verify")) {
   check("principal sees no sibling years", !!sibling.error || sibling.data?.length === 0);
   check(
     "principal without Wafeq grant cannot search connection",
-    !!(await staff.rpc("wf_operations_search", { _org: state.org, _connection: connection })).error,
+    !!(
+      await staff.rpc("wf_operations_search", {
+        _org: state.org,
+        _connection: connection,
+      })
+    ).error,
   );
   writeFileSync(dir + "/fixture.json", JSON.stringify(state));
   writeFileSync(
@@ -218,7 +237,10 @@ try {
     );
     fx.years[label] = Object.fromEntries(rows!.map((y) => [y.name, y.id]));
     must(
-      await c.rpc("school_year_approve", { _school: school, _year: fx.years[label]["2026/2027"] }),
+      await c.rpc("school_year_approve", {
+        _school: school,
+        _year: fx.years[label]["2026/2027"],
+      }),
       "approve fixture current",
     );
     check(label + " exposes both available years", rows.length === 2);
@@ -249,12 +271,21 @@ try {
   );
   check(
     "anonymous cannot invoke new operation reader",
-    !!(await anon.rpc("wf_operations_search", { _org: org, _connection: crypto.randomUUID() }))
-      .error,
+    !!(
+      await anon.rpc("wf_operations_search", {
+        _org: org,
+        _connection: crypto.randomUUID(),
+      })
+    ).error,
   );
   check(
     "authenticated forged connection refused",
-    !!(await c.rpc("wf_operations_search", { _org: org, _connection: crypto.randomUUID() })).error,
+    !!(
+      await c.rpc("wf_operations_search", {
+        _org: org,
+        _connection: crypto.randomUUID(),
+      })
+    ).error,
   );
   writeFileSync(dir + "/fixture.json", JSON.stringify(fx));
   writeFileSync(

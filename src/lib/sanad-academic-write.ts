@@ -45,7 +45,12 @@ const draft = z
     students: z.array(id).max(50),
     submission_types: z.array(z.enum(["text", "file", "link", "paper"])).min(1),
     criteria: z
-      .array(z.object({ label: z.string().min(1).max(200), max: z.number().positive() }))
+      .array(
+        z.object({
+          label: z.string().min(1).max(200),
+          max: z.number().positive(),
+        }),
+      )
       .max(30),
     late_policy: z.enum(["none", "allow", "until"]),
     late_until: z.string().datetime({ offset: true }).nullable(),

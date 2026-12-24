@@ -36,29 +36,87 @@ export function WafeqSection({
   const inside = useContext(ExpandedWafeqContent);
   const [expanded, setExpanded] = useState(false);
   const canCollapse = collapsible && !inside;
-  const heading = <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
-    <div className="flex min-w-0 items-start gap-3">
-      {Icon && <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary"><Icon aria-hidden className="size-4" /></span>}
-      <div className="min-w-0">
-        <h3 className="text-sm font-bold leading-6 sm:text-base">{title ?? "تفاصيل القسم"}{count !== undefined && <span className="ms-2 rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">{count}</span>}</h3>
-        {description && <p className="mt-1 text-xs font-normal leading-5 text-muted-foreground">{description}</p>}
+  const heading = (
+    <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
+      <div className="flex min-w-0 items-start gap-3">
+        {Icon && (
+          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
+            <Icon aria-hidden className="size-4" />
+          </span>
+        )}
+        <div className="min-w-0">
+          <h3 className="text-sm font-bold leading-6 sm:text-base">
+            {title ?? "تفاصيل القسم"}
+            {count !== undefined && (
+              <span className="ms-2 rounded-full bg-secondary px-2 py-0.5 text-xs text-secondary-foreground">
+                {count}
+              </span>
+            )}
+          </h3>
+          {description && (
+            <p className="mt-1 text-xs font-normal leading-5 text-muted-foreground">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
+      {action && <div className="flex max-w-full flex-wrap gap-2">{action}</div>}
     </div>
-    {action && <div className="flex max-w-full flex-wrap gap-2">{action}</div>}
-  </div>;
-  if (inside) return <section className="space-y-3 rounded-lg border bg-muted/10 p-4">{heading}<div className="space-y-3">{children}</div></section>;
-  return <section className="wafeq-section scroll-mt-24 overflow-hidden rounded-xl border bg-card shadow-xs">
-    <div className="border-b bg-muted/30 px-4 py-3 sm:px-5">{canCollapse ? <button type="button" aria-expanded={expanded} onClick={() => setExpanded(value => !value)} className="flex min-h-11 w-full items-center justify-between gap-3 text-start focus-visible:ring-2 focus-visible:ring-ring"><span className="font-bold">{title ?? "تفاصيل القسم"}</span><ChevronDown aria-hidden className={`size-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}/></button> : heading}{canCollapse && description && <p className="text-xs text-muted-foreground">{description}</p>}{canCollapse && action}</div>
-    <div hidden={canCollapse && !expanded} className="space-y-4 p-4 sm:p-5"><ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider></div>
-  </section>;
+  );
+  if (inside)
+    return (
+      <section className="space-y-3 rounded-lg border bg-muted/10 p-4">
+        {heading}
+        <div className="space-y-3">{children}</div>
+      </section>
+    );
+  return (
+    <section className="wafeq-section scroll-mt-24 overflow-hidden rounded-xl border bg-card shadow-xs">
+      <div className="border-b bg-muted/30 px-4 py-3 sm:px-5">
+        {canCollapse ? (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            onClick={() => setExpanded((value) => !value)}
+            className="flex min-h-11 w-full items-center justify-between gap-3 text-start focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <span className="font-bold">{title ?? "تفاصيل القسم"}</span>
+            <ChevronDown
+              aria-hidden
+              className={`size-4 shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
+            />
+          </button>
+        ) : (
+          heading
+        )}
+        {canCollapse && description && (
+          <p className="text-xs text-muted-foreground">{description}</p>
+        )}
+        {canCollapse && action}
+      </div>
+      <div hidden={canCollapse && !expanded} className="space-y-4 p-4 sm:p-5">
+        <ExpandedWafeqContent.Provider value={true}>{children}</ExpandedWafeqContent.Provider>
+      </div>
+    </section>
+  );
 }
 
 /** Smaller always-visible area for technical evidence, filters and advanced options. */
-export function WafeqDetailPanel({ title, children, className = '' }: { title: ReactNode; children: ReactNode; className?: string }) {
-  return <section className={`min-w-0 overflow-hidden rounded-lg border bg-muted/10 ${className}`}>
-    <h4 className="border-b bg-muted/30 px-3 py-2 text-sm font-semibold leading-6">{title}</h4>
-    <div className="min-w-0 p-3">{children}</div>
-  </section>;
+export function WafeqDetailPanel({
+  title,
+  children,
+  className = "",
+}: {
+  title: ReactNode;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`min-w-0 overflow-hidden rounded-lg border bg-muted/10 ${className}`}>
+      <h4 className="border-b bg-muted/30 px-3 py-2 text-sm font-semibold leading-6">{title}</h4>
+      <div className="min-w-0 p-3">{children}</div>
+    </section>
+  );
 }
 export function WafeqActions({
   children,
@@ -86,7 +144,11 @@ export function WafeqActions({
   );
 }
 export function WafeqRecords({ children }: { children: ReactNode; label?: string }) {
-  return <div className="max-h-[32rem] overflow-y-auto rounded-lg border bg-muted/10 p-3">{children}</div>;
+  return (
+    <div className="max-h-[32rem] overflow-y-auto rounded-lg border bg-muted/10 p-3">
+      {children}
+    </div>
+  );
 }
 
 export function WafeqEditor({

@@ -75,5 +75,40 @@
     "source_sha256": "b7c442e7efb3af92dadb2479fdab016ff5341d697c939276c18eb93719e7428e",
     "replay_path": "infrastructure/vps-app/release/fixtures/cloud-data-operation-noop.sql",
     "replay_sha256": "b4e0497804e46e0a0b0b8c31975b062152d551bac49c3c2e80932567b4085dcd"
+  },
+  {
+    "version": "20261215081021",
+    "kind": "cloud_finance_closed_replay",
+    "source_sha256": "f405f3364a3486eee07dcdb6dcb22f2ddaaf66f81ac575a30d11b32e96e54dcb",
+    "replay_path": "supabase/vps-migrations/20261220063340_vps_closed_bank_test_scope_schema.sql",
+    "replay_sha256": "26cffc620e9ebc88b93725ace7bd8c115fc29df2a8a927cee68552411fd49545"
+  },
+  {
+    "version": "20261215090511",
+    "kind": "cloud_finance_closed_replay",
+    "source_sha256": "86634d3b0a7f949cd8323fd9354e10065193fa12742c3525f97411c4ca911504",
+    "replay_path": "supabase/vps-migrations/20261220063341_vps_closed_wafeq_test_operation_schema.sql",
+    "replay_sha256": "a85f2b023b4c8c6cdba5e12ccaf81ec6a94bb16ee815ef594e00d2770ce110ec"
+  },
+  {
+    "version": "20261216182136",
+    "kind": "cloud_one_time_financial_authorization",
+    "source_sha256": "6d29e89ea3675832b14ef4306a00d5fc3ae5ec81ffe1eb5cb0a348ccb1b29ed3",
+    "replay_path": "supabase/migrations/20261216182136_90bacf14-809e-4a35-8abe-b4aeac878c5c.sql",
+    "replay_sha256": "6d29e89ea3675832b14ef4306a00d5fc3ae5ec81ffe1eb5cb0a348ccb1b29ed3"
+  },
+  {
+    "version": "20261216183715",
+    "kind": "cloud_one_time_financial_authorization",
+    "source_sha256": "fcf8943e681c8f9689acab034255d2dd0899b3eb36320d98855ce1b370159c1a",
+    "replay_path": "supabase/migrations/20261216183715_5312ad8f-1848-4e53-9ae9-e0f80c49e712.sql",
+    "replay_sha256": "fcf8943e681c8f9689acab034255d2dd0899b3eb36320d98855ce1b370159c1a"
+  },
+  {
+    "version": "20261215084948",
+    "kind": "cloud_finance_closed_replay",
+    "source_sha256": "3225175ef04c66cf87fcd86e7820df741753432cf27a75073933b063cf791941",
+    "replay_path": "supabase/vps-migrations/20261220063957_vps_closed_bank_execution_scope_schema.sql",
+    "replay_sha256": "612cd69c3c8c69f30a906f68bbfaed5ac578dea58a6d252bf308279b42282f22"
   }
 ]

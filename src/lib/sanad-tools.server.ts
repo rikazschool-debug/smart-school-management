@@ -56,7 +56,12 @@ type Obligation = {
   amount: number;
   original?: number;
   year_id: string;
-  balance?: { remaining?: number; recorded?: number; discount?: number; gross?: number };
+  balance?: {
+    remaining?: number;
+    recorded?: number;
+    discount?: number;
+    gross?: number;
+  };
 };
 type Account = {
   student?: Record<string, unknown>;
@@ -98,7 +103,11 @@ const required = (args: Args, key: string) => {
 async function rpc<T>(db: SupabaseClient, name: string, args: Record<string, unknown>): Promise<T> {
   const { data, error } = await db.rpc(name as never, args as never);
   if (error) {
-    console.error("[sanad]", { stage: "rpc", procedure: name, code: error.code });
+    console.error("[sanad]", {
+      stage: "rpc",
+      procedure: name,
+      code: error.code,
+    });
     throw new Error(error.message);
   }
   return data as T;
@@ -339,9 +348,16 @@ async function financeSummary(db: SupabaseClient, args: Args, ctx: SanadContext)
   const yearId = str(args["yearId"]) || ctx.yearId;
   if (!schoolId || !yearId) throw new Error("يلزم تحديد المدرسة والعام الدراسي");
   const scope = await sanadScope(db, ctx, schoolId, yearId, true);
-  const data = await rpc(db, "sf_dashboard", { _school: schoolId, _year: yearId });
+  const data = await rpc(db, "sf_dashboard", {
+    _school: schoolId,
+    _year: yearId,
+  });
   await audit(db, schoolId, "school_finance_summary", null, "completed", 1);
-  return { ...obj(data), schoolName: scope.schoolName, yearName: scope.yearName };
+  return {
+    ...obj(data),
+    schoolName: scope.schoolName,
+    yearName: scope.yearName,
+  };
 }
 async function prepareCollection(
   db: SupabaseClient,
@@ -391,7 +407,11 @@ async function prepareCollection(
         outlets: selected.outlets.map((o) => ({
           id: o.id,
           name: o.name,
-          methods: o.methods.map((m) => ({ id: m.id, name: m.name, baseMethod: m.base_method })),
+          methods: o.methods.map((m) => ({
+            id: m.id,
+            name: m.name,
+            baseMethod: m.base_method,
+          })),
         })),
       },
       action: null,
@@ -437,7 +457,10 @@ async function prepareCollection(
     collection_confirmed: true,
     outlet_id: selected.outlet?.id ?? null,
     method_id: selected.method?.id ?? null,
-    allocations: allocatedRows.map((row) => ({ obligation_id: row.id, amount: row.allocated })),
+    allocations: allocatedRows.map((row) => ({
+      obligation_id: row.id,
+      amount: row.allocated,
+    })),
   };
   const preview: SanadCollectionPreview = {
     actionId: null,
@@ -471,16 +494,25 @@ async function prepareCollection(
   };
   if (!row.is_synthetic) {
     await audit(db, row.school_id, "prepare_collection", studentId, "blocked", 0);
-    return { output: { preview, execution: "test_scope_required" }, action: preview };
+    return {
+      output: { preview, execution: "test_scope_required" },
+      action: preview,
+    };
   }
   const prepared = obj(
-    await rpc(db, "sanad_collection_prepare", { _student: studentId, _p: payload }),
+    await rpc(db, "sanad_collection_prepare", {
+      _student: studentId,
+      _p: payload,
+    }),
   );
   preview.actionId = str(prepared["actionId"]) || null;
   preview.executable = !!preview.actionId;
   preview.reason = preview.executable ? null : "لم تُحفظ المعاينة؛ لا يمكن التنفيذ.";
   return {
-    output: { preview, execution: preview.executable ? "awaiting_confirmation" : "blocked" },
+    output: {
+      preview,
+      execution: preview.executable ? "awaiting_confirmation" : "blocked",
+    },
     action: preview,
   };
 }

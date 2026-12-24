@@ -1,16 +1,46 @@
 import { describe, expect, it } from "vitest";
 import { prevGroups, prevTotals, type PrevItem } from "@/lib/student-finance/previous";
 
-const item = (student_id: string, student: string, kind: "tuition" | "transport", remaining: number, credit = 0, guardian: string | null = "ولي أمر"): PrevItem => ({
-  carry_id: `${student_id}-${kind}`, student_id, student, guardian, school: "مدرسة", year: "1447/1448", kind, term: 1, direction: credit ? "credit" : "debit", obligation_id: "o",
-  balance: { gross: remaining + credit, discount: 0, net: remaining, recorded: 0, remaining, credit }, payments: [],
+const item = (
+  student_id: string,
+  student: string,
+  kind: "tuition" | "transport",
+  remaining: number,
+  credit = 0,
+  guardian: string | null = "ولي أمر",
+): PrevItem => ({
+  carry_id: `${student_id}-${kind}`,
+  student_id,
+  student,
+  guardian,
+  school: "مدرسة",
+  year: "1447/1448",
+  kind,
+  term: 1,
+  direction: credit ? "credit" : "debit",
+  obligation_id: "o",
+  balance: {
+    gross: remaining + credit,
+    discount: 0,
+    net: remaining,
+    recorded: 0,
+    remaining,
+    credit,
+  },
+  payments: [],
 });
 
 describe("previous balance breakdown", () => {
-  const rows = [item("a", "الابن الأول", "tuition", 1000), item("b", "الابن الثاني", "transport", 500)];
+  const rows = [
+    item("a", "الابن الأول", "tuition", 1000),
+    item("b", "الابن الثاني", "transport", 500),
+  ];
   it("family of two: 1,000 tuition + 500 transport = 1,500, each child listed once with his own share", () => {
     expect(prevTotals(rows).remaining).toBe(1500);
-    expect(prevGroups(rows).map((g) => [g.id, g.remaining])).toEqual([["a", 1000], ["b", 500]]);
+    expect(prevGroups(rows).map((g) => [g.id, g.remaining])).toEqual([
+      ["a", 1000],
+      ["b", 500],
+    ]);
   });
   it("after 400 is paid on the first child: 600 + 500 = 1,100 and the sibling stays 500", () => {
     const after = [item("a", "الابن الأول", "tuition", 600), rows[1]!];

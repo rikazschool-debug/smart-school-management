@@ -108,7 +108,12 @@ try {
         .from("memberships")
         .insert({ user_id: u.id, org_id: org, school_id: school, role }),
     );
-  must(await admin.rpc("_test_sandbox_register", { _org: org, _label: "sanad-services" }));
+  must(
+    await admin.rpc("_test_sandbox_register", {
+      _org: org,
+      _label: "sanad-services",
+    }),
+  );
   const today = must(await owner.db.rpc("school_today", {})) as string,
     dow = new Date(today + "T12:00:00Z").getUTCDay();
   const tomorrow = new Date(Date.parse(today + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
@@ -179,7 +184,11 @@ try {
   });
   const student = await ins(
     "students",
-    { full_name: "طالب الخدمات الاصطناعي", csmart_no: "88001", is_synthetic: true },
+    {
+      full_name: "طالب الخدمات الاصطناعي",
+      csmart_no: "88001",
+      is_synthetic: true,
+    },
     admin,
   );
   must(
@@ -251,7 +260,12 @@ try {
     section_id: sectionB["id"],
     teacher_id: busy["id"],
   });
-  must(await owner.db.rpc("publish_timetable", { _id: tt["id"], _effective_from: today }));
+  must(
+    await owner.db.rpc("publish_timetable", {
+      _id: tt["id"],
+      _effective_from: today,
+    }),
+  );
   must(await owner.db.rpc("tt_activate", { _id: tt["id"] }));
   const absence = must(
     await owner.db.rpc("record_absence", {
@@ -267,7 +281,11 @@ try {
     yearId: year,
     roleLabel: "مدير النظام",
   };
-  const ctxFor = (id: string) => ({ ...ctx, userId: id, roleLabel: "اختبار صلاحية" });
+  const ctxFor = (id: string) => ({
+    ...ctx,
+    userId: id,
+    roleLabel: "اختبار صلاحية",
+  });
   const read = async (db: SupabaseClient, name: string, p: Record<string, unknown>) =>
     object(
       (await runSanadTool(db, name, p, ctxFor((await db.auth.getUser()).data.user!.id))).output,
@@ -437,7 +455,10 @@ try {
     must(await owner.db.from("timetable_slots").select("teacher_id").eq("id", slot["id"]).single())
       .teacher_id === absent["id"],
   );
-  const cancel = { substitutionId: assignment["substitutionId"], reason: "انتهاء التجربة" };
+  const cancel = {
+    substitutionId: assignment["substitutionId"],
+    reason: "انتهاء التجربة",
+  };
   const cancelled = await modelPrepare(owner.db, "substitute_cancel", cancel);
   check(
     "preview does not cancel",
@@ -490,7 +511,12 @@ try {
     },
   };
   const caseId = must(
-    await counselor.db.rpc("edu_save", { _school: school, _id: null, _rev: null, _p: caseData }),
+    await counselor.db.rpc("edu_save", {
+      _school: school,
+      _id: null,
+      _rev: null,
+      _p: caseData,
+    }),
   ) as string;
   check(
     "complete native case is open",
@@ -606,7 +632,11 @@ try {
     await counselor.db.rpc("edu_case_follow", {
       _id: caseId,
       _rev: liveRev,
-      _p: { goal_index: 0, progress: "partial", note: "تغيير أصلي بعد المعاينة" },
+      _p: {
+        goal_index: 0,
+        progress: "partial",
+        note: "تغيير أصلي بعد المعاينة",
+      },
     }),
   );
   check(
@@ -648,7 +678,12 @@ try {
       .select("id")
       .single(),
   ).id as string;
-  must(await owner.db.rpc("school_year_approve", { _school: branchId, _year: otherYear }));
+  must(
+    await owner.db.rpc("school_year_approve", {
+      _school: branchId,
+      _year: otherYear,
+    }),
+  );
   const branchCtx = { ...ctx, schoolId: branchId, yearId: otherYear };
   await denied("owner cannot move case to another selected branch", () =>
     runSanadTool(owner.db, "prepare_guidance_session_save", session, branchCtx),
@@ -748,7 +783,11 @@ try {
           school,
           year,
           owner: { id: owner.id, email: owner.email, password: owner.password },
-          counselor: { id: counselor.id, email: counselor.email, password: counselor.password },
+          counselor: {
+            id: counselor.id,
+            email: counselor.email,
+            password: counselor.password,
+          },
           caseId,
           slotId: slot["id"],
           teacherId: free["id"],

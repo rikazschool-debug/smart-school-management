@@ -11,9 +11,15 @@ export const Route = createFileRoute("/invite/$token")({
   head: () => ({
     meta: [
       { title: "قبول دعوة — ركاز" },
-      { name: "description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
+      {
+        name: "description",
+        content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز.",
+      },
       { property: "og:title", content: "قبول دعوة — ركاز" },
-      { property: "og:description", content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز." },
+      {
+        property: "og:description",
+        content: "قبول دعوة الانضمام إلى مدرسة على منصة ركاز.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -21,16 +27,32 @@ export const Route = createFileRoute("/invite/$token")({
   component: InvitePage,
 });
 
-type Preview = { school_name: string | null; role: Role | null; email_hint: string | null; status: string; email_matches: boolean; email_confirmed: boolean };
-
-const STATUS_MSG: Record<string, string> = {
-  get not_found() { return t("w28.2260"); },
-  get accepted() { return t("w28.2261"); },
-  get revoked() { return t("w28.2262"); },
-  get expired() { return t("w28.2263"); },
+type Preview = {
+  school_name: string | null;
+  role: Role | null;
+  email_hint: string | null;
+  status: string;
+  email_matches: boolean;
+  email_confirmed: boolean;
 };
 
-function InvitePage() { const t = useT();
+const STATUS_MSG: Record<string, string> = {
+  get not_found() {
+    return t("w28.2260");
+  },
+  get accepted() {
+    return t("w28.2261");
+  },
+  get revoked() {
+    return t("w28.2262");
+  },
+  get expired() {
+    return t("w28.2263");
+  },
+};
+
+function InvitePage() {
+  const t = useT();
   const { token } = Route.useParams();
   const navigate = useNavigate();
   const [state, setState] = useState<"loading" | "signedout" | "ready">("loading");
@@ -44,8 +66,20 @@ function InvitePage() { const t = useT();
       const { data } = await supabase.auth.getUser();
       if (!data.user) return setState("signedout");
       setEmail(data.user.email ?? "");
-      if (!valid) { setP({ school_name: null, role: null, email_hint: null, status: "not_found", email_matches: false, email_confirmed: false }); return setState("ready"); }
-      const { data: rows, error } = await supabase.rpc("invitation_preview", { _token: token });
+      if (!valid) {
+        setP({
+          school_name: null,
+          role: null,
+          email_hint: null,
+          status: "not_found",
+          email_matches: false,
+          email_confirmed: false,
+        });
+        return setState("ready");
+      }
+      const { data: rows, error } = await supabase.rpc("invitation_preview", {
+        _token: token,
+      });
       if (error) toast.error(arabicError(error));
       setP((rows?.[0] as Preview) ?? null);
       setState("ready");
@@ -54,7 +88,9 @@ function InvitePage() { const t = useT();
 
   async function accept() {
     setBusy(true);
-    const { error } = await supabase.rpc("accept_invitation", { _token: token });
+    const { error } = await supabase.rpc("accept_invitation", {
+      _token: token,
+    });
     setBusy(false);
     if (error) return void toast.error(arabicError(error));
     toast.success(t("w28.2264"));
@@ -71,27 +107,57 @@ function InvitePage() { const t = useT();
           <>
             <p className="text-muted-foreground">{t("w28.2267")}</p>
             <div className="flex justify-center gap-2">
-              <Button asChild><Link to="/auth" search={{ invite: token }}>{t("w28.1546")}</Link></Button>
-              <Button asChild variant="outline"><Link to="/auth" search={{ invite: token, mode: "signup" }}>{t("w28.1545")}</Link></Button>
+              <Button asChild>
+                <Link to="/auth" search={{ invite: token }}>
+                  {t("w28.1546")}
+                </Link>
+              </Button>
+              <Button asChild variant="outline">
+                <Link to="/auth" search={{ invite: token, mode: "signup" }}>
+                  {t("w28.1545")}
+                </Link>
+              </Button>
             </div>
           </>
         )}
-        {state === "ready" && p && (
-          p.status !== "pending" ? <p className="text-destructive">{STATUS_MSG[p.status]}</p> : (
+        {state === "ready" &&
+          p &&
+          (p.status !== "pending" ? (
+            <p className="text-destructive">{STATUS_MSG[p.status]}</p>
+          ) : (
             <>
-              <p>{t("w28.2268")} <b>{p.school_name}</b>  {t("w28.2269")} <b>{p.role ? ROLE_LABELS[p.role] : ""}</b>.</p>
-              <p className="text-sm text-muted-foreground">{t("w28.2270")} <span dir="ltr">{p.email_hint}</span></p>
+              <p>
+                {t("w28.2268")} <b>{p.school_name}</b> {t("w28.2269")}{" "}
+                <b>{p.role ? ROLE_LABELS[p.role] : ""}</b>.
+              </p>
+              <p className="text-sm text-muted-foreground">
+                {t("w28.2270")} <span dir="ltr">{p.email_hint}</span>
+              </p>
               {!p.email_matches ? (
-                <p className="text-destructive">{t("w28.2271")} <span dir="ltr">{email}</span>{t("w28.2272")}</p>
+                <p className="text-destructive">
+                  {t("w28.2271")} <span dir="ltr">{email}</span>
+                  {t("w28.2272")}
+                </p>
               ) : !p.email_confirmed ? (
                 <p className="text-destructive">{t("w28.2273")}</p>
               ) : (
-                <Button onClick={accept} disabled={busy}>{t("w28.193")}</Button>
+                <Button onClick={accept} disabled={busy}>
+                  {t("w28.193")}
+                </Button>
               )}
-              {!p.email_matches && <Button variant="outline" onClick={async () => { await supabase.auth.signOut(); setState("signedout"); }}>{t("w28.2274")}</Button>}
+              {!p.email_matches && (
+                <Button
+                  variant="outline"
+                  onClick={async () => {
+                    await supabase.auth.signOut();
+                    setState("signedout");
+                  }}
+                >
+                  {t("w28.2274")}
+                </Button>
+              )}
             </>
-          )
-        )}
+          ))}
       </div>
     </main>
   );

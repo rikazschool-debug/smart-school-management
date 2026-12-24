@@ -1,6 +1,6 @@
 import json,pathlib,tempfile,unittest,subprocess,io,contextlib
 from unittest.mock import patch,Mock
-from server import command,ProductionOperations
+from server import command,ProductionOperations,BUN_BUILD_IMAGE
 from policy import history_key
 
 class RuntimeDriverTests(unittest.TestCase):
@@ -18,6 +18,7 @@ class RuntimeDriverTests(unittest.TestCase):
                 operations._build_image({'commit':'1'*40,'manifest_id':'2'*64})
             args=execute.call_args.args[0]
             self.assertIn('-i',args);self.assertIn('none',args);self.assertIn('--read-only',args);self.assertNotIn('--mount',args);self.assertIn('RIKAZ_SMOKE_EXPECTED_PUBLIC_BACKEND=https://api.kalmalki.com',args);self.assertEqual(execute.call_args.kwargs['input_data'],file.read_bytes())
+            build=execute.call_args_list[0].args[0];self.assertIn('BUN_IMAGE='+BUN_BUILD_IMAGE,build)
     def test_validation_progress_stays_in_private_log(self):
         with tempfile.TemporaryDirectory()as temporary:
             root=pathlib.Path(temporary);operations=object.__new__(ProductionOperations);operations.work=root;operations.root=root;operations.trusted_root=root;operations.config={};operations.history=[];operations.db=Mock();operations._build_image=Mock()

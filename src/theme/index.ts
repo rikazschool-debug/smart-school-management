@@ -25,7 +25,12 @@ function setThemeMemory(t: Theme) {
   listeners.forEach((f) => f());
 }
 
-export const subscribeTheme = (f: () => void) => { listeners.add(f); return () => { listeners.delete(f); }; };
+export const subscribeTheme = (f: () => void) => {
+  listeners.add(f);
+  return () => {
+    listeners.delete(f);
+  };
+};
 
 /** يُنادى مرة عند الإقلاع: يقرأ التفضيل المحفوظ ويطبّق الصنف قبل أول رسم تفاعلي. */
 export function initTheme(): Theme {
@@ -33,18 +38,26 @@ export function initTheme(): Theme {
   try {
     const v = typeof localStorage !== "undefined" ? localStorage.getItem(KEY) : null;
     if (isTheme(v)) t = v;
-  } catch { /* الفاتح افتراضيًا */ }
+  } catch {
+    /* الفاتح افتراضيًا */
+  }
   current = t;
   applyTheme(t);
   return t;
 }
 
 export function setTheme(t: Theme): void {
-  try { localStorage.setItem(KEY, t); } catch { /* يبقى في الذاكرة لهذه الجلسة */ }
+  try {
+    localStorage.setItem(KEY, t);
+  } catch {
+    /* يبقى في الذاكرة لهذه الجلسة */
+  }
   setThemeMemory(t);
 }
 
-export function useTheme(): Theme { return useSyncExternalStore(subscribeTheme, getTheme, () => DEFAULT_THEME); }
+export function useTheme(): Theme {
+  return useSyncExternalStore(subscribeTheme, getTheme, () => DEFAULT_THEME);
+}
 
 export function useToggleTheme() {
   const theme = useTheme();

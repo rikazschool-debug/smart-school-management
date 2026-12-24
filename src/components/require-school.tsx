@@ -7,10 +7,22 @@ import { EmptyState, ForbiddenState, LoadingState } from "@/components/states";
 import { usePeopleRead } from "@/lib/people-read";
 
 /** Page gate: the role's menu, or — when `extra` is given — a flexible permission the owner granted in this branch (server re-checks every call). */
-export function RequireSchool({ nav, extra, peopleRead = false, children }: { nav: NavKey; extra?: (p: SchoolPerms) => boolean; peopleRead?: boolean; children: (ctx: AppContext & { schoolId: string }) => ReactNode }) {
+export function RequireSchool({
+  nav,
+  extra,
+  peopleRead = false,
+  children,
+}: {
+  nav: NavKey;
+  extra?: (p: SchoolPerms) => boolean;
+  peopleRead?: boolean;
+  children: (ctx: AppContext & { schoolId: string }) => ReactNode;
+}) {
   const { active } = useSession();
-  const read = usePeopleRead(peopleRead ? active?.schoolId ?? null : null);
-  const perms = useSchoolPerms(extra && active && !NAV_BY_ROLE[active.role].includes(nav) ? active.schoolId : null);
+  const read = usePeopleRead(peopleRead ? (active?.schoolId ?? null) : null);
+  const perms = useSchoolPerms(
+    extra && active && !NAV_BY_ROLE[active.role].includes(nav) ? active.schoolId : null,
+  );
   if (!active) return <ForbiddenState />;
   const byRole = NAV_BY_ROLE[active.role].includes(nav);
   if (!byRole) {

@@ -8,22 +8,47 @@ import { runWafeqContactAutoWorker, runWafeqSyncWorker } from "./wafeq-status.se
  */
 export async function dispatchAuMessages(limit = 20) {
   if (process.env["RIKAZ_AU_WA_LIVE"] !== "true") return { sent: 0, paused: true };
-  const base = process.env["WATI_API_BASE_URL"], token = process.env["WATI_API_TOKEN"];
+  const base = process.env["WATI_API_BASE_URL"],
+    token = process.env["WATI_API_TOKEN"];
   if (!base || !token) return { sent: 0, paused: true };
   const { supabaseAdmin: a } = await import("@/integrations/supabase/client.server");
   const { data, error } = await a.rpc("_au_msgs_claim" as never, { _limit: limit } as never);
   if (error) throw new Error(`claim: ${error.message}`);
   let sent = 0;
-  for (const m of (data ?? []) as unknown as { id: number; phone: string; template: string; params: Record<string, string>; client_ref: string }[]) {
-    const out = await sendAutomatic(base, token, m.template, m.phone, `au-${m.client_ref}`, m.params);
-    await a.rpc("_au_msg_done" as never, { _id: m.id, _status: out.status, _provider: out.providerRef, _detail: out.status === "accepted" ? null : "رفض المزود أو لم يؤكد الاستلام" } as never);
+  for (const m of (data ?? []) as unknown as {
+    id: number;
+    phone: string;
+    template: string;
+    params: Record<string, string>;
+    client_ref: string;
+  }[]) {
+    const out = await sendAutomatic(
+      base,
+      token,
+      m.template,
+      m.phone,
+      `au-${m.client_ref}`,
+      m.params,
+    );
+    await a.rpc(
+      "_au_msg_done" as never,
+      {
+        _id: m.id,
+        _status: out.status,
+        _provider: out.providerRef,
+        _detail: out.status === "accepted" ? null : "رفض المزود أو لم يؤكد الاستلام",
+      } as never,
+    );
     sent++;
   }
   return { sent, paused: false };
 }
 export async function handleAutomationWorker(request: Request) {
   const { supabaseAdmin: adm } = await import("@/integrations/supabase/client.server");
-  const ok = await adm.rpc("_au_worker_check" as never, { _token: request.headers.get("authorization") ?? "" } as never);
+  const ok = await adm.rpc(
+    "_au_worker_check" as never,
+    { _token: request.headers.get("authorization") ?? "" } as never,
+  );
   if (ok.error || ok.data !== true) return new Response("unauthorized", { status: 401 });
   if (request.method !== "POST") return new Response("method", { status: 405 });
   try {
@@ -31,7 +56,7 @@ export async function handleAutomationWorker(request: Request) {
     const msgs = await dispatchAuMessages(20);
     const contacts = await runWafeqContactAutoWorker(10);
     const wafeq = await runWafeqSyncWorker(5);
-    const { runScheduledWafeqFinancialWorker } = await import('./wafeq-financial.server');
+    const { runScheduledWafeqFinancialWorker } = await import("./wafeq-financial.server");
     const financial = await runScheduledWafeqFinancialWorker(5);
     return Response.json({ files, msgs, contacts, wafeq, financial });
   } catch {

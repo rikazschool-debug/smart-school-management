@@ -8,8 +8,7 @@ export async function handleMessageWorker(request: Request) {
   if (!secret || secret.length < 32 || !safeEqual(provided, `Bearer ${secret}`))
     return new Response("unauthorized", { status: 401 });
   if (request.method !== "POST") return new Response("method", { status: 405 });
-  if (deliveryPhones()?.length === 0)
-    return Response.json({ paused: true, n: 0 });
+  if (deliveryPhones()?.length === 0) return Response.json({ paused: true, n: 0 });
   const orgs = (process.env["RIKAZ_MESSAGE_ORG_ALLOWLIST"] ?? "")
     .split(",")
     .filter((x) => UUID.test(x));
@@ -18,8 +17,7 @@ export async function handleMessageWorker(request: Request) {
       { paused: true, reason: "organization scope required", n: 0 },
       { status: 503 },
     );
-  const { supabaseAdmin: a } =
-    await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin: a } = await import("@/integrations/supabase/client.server");
   let n = 0;
   for (const org of orgs.slice(0, 20))
     for (const kind of ["acct", "evt"] as const) {
@@ -36,8 +34,7 @@ export async function handleMessageWorker(request: Request) {
       } catch {
         return Response.json(
           {
-            reason:
-              "delivery deferred; review template or provider configuration",
+            reason: "delivery deferred; review template or provider configuration",
           },
           { status: 503 },
         );

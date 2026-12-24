@@ -34,14 +34,8 @@ export function deliveryPhoneAllowed(phone: string) {
   const p = deliveryPhones();
   return /^9665\d{8}$/.test(phone) && (p === null || p.includes(phone));
 }
-export function checkAutomaticTemplate(
-  raw: Record<string, unknown>,
-  name: keyof typeof EXPECTED,
-) {
-  if (
-    raw["name"] !== name ||
-    String(raw["status"]).toLowerCase() !== "approved"
-  )
+export function checkAutomaticTemplate(raw: Record<string, unknown>, name: keyof typeof EXPECTED) {
+  if (raw["name"] !== name || String(raw["status"]).toLowerCase() !== "approved")
     throw Error("Template unavailable");
   const cat = String(raw["category"] ?? "").toUpperCase();
   if (
@@ -59,19 +53,13 @@ export function checkAutomaticTemplate(
     raw["buttons"],
   ]);
   const vars = [
-    ...new Set(
-      [...content.matchAll(/\{\{\s*([^{}\s]+)\s*\}\}/g)].map((x) => x[1]),
-    ),
+    ...new Set([...content.matchAll(/\{\{\s*([^{}\s]+)\s*\}\}/g)].map((x) => x[1])),
   ].sort();
   if (JSON.stringify(vars) !== JSON.stringify([...EXPECTED[name]].sort()))
     throw Error("Template variables mismatch");
   return true;
 }
-export async function automaticTemplate(
-  name: keyof typeof EXPECTED,
-  base: string,
-  token: string,
-) {
+export async function automaticTemplate(name: keyof typeof EXPECTED, base: string, token: string) {
   const origin = watiOrigin(base);
   if (!origin.startsWith("https://")) throw Error("HTTPS required");
   for (let page = 1; page <= 10; page++) {
@@ -87,8 +75,7 @@ export async function automaticTemplate(
     );
     if (!r.ok) throw Error(`Template lookup HTTP ${r.status}`);
     const j = (await r.json()) as { templates?: Record<string, unknown>[] };
-    if (!Array.isArray(j.templates))
-      throw Error("Template response unsupported");
+    if (!Array.isArray(j.templates)) throw Error("Template response unsupported");
     const raw = j.templates.find((t) => t["name"] === name);
     if (raw) {
       checkAutomaticTemplate(raw, name);
@@ -102,21 +89,15 @@ export type SendResult = {
   status: "accepted" | "failed" | "unknown";
   providerRef: string | null;
 };
-export function templateSendResult(
-  http: number,
-  raw: unknown,
-  ref: string,
-): SendResult {
+export function templateSendResult(http: number, raw: unknown, ref: string): SendResult {
   if (http >= 500) return { status: "unknown", providerRef: null };
   if (http >= 400) return { status: "failed", providerRef: null };
-  if (!raw || typeof raw !== "object")
-    return { status: "unknown", providerRef: null };
+  if (!raw || typeof raw !== "object") return { status: "unknown", providerRef: null };
   const j = raw as Record<string, unknown>;
   if (j["success"] === false || j["result"] === false || j["error"])
     return { status: "failed", providerRef: null };
   const rows = j["recipients"] as Record<string, unknown>[] | undefined;
-  if (!Array.isArray(rows) || rows.length !== 1)
-    return { status: "unknown", providerRef: null };
+  if (!Array.isArray(rows) || rows.length !== 1) return { status: "unknown", providerRef: null };
   const r = rows[0]!,
     echo = r["local_message_id"] ?? r["localMessageId"];
   if (echo && echo !== ref) return { status: "unknown", providerRef: null };
@@ -137,8 +118,7 @@ export async function sendAutomatic(
   ref: string,
   params: Record<string, string>,
 ): Promise<SendResult> {
-  if (!deliveryPhoneAllowed(phone))
-    return { status: "failed", providerRef: null };
+  if (!deliveryPhoneAllowed(phone)) return { status: "failed", providerRef: null };
   try {
     const body: Record<string, unknown> = {
       template_name: template,
@@ -154,21 +134,17 @@ export async function sendAutomatic(
         },
       ],
     };
-    if (process.env["WATI_CHANNEL"]?.trim())
-      body["channel"] = process.env["WATI_CHANNEL"].trim();
-    const r = await fetch(
-      `${watiOrigin(base)}/api/ext/v3/messageTemplates/send`,
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${token.replace(/^Bearer\s+/i, "")}`,
-          "Content-Type": "application/json",
-          "User-Agent": "Rikaz/1.0",
-        },
-        body: JSON.stringify(body),
-        signal: AbortSignal.timeout(10000),
+    if (process.env["WATI_CHANNEL"]?.trim()) body["channel"] = process.env["WATI_CHANNEL"].trim();
+    const r = await fetch(`${watiOrigin(base)}/api/ext/v3/messageTemplates/send`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token.replace(/^Bearer\s+/i, "")}`,
+        "Content-Type": "application/json",
+        "User-Agent": "Rikaz/1.0",
       },
-    );
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(10000),
+    });
     return templateSendResult(r.status, await r.json().catch(() => null), ref);
   } catch {
     return { status: "unknown", providerRef: null };
@@ -184,12 +160,10 @@ export async function dispatchMessages(
     throw Error("Explicit delivery scope required");
   const base = process.env["WATI_API_BASE_URL"],
     token = process.env["WATI_API_TOKEN"],
-    template =
-      kind === "acct" ? "rikaz_guardian_account_ready" : "rikaz_event_update";
+    template = kind === "acct" ? "rikaz_guardian_account_ready" : "rikaz_event_update";
   if (!base || !token) return 0;
   await automaticTemplate(template, base, token);
-  const { supabaseAdmin: a } =
-    await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin: a } = await import("@/integrations/supabase/client.server");
   let n = 0;
   // Claim immediately before each provider call; an interrupted invocation leaves the remaining rows pending.
   for (const id of scope.ids) {
@@ -219,14 +193,7 @@ export async function dispatchMessages(
                 "3": (p["title"] ?? "").slice(0, 120),
                 "4": (p["status"] ?? "").slice(0, 300),
               };
-      const out = await sendAutomatic(
-        base,
-        token,
-        template,
-        r.phone,
-        r.ref,
-        params,
-      );
+      const out = await sendAutomatic(base, token, template, r.phone, r.ref, params);
       const done = await a.rpc(
         "_rk_delivery_done" as never,
         {
@@ -237,8 +204,7 @@ export async function dispatchMessages(
           _provider: out.providerRef,
         } as never,
       );
-      if (done.error)
-        throw Error("Delivery result persistence failed; claim retained");
+      if (done.error) throw Error("Delivery result persistence failed; claim retained");
       n++;
     }
   }
@@ -250,8 +216,7 @@ export async function eventDelivery(scope: {
   proof?: Record<string, string>;
 }) {
   if (deliveryPhones()?.length === 0) return 0;
-  const { supabaseAdmin: a } =
-    await import("@/integrations/supabase/client.server");
+  const { supabaseAdmin: a } = await import("@/integrations/supabase/client.server");
   const { data, error } = await a.rpc(
     "_rk_event_delivery_ids" as never,
     {

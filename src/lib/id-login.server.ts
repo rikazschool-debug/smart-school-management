@@ -17,7 +17,10 @@ async function tokenFor(uid: string): Promise<{ token?: string; error?: string }
   const { data: u } = await sb.auth.admin.getUserById(uid);
   const email = u?.user?.email;
   if (!email) return { error: idLoginMessage("no_account") };
-  const { data, error } = await sb.auth.admin.generateLink({ type: "magiclink", email });
+  const { data, error } = await sb.auth.admin.generateLink({
+    type: "magiclink",
+    email,
+  });
   if (error || !data?.properties?.hashed_token) return { error: idLoginMessage("server") };
   return { token: data.properties.hashed_token };
 }
@@ -32,7 +35,9 @@ type Portal = "guardian" | "staff";
 /** conn = hashed client connection (never the raw address); limits repeated tries from one device across many IDs. */
 async function connOk(conn: string | undefined, kind: "request" | "verify" | "student") {
   if (!conn) return true;
-  const { data, error } = await (await admin()).rpc("_idl_conn_hit" as never, { _conn: conn, _kind: kind } as never);
+  const { data, error } = await (
+    await admin()
+  ).rpc("_idl_conn_hit" as never, { _conn: conn, _kind: kind } as never);
   return !error && data === true;
 }
 async function portalOk(uid: string, portal: Portal) {
@@ -45,7 +50,11 @@ const WRONG_PORTAL = {
   staff: "هذا الحساب ليس حساب موظف. استخدم بوابة «ولي الأمر» أو «الطالب».",
 };
 
-export async function requestIdCode(data: { nid: string; portal: Portal; conn?: string | undefined }) {
+export async function requestIdCode(data: {
+  nid: string;
+  portal: Portal;
+  conn?: string | undefined;
+}) {
   if (!/^[12]\d{9}$/.test(data.nid)) return { error: idLoginMessage("invalid") };
   if (!(await connOk(data.conn, "request"))) return { error: idLoginMessage("conn_wait") };
   const sb = await admin();
@@ -55,13 +64,22 @@ export async function requestIdCode(data: { nid: string; portal: Portal; conn?: 
     { _nid: data.nid, _code: code } as never,
   );
   if (error) return { error: idLoginMessage("server") };
-  const res = r as { error?: string; challenge?: string; phone?: string; user_id?: string };
+  const res = r as {
+    error?: string;
+    challenge?: string;
+    phone?: string;
+    user_id?: string;
+  };
   if (res.error || !res.challenge || !res.phone)
     return { error: idLoginMessage(res.error ?? "server") };
   if (!res.user_id || !(await portalOk(res.user_id, data.portal))) {
     await sb.rpc(
       "_idl_mark_sent" as never,
-      { _challenge: res.challenge, _status: "failed", _channel: "portal" } as never,
+      {
+        _challenge: res.challenge,
+        _status: "failed",
+        _channel: "portal",
+      } as never,
     );
     return { error: idLoginMessage("not_found") };
   }
@@ -116,7 +134,12 @@ export async function requestIdCode(data: { nid: string; portal: Portal; conn?: 
   return { challenge: res.challenge };
 }
 
-export async function verifyIdCode(data: { challenge: string; code: string; portal: Portal; conn?: string | undefined }) {
+export async function verifyIdCode(data: {
+  challenge: string;
+  code: string;
+  portal: Portal;
+  conn?: string | undefined;
+}) {
   if (!UUID.test(data.challenge) || data.code.length !== 6)
     return { error: idLoginMessage("wrong") };
   if (!(await connOk(data.conn, "verify"))) return { error: idLoginMessage("conn_wait") };
@@ -126,18 +149,36 @@ export async function verifyIdCode(data: { challenge: string; code: string; port
     { _challenge: data.challenge, _code: data.code } as never,
   );
   if (error) return { error: idLoginMessage("server") };
-  const res = r as { error?: string; user_id?: string; needs_login_email?: boolean; login_nid?: string; login_kind?: "guardian" | "teacher" };
+  const res = r as {
+    error?: string;
+    user_id?: string;
+    needs_login_email?: boolean;
+    login_nid?: string;
+    login_kind?: "guardian" | "teacher";
+  };
   if (res.error || !res.user_id) return { error: idLoginMessage(res.error ?? "server") };
   if (!(await portalOk(res.user_id, data.portal))) return { error: WRONG_PORTAL[data.portal] };
   if (res.needs_login_email) {
     // only accounts activated by the ID flow reach here; already-active guardians and staff never do
-    const e = await ensureGuardianLoginEmail(sb as never, res.user_id, res.login_nid ?? "", res.login_kind ?? "guardian");
-    if (e !== "ok") return { error: idLoginMessage(e === "conflict" ? "conflict_account" : "server") };
+    const e = await ensureGuardianLoginEmail(
+      sb as never,
+      res.user_id,
+      res.login_nid ?? "",
+      res.login_kind ?? "guardian",
+    );
+    if (e !== "ok")
+      return {
+        error: idLoginMessage(e === "conflict" ? "conflict_account" : "server"),
+      };
   }
   return tokenFor(res.user_id);
 }
 
-export async function studentSignIn(data: { nid: string; csmart: string; conn?: string | undefined }) {
+export async function studentSignIn(data: {
+  nid: string;
+  csmart: string;
+  conn?: string | undefined;
+}) {
   if (!(await connOk(data.conn, "student"))) return { error: idLoginMessage("conn_wait") };
   const sb = await admin();
   const { data: r, error } = await sb.rpc(
@@ -147,7 +188,9 @@ export async function studentSignIn(data: { nid: string; csmart: string; conn?: 
   if (error) return { error: idLoginMessage("server") };
   const res = r as { error?: string; user_id?: string };
   if (res.error || !res.user_id)
-    return { error: idLoginMessage(res.error === "locked" ? "locked" : "student_mismatch") };
+    return {
+      error: idLoginMessage(res.error === "locked" ? "locked" : "student_mismatch"),
+    };
   // ID + C-Smart is the student's credential: no initial-password page, the portal opens directly.
   const { error: fe } = await sb.rpc(
     "_idl_student_finish" as never,

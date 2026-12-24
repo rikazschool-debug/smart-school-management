@@ -33,10 +33,7 @@ describe("signed Auth SMS hook replay safety", () => {
     m.send.mockReset().mockResolvedValue({ ok: true, detail: "accepted" });
     m.rpc.mockImplementation((name: string) =>
       Promise.resolve({
-        data:
-          name === "_rk_delivery_identity"
-            ? { instance: "a".repeat(32) }
-            : null,
+        data: name === "_rk_delivery_identity" ? { instance: "a".repeat(32) } : null,
       }),
     );
     m.from.mockImplementation(() => ({
@@ -57,8 +54,7 @@ describe("signed Auth SMS hook replay safety", () => {
         eq: (_: string, ref: string) => ({
           eq: (_: string, status: string) => {
             const row = m.rows.get(ref) as Record<string, unknown> | undefined;
-            if (row?.["status"] === status)
-              m.rows.set(ref, { ...row, ...patch });
+            if (row?.["status"] === status) m.rows.set(ref, { ...row, ...patch });
             return Promise.resolve({ data: null });
           },
         }),
@@ -77,10 +73,7 @@ describe("signed Auth SMS hook replay safety", () => {
     expect(m.send).toHaveBeenCalledTimes(1);
   });
   it("sends only once for concurrent deliveries of the same signed event", async () => {
-    await Promise.all([
-      handleAuthSmsHook(request()),
-      handleAuthSmsHook(request()),
-    ]);
+    await Promise.all([handleAuthSmsHook(request()), handleAuthSmsHook(request())]);
     expect(m.send).toHaveBeenCalledTimes(1);
     expect(m.rows.size).toBe(1);
   });
@@ -93,10 +86,7 @@ describe("signed Auth SMS hook replay safety", () => {
   it("does not send after the database rate check refuses the operation", async () => {
     m.rpc.mockImplementation((n: string) =>
       Promise.resolve({
-        data:
-          n === "_rk_delivery_identity"
-            ? { instance: "a".repeat(32) }
-            : "cooldown",
+        data: n === "_rk_delivery_identity" ? { instance: "a".repeat(32) } : "cooldown",
       }),
     );
     expect((await handleAuthSmsHook(request())).status).toBe(429);

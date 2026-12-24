@@ -6,7 +6,9 @@ import { NAV_BY_ROLE } from "@/lib/roles";
 
 import { useT, tr } from "@/i18n";
 export const Route = createFileRoute("/_authenticated/app/virtual-classes/room/$id")({
-  head: () => ({ meta: [{ title: tr("ws23.vcr.1") }, { name: "description", content: tr("ws23.vcr.2") }] }),
+  head: () => ({
+    meta: [{ title: tr("ws23.vcr.1") }, { name: "description", content: tr("ws23.vcr.2") }],
+  }),
   component: Room,
 });
 

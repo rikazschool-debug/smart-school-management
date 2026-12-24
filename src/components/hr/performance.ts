@@ -1,6 +1,11 @@
 import { lz } from "@/i18n/ws18";
 
-export type PerformanceCriterion = { key: string; label: string; weight: number; max: number };
+export type PerformanceCriterion = {
+  key: string;
+  label: string;
+  weight: number;
+  max: number;
+};
 export const PERFORMANCE_STATUS: Record<string, string> = lz({
   assigned: "prf.50",
   submitted: "prf.51",

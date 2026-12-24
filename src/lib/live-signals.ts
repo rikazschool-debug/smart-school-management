@@ -30,9 +30,13 @@ export function useLiveSignals() {
       timer = null;
       const keys = new Set([...pending].flatMap(keysForTopic));
       pending.clear();
-      if (keys.size) qc.invalidateQueries({ predicate: (q) => keys.has(String(q.queryKey[0] ?? "")) });
+      if (keys.size)
+        qc.invalidateQueries({
+          predicate: (q) => keys.has(String(q.queryKey[0] ?? "")),
+        });
     };
-    const ch = supabase.channel(`live-${Math.random().toString(36).slice(2)}`)
+    const ch = supabase
+      .channel(`live-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "live_signals" }, (p) => {
         const t = String((p.new as { topic?: string })?.topic ?? "");
         if (!t) return;
@@ -41,8 +45,20 @@ export function useLiveSignals() {
       })
       .subscribe((status) => {
         // after a dropped connection comes back, refetch what may have been missed
-        if (status === "SUBSCRIBED") { if (joined) qc.invalidateQueries({ predicate: (q) => ["msgs", "convs", "notifications", "notif-unread", "notif-unread-list"].includes(String(q.queryKey[0] ?? "")) }); joined = true; }
+        if (status === "SUBSCRIBED") {
+          if (joined)
+            qc.invalidateQueries({
+              predicate: (q) =>
+                ["msgs", "convs", "notifications", "notif-unread", "notif-unread-list"].includes(
+                  String(q.queryKey[0] ?? ""),
+                ),
+            });
+          joined = true;
+        }
       });
-    return () => { if (timer) clearTimeout(timer); supabase.removeChannel(ch); };
+    return () => {
+      if (timer) clearTimeout(timer);
+      supabase.removeChannel(ch);
+    };
   }, [qc]);
 }

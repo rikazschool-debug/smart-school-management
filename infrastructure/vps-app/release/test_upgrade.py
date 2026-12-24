@@ -32,3 +32,23 @@ class TrustedUpgradeTests(unittest.TestCase):
         (self.previous/'requirements.txt').write_text('unreviewed dependency')
         with self.assertRaisesRegex(ReleaseError,'dependency_change'):self.apply()
         self.assertEqual(self.entry.read_text(),'previous trusted wrapper')
+    def test_failed_receipt_restores_runner_and_previous_identity(self):
+        before=(self.config/'staging-receipt.json').read_bytes()
+        with patch('upgrade.atomic_json',side_effect=OSError('synthetic disk failure')):
+            with self.assertRaisesRegex(ReleaseError,'previous_runner_restored'):self.apply()
+        self.assertEqual(self.entry.read_text(),'previous trusted wrapper')
+        self.assertEqual((self.config/'staging-receipt.json').read_bytes(),before)
+    def test_failure_after_receipt_replace_still_restores_previous_identity(self):
+        before=(self.config/'staging-receipt.json').read_bytes()
+        def fail_after_replace(path,value):
+            path.write_text(json.dumps(value));raise OSError('synthetic late failure')
+        with patch('upgrade.atomic_json',side_effect=fail_after_replace):
+            with self.assertRaisesRegex(ReleaseError,'previous_runner_restored'):self.apply()
+        self.assertEqual(self.entry.read_text(),'previous trusted wrapper')
+        self.assertEqual((self.config/'staging-receipt.json').read_bytes(),before)
+    def test_previous_wrapper_can_be_restored_byte_for_byte_without_application_changes(self):
+        config=(self.config/'config.json').read_bytes();self.apply()
+        backup=self.previous/('entry-before-'+self.new[:16]);self.entry.write_bytes(backup.read_bytes())
+        self.assertEqual(self.entry.read_text(),'previous trusted wrapper')
+        self.assertEqual((self.config/'config.json').read_bytes(),config)
+        self.assertFalse((self.root/'srv/rakaz').exists())

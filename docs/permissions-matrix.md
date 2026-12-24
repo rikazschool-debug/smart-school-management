@@ -1525,6 +1525,18 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 
 - 20 Dec 2026 student Excel fee preparation: available on configured backends only after the caller passes RLS student read, can_edit_students, can_place_students and exact active school/year enrollment checks. _student_import_fees stays service-role-only; authenticated/anon/public cannot execute it directly. VPS parity retains paid/accounting protection and audit. No Wafeq sending authority, owner/year switch, simulation restrictions or production data changed.
 
+- 20 Dec 2026 release parity: five new VPS schema counterparts retain runtime test/owner/year/organization checks and the closed banking installation gate. Two one-time cloud financial authorizations never enter the VPS stream. Schema suffixes accept only two immutable original hashes and exact declarative AST copies; original guards and migration history remain untouched. The new VPS schema contains no cloud installation identity, so wf_posting_set cannot enable production sending. No role or table privileges, MCP authority, provider credentials or production settings are widened. The CORS regression test enforces the approved phone-free public response without changing the allowlist or loading authentication during OPTIONS.
+
+- 20 Dec 2026 financial fixture compatibility: row-wise synthetic inserts keep the real student-number uniqueness trigger and database-only fixture guard active. The full-schema acceptance verifies all four independent assigned numbers. No user capability, runtime numbering function or database privilege changed.
+
+- 22 Dec 2026 browser boundary: Wafeq browser helpers load only exact decimal arithmetic. Existing financial callers keep the same exports and Node hashing. No financial authority, secret access, backend identity check or grant changed.
+
+- 22 Dec 2026 resumed release verification: the test image includes the real quality config and five explicit C-Pay template/handoff files, never runtime.env or credentials. This changes test completeness only, with no grant, role, runtime authority, application activation or original database write.
+
+- 23 Dec 2026 verification budget: only the existing isolated job's outer timeout changes from 40 to 60 minutes after the exact GitHub timeout annotation. All stages and approval/environment boundaries remain required. No role, permission, provider activation, original database or production service changed.
+
+- 23 Dec 2026 Storage descriptors: au-files and org-logos remain private and use the existing policies already compared with the cloud schema. The proposed one-time creation does not grant browser/table access, change an existing bucket, migrate objects or authorize automation. Original Storage and all roles remain unchanged until explicit operational approval.
+
 ## 2026-12-20 — المسددون وإصدار الفواتير
 - أسماء المسددين (sf_payers): القراءة والحفظ لمن يملك تحصيل حسابات الطلاب في مدرسة الطالب فقط.
 - «إصدار الفواتير» للطلاب المحددين: عرض حسابات الطلاب + صلاحية إدارة ربط وافق على الاتصال ونطاق المدرسة؛ الإرسال الفعلي مغلق حتى موافقة منفصلة.
@@ -1595,3 +1607,16 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 2026-12-22 (C-Pay durable Sandbox binding): service-only cpay_test_* tables/RPCs link existing gateway, school, student obligation and request; browser roles have no table privileges or internal confirmation execution. Merchant setup uses existing is_org_owner plus existing active-school gateway mapping; Inquiry uses existing pg_request_get before outbound traffic. Verified payment uses unchanged _pg_confirm/sf_collect as the configuring owner and rechecks mapping/revision/amount/transaction. No existing role, RLS rule, login or financial authority widened; provider keys/signature approval remain unset and no live collection ran.
 
 2026-12-22 (C-Pay management section): «الخدمات المتصلة ← C-Pay» is visible and usable by the organization owner (and platform admin acting as owner) only. Every server entry point re-checks is_org_owner, then the test-environment guard; the service-only SQL re-checks the same owner under the caller identity. anon/authenticated have no execute on _cpay_workspace, _cpay_workspace_read, _cpay_test_config_save, _cpay_test_merchant_save_v2 or _cpay_test_event and no table privilege on cpay_test_* (verified live). No role, RLS policy, school activation rule, collection path, WhatsApp login or Wafeq authority changed; no school was enabled for payment.
+
+
+2026-12-24 (readiness review, PR #31): no original grants/RLS/MCP/identity changed. Narrow public RPC metadata types preserve SQL authority; central context deliberately sends NULL via the same session-bound SDK client, without editing generated database types or using an admin client. The historical disabled teacher-private-message button is removed as unreachable; SQL restrictions remain. Private org-logo uploads/deletes remain owner-only, member reads remain scoped, automation report writes remain service-only and reads require the actual report scope; 26 offline API checks passed including revoked access. Three synthetic callback tests prove only current-instance status updates and no old/foreign queue drain. New catalogue entries remain blocked. Resource preparation uses the existing root coordinator, adds only missing private buckets and an inactive scheduler; no application role receives a privilege.
+# 2026-12-24 C-Pay build review
+
+The independent receiver build-tool argument and quiet Compose validation do not grant database/provider access or activate a school. Existing environment, owner, merchant, signature and canonical collection guards remain unchanged; the review template is not installed or started.
+# 2026-12-24 dependency and isolated-harness follow-up
+
+Axios 1.22.0 and the callback checkout preparation change no application role, RLS, credential, provider switch or original database. Fresh CI audit failure remains a blocker; no live Agora call is made to validate this dependency patch.
+
+2026-12-24: the final 30-file remainder changes presentation only, with parsed code structure, operators, literal text and semantic flags checked unchanged. No message, OTP, device reception, permission or original database action is authorized by formatting.
+
+2026-12-24: callback acceptance uses the existing runner UID and private test workdir. Secret fixture mode 0600 and readonly source mounts remain intact; no CHOWN/DAC capability or application/database permission is added.

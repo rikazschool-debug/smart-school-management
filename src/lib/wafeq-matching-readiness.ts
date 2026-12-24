@@ -5,7 +5,11 @@ export const MATCHING_TEST_STUDENTS = [
 ] as const;
 
 export function incompleteMatchingTestRecords(
-  records: { id: string; csmart_no: string | null; national_id: string | null }[],
+  records: {
+    id: string;
+    csmart_no: string | null;
+    national_id: string | null;
+  }[],
 ) {
   return records.filter(
     (record) =>

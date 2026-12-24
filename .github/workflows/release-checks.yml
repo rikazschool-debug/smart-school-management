@@ -17,7 +17,7 @@ concurrency:
 jobs:
   isolated-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       RELEASE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
       RIKAZ_OUTBOUND_ENABLED: "false"
@@ -39,6 +39,10 @@ jobs:
           mkdir -p release-artifacts
           python infrastructure/vps-app/release/release.py manifest --root . --commit "$RELEASE_SHA" --output release-artifacts/manifest.json
           python infrastructure/vps-app/release/release.py summary --manifest release-artifacts/manifest.json --output release-artifacts/summary.md
+      - name: Build isolated verifier with the frozen dependencies
+        run: docker build -f infrastructure/vps-app/Dockerfile.verify -t rikaz-release-verify .
+      - name: Audit the frozen dependency graph
+        run: docker run --rm --memory 1g --cpus 1 rikaz-release-verify bun audit --json
       - name: Test transactional migrations, concurrency and backups
         env:
           RK_RELEASE_DB_TESTS: "1"
@@ -64,23 +68,29 @@ jobs:
         run: python infrastructure/vps-app/release/qa.py --root . --manifest release-artifacts/manifest.json --target vps --integration-acceptance --output release-artifacts/vps-replay.json --empty-archive release-artifacts/vps-empty.dump
       - name: Financial acceptance on the empty isolated replay
         run: python infrastructure/vps-app/release/bank_finance_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/bank-finance-qa.json
+      - name: Prepare the missing central schedule inactive without executing jobs
+        run: python infrastructure/vps-app/release/automation_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/automation-preparation-qa.json
       - name: Production bank configuration without execution or network
         run: python infrastructure/vps-app/release/bank_configuration_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/bank-configuration-qa.json
       - name: Existing unit tests and TypeScript
         run: |
-          docker build -f infrastructure/vps-app/Dockerfile.verify -t rikaz-release-verify .
-          docker run --rm --network none --memory 2g --cpus 2 rikaz-release-verify
+          docker run --rm --network none --memory 2g --cpus 2 --mount type=bind,src="$PWD/release-artifacts",dst=/proof rikaz-release-verify node node_modules/vitest/vitest.mjs run --reporter=default --reporter=json --outputFile=/proof/unit-results.json
           docker run --rm --network none --memory 3g --cpus 2 rikaz-release-verify node --max-old-space-size=2304 node_modules/typescript/bin/tsc --noEmit --pretty false
           docker run --rm --network none --memory 1g --cpus 1 rikaz-release-verify node node_modules/typescript/bin/tsc --project ops/banking-vps/tsconfig.json --pretty false
+      - name: ESLint on the complete checkout with every current rule
+        run: |
+          docker run --rm --network none --memory 3g --cpus 2 --tmpfs /work:rw,size=1g --mount type=bind,src="$PWD",dst=/source,readonly --mount type=bind,src="$PWD/release-artifacts",dst=/proof rikaz-release-verify /bin/sh -ec 'cp -a /source/. /work/; ln -s /app/node_modules /work/node_modules; cd /work; node --max-old-space-size=2304 /app/node_modules/eslint/bin/eslint.js . --format json --output-file /proof/eslint.json'
+      - name: Private Storage policies and delivery callbacks without providers
+        run: python infrastructure/vps-app/release/storage_qa.py --root . --archive release-artifacts/vps-empty.dump --verify-image rikaz-release-verify --output release-artifacts/storage-access-qa.json
       - name: Restricted production worker TLS without a host listener
         run: python infrastructure/vps-app/release/bank_tls_qa.py --root . --archive release-artifacts/vps-empty.dump --verify-image rikaz-release-verify --output release-artifacts/bank-tls-qa.json
       - name: Existing bridge, raw delivery and WordPress isolated acceptance
         run: python infrastructure/vps-app/release/integration_qa.py --root . --output release-artifacts/integration-qa --verify-image rikaz-release-verify --php-image php@sha256:e7699f91d3b46283a49bde02379266dd98d87844e08aed1ff7ea6a7d1f031268
       - name: Standalone bank package and offline export smoke
-        run: docker run --rm --network none --memory 1g --cpus 1 -e BANK_SOURCE_COMMIT="$RELEASE_SHA" rikaz-release-verify bash ops/banking-vps/bin/build-package.sh /tmp/rikaz-bank-package
+        run: docker run --rm --network none --memory 1g --cpus 1 -e BUN_EXE=/usr/local/bin/bun-bank-reviewed -e BANK_SOURCE_COMMIT="$RELEASE_SHA" rikaz-release-verify bash ops/banking-vps/bin/build-package.sh /tmp/rikaz-bank-package
       - name: VPS build and isolated runtime
         run: |
-          docker build -f infrastructure/vps-app/Dockerfile --build-arg VITE_SUPABASE_URL=https://api.kalmalki.com --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY -t rikaz-release-node .
+          docker build -f infrastructure/vps-app/Dockerfile --build-arg BUN_IMAGE=oven/bun@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 --build-arg VITE_SUPABASE_URL=https://api.kalmalki.com --build-arg VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_RIKAZ_ISOLATED_REVIEW_ONLY -t rikaz-release-node .
           docker run --rm --network none --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m --cap-drop ALL --security-opt no-new-privileges -e RIKAZ_SMOKE_EXPECTED_PUBLIC_BACKEND=https://api.kalmalki.com --mount type=bind,src="$PWD/infrastructure/vps-app/isolated-smoke.mjs",dst=/verify/smoke.mjs,readonly --entrypoint node rikaz-release-node /verify/smoke.mjs
       - name: Preserve Lovable Cloudflare build
         run: docker run --rm --network none --memory 3g --cpus 2 -e VITE_SUPABASE_URL=https://czoaudsfbinpkwqsmhrd.supabase.co -e LOVABLE_SANDBOX=1 -e LOVABLE_NITRO_PRESET=cloudflare-module -e NITRO_PRESET=node-server rikaz-release-verify /bin/sh -ec 'node node_modules/vite/bin/vite.js build; test -s dist/server/index.mjs; test -d dist/client'

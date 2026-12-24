@@ -1,27 +1,49 @@
 import { describe, expect, it } from "vitest";
-import { disbDisplayStatus, disbMatchesSearch, disbSelectedRows, disbToggleAll, loadDisbRows } from "@/components/procurement/disb-model";
+import {
+  disbDisplayStatus,
+  disbMatchesSearch,
+  disbSelectedRows,
+  disbToggleAll,
+  loadDisbRows,
+} from "@/components/procurement/disb-model";
 import { fmtPrint } from "@/components/procurement/shared";
 
 describe("payment request tracking pools", () => {
   const own = { id: "staff-request", created_at: "2026-12-05T18:00:00Z" };
-  const reviewable = { id: "reviewable-request", created_at: "2026-12-04T18:00:00Z" };
+  const reviewable = {
+    id: "reviewable-request",
+    created_at: "2026-12-04T18:00:00Z",
+  };
 
   it("keeps staff's own request when the review pool is empty despite procurement view access", async () => {
-    expect(await loadDisbRows(false, async (mine) => mine ? [own] : [])).toEqual([own]);
+    expect(await loadDisbRows(false, async (mine) => (mine ? [own] : []))).toEqual([own]);
   });
 
   it("preserves reviewer records and includes own records exactly once, newest first", async () => {
-    expect(await loadDisbRows(false, async (mine) => mine ? [own] : [reviewable, own])).toEqual([own, reviewable]);
+    expect(await loadDisbRows(false, async (mine) => (mine ? [own] : [reviewable, own]))).toEqual([
+      own,
+      reviewable,
+    ]);
   });
 
   it("never queries the review pool in own-only mode", async () => {
     const calls: boolean[] = [];
-    expect(await loadDisbRows(true, async (mine) => { calls.push(mine); return mine ? [own] : [reviewable]; })).toEqual([own]);
+    expect(
+      await loadDisbRows(true, async (mine) => {
+        calls.push(mine);
+        return mine ? [own] : [reviewable];
+      }),
+    ).toEqual([own]);
     expect(calls).toEqual([true]);
   });
 
   it("surfaces read errors instead of silently displaying a partial list", async () => {
-    await expect(loadDisbRows(false, async (mine) => { if (mine) throw new Error("read denied"); return [reviewable]; })).rejects.toThrow("read denied");
+    await expect(
+      loadDisbRows(false, async (mine) => {
+        if (mine) throw new Error("read denied");
+        return [reviewable];
+      }),
+    ).rejects.toThrow("read denied");
   });
 });
 
@@ -48,22 +70,32 @@ describe("payment request presentation status", () => {
   });
 
   it("does not replace final or cancelled request statuses", () => {
-    expect(disbDisplayStatus({ status: "approved", active_lines: 1, rejected: 1 })).toBe("approved");
-    expect(disbDisplayStatus({ status: "cancelled", active_lines: 1, rejected: 1 })).toBe("cancelled");
+    expect(disbDisplayStatus({ status: "approved", active_lines: 1, rejected: 1 })).toBe(
+      "approved",
+    );
+    expect(disbDisplayStatus({ status: "cancelled", active_lines: 1, rejected: 1 })).toBe(
+      "cancelled",
+    );
   });
 });
 
 describe("payment request list search", () => {
   it("finds a request by its line description", () => {
-    expect(disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "صيانة")).toBe(true);
+    expect(
+      disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "صيانة"),
+    ).toBe(true);
   });
 
   it("still finds by request number, case-insensitive", () => {
-    expect(disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "dr-2026")).toBe(true);
+    expect(
+      disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "dr-2026"),
+    ).toBe(true);
   });
 
   it("does not match an unrelated term", () => {
-    expect(disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "نقل")).toBe(false);
+    expect(
+      disbMatchesSearch({ ref: "DR-2026-0003", descriptions: "صيانة مكيفات الفصل" }, "نقل"),
+    ).toBe(false);
   });
 
   it("an empty term keeps every request", () => {
@@ -72,10 +104,17 @@ describe("payment request list search", () => {
 });
 
 describe("payment request bulk selection", () => {
-  const rows = [{ id: "a", ref: "DR-1" }, { id: "b", ref: "DR-2" }, { id: "c", ref: "DR-3" }];
+  const rows = [
+    { id: "a", ref: "DR-1" },
+    { id: "b", ref: "DR-2" },
+    { id: "c", ref: "DR-3" },
+  ];
 
   it("exports exactly the selected visible requests, never a stale hidden ID", () => {
-    expect(disbSelectedRows(rows, new Set(["a", "c", "removed"])).map((r) => r.ref)).toEqual(["DR-1", "DR-3"]);
+    expect(disbSelectedRows(rows, new Set(["a", "c", "removed"])).map((r) => r.ref)).toEqual([
+      "DR-1",
+      "DR-3",
+    ]);
   });
 
   it("selects every visible request with one action", () => {

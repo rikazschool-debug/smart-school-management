@@ -31,22 +31,44 @@ export function assertCleanupTargets(ids: unknown, expected: number): asserts id
 }
 
 export function assertProtectedInventory(orgIds: string[], schoolIds: string[]) {
-  if (!PROTECTED_ORGS.every((id) => orgIds.includes(id)) ||
-      schoolIds.length !== PROTECTED_SCHOOLS.length ||
-      !PROTECTED_SCHOOLS.every((id) => schoolIds.includes(id))) {
-    throw new Error("Protected organizations or their six schools differ from the approved baseline");
+  if (
+    !PROTECTED_ORGS.every((id) => orgIds.includes(id)) ||
+    schoolIds.length !== PROTECTED_SCHOOLS.length ||
+    !PROTECTED_SCHOOLS.every((id) => schoolIds.includes(id))
+  ) {
+    throw new Error(
+      "Protected organizations or their six schools differ from the approved baseline",
+    );
   }
 }
 
 export type RestoreEvidence = {
-  project: string; manifestSha256: string; schemaSha256: string;
-  tables: number; rows: number; verified: boolean; publicForeignKeys: number;
+  project: string;
+  manifestSha256: string;
+  schemaSha256: string;
+  tables: number;
+  rows: number;
+  verified: boolean;
+  publicForeignKeys: number;
   scope: "public-data-only";
 };
 
-export function assertRestoreEvidence(e: RestoreEvidence, manifestHash: string, schemaHash: string, tables: number, rows: number) {
-  if (e.project !== TEST_PROJECT || e.manifestSha256 !== manifestHash || e.schemaSha256 !== schemaHash ||
-      !e.verified || e.tables !== tables || e.rows !== rows || e.scope !== "public-data-only") {
+export function assertRestoreEvidence(
+  e: RestoreEvidence,
+  manifestHash: string,
+  schemaHash: string,
+  tables: number,
+  rows: number,
+) {
+  if (
+    e.project !== TEST_PROJECT ||
+    e.manifestSha256 !== manifestHash ||
+    e.schemaSha256 !== schemaHash ||
+    !e.verified ||
+    e.tables !== tables ||
+    e.rows !== rows ||
+    e.scope !== "public-data-only"
+  ) {
     throw new Error("Exhaustive restore evidence does not match this backup");
   }
 }

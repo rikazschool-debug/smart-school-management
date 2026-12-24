@@ -18,7 +18,10 @@ const m = vi.hoisted(() => ({
   navigate: vi.fn(),
 }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
-vi.mock("@tanstack/react-router", () => ({ useSearch: () => ({}), useNavigate: () => m.navigate }));
+vi.mock("@tanstack/react-router", () => ({
+  useSearch: () => ({}),
+  useNavigate: () => m.navigate,
+}));
 vi.mock("@/components/crud-page", () => ({ db: { rpc: m.rpc } }));
 vi.mock("@/components/confirm", () => ({ ask: m.ask, askText: vi.fn() }));
 vi.mock("@/lib/wafeq-phase2.functions", () => ({
@@ -59,13 +62,29 @@ beforeEach(() => {
   m.ask.mockResolvedValue(false);
   m.catalog.mockResolvedValue(JSON.stringify({ studentFieldReady: true }));
   m.roster.mockResolvedValue(JSON.stringify({ total: 1, students: [student] }));
-  m.ready.mockResolvedValue({ total: 1, ready: 1, conflicts: 0, missingNumber: 0 });
+  m.ready.mockResolvedValue({
+    total: 1,
+    ready: 1,
+    conflicts: 0,
+    missingNumber: 0,
+  });
   m.registry.mockResolvedValue(
-    JSON.stringify({ suppliers: [{ id: "supplier", name: "مورد اختبار", code: "SP" }], links: [] }),
+    JSON.stringify({
+      suppliers: [{ id: "supplier", name: "مورد اختبار", code: "SP" }],
+      links: [],
+    }),
   );
   m.rpc.mockResolvedValue({
     data: {
-      rows: [{ id: "s", name: "طالب اختبار", suggestions: [], status: "linked", link_id: "link" }],
+      rows: [
+        {
+          id: "s",
+          name: "طالب اختبار",
+          suggestions: [],
+          status: "linked",
+          link_id: "link",
+        },
+      ],
       total: 1,
       counts: { linked: 1 },
     },
@@ -86,12 +105,28 @@ function mount(node: React.ReactNode) {
 it("phase-two primary list opens directly, uses one menu, preserves C-Smart and never writes on preview", async () => {
   mount(<WafeqPhase2Contacts orgId="isolated" connectionId="test" onDirty={vi.fn()} />);
   await waitFor(() => expect(m.ready).toHaveBeenCalled());
-  await waitFor(() => expect(m.roster).toHaveBeenCalledWith({ data: {orgId:"isolated",connectionId:"test",q:"",offset:0,preview:false} }));
+  await waitFor(() =>
+    expect(m.roster).toHaveBeenCalledWith({
+      data: {
+        orgId: "isolated",
+        connectionId: "test",
+        q: "",
+        offset: 0,
+        preview: false,
+      },
+    }),
+  );
   // The primary panel opens on entry; no click is needed to reach its controls.
   fireEvent.click(screen.getByRole("button", { name: "معاينة المطابقة" }));
   await waitFor(() =>
     expect(m.roster).toHaveBeenCalledWith({
-      data: { orgId: "isolated", connectionId: "test", q: "", offset: 0, preview: true },
+      data: {
+        orgId: "isolated",
+        connectionId: "test",
+        q: "",
+        offset: 0,
+        preview: true,
+      },
     }),
   );
   expect(await screen.findByText("000158")).toBeVisible();
@@ -116,7 +151,9 @@ it("supplier creation and local linking remain separate independently confirmed 
   const supplierRow = (await screen.findByText(/مورد اختبار · SP/)).parentElement!;
   fireEvent.click(within(supplierRow).getByRole("button", { name: "الإجراءات" }));
   fireEvent.click(
-    await screen.findByRole("button", { name: "الخطوة 2: إنشاء جهة المورد في وافق فقط" }),
+    await screen.findByRole("button", {
+      name: "الخطوة 2: إنشاء جهة المورد في وافق فقط",
+    }),
   );
   await waitFor(() => expect(m.ask).toHaveBeenCalled());
   expect(m.supplierLookup).not.toHaveBeenCalled();

@@ -9,15 +9,22 @@ export function groupCount<T>(rows: T[], labels: string[], key: (r: T) => string
     const k = key(r).map((x) => x || "—");
     const id = k.join("\u0001");
     const cur = m.get(id);
-    if (cur) cur.n++; else m.set(id, { k, n: 1 });
+    if (cur) cur.n++;
+    else m.set(id, { k, n: 1 });
   }
   const out = [...m.values()].sort((a, b) => a.k.join(" ").localeCompare(b.k.join(" "), "ar"));
   const total: Cell[] = ["الإجمالي", ...labels.slice(1).map(() => ""), rows.length];
-  return { headers: [...labels, "العدد"], rows: [...out.map((x) => [...x.k, x.n]), ...(out.length ? [total] : [])] };
+  return {
+    headers: [...labels, "العدد"],
+    rows: [...out.map((x) => [...x.k, x.n]), ...(out.length ? [total] : [])],
+  };
 }
 
 /** Inclusive date-only bounds; an empty value leaves that side open. Rejects a start after the end. */
-export function periodBounds(from: string, to: string): { from: string | null; to: string | null; error?: string } {
+export function periodBounds(
+  from: string,
+  to: string,
+): { from: string | null; to: string | null; error?: string } {
   const ok = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d);
   const f = from && ok(from) ? from : null;
   const t = to && ok(to) ? to : null;
@@ -26,7 +33,12 @@ export function periodBounds(from: string, to: string): { from: string | null; t
 }
 
 /** Whether a [start, end] interval (null end = still running) overlaps the chosen period. */
-export function overlaps(start: string | null | undefined, end: string | null | undefined, from: string | null, to: string | null) {
+export function overlaps(
+  start: string | null | undefined,
+  end: string | null | undefined,
+  from: string | null,
+  to: string | null,
+) {
   if (to && start && start.slice(0, 10) > to) return false;
   if (from && end && end.slice(0, 10) < from) return false;
   return true;

@@ -1,3 +1,4 @@
+import { hasSpreadsheetFormulaPrefix } from "@/lib/text-controls";
 export const CLAIM_STATUSES = {
   submitted: "مقدم",
   under_review: "قيد المراجعة",
@@ -10,8 +11,22 @@ export const CLAIM_STATUSES = {
   cancelled: "ملغى",
 } as const;
 export type ClaimStatus = keyof typeof CLAIM_STATUSES;
-export const LIVE_CLAIM_STATUSES = ["submitted", "under_review", "awaiting_txn", "needs_info", "matched", "pending_financial", "rejected", "cancelled"] as const;
-export const ALLOCATION_KINDS = { tuition: "الرسوم الدراسية", transport: "النقل المدرسي", previous: "الأرصدة السابقة", credit: "رصيد دائن مقترح" } as const;
+export const LIVE_CLAIM_STATUSES = [
+  "submitted",
+  "under_review",
+  "awaiting_txn",
+  "needs_info",
+  "matched",
+  "pending_financial",
+  "rejected",
+  "cancelled",
+] as const;
+export const ALLOCATION_KINDS = {
+  tuition: "الرسوم الدراسية",
+  transport: "النقل المدرسي",
+  previous: "الأرصدة السابقة",
+  credit: "رصيد دائن مقترح",
+} as const;
 export type AllocationKind = keyof typeof ALLOCATION_KINDS;
 export interface ClaimAllocation {
   student_id: string;
@@ -20,21 +35,40 @@ export interface ClaimAllocation {
   kind: AllocationKind;
   amount: string;
 }
-const CLAIM_TEXT_KEYS = ["account_id", "request_key", "amount", "transfer_date", "transfer_time", "sender_bank", "payer_name", "claimed_ref", "payer_account", "guardian_note", "remainder_kind", "remainder_student_id", "claim_id"] as const;
+const CLAIM_TEXT_KEYS = [
+  "account_id",
+  "request_key",
+  "amount",
+  "transfer_date",
+  "transfer_time",
+  "sender_bank",
+  "payer_name",
+  "claimed_ref",
+  "payer_account",
+  "guardian_note",
+  "remainder_kind",
+  "remainder_student_id",
+  "claim_id",
+] as const;
 const ALLOCATION_TEXT_KEYS = ["student_id", "obligation_id", "year_id", "kind", "amount"] as const;
 
 /** Bind the browser payload to the claim contract before it reaches the draft RPC. */
 export function allowlistClaimPayload(value: unknown): Record<string, unknown> {
-  if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error("بيانات الطلب غير صالحة");
+  if (!value || typeof value !== "object" || Array.isArray(value))
+    throw new Error("بيانات الطلب غير صالحة");
   const source = value as Record<string, unknown>;
   const out: Record<string, unknown> = {};
   for (const key of CLAIM_TEXT_KEYS) if (typeof source[key] === "string") out[key] = source[key];
-  if (typeof source["base_revision"] === "number" && Number.isInteger(source["base_revision"])) out["base_revision"] = source["base_revision"];
+  if (typeof source["base_revision"] === "number" && Number.isInteger(source["base_revision"]))
+    out["base_revision"] = source["base_revision"];
   if (!Array.isArray(source["allocations"])) throw new Error("توزيع الطلب غير صالح");
   out["allocations"] = source["allocations"].map((line: unknown) => {
-    if (!line || typeof line !== "object" || Array.isArray(line)) throw new Error("توزيع الطلب غير صالح");
-    const input = line as Record<string, unknown>, clean: Record<string, unknown> = {};
-    for (const key of ALLOCATION_TEXT_KEYS) if (typeof input[key] === "string") clean[key] = input[key];
+    if (!line || typeof line !== "object" || Array.isArray(line))
+      throw new Error("توزيع الطلب غير صالح");
+    const input = line as Record<string, unknown>,
+      clean: Record<string, unknown> = {};
+    for (const key of ALLOCATION_TEXT_KEYS)
+      if (typeof input[key] === "string") clean[key] = input[key];
     return clean;
   });
   return out;
@@ -79,25 +113,38 @@ export function allocationSummary(amount: string, allocations: readonly ClaimAll
   }
   if (allocated > total) throw new Error("التوزيع المقترح يتجاوز مبلغ الحوالة");
   if (!students.size) throw new Error("اختر ابنًا واحدًا على الأقل");
-  return { total, allocated, remaining: total - allocated, students: students.size };
+  return {
+    total,
+    allocated,
+    remaining: total - allocated,
+    students: students.size,
+  };
 }
 export function validateClaimPayload(payload: ClaimPayload, today: string) {
   if (!/^[0-9a-f-]{36}$/i.test(payload.request_key)) throw new Error("مفتاح الطلب غير صالح");
   if (!payload.account_id) throw new Error("اختر الحساب المستفيد");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(payload.transfer_date) || payload.transfer_date > today) throw new Error("تاريخ الحوالة لا يمكن أن يكون في المستقبل");
-  if (payload.transfer_time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(payload.transfer_time)) throw new Error("وقت الحوالة غير صالح");
-  if (payload.claimed_ref && payload.claimed_ref.length > 120) throw new Error("المرجع البنكي أطول من المسموح");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(payload.transfer_date) || payload.transfer_date > today)
+    throw new Error("تاريخ الحوالة لا يمكن أن يكون في المستقبل");
+  if (payload.transfer_time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(payload.transfer_time))
+    throw new Error("وقت الحوالة غير صالح");
+  if (payload.claimed_ref && payload.claimed_ref.length > 120)
+    throw new Error("المرجع البنكي أطول من المسموح");
   const summary = allocationSummary(payload.amount, payload.allocations);
   if (summary.remaining > 0n) {
-    if (payload.remainder_kind === "credit_proposed" && !payload.remainder_student_id) throw new Error("حدد الطالب للرصيد الدائن المقترح");
-    if (payload.remainder_kind === "credit_proposed" && !payload.allocations.some(a => a.student_id === payload.remainder_student_id)) throw new Error("الطالب المختار للرصيد المقترح غير موجود في التوزيع");
+    if (payload.remainder_kind === "credit_proposed" && !payload.remainder_student_id)
+      throw new Error("حدد الطالب للرصيد الدائن المقترح");
+    if (
+      payload.remainder_kind === "credit_proposed" &&
+      !payload.allocations.some((a) => a.student_id === payload.remainder_student_id)
+    )
+      throw new Error("الطالب المختار للرصيد المقترح غير موجود في التوزيع");
   }
   return summary;
 }
 export function safeSpreadsheetCell(value: unknown): string | number {
   if (typeof value === "number" && Number.isFinite(value)) return value;
   let text = value == null ? "" : String(value);
-  if (/^[\s\u0000-\u001f\u007f\ufeff]*[=+\-@]/u.test(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
+  if (hasSpreadsheetFormulaPrefix(text) || /^[\t\r\n]/.test(text)) text = "'" + text;
   return text;
 }
 export function claimWaiting(createdAt: string, now: Date): string {

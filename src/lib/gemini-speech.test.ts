@@ -20,19 +20,24 @@ describe("VPS speech format and provider boundary", () => {
     expect(() => speechWav(btoa("00"), "text/html")).toThrow();
   });
   it("keeps API keys in headers, uses an approved fixed host and reports no provider body", async () => {
-    const f = vi
-      .fn()
-      .mockResolvedValue(
-        Response.json({
-          candidates: [
-            {
-              content: {
-                parts: [{ inlineData: { data: btoa("00"), mimeType: "audio/L16;rate=24000" } }],
-              },
+    const f = vi.fn().mockResolvedValue(
+      Response.json({
+        candidates: [
+          {
+            content: {
+              parts: [
+                {
+                  inlineData: {
+                    data: btoa("00"),
+                    mimeType: "audio/L16;rate=24000",
+                  },
+                },
+              ],
             },
-          ],
-        }),
-      );
+          },
+        ],
+      }),
+    );
     expect((await geminiSpeech("اسم اصطناعي", "synthetic-key", undefined, f)).type).toBe(
       "audio/wav",
     );

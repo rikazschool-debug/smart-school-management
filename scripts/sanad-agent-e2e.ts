@@ -94,7 +94,10 @@ try {
   );
   const school = [...tracker.schools][0]!;
   must(
-    await admin.rpc("_test_sandbox_register", { _org: org, _label: `sanad-agent ${tracker.id}` }),
+    await admin.rpc("_test_sandbox_register", {
+      _org: org,
+      _label: `sanad-agent ${tracker.id}`,
+    }),
     "register sandbox",
   );
   const year = must(
@@ -129,7 +132,11 @@ try {
     "grade",
   ).id;
   must(
-    await owner.c.rpc("school_year_grades_set", { _school: school, _year: year, _grades: [grade] }),
+    await owner.c.rpc("school_year_grades_set", {
+      _school: school,
+      _year: year,
+      _grades: [grade],
+    }),
     "offer grade",
   );
   const term = must(
@@ -204,7 +211,13 @@ try {
     }),
     "price",
   );
-  must(await owner.c.rpc("sf_create_tuition", { _student: studentId, _year: year }), "tuition");
+  must(
+    await owner.c.rpc("sf_create_tuition", {
+      _student: studentId,
+      _year: year,
+    }),
+    "tuition",
+  );
   const ctx = {
     orgId: org,
     userId: owner.id,
@@ -301,7 +314,11 @@ try {
   const receipts = must(
     await owner.c.rpc("sf_student_receipts", { _student: studentId }),
     "receipts",
-  ) as Array<{ collection_id: string; number?: string; snapshot?: { payer_name?: string } }>;
+  ) as Array<{
+    collection_id: string;
+    number?: string;
+    snapshot?: { payer_name?: string };
+  }>;
   check(
     "the real internal receipt can be read after execution",
     receipts.some((r) => r.collection_id === first.collectionId && !!r.number),
@@ -453,7 +470,9 @@ try {
     ).section_id === section,
   );
   const executed = must(
-    await owner.c.rpc("sanad_placement_execute", { _action: placement.actionId }),
+    await owner.c.rpc("sanad_placement_execute", {
+      _action: placement.actionId,
+    }),
     "execute placement",
   ) as { status: string; enrollmentId: string };
   check(
@@ -470,7 +489,9 @@ try {
     executed,
   );
   const replay = must(
-    await owner.c.rpc("sanad_placement_execute", { _action: placement.actionId }),
+    await owner.c.rpc("sanad_placement_execute", {
+      _action: placement.actionId,
+    }),
     "replay placement",
   ) as { enrollmentId: string; replayed: boolean };
   check(
@@ -489,7 +510,11 @@ try {
   );
   check(
     "another actor cannot execute the placement preview",
-    !!(await outsider.c.rpc("sanad_placement_execute", { _action: placement.actionId })).error,
+    !!(
+      await outsider.c.rpc("sanad_placement_execute", {
+        _action: placement.actionId,
+      })
+    ).error,
   );
   const stale = must(
     await owner.c.rpc("sanad_placement_prepare", {
@@ -501,7 +526,10 @@ try {
     "stale preview",
   ) as { actionId: string };
   must(
-    await owner.c.rpc("student_place", { _student: studentId, _section: section }),
+    await owner.c.rpc("student_place", {
+      _student: studentId,
+      _section: section,
+    }),
     "change after preview",
   );
   const staleResult = must(
@@ -550,7 +578,9 @@ try {
     "fill capacity",
   );
   const fullResult = must(
-    await owner.c.rpc("sanad_placement_execute", { _action: fullPreview.actionId }),
+    await owner.c.rpc("sanad_placement_execute", {
+      _action: fullPreview.actionId,
+    }),
     "capacity refusal",
   ) as { status: string };
   check(
@@ -705,7 +735,11 @@ try {
       const g = must(
         await admin
           .from("guardians")
-          .insert({ school_id: school, full_name: "ولي سند الاصطناعي", user_id: u.id })
+          .insert({
+            school_id: school,
+            full_name: "ولي سند الاصطناعي",
+            user_id: u.id,
+          })
           .select("id")
           .single(),
         "guardian",
@@ -787,7 +821,11 @@ try {
     );
     check(
       `${tag} cannot execute owner's preview`,
-      !!(await u.c.rpc("sanad_placement_execute", { _action: placement.actionId })).error,
+      !!(
+        await u.c.rpc("sanad_placement_execute", {
+          _action: placement.actionId,
+        })
+      ).error,
     );
     if (tag === "principal") {
       must(
@@ -796,7 +834,12 @@ try {
           _user: u.id,
           _changes: {
             overrides: [
-              { section: "people_family", action: "place", effect: "grant", scope: "branch" },
+              {
+                section: "people_family",
+                action: "place",
+                effect: "grant",
+                scope: "branch",
+              },
             ],
           },
           _reason: "تفويض اختبار التسكين",
@@ -818,7 +861,12 @@ try {
           _user: u.id,
           _changes: {
             overrides: [
-              { section: "people_family", action: "place", effect: "deny", scope: "branch" },
+              {
+                section: "people_family",
+                action: "place",
+                effect: "deny",
+                scope: "branch",
+              },
             ],
           },
           _reason: "سحب تفويض اختبار التسكين",
@@ -827,7 +875,11 @@ try {
       );
       check(
         "permission revocation after preview blocks confirmation",
-        !!(await u.c.rpc("sanad_placement_execute", { _action: delegated.actionId })).error,
+        !!(
+          await u.c.rpc("sanad_placement_execute", {
+            _action: delegated.actionId,
+          })
+        ).error,
       );
     }
   }
@@ -862,7 +914,12 @@ try {
     const { runSanadAgent } = await import("../src/lib/sanad-agent.server.ts");
     const reply = await runSanadAgent(
       owner.c,
-      [{ role: "user", text: `ابحث عن الطالب الذي رقمه ${studentNumber} واذكر اسمه فقط.` }],
+      [
+        {
+          role: "user",
+          text: `ابحث عن الطالب الذي رقمه ${studentNumber} واذكر اسمه فقط.`,
+        },
+      ],
       ctx,
     );
     check(

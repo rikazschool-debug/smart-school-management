@@ -1,27 +1,62 @@
-import { expect, it, vi } from 'vitest';
-import { readStudentCollectionHistory, receiptAcademicYears } from '@/lib/student-finance/receipt-history';
+import { expect, it, vi } from "vitest";
+import {
+  readStudentCollectionHistory,
+  receiptAcademicYears,
+} from "@/lib/student-finance/receipt-history";
 
-const years = [{ id: 'old', name: '1449/1450' }, { id: 'current', name: '2027/2028' }, { id: 'denied', name: '1448/1449' }];
-const receipt = { number: 'RC-000022', snapshot: { year: '1449/1450', amount: 100, allocations: [{ year: '1449/1450', amount: 100 }] }, collection_year: '2027/2028' };
-it('retains the original fee year rather than borrowing the workspace or payment-date year', () => {
-  expect(receiptAcademicYears(receipt)).toEqual(['1449/1450']);
+const years = [
+  { id: "old", name: "1449/1450" },
+  { id: "current", name: "2027/2028" },
+  { id: "denied", name: "1448/1449" },
+];
+const receipt = {
+  number: "RC-000022",
+  snapshot: {
+    year: "1449/1450",
+    amount: 100,
+    allocations: [{ year: "1449/1450", amount: 100 }],
+  },
+  collection_year: "2027/2028",
+};
+it("retains the original fee year rather than borrowing the workspace or payment-date year", () => {
+  expect(receiptAcademicYears(receipt)).toEqual(["1449/1450"]);
 });
-it('reads authorized old collections while current-year account totals remain separate', async () => {
-  const read = vi.fn(async (year: string) => ({ collections: year === 'old' ? [{ id: 'saved-100', amount: 100 }] : [] }));
-  const result = await readStudentCollectionHistory(years, async id => id !== 'denied', read);
-  expect(result.collections).toEqual([{ id: 'saved-100', amount: 100, fee_years: ['1449/1450'] }]);
-  expect(read.mock.calls.map(call => call[0])).toEqual(['old', 'current']);
-  expect(result.readableNames).toEqual(['1449/1450', '2027/2028']);
+it("reads authorized old collections while current-year account totals remain separate", async () => {
+  const read = vi.fn(async (year: string) => ({
+    collections: year === "old" ? [{ id: "saved-100", amount: 100 }] : [],
+  }));
+  const result = await readStudentCollectionHistory(years, async (id) => id !== "denied", read);
+  expect(result.collections).toEqual([{ id: "saved-100", amount: 100, fee_years: ["1449/1450"] }]);
+  expect(read.mock.calls.map((call) => call[0])).toEqual(["old", "current"]);
+  expect(result.readableNames).toEqual(["1449/1450", "2027/2028"]);
 });
-it('deduplicates a receipt allocated across two readable years without doubling its amount', async () => {
-  const result = await readStudentCollectionHistory(years.slice(0, 2), async () => true, async () => ({ collections: [{ id: 'one', amount: 100 }] }));
-  expect(result.collections).toEqual([{ id: 'one', amount: 100, fee_years: ['1449/1450', '2027/2028'] }]);
+it("deduplicates a receipt allocated across two readable years without doubling its amount", async () => {
+  const result = await readStudentCollectionHistory(
+    years.slice(0, 2),
+    async () => true,
+    async () => ({ collections: [{ id: "one", amount: 100 }] }),
+  );
+  expect(result.collections).toEqual([
+    { id: "one", amount: 100, fee_years: ["1449/1450", "2027/2028"] },
+  ]);
 });
-it('fails closed when year permission checks fail rather than treating failure as all-years access', async () => {
+it("fails closed when year permission checks fail rather than treating failure as all-years access", async () => {
   const read = vi.fn();
-  await expect(readStudentCollectionHistory(years, async () => { throw new Error('permission unavailable'); }, read)).rejects.toThrow('permission unavailable');
+  await expect(
+    readStudentCollectionHistory(
+      years,
+      async () => {
+        throw new Error("permission unavailable");
+      },
+      read,
+    ),
+  ).rejects.toThrow("permission unavailable");
   expect(read).not.toHaveBeenCalled();
 });
-it('retains mixed original fee-year labels without using them as a receipt authorization filter', () => {
-  expect(receiptAcademicYears({ snapshot: { allocations: [{ year: '1449/1450' }, { year: '1448/1449' }] } })).toEqual(['1449/1450', '1448/1449']);
+it("retains mixed original fee-year labels without using them as a receipt authorization filter", () => {
+  expect(
+    receiptAcademicYears({
+      snapshot: { allocations: [{ year: "1449/1450" }, { year: "1448/1449" }] },
+    }),
+  ).toEqual(["1449/1450", "1448/1449"]);
 });

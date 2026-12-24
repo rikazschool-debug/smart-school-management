@@ -5,10 +5,33 @@ import { db } from "@/components/crud-page";
 // UI mirror only — every support_* RPC re-checks the same rule (owner, or perm section "support" base + grants − deny).
 export type Branch = { id: string; name: string };
 export type SupportCaps = {
-  view: Branch[]; create: Branch[]; assign: Branch[]; transfer: Branch[]; status: Branch[];
-  follow: Branch[]; followers: Branch[]; export: Branch[]; settings: boolean; owner: boolean; following: number; assign_new: Branch[];
+  view: Branch[];
+  create: Branch[];
+  assign: Branch[];
+  transfer: Branch[];
+  status: Branch[];
+  follow: Branch[];
+  followers: Branch[];
+  export: Branch[];
+  settings: boolean;
+  owner: boolean;
+  following: number;
+  assign_new: Branch[];
 };
-export const NO_CAPS: SupportCaps = { view: [], create: [], assign: [], transfer: [], status: [], follow: [], followers: [], export: [], settings: false, owner: false, following: 0, assign_new: [] };
+export const NO_CAPS: SupportCaps = {
+  view: [],
+  create: [],
+  assign: [],
+  transfer: [],
+  status: [],
+  follow: [],
+  followers: [],
+  export: [],
+  settings: false,
+  owner: false,
+  following: 0,
+  assign_new: [],
+};
 
 export function useSupportCaps(orgId: string | null | undefined) {
   return useQuery({

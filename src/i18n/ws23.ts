@@ -1,4 +1,12 @@
-import { latinNumberLocale, fmtDate, fmtTime, getLang, registerDict, translate, type Dict } from "./core";
+import {
+  latinNumberLocale,
+  fmtDate,
+  fmtTime,
+  getLang,
+  registerDict,
+  translate,
+  type Dict,
+} from "./core";
 
 /** Communication batch (ws/23): chat, circulars, collaboration, notifications, virtual classes. Registered with one import line in dict.ts. */
 const ar: Dict = {
@@ -77,7 +85,8 @@ const ar: Dict = {
   "ws23.circs.64": "تأكيد النشر لهؤلاء",
   "ws23.circs.65": "إلغاء",
   "ws23.circs.66": "نُشر الإصدار {p0}؛ النص السابق محفوظ",
-  "ws23.circs.67": "التعديل الجوهري ينشئ إصدارًا جديدًا لنفس المستلمين، ويُحفظ النص السابق كما أُقرّ به.",
+  "ws23.circs.67":
+    "التعديل الجوهري ينشئ إصدارًا جديدًا لنفس المستلمين، ويُحفظ النص السابق كما أُقرّ به.",
   "ws23.circs.68": "المحتوى",
   "ws23.circs.69": "يتطلب إقرارًا جديدًا على هذا الإصدار",
   "ws23.circs.70": "نشر الإصدار",
@@ -132,7 +141,8 @@ const ar: Dict = {
   "ws23.circs.119": "النشر داخل مدرستك فقط. النشر على عدة فروع لمالك المؤسسة.",
   "ws23.circs.120": "المدرسة",
   "ws23.circs.121": "الجمهور (يُتحقق منه في الخادم ويُحفظ عند النشر)",
-  "ws23.circs.122": "كيف يُجمع الجمهور: يُختار الفرع أولًا، ثم داخل كل فرع يُضم كل من يطابق أيًّا من الاختيارات (مسمى وظيفي أو طلاب/أولياء أمور أو قسم أو مجموعة أو فرد). من يملك أكثر من عضوية يُحسب مرة واحدة، والعضويات غير المفعّلة تُستبعد.",
+  "ws23.circs.122":
+    "كيف يُجمع الجمهور: يُختار الفرع أولًا، ثم داخل كل فرع يُضم كل من يطابق أيًّا من الاختيارات (مسمى وظيفي أو طلاب/أولياء أمور أو قسم أو مجموعة أو فرد). من يملك أكثر من عضوية يُحسب مرة واحدة، والعضويات غير المفعّلة تُستبعد.",
   "ws23.circs.123": " الأقسام والمجموعات والأفراد من كل الفروع المختارة.",
   "ws23.circs.124": "الموظفون حسب المسمى الوظيفي في",
   "ws23.circs.125": "الفروع المحددة",
@@ -182,11 +192,13 @@ const ar: Dict = {
   "ws23.classes.11": "طالب •",
   "ws23.classes.12": "عضو",
   "ws23.classes.13": "الأعضاء",
-  "ws23.classes.14": "لا يوجد أعضاء في هذه المجموعة بعد غير المدير. يُضاف الطلاب والمعلمون وأولياء الأمور تلقائيًا عند اكتمال التسكين والتكليف والعلاقات الموثقة وتجهيز حساباتهم.",
+  "ws23.classes.14":
+    "لا يوجد أعضاء في هذه المجموعة بعد غير المدير. يُضاف الطلاب والمعلمون وأولياء الأمور تلقائيًا عند اكتمال التسكين والتكليف والعلاقات الموثقة وتجهيز حساباتهم.",
   "ws23.classes.15": "العودة إلى مجموعة الشعبة",
   "ws23.classes.16": "أنت تدير هذه المجموعة",
   "ws23.classes.17": "المجموعة غير متاحة لك",
-  "ws23.classes.18": "مدير المدرسة يُضاف مشرفًا تلقائيًا؛ إن لم تظهر الرسائل فأنت تدير من حساب المالك. استخدم إدارة الأعضاء.",
+  "ws23.classes.18":
+    "مدير المدرسة يُضاف مشرفًا تلقائيًا؛ إن لم تظهر الرسائل فأنت تدير من حساب المالك. استخدم إدارة الأعضاء.",
   "ws23.classes.19": "تأكد من اعتماد تكليفك أو علاقتك بالشعبة.",
   "ws23.classes.20": "النشر لجميع الأعضاء",
   "ws23.classes.21": "النشر للمعلمين والمشرفين فقط",
@@ -204,7 +216,8 @@ const ar: Dict = {
   "ws23.classes.33": "أُضيف العضو",
   "ws23.classes.34": "إضافة",
   "ws23.classes.35": "لا يوجد موظفون متاحون",
-  "ws23.classes.36": "الطالب وولي الأمر يُضافان تلقائيًا من التسكين والعلاقة الموثقة فقط. العضوية اليدوية تمنح المحادثة فقط.",
+  "ws23.classes.36":
+    "الطالب وولي الأمر يُضافان تلقائيًا من التسكين والعلاقة الموثقة فقط. العضوية اليدوية تمنح المحادثة فقط.",
   "ws23.classes.37": "مشرف",
   "ws23.classes.38": "حُفظ الدور",
   "ws23.classes.39": "إلغاء الإشراف",
@@ -265,7 +278,8 @@ const ar: Dict = {
   "ws23.collabc.39": "تعذّر رفع {p0}",
   "ws23.collabc.40": "حُفظت المادة، وبعض المرفقات لم تُرفع",
   "ws23.collabc.41": "حُفظت المادة",
-  "ws23.collabc.42": "شارك مادة مع زملائك في المجموعة: اكتب عنوانًا واضحًا ووصفًا مختصرًا، واختر التصنيف، ثم أرفق الملفات إن وُجدت. المرحلة والصف والمرفقات اختيارية.",
+  "ws23.collabc.42":
+    "شارك مادة مع زملائك في المجموعة: اكتب عنوانًا واضحًا ووصفًا مختصرًا، واختر التصنيف، ثم أرفق الملفات إن وُجدت. المرحلة والصف والمرفقات اختيارية.",
   "ws23.collabc.43": "مثال: ورقة عمل الكسور العشرية",
   "ws23.collabc.44": "حرفان على الأقل.",
   "ws23.collabc.45": "الشرح / الوصف",
@@ -538,7 +552,8 @@ const ar: Dict = {
   "ws23.gp.66": "من تاريخ الانضمام",
   "ws23.gp.67": "التاريخ كاملًا (اختيار صريح)",
   "ws23.gp.68": "السماح بالمرفقات",
-  "ws23.gp.69": "تغيير «التاريخ كاملًا» ينطبق على من يُضاف بعد الحفظ. إذا عدّل مسؤول آخر الإعدادات في الوقت نفسه سيُرفض الحفظ لتعيد المحاولة على أحدث نسخة.",
+  "ws23.gp.69":
+    "تغيير «التاريخ كاملًا» ينطبق على من يُضاف بعد الحفظ. إذا عدّل مسؤول آخر الإعدادات في الوقت نفسه سيُرفض الحفظ لتعيد المحاولة على أحدث نسخة.",
   "ws23.gp.70": "حفظ",
   "ws23.gp.71": "إلغاء",
   "ws23.manage.1": "المجموعات",
@@ -548,7 +563,8 @@ const ar: Dict = {
   "ws23.manage.5": "لا توجد مجموعات بعد",
   "ws23.manage.6": "أنشئ لجنة أو فريق عمل من «إنشاء مجموعة».",
   "ws23.manage.7": "إنشاء المجموعات لمالك المؤسسة أو مدير المدرسة.",
-  "ws23.manage.8": "تظهر لك هنا بيانات المجموعات وأعضاؤها للإدارة. محتوى الرسائل لا يظهر إلا إذا كنت عضوًا فيها.",
+  "ws23.manage.8":
+    "تظهر لك هنا بيانات المجموعات وأعضاؤها للإدارة. محتوى الرسائل لا يظهر إلا إذا كنت عضوًا فيها.",
   "ws23.manage.9": "مشتقة",
   "ws23.manage.10": "يدوية",
   "ws23.manage.11": "المدرسة",
@@ -614,7 +630,8 @@ const ar: Dict = {
   "ws23.manage.71": "السماح بالرسائل الخاصة بين الموظفين (مجموعات العمل تبقى متاحة دائمًا)",
   "ws23.manage.72": "مهلة تعديل/حذف الرسالة لصاحبها (دقائق)",
   "ws23.manage.73": "الجهات الإدارية التي يستطيع ولي الأمر مراسلتها",
-  "ws23.manage.74": "سياسة الخصوصية: عضوية الإدارة لا تمنح قراءة المحادثات الخاصة. الاطلاع الاستثنائي الوحيد هو على الرسالة المُبلَّغ عنها عند مراجعة بلاغ، ويُسجَّل في سجل التدقيق.",
+  "ws23.manage.74":
+    "سياسة الخصوصية: عضوية الإدارة لا تمنح قراءة المحادثات الخاصة. الاطلاع الاستثنائي الوحيد هو على الرسالة المُبلَّغ عنها عند مراجعة بلاغ، ويُسجَّل في سجل التدقيق.",
   "ws23.manage.75": "حفظ لكل فروع المجموعة",
   "ws23.manage.76": "إعدادات المحادثة العامة على مستوى المجموعة ويعدّلها مدير النظام فقط.",
   "ws23.manage.77": "لا توجد بلاغات",
@@ -682,7 +699,8 @@ const ar: Dict = {
   "ws23.nc.1": "محادثة جديدة",
   "ws23.nc.2": "مع ولي أمر",
   "ws23.nc.3": "مع زميل أو الإدارة",
-  "ws23.nc.4": "المحادثات الخاصة مع الطلاب وأولياء الأمور متوقفة. التواصل العام عبر «مجموعة الفصل» داخل الفصل الرقمي، والأمور الفردية مع إدارة المدرسة أو الوكيل أو الموجّه الطلابي.",
+  "ws23.nc.4":
+    "المحادثات الخاصة مع الطلاب وأولياء الأمور متوقفة. التواصل العام عبر «مجموعة الفصل» داخل الفصل الرقمي، والأمور الفردية مع إدارة المدرسة أو الوكيل أو الموجّه الطلابي.",
   "ws23.nc.5": "فُتحت المحادثة لكن تعذر إرسال الرسالة: ",
   "ws23.nc.6": "{p0} — شعبة {p1} ({p2})",
   "ws23.nc.7": "الطالب",
@@ -712,14 +730,17 @@ const ar: Dict = {
   "ws23.nc.31": "تبديل الابن",
   "ws23.nc.32": "لا توجد جهة إدارية مسموحة في مدرسة هذا الابن حاليًا.",
   "ws23.nc.33": "بدء التواصل",
-  "ws23.nc.34": "راسل إدارة مدرستك أو الموجّه الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل فصلك الافتراضي.",
+  "ws23.nc.34":
+    "راسل إدارة مدرستك أو الموجّه الطلابي. للتواصل مع المعلمين استخدم «مجموعة الفصل» داخل فصلك الافتراضي.",
   "ws23.nc.35": "لا توجد جهة إدارية متاحة في مدرستك حاليًا",
   "ws23.nc.36": "المراسلة المعتادة",
   "ws23.nc.37": "خدمة العملاء — أي مدرسة وأي شخص",
-  "ws23.nc.38": "ابحث بالاسم واختر الفرع والدور؛ يشمل الموظفين وأولياء الأمور في المدارس المصرح لك بها.",
+  "ws23.nc.38":
+    "ابحث بالاسم واختر الفرع والدور؛ يشمل الموظفين وأولياء الأمور في المدارس المصرح لك بها.",
   "ws23.nc.39": "زملاء هذه المدرسة",
   "ws23.nc.40": "زميل في فرع آخر",
-  "ws23.nc.41": "ابحث بالاسم واختر الفرع؛ يظهر بجوار كل اسم الدور والفرع. المراسلة لا تمنح وصولًا لبيانات الفرع الآخر.",
+  "ws23.nc.41":
+    "ابحث بالاسم واختر الفرع؛ يظهر بجوار كل اسم الدور والفرع. المراسلة لا تمنح وصولًا لبيانات الفرع الآخر.",
   "ws23.nc.42": "الدليل يعرض موظفي جميع فروع المجموعة الساريين، دون أرقام هواتف أو بريد.",
   "ws23.nc.43": "الدليل يعرض موظفي هذه المدرسة الساريين فقط، دون أرقام هواتف أو بريد.",
   "ws23.nc.44": "الشخص",
@@ -764,7 +785,8 @@ const ar: Dict = {
   "ws23.thread.15": "أرشفة لدي",
   "ws23.thread.16": "المرفقات",
   "ws23.thread.17": "الأعضاء والإعدادات",
-  "ws23.thread.18": "🔒 هذه المجموعة مؤرشفة: الرسائل السابقة للقراءة فقط، ولا يمكن الإرسال أو الرد أو إضافة مرفقات.",
+  "ws23.thread.18":
+    "🔒 هذه المجموعة مؤرشفة: الرسائل السابقة للقراءة فقط، ولا يمكن الإرسال أو الرد أو إضافة مرفقات.",
   "ws23.thread.19": "هذه المحادثة في أرشيفك أنت فقط؛ ما زالت نشطة للآخرين ويمكنك الإرسال فيها.",
   "ws23.thread.20": "مرفق",
   "ws23.thread.21": "جارٍ التحميل…",
@@ -820,14 +842,16 @@ const ar: Dict = {
   "ws23.vci.3": "اختر مدرسة أولًا",
   "ws23.vci.4": "الحصص الافتراضية تُدار لكل مدرسة من قائمة المدارس أعلى الصفحة.",
   "ws23.vci.5": "الحصص الافتراضية",
-  "ws23.vci.6": "صوت جماعي ومشاركة شاشة لطلاب الفصل — جدولة مستقلة عن الجدول المدرسي، مع سجل حضور بالتوقيت.",
+  "ws23.vci.6":
+    "صوت جماعي ومشاركة شاشة لطلاب الفصل — جدولة مستقلة عن الجدول المدرسي، مع سجل حضور بالتوقيت.",
   "ws23.vcr.1": "غرفة الحصة الافتراضية | ركاز",
   "ws23.vcr.2": "صوت جماعي ومشاركة شاشة بين المعلم وطلاب الفصل",
   "ws23.vcr.3": "الحصة الافتراضية",
   "ws23.vcr.4": "المعلم يدير الصوت ومشاركة الشاشة؛ ارفع يدك لطلب الكلام.",
   "ws23.xb.1": "حُفظ إعداد التواصل بين الفروع",
   "ws23.xb.2": "التواصل بين الفروع",
-  "ws23.xb.3": "يسمح للموظفين والمعلمين بمراسلة زملائهم في فروع المجموعة الأخرى. المراسلة لا تمنح أي وصول لملفات الفرع الآخر أو بيانات طلابه، ولا تشمل الطلاب وأولياء الأمور.",
+  "ws23.xb.3":
+    "يسمح للموظفين والمعلمين بمراسلة زملائهم في فروع المجموعة الأخرى. المراسلة لا تمنح أي وصول لملفات الفرع الآخر أو بيانات طلابه، ولا تشمل الطلاب وأولياء الأمور.",
   "ws23.xb.4": "متوقف",
   "ws23.xb.5": "لكل الموظفين",
   "ws23.xb.6": "لفروع وأدوار محددة",
@@ -869,11 +893,13 @@ const en: Dict = {
   "ws23.calls.1": "Phone calls — Rikaz",
   "ws23.calls.2": "Call dashboard, call log, follow-ups and call reports.",
   "ws23.calls.3": "Phone calls",
-  "ws23.calls.4": "Call dashboard, calls and follow-ups — tickets stay in «Technical support and help».",
+  "ws23.calls.4":
+    "Call dashboard, calls and follow-ups — tickets stay in «Technical support and help».",
   "ws23.calls.5": "Call sections",
   "ws23.circ.1": "Circulars — Rikaz",
   "ws23.circ.2": "Circulars",
-  "ws23.circ.3": "Circulars addressed to you and those issued by school administration, with read and acknowledgement.",
+  "ws23.circ.3":
+    "Circulars addressed to you and those issued by school administration, with read and acknowledgement.",
   "ws23.circs.1": "Draft",
   "ws23.circs.2": "Published",
   "ws23.circs.3": "Archived",
@@ -921,7 +947,8 @@ const en: Dict = {
   "ws23.circs.45": "This circular changed since you received it (current version",
   "ws23.circs.46": " This version requires a new acknowledgement.",
   "ws23.circs.47": "You acknowledged reading version",
-  "ws23.circs.48": "Opening the circular is not an acknowledgement. Click to acknowledge reading version",
+  "ws23.circs.48":
+    "Opening the circular is not an acknowledgement. Click to acknowledge reading version",
   "ws23.circs.49": "Your acknowledgement was recorded",
   "ws23.circs.50": "Acknowledge reading",
   "ws23.circs.51": "Edit draft",
@@ -930,7 +957,8 @@ const en: Dict = {
   "ws23.circs.54": "Revised version",
   "ws23.circs.55": "A reminder was sent to {p0} (once a day)",
   "ws23.circs.56": "Remind those who have not acknowledged",
-  "ws23.circs.57": "The circular was reopened; the deadline and acknowledgements are unchanged and no alerts were sent",
+  "ws23.circs.57":
+    "The circular was reopened; the deadline and acknowledgements are unchanged and no alerts were sent",
   "ws23.circs.58": "Reopen",
   "ws23.circs.59": "Archiving stops acknowledgement and reminders and keeps the record. Continue?",
   "ws23.circs.60": "Archive",
@@ -940,7 +968,8 @@ const en: Dict = {
   "ws23.circs.64": "Confirm publishing to these recipients",
   "ws23.circs.65": "Cancel",
   "ws23.circs.66": "Version {p0} published; the previous text is kept",
-  "ws23.circs.67": "A substantive edit creates a new version for the same recipients, and the previous text is kept as it was acknowledged.",
+  "ws23.circs.67":
+    "A substantive edit creates a new version for the same recipients, and the previous text is kept as it was acknowledged.",
   "ws23.circs.68": "Content",
   "ws23.circs.69": "Requires a new acknowledgement of this version",
   "ws23.circs.70": "Publish version",
@@ -983,7 +1012,8 @@ const en: Dict = {
   "ws23.circs.107": "Publisher",
   "ws23.circs.108": "School administration — {p0}",
   "ws23.circs.109": "Organization administration — {p0}",
-  "ws23.circs.110": "Set automatically from the scope; you cannot publish on behalf of another party.",
+  "ws23.circs.110":
+    "Set automatically from the scope; you cannot publish on behalf of another party.",
   "ws23.circs.111": "Priority",
   "ws23.circs.112": "Requires acknowledgement of reading",
   "ws23.circs.113": "Acknowledgement deadline",
@@ -992,10 +1022,12 @@ const en: Dict = {
   "ws23.circs.116": "This school only",
   "ws23.circs.117": "All branches",
   "ws23.circs.118": "Several schools and branches",
-  "ws23.circs.119": "Publishing is limited to your own school. Publishing to several branches is for the organization owner.",
+  "ws23.circs.119":
+    "Publishing is limited to your own school. Publishing to several branches is for the organization owner.",
   "ws23.circs.120": "School",
   "ws23.circs.121": "Audience (verified on the server and saved at publishing)",
-  "ws23.circs.122": "How the audience is built: the branch is chosen first, then within each branch everyone matching any of the choices is included (job title, students/guardians, department, group or individual). A person with more than one membership is counted once, and inactive memberships are excluded.",
+  "ws23.circs.122":
+    "How the audience is built: the branch is chosen first, then within each branch everyone matching any of the choices is included (job title, students/guardians, department, group or individual). A person with more than one membership is counted once, and inactive memberships are excluded.",
   "ws23.circs.123": " Departments, groups and individuals from all selected branches.",
   "ws23.circs.124": "Staff by job title in",
   "ws23.circs.125": "the selected branches",
@@ -1006,7 +1038,8 @@ const en: Dict = {
   "ws23.circs.130": "Students and guardians (added only when you select them)",
   "ws23.circs.131": "Students",
   "ws23.circs.132": "Guardians",
-  "ws23.circs.133": "Without choosing a stage, grade or section, all students of the selected branches are targeted",
+  "ws23.circs.133":
+    "Without choosing a stage, grade or section, all students of the selected branches are targeted",
   "ws23.circs.134": " and their verified guardians",
   "ws23.circs.135": "Section",
   "ws23.circs.136": "Departments and the people linked to them:",
@@ -1022,7 +1055,8 @@ const en: Dict = {
   "ws23.circs.146": "Draft saved",
   "ws23.circs.147": "Save as draft",
   "ws23.circs.148": "Close",
-  "ws23.circs.149": "After saving you can attach files, then open the draft from the list to publish it.",
+  "ws23.circs.149":
+    "After saving you can attach files, then open the draft from the list to publish it.",
   "ws23.circs.150": "Staff by title",
   "ws23.circs.151": "Departments",
   "ws23.circs.152": "Groups",
@@ -1034,7 +1068,8 @@ const en: Dict = {
   "ws23.circs.158": "Excluded (",
   "ws23.classes.1": "This class's group is not available to you",
   "ws23.classes.2": "You have no class groups in the current year",
-  "ws23.classes.3": "The class group appears automatically from placement, teacher assignment and the verified guardian relationship.",
+  "ws23.classes.3":
+    "The class group appears automatically from placement, teacher assignment and the verified guardian relationship.",
   "ws23.classes.4": "My children:",
   "ws23.classes.5": "Teachers:",
   "ws23.classes.6": "Not assigned yet",
@@ -1045,11 +1080,13 @@ const en: Dict = {
   "ws23.classes.11": "Student •",
   "ws23.classes.12": "Member",
   "ws23.classes.13": "Members",
-  "ws23.classes.14": "This group has no members yet besides the manager. Students, teachers and guardians are added automatically once placement, assignment, verified relationships and account setup are complete.",
+  "ws23.classes.14":
+    "This group has no members yet besides the manager. Students, teachers and guardians are added automatically once placement, assignment, verified relationships and account setup are complete.",
   "ws23.classes.15": "Back to the section group",
   "ws23.classes.16": "You manage this group",
   "ws23.classes.17": "The group is not available to you",
-  "ws23.classes.18": "The school principal is added as a moderator automatically; if messages do not appear, you are managing from the owner account. Use member management.",
+  "ws23.classes.18":
+    "The school principal is added as a moderator automatically; if messages do not appear, you are managing from the owner account. Use member management.",
   "ws23.classes.19": "Make sure your assignment or your relationship to the section is approved.",
   "ws23.classes.20": "Everyone can post",
   "ws23.classes.21": "Only teachers and moderators can post",
@@ -1067,7 +1104,8 @@ const en: Dict = {
   "ws23.classes.33": "Member added",
   "ws23.classes.34": "Add",
   "ws23.classes.35": "No staff available",
-  "ws23.classes.36": "Students and guardians are added automatically only from placement and the verified relationship. A manual membership grants the conversation only.",
+  "ws23.classes.36":
+    "Students and guardians are added automatically only from placement and the verified relationship. A manual membership grants the conversation only.",
   "ws23.classes.37": "Moderator",
   "ws23.classes.38": "Role saved",
   "ws23.classes.39": "Remove moderator",
@@ -1095,10 +1133,12 @@ const en: Dict = {
   "ws23.classes.61": "Who can post",
   "ws23.classes.62": "Allow replies",
   "ws23.classes.63": "Allow attachments",
-  "ws23.classes.64": "Membership is automatic from placement, assignment and relationships, plus the manager's decisions.",
+  "ws23.classes.64":
+    "Membership is automatic from placement, assignment and relationships, plus the manager's decisions.",
   "ws23.collab.1": "Collaboration — Rikaz",
   "ws23.collab.2": "The professional community and digital library within the educational group.",
-  "ws23.collab.3": "Professional sharing and a protected digital library across the organization's branches.",
+  "ws23.collab.3":
+    "Professional sharing and a protected digital library across the organization's branches.",
   "ws23.collabc.13": "Activities",
   "ws23.collabc.14": "Teaching materials",
   "ws23.collabc.15": "Worksheets",
@@ -1128,7 +1168,8 @@ const en: Dict = {
   "ws23.collabc.39": "Could not upload {p0}",
   "ws23.collabc.40": "Material saved, but some attachments were not uploaded",
   "ws23.collabc.41": "Material saved",
-  "ws23.collabc.42": "Share a material with your colleagues in the group: write a clear title and short description, choose the category, then attach files if any. Stage, grade and attachments are optional.",
+  "ws23.collabc.42":
+    "Share a material with your colleagues in the group: write a clear title and short description, choose the category, then attach files if any. Stage, grade and attachments are optional.",
   "ws23.collabc.43": "Example: Decimal fractions worksheet",
   "ws23.collabc.44": "At least two characters.",
   "ws23.collabc.45": "Explanation / description",
@@ -1140,7 +1181,8 @@ const en: Dict = {
   "ws23.collabc.51": "Grade",
   "ws23.collabc.52": "Choose the stage first",
   "ws23.collabc.53": "— not specified —",
-  "ws23.collabc.54": "Choosing the stage and grade is optional and helps colleagues find the right material.",
+  "ws23.collabc.54":
+    "Choosing the stage and grade is optional and helps colleagues find the right material.",
   "ws23.collabc.55": "Attachments",
   "ws23.collabc.56": "Add files",
   "ws23.collabc.57": "Remove {p0}",
@@ -1149,7 +1191,8 @@ const en: Dict = {
   "ws23.collabc.60": "Save",
   "ws23.comm.1": "Communication — Rikaz",
   "ws23.comm.2": "Groups",
-  "ws23.comm.3": "Administrative groups you are authorized for. Class groups live inside the virtual classrooms.",
+  "ws23.comm.3":
+    "Administrative groups you are authorized for. Class groups live inside the virtual classrooms.",
   "ws23.comm.4": "Manage groups",
   "ws23.comm.5": "Create groups, their members and communication settings.",
   "ws23.comm.6": "Search conversations and messages",
@@ -1230,7 +1273,8 @@ const en: Dict = {
   "ws23.cset.13": "Everyone",
   "ws23.cset.14": "Select a school from the context bar first",
   "ws23.cset.15": "Chat settings",
-  "ws23.cset.16": "Your organization's settings only. This permission does not allow reading private conversations or their files.",
+  "ws23.cset.16":
+    "Your organization's settings only. This permission does not allow reading private conversations or their files.",
   "ws23.cset.17": "Settings change log",
   "ws23.cset.18": "Added",
   "ws23.cset.19": "Edited",
@@ -1380,7 +1424,8 @@ const en: Dict = {
   "ws23.gp.45": "Transfer group ownership to {p0}?",
   "ws23.gp.46": "Transfer",
   "ws23.gp.47": "Ownership transferred",
-  "ws23.gp.48": "Remove {p0}? Their access to messages, search and new download requests stops immediately.",
+  "ws23.gp.48":
+    "Remove {p0}? Their access to messages, search and new download requests stops immediately.",
   "ws23.gp.49": "Remove",
   "ws23.gp.50": "Member removed",
   "ws23.gp.51": "Add members",
@@ -1401,7 +1446,8 @@ const en: Dict = {
   "ws23.gp.66": "From the join date",
   "ws23.gp.67": "Full history (explicit choice)",
   "ws23.gp.68": "Allow attachments",
-  "ws23.gp.69": "Changing «Full history» applies to whoever is added after saving. If another administrator edits the settings at the same time, the save is rejected so you can retry on the latest version.",
+  "ws23.gp.69":
+    "Changing «Full history» applies to whoever is added after saving. If another administrator edits the settings at the same time, the save is rejected so you can retry on the latest version.",
   "ws23.gp.70": "Save",
   "ws23.gp.71": "Cancel",
   "ws23.manage.1": "Groups",
@@ -1411,7 +1457,8 @@ const en: Dict = {
   "ws23.manage.5": "No groups yet",
   "ws23.manage.6": "Create a committee or work team from «Create a group».",
   "ws23.manage.7": "Creating groups is for the organization owner or the school principal.",
-  "ws23.manage.8": "Group data and members are shown here to administration. Message content is only visible if you are a member.",
+  "ws23.manage.8":
+    "Group data and members are shown here to administration. Message content is only visible if you are a member.",
   "ws23.manage.9": "Derived",
   "ws23.manage.10": "Manual",
   "ws23.manage.11": "School",
@@ -1435,7 +1482,8 @@ const en: Dict = {
   "ws23.manage.29": "Type",
   "ws23.manage.30": "Membership method",
   "ws23.manage.31": "Manual: the people you choose; does not change when their departments change",
-  "ws23.manage.32": "Derived: teachers of a specific department; updates automatically when the department changes",
+  "ws23.manage.32":
+    "Derived: teachers of a specific department; updates automatically when the department changes",
   "ws23.manage.33": "Department",
   "ws23.manage.34": "— choose —",
   "ws23.manage.35": "Link to an academic year (optional)",
@@ -1477,9 +1525,11 @@ const en: Dict = {
   "ws23.manage.71": "Allow direct messages between staff (work groups are always available)",
   "ws23.manage.72": "Time window for the sender to edit/delete a message (minutes)",
   "ws23.manage.73": "Administrative parties a guardian can message",
-  "ws23.manage.74": "Privacy policy: administration membership does not grant reading private conversations. The only exceptional access is to the reported message when reviewing a report, and it is recorded in the audit log.",
+  "ws23.manage.74":
+    "Privacy policy: administration membership does not grant reading private conversations. The only exceptional access is to the reported message when reviewing a report, and it is recorded in the audit log.",
   "ws23.manage.75": "Save for all branches of the group",
-  "ws23.manage.76": "General chat settings at the group level; only the system manager can edit them.",
+  "ws23.manage.76":
+    "General chat settings at the group level; only the system manager can edit them.",
   "ws23.manage.77": "No reports",
   "ws23.manage.78": "Reason:",
   "ws23.manage.79": "Open",
@@ -1506,7 +1556,8 @@ const en: Dict = {
   "ws23.meet.7": "Finished and cancelled",
   "ws23.meet.8": "All",
   "ws23.meet.9": "No meetings",
-  "ws23.meet.10": "Meetings you were invited to or organized appear here after the invitations are sent.",
+  "ws23.meet.10":
+    "Meetings you were invited to or organized appear here after the invitations are sent.",
   "ws23.meet.11": "Cancelled",
   "ws23.meet.12": "Live now",
   "ws23.meet.13": "Ended",
@@ -1525,13 +1576,15 @@ const en: Dict = {
   "ws23.meet.26": "Join",
   "ws23.meet.27": "Open the room to start",
   "ws23.meet.28": "The join button appears when the organizer starts the session.",
-  "ws23.meet.29": "In-person meeting — no connection is opened. Accepting the invitation does not record attendance.",
+  "ws23.meet.29":
+    "In-person meeting — no connection is opened. Accepting the invitation does not record attendance.",
   "ws23.mfv.1": "Could not read the file",
   "ws23.mfv.2": "Delete attachment",
   "ws23.mfv.3": "Download",
   "ws23.mfv.4": "Open for printing",
   "ws23.mfv.5": "Print",
-  "ws23.mfv.6": "No preview is available for this type; download the file and open or print it with a suitable program.",
+  "ws23.mfv.6":
+    "No preview is available for this type; download the file and open or print it with a suitable program.",
   "ws23.mm.1": "Mention a person",
   "ws23.mp.1": "Search by name",
   "ws23.mp.2": "Filter by role",
@@ -1545,15 +1598,18 @@ const en: Dict = {
   "ws23.nc.1": "New conversation",
   "ws23.nc.2": "With a guardian",
   "ws23.nc.3": "With a colleague or administration",
-  "ws23.nc.4": "Private conversations with students and guardians are turned off. General communication goes through the «Section group» inside the digital classroom, and individual matters through school administration, the vice principal or the student counselor.",
+  "ws23.nc.4":
+    "Private conversations with students and guardians are turned off. General communication goes through the «Section group» inside the digital classroom, and individual matters through school administration, the vice principal or the student counselor.",
   "ws23.nc.5": "The conversation was opened but the message could not be sent: ",
   "ws23.nc.6": "{p0} — section {p1} ({p2})",
   "ws23.nc.7": "Student",
   "ws23.nc.8": "(only from your current assignment)",
   "ws23.nc.9": "There are no students in your current assignment",
   "ws23.nc.10": "— choose the student —",
-  "ws23.nc.11": "There is no verified guardian, authorized to follow up and with an account, for this student.",
-  "ws23.nc.12": "Recipients (choose explicitly; each guardian gets a separate private conversation)",
+  "ws23.nc.11":
+    "There is no verified guardian, authorized to follow up and with an account, for this student.",
+  "ws23.nc.12":
+    "Recipients (choose explicitly; each guardian gets a separate private conversation)",
   "ws23.nc.13": "First message",
   "ws23.nc.14": "First message (optional)",
   "ws23.nc.15": "Creating…",
@@ -1568,23 +1624,30 @@ const en: Dict = {
   "ws23.nc.24": "About:",
   "ws23.nc.25": "Communicate with the school through",
   "ws23.nc.26": "school administration",
-  "ws23.nc.27": "and the student counselor. To reach teachers use the «Section group» inside the virtual class.",
+  "ws23.nc.27":
+    "and the student counselor. To reach teachers use the «Section group» inside the virtual class.",
   "ws23.nc.28": "Child",
   "ws23.nc.29": "There are no verified children in this school",
-  "ws23.nc.30": "Changing the child deletes the message text you typed so it does not reach a party belonging to another child. Continue?",
+  "ws23.nc.30":
+    "Changing the child deletes the message text you typed so it does not reach a party belonging to another child. Continue?",
   "ws23.nc.31": "Switch child",
   "ws23.nc.32": "There is no permitted administrative party in this child's school at the moment.",
   "ws23.nc.33": "Start communication",
-  "ws23.nc.34": "Message your school administration or the student counselor. To reach teachers use the «Section group» inside your virtual class.",
+  "ws23.nc.34":
+    "Message your school administration or the student counselor. To reach teachers use the «Section group» inside your virtual class.",
   "ws23.nc.35": "No administrative party is available in your school at the moment",
   "ws23.nc.36": "Usual messaging",
   "ws23.nc.37": "Customer service — any school and any person",
-  "ws23.nc.38": "Search by name and choose the branch and role; includes staff and guardians in the schools you are authorized for.",
+  "ws23.nc.38":
+    "Search by name and choose the branch and role; includes staff and guardians in the schools you are authorized for.",
   "ws23.nc.39": "Colleagues of this school",
   "ws23.nc.40": "Colleague in another branch",
-  "ws23.nc.41": "Search by name and choose the branch; the role and branch appear next to each name. Messaging does not grant access to the other branch's data.",
-  "ws23.nc.42": "The directory shows the active staff of all branches of the group, without phone numbers or email.",
-  "ws23.nc.43": "The directory shows only the active staff of this school, without phone numbers or email.",
+  "ws23.nc.41":
+    "Search by name and choose the branch; the role and branch appear next to each name. Messaging does not grant access to the other branch's data.",
+  "ws23.nc.42":
+    "The directory shows the active staff of all branches of the group, without phone numbers or email.",
+  "ws23.nc.43":
+    "The directory shows only the active staff of this school, without phone numbers or email.",
   "ws23.nc.44": "Person",
   "ws23.nc.45": "Staff member",
   "ws23.nf.1": "File attached",
@@ -1610,7 +1673,8 @@ const en: Dict = {
   "ws23.pdf.1": "Page {p0}",
   "ws23.pdf.2": "Could not display the PDF",
   "ws23.pdf.3": "Could not preview the PDF; you can download the file.",
-  "ws23.thread.1": "The message is older than what is shown — click «Load older messages» and try again",
+  "ws23.thread.1":
+    "The message is older than what is shown — click «Load older messages» and try again",
   "ws23.thread.2": "Saved",
   "ws23.thread.3": "Read by {p0} of {p1}",
   "ws23.thread.4": "Delivered to members",
@@ -1627,8 +1691,10 @@ const en: Dict = {
   "ws23.thread.15": "Archive for me",
   "ws23.thread.16": "Attachments",
   "ws23.thread.17": "Members and settings",
-  "ws23.thread.18": "🔒 This group is archived: previous messages are read-only, and you cannot send, reply or add attachments.",
-  "ws23.thread.19": "This conversation is in your archive only; it is still active for others and you can send in it.",
+  "ws23.thread.18":
+    "🔒 This group is archived: previous messages are read-only, and you cannot send, reply or add attachments.",
+  "ws23.thread.19":
+    "This conversation is in your archive only; it is still active for others and you can send in it.",
   "ws23.thread.20": "Attachment",
   "ws23.thread.21": "Loading…",
   "ws23.thread.22": "Load older messages",
@@ -1664,7 +1730,8 @@ const en: Dict = {
   "ws23.thread.52": "Wait for the attachments to finish uploading",
   "ws23.thread.53": "Remove the failed attachment or upload it again before sending",
   "ws23.thread.54": "Sending to:",
-  "ws23.thread.55": "An unsent draft for this conversation only — it is not moved to another conversation.",
+  "ws23.thread.55":
+    "An unsent draft for this conversation only — it is not moved to another conversation.",
   "ws23.thread.56": "your message",
   "ws23.thread.57": "Cancel reply",
   "ws23.thread.58": "Uploading…",
@@ -1679,18 +1746,22 @@ const en: Dict = {
   "ws23.thread.67": "Send",
   "ws23.thread.68": "The conversation moved to the section group — open the active section group",
   "ws23.vci.1": "Virtual classes | Rikaz",
-  "ws23.vci.2": "Schedule virtual classes with audio and screen sharing, with attendance records for teachers and students",
+  "ws23.vci.2":
+    "Schedule virtual classes with audio and screen sharing, with attendance records for teachers and students",
   "ws23.vci.3": "Choose a school first",
-  "ws23.vci.4": "Virtual classes are managed per school from the school list at the top of the page.",
+  "ws23.vci.4":
+    "Virtual classes are managed per school from the school list at the top of the page.",
   "ws23.vci.5": "Virtual classes",
-  "ws23.vci.6": "Group audio and screen sharing for the class students — scheduled separately from the school timetable, with a timed attendance log.",
+  "ws23.vci.6":
+    "Group audio and screen sharing for the class students — scheduled separately from the school timetable, with a timed attendance log.",
   "ws23.vcr.1": "Virtual class room | Rikaz",
   "ws23.vcr.2": "Group audio and screen sharing between the teacher and class students",
   "ws23.vcr.3": "Virtual class",
   "ws23.vcr.4": "The teacher manages audio and screen sharing; raise your hand to ask to speak.",
   "ws23.xb.1": "Cross-branch communication setting saved",
   "ws23.xb.2": "Cross-branch communication",
-  "ws23.xb.3": "Lets staff and teachers message colleagues in the group's other branches. Messaging grants no access to the other branch's files or student data, and does not include students and guardians.",
+  "ws23.xb.3":
+    "Lets staff and teachers message colleagues in the group's other branches. Messaging grants no access to the other branch's files or student data, and does not include students and guardians.",
   "ws23.xb.4": "Off",
   "ws23.xb.5": "For all staff",
   "ws23.xb.6": "For specific branches and roles",
@@ -1738,17 +1809,48 @@ function lazyMap(make: () => Record<string, string>): Record<string, string> {
     get: (_t, k) => (make() as Record<string | symbol, string>)[k],
     has: (_t, k) => k in make(),
     ownKeys: () => Reflect.ownKeys(make()),
-    getOwnPropertyDescriptor: (_t, k) => ({ enumerable: true, configurable: true, value: (make() as Record<string | symbol, string>)[k] }),
+    getOwnPropertyDescriptor: (_t, k) => ({
+      enumerable: true,
+      configurable: true,
+      value: (make() as Record<string | symbol, string>)[k],
+    }),
   });
 }
 const tt = (k: string) => translate(k);
 
-export const KIND_LABEL = lazyMap(() => ({ family: tt("ws23.kind.family"), direct: tt("ws23.kind.direct"), group: tt("ws23.kind.group"), student: tt("ws23.kind.student") }));
-export const GROUP_TYPE_LABEL = lazyMap(() => ({ committee: tt("ws23.gtype.committee"), department: tt("ws23.gtype.department"), team: tt("ws23.gtype.team"), custom: tt("ws23.gtype.custom"), section: tt("ws23.gtype.section"), class: tt("ws23.gtype.class"), course: tt("ws23.gtype.course") }));
-export const PRIORITY_LABEL = lazyMap(() => ({ normal: tt("ws23.prio.normal"), important: tt("ws23.prio.important"), urgent: tt("ws23.prio.urgent") }));
+export const KIND_LABEL = lazyMap(() => ({
+  family: tt("ws23.kind.family"),
+  direct: tt("ws23.kind.direct"),
+  group: tt("ws23.kind.group"),
+  student: tt("ws23.kind.student"),
+}));
+export const GROUP_TYPE_LABEL = lazyMap(() => ({
+  committee: tt("ws23.gtype.committee"),
+  department: tt("ws23.gtype.department"),
+  team: tt("ws23.gtype.team"),
+  custom: tt("ws23.gtype.custom"),
+  section: tt("ws23.gtype.section"),
+  class: tt("ws23.gtype.class"),
+  course: tt("ws23.gtype.course"),
+}));
+export const PRIORITY_LABEL = lazyMap(() => ({
+  normal: tt("ws23.prio.normal"),
+  important: tt("ws23.prio.important"),
+  urgent: tt("ws23.prio.urgent"),
+}));
 export const ROLE_AR = lazyMap(() => ({
-  org_owner: tt("ws23.role.org_owner"), principal: tt("ws23.role.principal"), vice_principal: tt("ws23.role.vice_principal"), dept_head: tt("ws23.role.dept_head"), supervisor: tt("ws23.role.supervisor"),
-  student_affairs: tt("ws23.role.student_affairs"), teacher: tt("ws23.role.teacher"), guardian: tt("ws23.role.guardian"), student: tt("ws23.role.student"), counselor: tt("ws23.role.counselor"), nurse: tt("ws23.role.nurse"), security: tt("ws23.role.security"),
+  org_owner: tt("ws23.role.org_owner"),
+  principal: tt("ws23.role.principal"),
+  vice_principal: tt("ws23.role.vice_principal"),
+  dept_head: tt("ws23.role.dept_head"),
+  supervisor: tt("ws23.role.supervisor"),
+  student_affairs: tt("ws23.role.student_affairs"),
+  teacher: tt("ws23.role.teacher"),
+  guardian: tt("ws23.role.guardian"),
+  student: tt("ws23.role.student"),
+  counselor: tt("ws23.role.counselor"),
+  nurse: tt("ws23.role.nurse"),
+  security: tt("ws23.role.security"),
 }));
 
 /** Today: time of day; otherwise a short date. Arabic keeps the original browser formatting; English uses en-GB. */
@@ -1756,16 +1858,34 @@ export function timeLabel(iso: string): string {
   const d = new Date(iso);
   if (getLang() === "ar") {
     return d.toDateString() === new Date().toDateString()
-      ? d.toLocaleTimeString("ar-u-nu-latn", { hour: "2-digit", minute: "2-digit" })
-      : d.toLocaleDateString("ar-u-nu-latn", { day: "numeric", month: "short" });
+      ? d.toLocaleTimeString("ar-u-nu-latn", {
+          hour: "2-digit",
+          minute: "2-digit",
+        })
+      : d.toLocaleDateString("ar-u-nu-latn", {
+          day: "numeric",
+          month: "short",
+        });
   }
   const dayKey = { day: "numeric", month: "numeric", year: "numeric" } as const;
-  return fmtDate(d, dayKey) === fmtDate(new Date(), dayKey) ? fmtTime(d) : fmtDate(d, { day: "numeric", month: "short" });
+  return fmtDate(d, dayKey) === fmtDate(new Date(), dayKey)
+    ? fmtTime(d)
+    : fmtDate(d, { day: "numeric", month: "short" });
 }
 /** Date + time. In Arabic this is exactly the old toLocaleString(arLocale) call; English uses en-GB. */
 export function fmtDateTime(d: Date | string | number, arLocale = "ar", riyadh = false): string {
-  if (getLang() === "ar") return new Date(d).toLocaleString(latinNumberLocale(arLocale), riyadh ? { timeZone: "Asia/Riyadh" } : undefined);
-  return fmtDate(d, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
+  if (getLang() === "ar")
+    return new Date(d).toLocaleString(
+      latinNumberLocale(arLocale),
+      riyadh ? { timeZone: "Asia/Riyadh" } : undefined,
+    );
+  return fmtDate(d, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+  });
 }
 /** Date only. In Arabic this is exactly the old toLocaleDateString(latinNumberLocale(arLocale)) call; English uses en-GB. */
 export function fmtDateOnly(d: Date | string | number, arLocale = "ar"): string {

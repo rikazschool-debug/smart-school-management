@@ -3,26 +3,41 @@ import { createContext, useContext, useLayoutEffect, useEffect } from "react";
 import type { NavKey } from "@/lib/roles";
 
 /** Menu-derived heading for the current page: the sidebar label is the source of truth for the page title. */
-export type PageMeta = { group: string | null; label: string | null; desc: string | null; exact: boolean; register: () => () => void; appearance?: "school"; visible?: readonly NavKey[] };
+export type PageMeta = {
+  group: string | null;
+  label: string | null;
+  desc: string | null;
+  exact: boolean;
+  register: () => () => void;
+  appearance?: "school";
+  visible?: readonly NavKey[];
+};
 const Ctx = createContext<PageMeta | null>(null);
 export const PageMetaProvider = Ctx.Provider;
-export function usePageMeta() { return useContext(Ctx); }
+export function usePageMeta() {
+  return useContext(Ctx);
+}
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 export function useRegisterHeader(on = true) {
   const m = useContext(Ctx);
   // the layout's fallback header must not register itself, or it would hide and re-show forever
-  useIso(() => (on ? m?.register() : undefined), [m?.register, on]); // eslint-disable-line react-hooks/exhaustive-deps
+  useIso(() => (on ? m?.register() : undefined), [m?.register, on]);
 }
 
 /** Picks the most specific visible menu entry for a path (longest matching link). */
-export function pickNavKey(path: string, entries: { key: NavKey; to: string; tab?: string | undefined }[], tab?: string | null): NavKey | null {
+export function pickNavKey(
+  path: string,
+  entries: { key: NavKey; to: string; tab?: string | undefined }[],
+  tab?: string | null,
+): NavKey | null {
   let best: { key: NavKey; len: number; score: number } | null = null;
   for (const e of entries) {
     const hit = e.to === "/app" ? path === "/app" : path === e.to || path.startsWith(e.to + "/");
     if (!hit) continue;
     const score = e.tab ? (tab === e.tab ? 2 : -1) : 1;
     if (score < 0) continue;
-    if (!best || e.to.length > best.len || (e.to.length === best.len && score > best.score)) best = { key: e.key, len: e.to.length, score };
+    if (!best || e.to.length > best.len || (e.to.length === best.len && score > best.score))
+      best = { key: e.key, len: e.to.length, score };
   }
   return best?.key ?? null;
 }

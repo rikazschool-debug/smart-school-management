@@ -72,7 +72,13 @@ export type CpayOperation = {
 export type CpayWorkspaceData = {
   gateways: CpayGateway[];
   schools: { id: string; name: string; kind: string }[];
-  counts: { total: number; paid: number; pending: number; failed: number; matched: number };
+  counts: {
+    total: number;
+    paid: number;
+    pending: number;
+    failed: number;
+    matched: number;
+  };
   operations: CpayOperation[];
   notifications: {
     guid: string;
@@ -90,7 +96,11 @@ export type CpayWorkspaceData = {
     actor: string;
     created_at: string;
   }[];
-  runtime?: { encryptionReady: boolean; gatewayConfigured: boolean; inquiryAccessReady: boolean };
+  runtime?: {
+    encryptionReady: boolean;
+    gatewayConfigured: boolean;
+    inquiryAccessReady: boolean;
+  };
 };
 
 export function cpayGatewayConfig(): GatewayConfig & {

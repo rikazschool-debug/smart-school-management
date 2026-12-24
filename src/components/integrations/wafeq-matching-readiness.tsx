@@ -19,17 +19,20 @@ export function WafeqMatchingReadinessValues({ data }: { data: P2Row }) {
         {metrics.map(([label, value]) => (
           <div key={String(label)} className="rounded-xl border bg-muted/30 p-3">
             <dt className="text-xs text-muted-foreground">{String(label)}</dt>
-            <dd className="mt-1 text-xl font-bold">{value == null ? "غير متحقق" : String(value)}</dd>
+            <dd className="mt-1 text-xl font-bold">
+              {value == null ? "غير متحقق" : String(value)}
+            </dd>
           </div>
         ))}
       </dl>
       <p className="text-xs text-muted-foreground">
-        توثيق الرابط لا يعني اكتمال بيانات الطالب؛ بيانات الاختبار الناقصة ليست جاهزة
-        للمطابقة المحاسبية، حتى مع وجود عميل أو رابط موثق. هذه المؤشرات تقرأ السجلات
-        المحفوظة، ولا تنفذ مطابقة جديدة أو قراءة حية من وافق أو تعديلًا للطلاب والروابط.
+        توثيق الرابط لا يعني اكتمال بيانات الطالب؛ بيانات الاختبار الناقصة ليست جاهزة للمطابقة
+        المحاسبية، حتى مع وجود عميل أو رابط موثق. هذه المؤشرات تقرأ السجلات المحفوظة، ولا تنفذ
+        مطابقة جديدة أو قراءة حية من وافق أو تعديلًا للطلاب والروابط.
       </p>
       <p className="text-xs text-muted-foreground">
-        إجمالي الطلاب: {String(data["total"] ?? "غير متحقق")} · بلا رقم C-Smart: {String(data["missingNumber"] ?? "غير متحقق")}
+        إجمالي الطلاب: {String(data["total"] ?? "غير متحقق")} · بلا رقم C-Smart:{" "}
+        {String(data["missingNumber"] ?? "غير متحقق")}
         {" · "}العنوان الاختياري غير محفوظ: {String(data["missingAddress"] ?? "غير متحقق")}
       </p>
     </section>
@@ -37,7 +40,13 @@ export function WafeqMatchingReadinessValues({ data }: { data: P2Row }) {
 }
 
 /** Owner-only aggregate read; shares the existing phase-two query cache. */
-export function WafeqMatchingReadiness({ orgId, connectionId }: { orgId: string; connectionId: string }) {
+export function WafeqMatchingReadiness({
+  orgId,
+  connectionId,
+}: {
+  orgId: string;
+  connectionId: string;
+}) {
   const read = useServerFn(getWafeqPhase2Readiness);
   const query = useQuery({
     queryKey: ["wafeq", orgId, connectionId, "phase2-readiness"],
@@ -45,6 +54,7 @@ export function WafeqMatchingReadiness({ orgId, connectionId }: { orgId: string;
     retry: false,
   });
   if (query.isPending) return <LoadingState rows={1} />;
-  if (query.isError) return <ErrorState message="تعذر قراءة جاهزية مطابقة الطلاب؛ لا تُعتبر الأعداد صفرًا" />;
+  if (query.isError)
+    return <ErrorState message="تعذر قراءة جاهزية مطابقة الطلاب؛ لا تُعتبر الأعداد صفرًا" />;
   return <WafeqMatchingReadinessValues data={query.data} />;
 }

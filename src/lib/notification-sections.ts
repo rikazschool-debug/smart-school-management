@@ -15,12 +15,18 @@ export function sectionForLink(link: string | null, entries: NavEntry[]): string
     if (!(path === e.to || path.startsWith(e.to + "/"))) continue;
     if (e.tab && e.tab !== tab) continue;
     const score = e.to.length * 2 + (e.tab ? 1 : 0);
-    if (score > bestScore) { best = e; bestScore = score; }
+    if (score > bestScore) {
+      best = e;
+      bestScore = score;
+    }
   }
   return best?.key ?? null;
 }
 
-export function countsBySection(list: UnreadNotice[], entries: NavEntry[]): Record<string, string[]> {
+export function countsBySection(
+  list: UnreadNotice[],
+  entries: NavEntry[],
+): Record<string, string[]> {
   const out: Record<string, string[]> = {};
   for (const n of list) {
     const k = sectionForLink(n.link, entries);

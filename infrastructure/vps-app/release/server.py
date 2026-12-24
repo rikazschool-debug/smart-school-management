@@ -11,9 +11,12 @@ from policy import (ReleaseError,canonical,digest,make_manifest,verify_manifest,
                     registry_prerequisite_codes,registry_prerequisite_query)
 from database import Database,apply_pending,dump_backup,verify_backup_restore
 from qa import replay
+from storage_prepare import ensure_private_buckets
+from automation_prepare import prepare_inactive_automation
 
 REPOSITORY='rikazschool-debug/smart-school-management'
 CLOUD_PROJECT='czoaudsfbinpkwqsmhrd'
+BUN_BUILD_IMAGE='oven/bun@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8'
 SOURCE_ALLOWED={'src','public','bridge','integrations','infrastructure','supabase','ops','package.json','bun.lock','bunfig.toml','vite.config.ts','vitest.config.ts','tsconfig.json'}
 
 def atomic_json(path,value):
@@ -143,6 +146,8 @@ def coordinate(operations,manifest,approved_id,risk_approval_id,receipt):
         receipt['backup']=operations.backup();receipt['phase']='migrations';operations.save(receipt)
         for version in operations.migrate():
             receipt['migrations_applied'].append(version);operations.save(receipt)
+        receipt['phase']='private_storage';operations.save(receipt)
+        receipt['storage']=operations.storage();operations.save(receipt)
         receipt['phase']='application';operations.save(receipt)
         receipt['application_switch_attempted']=True;operations.save(receipt)
         operations.switch_application();receipt['app_switched']=True;operations.save(receipt)
@@ -199,7 +204,7 @@ class ProductionOperations:
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'))
         if values.get('VITE_SUPABASE_URL')!='https://api.kalmalki.com':raise ReleaseError('production_public_build_target_mismatch')
         self.next_image='rikaz-app:release-'+manifest['commit']
-        command(['docker','build','--label','org.opencontainers.image.revision='+manifest['commit'],'--label','rikaz.release.manifest='+manifest['manifest_id'],'-f',str(self.root/'infrastructure/vps-app/Dockerfile'),'--build-arg','VITE_SUPABASE_URL='+values['VITE_SUPABASE_URL'],'--build-arg','VITE_SUPABASE_PUBLISHABLE_KEY='+values['VITE_SUPABASE_PUBLISHABLE_KEY'],'-t',self.next_image,str(self.root)],self.work/'image-build.log')
+        command(['docker','build','--label','org.opencontainers.image.revision='+manifest['commit'],'--label','rikaz.release.manifest='+manifest['manifest_id'],'-f',str(self.root/'infrastructure/vps-app/Dockerfile'),'--build-arg','BUN_IMAGE='+BUN_BUILD_IMAGE,'--build-arg','VITE_SUPABASE_URL='+values['VITE_SUPABASE_URL'],'--build-arg','VITE_SUPABASE_PUBLISHABLE_KEY='+values['VITE_SUPABASE_PUBLISHABLE_KEY'],'-t',self.next_image,str(self.root)],self.work/'image-build.log')
         # The root-owned checkout is intentionally 0600. Feed the test through stdin
         # rather than exposing a root-only bind mount to the unprivileged runtime user.
         smoke=(self.root/'infrastructure/vps-app/isolated-smoke.mjs').read_bytes()
@@ -216,6 +221,23 @@ class ProductionOperations:
         for version in apply_pending(self.db,self.root,self.pending,self.history,{}):yield version
         expected=state_catalog(self.proof,history_key([m['version']for m in self.history]+[m['version']for m in self.pending]))
         compare_catalog(expected,self.db.catalog(self.root),self.preserved_runtime)
+    def storage(self):
+        path=pathlib.Path('/etc/rikaz/app/server.env')
+        if path.is_symlink()or path.stat().st_mode&0o077:raise ReleaseError('storage_admin_environment_not_protected')
+        key=env_values(path).get('SUPABASE_SERVICE_ROLE_KEY','')
+        if not key:raise ReleaseError('existing_storage_admin_credential_required')
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        opener=urllib.request.build_opener(NoRedirect())
+        def request(route,method,body):
+            if route!='/bucket' or method not in ['GET','POST']:raise ReleaseError('storage_operation_not_allowed')
+            req=urllib.request.Request('https://api.kalmalki.com/storage/v1'+route,method=method,data=None if body is None else json.dumps(body).encode(),headers={'Authorization':'Bearer '+key,'apikey':key,'Content-Type':'application/json'})
+            try:
+                with opener.open(req,timeout=15)as response:return {'status':response.status,'body':json.load(response)}
+            except urllib.error.HTTPError as exc:return {'status':exc.code,'body':None}
+        result=ensure_private_buckets(json.loads((self.root/'infrastructure/vps-app/storage-buckets.json').read_text()),request)
+        result['automation_schedule']=prepare_inactive_automation(self.db,self.config['database_identity'])
+        return result
     def _compose(self,image,source):
         values=env_values(pathlib.Path('/etc/rikaz/app/build-public.env'));values['RIKAZ_APP_IMAGE']=image
         file=self.work/'public-compose.env';file.write_text(''.join(k+'='+v+'\n'for k,v in values.items()));file.chmod(0o600)

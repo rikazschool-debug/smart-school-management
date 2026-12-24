@@ -16,7 +16,13 @@ const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
 export async function encrypt(plain: string) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await aesKey(), new TextEncoder().encode(plain)));
+  const ct = new Uint8Array(
+    await crypto.subtle.encrypt(
+      { name: "AES-GCM", iv },
+      await aesKey(),
+      new TextEncoder().encode(plain),
+    ),
+  );
   return b64(iv) + "." + b64(ct);
 }
 async function decrypt(s: string) {
@@ -27,7 +33,9 @@ async function decrypt(s: string) {
     return new TextDecoder().decode(p);
   } catch {
     // AES-GCM refuses a different MQ_CRED_KEY than the one the link was saved with (e.g. a copied environment)
-    throw new Error("تعذّر قراءة المفتاح المحفوظ: مفتاح التشفير في هذه البيئة لا يطابق المفتاح الذي حُفظ به الربط — أعد حفظ مفتاح مقسم أو صحّح مفتاح التشفير");
+    throw new Error(
+      "تعذّر قراءة المفتاح المحفوظ: مفتاح التشفير في هذه البيئة لا يطابق المفتاح الذي حُفظ به الربط — أعد حفظ مفتاح مقسم أو صحّح مفتاح التشفير",
+    );
   }
 }
 
@@ -35,8 +43,14 @@ export const authHeader = (id: string, secret: string) => "Basic " + btoa(`${id}
 
 /** Normalizes "https://mq.maqsam.com/" → "mq.maqsam.com"; only *.maqsam.com hosts are accepted. */
 export function normBase(u: string) {
-  const h = u.trim().replace(/^https?:\/\//i, "").replace(/^api\./i, "").replace(/\/.*$/, "").toLowerCase();
-  if (!/^([a-z0-9-]+\.)*maqsam\.com$/.test(h)) throw new Error("الرابط الأساسي يجب أن يكون على نطاق maqsam.com");
+  const h = u
+    .trim()
+    .replace(/^https?:\/\//i, "")
+    .replace(/^api\./i, "")
+    .replace(/\/.*$/, "")
+    .toLowerCase();
+  if (!/^([a-z0-9-]+\.)*maqsam\.com$/.test(h))
+    throw new Error("الرابط الأساسي يجب أن يكون على نطاق maqsam.com");
   return h;
 }
 
@@ -44,15 +58,25 @@ export function normBase(u: string) {
 export async function storedCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const r = await supabaseAdmin.rpc("_mq_creds_get" as never, { _org: orgId } as never);
-  const c = r.data as unknown as { base_url: string; key_enc: string; secret_enc: string } | null;
-  return c?.key_enc ? { base: c.base_url, auth: authHeader(await decrypt(c.key_enc), await decrypt(c.secret_enc)) } : null;
+  const c = r.data as unknown as {
+    base_url: string;
+    key_enc: string;
+    secret_enc: string;
+  } | null;
+  return c?.key_enc
+    ? {
+        base: c.base_url,
+        auth: authHeader(await decrypt(c.key_enc), await decrypt(c.secret_enc)),
+      }
+    : null;
 }
 
 export async function orgCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
   const own = await storedCreds(orgId);
   if (own) return own;
   if (orgId === LEGACY_ORG) {
-    const id = process.env["MAQSAM_ACCESS_KEY_ID"], secret = process.env["MAQSAM_ACCESS_SECRET"];
+    const id = process.env["MAQSAM_ACCESS_KEY_ID"],
+      secret = process.env["MAQSAM_ACCESS_SECRET"];
     if (id && secret) return { base: "mq.maqsam.com", auth: authHeader(id, secret) };
   }
   return null;
@@ -60,9 +84,14 @@ export async function orgCreds(orgId: string): Promise<{ base: string; auth: str
 
 /** Read-only probe (agents list). */
 export async function probe(base: string, auth: string) {
-  const res = await fetch(`https://api.${base}/v1/agents`, { headers: { Authorization: auth } });
+  const res = await fetch(`https://api.${base}/v1/agents`, {
+    headers: { Authorization: auth },
+  });
   const text = await res.text();
-  if (!res.ok) throw new Error(res.status === 401 || res.status === 403 ? "بيانات الربط غير صحيحة" : `Maqsam ${res.status}`);
+  if (!res.ok)
+    throw new Error(
+      res.status === 401 || res.status === 403 ? "بيانات الربط غير صحيحة" : `Maqsam ${res.status}`,
+    );
   const j = JSON.parse(text) as { result?: string; message?: unknown[] };
   if (j.result !== "success") throw new Error("Maqsam: استجابة غير متوقعة");
   return (j.message ?? []).length;

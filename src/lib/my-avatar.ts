@@ -10,7 +10,9 @@ export function useMyAvatar(schoolId: string | null, userId: string) {
       const { data } = await supabase.rpc("my_profile" as never, { _school: schoolId } as never);
       const path = (data as unknown as { avatar_path?: string | null } | null)?.avatar_path;
       if (!path) return null;
-      return (await supabase.storage.from("avatars").createSignedUrl(path, 3600)).data?.signedUrl ?? null;
+      return (
+        (await supabase.storage.from("avatars").createSignedUrl(path, 3600)).data?.signedUrl ?? null
+      );
     },
   });
 }

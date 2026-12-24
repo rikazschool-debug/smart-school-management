@@ -27,7 +27,9 @@ vi.mock("@/integrations/supabase/auth-middleware", () => ({
 vi.mock("@tanstack/react-start/server", () => ({
   getRequest: () => new Request("http://localhost:8080"),
 }));
-vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc: state.admin } }));
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { rpc: state.admin },
+}));
 vi.mock("@/lib/payment-gateway.server", () => ({ gateway: state.gateway }));
 vi.mock("@/lib/cpay-test.server", () => ({
   cpayTestEnvironment: state.environment,
@@ -47,7 +49,10 @@ type Handler = (input: {
   context: { userId: string; supabase: { rpc: typeof state.scope } };
 }) => Promise<unknown>;
 const call = (fn: unknown, data: Record<string, unknown>) =>
-  (fn as Handler)({ data, context: { userId: "synthetic-owner", supabase: { rpc: state.scope } } });
+  (fn as Handler)({
+    data,
+    context: { userId: "synthetic-owner", supabase: { rpc: state.scope } },
+  });
 const merchant = {
   orgId: "synthetic-org",
   gatewayId: "synthetic-gateway",
@@ -72,7 +77,9 @@ describe("C-Pay authenticated server-handler authority (framework middleware is 
     expect(state.middleware).toHaveBeenCalledWith(["required-auth-middleware"]);
   });
   it("only the authorized owner configures merchant school binding", async () => {
-    expect(await call(saveCpaySandboxMerchant, merchant)).toEqual({ saved: true });
+    expect(await call(saveCpaySandboxMerchant, merchant)).toEqual({
+      saved: true,
+    });
     expect(state.admin).toHaveBeenCalledWith("_cpay_test_merchant_save", {
       _actor: "synthetic-owner",
       _gateway: "synthetic-gateway",
@@ -92,18 +99,26 @@ describe("C-Pay authenticated server-handler authority (framework middleware is 
     expect(state.admin).not.toHaveBeenCalled();
   });
   it("school binding refusal is not reported as saved", async () => {
-    state.admin.mockResolvedValue({ error: { message: "synthetic-private-error" }, data: null });
+    state.admin.mockResolvedValue({
+      error: { message: "synthetic-private-error" },
+      data: null,
+    });
     await expect(call(saveCpaySandboxMerchant, merchant)).rejects.toThrow("تعذر حفظ");
   });
   it("Inquiry uses the unchanged request-read permission before provider traffic", async () => {
     expect(await call(inquireCpaySandboxPayment, { requestId: "synthetic-request" })).toMatchObject(
       { status: "paid" },
     );
-    expect(state.scope).toHaveBeenCalledWith("pg_request_get", { _request: "synthetic-request" });
+    expect(state.scope).toHaveBeenCalledWith("pg_request_get", {
+      _request: "synthetic-request",
+    });
     expect(state.recover).toHaveBeenCalledWith("synthetic-request");
   });
   it("revoked request access prevents Inquiry and collection", async () => {
-    state.scope.mockResolvedValue({ error: { message: "refused" }, data: null });
+    state.scope.mockResolvedValue({
+      error: { message: "refused" },
+      data: null,
+    });
     await expect(call(inquireCpaySandboxPayment, { requestId: "foreign-request" })).rejects.toThrow(
       "غير مصرح",
     );

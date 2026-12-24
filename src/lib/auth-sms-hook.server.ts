@@ -6,12 +6,10 @@ export async function handleAuthSmsHook(request: Request) {
   const secret = process.env["SEND_SMS_HOOK_SECRET"],
     base = process.env["WATI_API_BASE_URL"],
     token = process.env["WATI_API_TOKEN"];
-  if (!secret || !base || !token)
-    return fail(503, "WhatsApp delivery is not configured");
+  if (!secret || !base || !token) return fail(503, "WhatsApp delivery is not configured");
   const body = await request.text();
   if (body.length > 32768) return fail(413, "bad payload");
-  if (!(await verifyAuthHook(secret, request.headers, body)))
-    return fail(401, "invalid signature");
+  if (!(await verifyAuthHook(secret, request.headers, body))) return fail(401, "invalid signature");
   let p: { user?: { id?: string; phone?: string }; sms?: { otp?: string } };
   try {
     p = JSON.parse(body);
@@ -50,10 +48,7 @@ export async function handleAuthSmsHook(request: Request) {
       return fail(502, "WhatsApp delivery not confirmed");
     return Response.json({});
   }
-  const allowed = await a.rpc(
-    "_otp_may_send" as never,
-    { _uid: uid, _phone: phone } as never,
-  );
+  const allowed = await a.rpc("_otp_may_send" as never, { _uid: uid, _phone: phone } as never);
   if (allowed.error) return fail(503, "Delivery state unavailable");
   const claimed = await a
     .from("otp_sends" as never)
@@ -85,17 +80,11 @@ export async function handleAuthSmsHook(request: Request) {
   const saved = await a
     .from("otp_sends" as never)
     .update({
-      status: result.ok
-        ? "accepted"
-        : result.detail === "unknown"
-          ? "unknown"
-          : "failed",
+      status: result.ok ? "accepted" : result.detail === "unknown" ? "unknown" : "failed",
       updated_at: new Date().toISOString(),
     } as never)
     .eq("local_message_id", ref)
     .eq("status", "requested");
   if (saved.error) return fail(503, "Delivery result unavailable");
-  return result.ok
-    ? Response.json({})
-    : fail(502, "WhatsApp delivery not confirmed");
+  return result.ok ? Response.json({}) : fail(502, "WhatsApp delivery not confirmed");
 }

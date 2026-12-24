@@ -21,10 +21,14 @@ export const speakArabic = createServerFn({ method: "POST" })
         !/^[0-9a-f-]{36}$/i.test(data.pickup ?? "")
       )
         throw new Error("يلزم طلب استلام حالي");
-      const permission = await context.supabase.rpc("att_gate", { _school: data.school! });
+      const permission = await context.supabase.rpc("att_gate", {
+        _school: data.school!,
+      });
       if (permission.error || permission.data !== true)
         throw new Error("غير مصرح بالنداء في هذا الفرع");
-      const queue = await context.supabase.rpc("pickup_queue", { _school: data.school! });
+      const queue = await context.supabase.rpc("pickup_queue", {
+        _school: data.school!,
+      });
       if (queue.error) throw new Error("تعذر التحقق من طلب الاستلام");
       const pickup = (
         queue.data as { id: string; student_name: string; section: string | null }[] | null
@@ -47,7 +51,10 @@ export const speakArabic = createServerFn({ method: "POST" })
     if (!key) throw new Error("خدمة الصوت غير مهيأة");
     const res = await fetch("https://ai.gateway.lovable.dev/v1/audio/speech", {
       method: "POST",
-      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      headers: {
+        Authorization: `Bearer ${key}`,
+        "Content-Type": "application/json",
+      },
       body: JSON.stringify({
         model: "google/gemini-3.1-flash-tts-preview",
         contents: [
@@ -62,7 +69,9 @@ export const speakArabic = createServerFn({ method: "POST" })
         ],
         generationConfig: {
           responseModalities: ["AUDIO"],
-          speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } },
+          speechConfig: {
+            voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } },
+          },
         },
         stream_format: "audio",
       }),
@@ -81,5 +90,8 @@ export const speakArabic = createServerFn({ method: "POST" })
     let bin = "";
     for (let i = 0; i < buf.length; i += 0x8000)
       bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
-    return { audio: btoa(bin), type: res.headers.get("content-type") || "audio/wav" };
+    return {
+      audio: btoa(bin),
+      type: res.headers.get("content-type") || "audio/wav",
+    };
   });
