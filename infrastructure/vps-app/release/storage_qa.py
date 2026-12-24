@@ -9,6 +9,13 @@ def run(args,**kw):
  p=subprocess.run(args,capture_output=True,**kw)
  if p.returncode:raise RuntimeError('storage_qa_operation_failed:'+str(args[:2]))
  return p.stdout
+# On a cold CI host keep verified image transfer outside the 30s container timeout.
+if subprocess.run(['docker','image','inspect',image],capture_output=True).returncode:
+ run(['docker','pull',image],timeout=180)
+digests=json.loads(run(['docker','image','inspect',image]))[0].get('RepoDigests')or[]
+if image not in {ref.removeprefix('docker.io/')for ref in digests}:
+ raise RuntimeError('storage_qa_image_digest_mismatch')
+print('Storage QA image digest verified before isolated startup',flush=True)
 run(['docker','volume','create','--label','rikaz.storage-qa='+nonce,volume]);run(['docker','run','--rm','--network','none','--read-only','--cap-drop','ALL','--mount','type=volume,src='+volume+',dst=/socket','--entrypoint','chmod',qa.IMAGE,'1777','/socket'])
 extras=[]
 original=qa.run
@@ -36,7 +43,7 @@ try:
   service,anon=token('service_role'),token('anon')
   values={'PORT':'5000','SERVER_HOST':'127.0.0.1','DATABASE_URL':'postgresql://supabase_storage_admin@localhost/postgres?host=/qa-socket','AUTH_JWT_SECRET':secret,'PGRST_JWT_SECRET':secret,'ANON_KEY':anon,'SERVICE_KEY':service,'STORAGE_BACKEND':'file','FILE_STORAGE_BACKEND_PATH':'/files','TENANT_ID':'qa-storage','GLOBAL_S3_BUCKET':'qa-files','REGION':'us-east-1','FILE_SIZE_LIMIT':'26214400','ENABLE_IMAGE_TRANSFORMATION':'false','LOG_LEVEL':'fatal','POSTGREST_URL':'http://127.0.0.1:3000','SUPABASE_URL':'http://127.0.0.1:9999'}
   env=d/'storage.env';env.write_text(''.join(k+'='+v+'\n'for k,v in values.items()));env.chmod(0o600)
-  run(['docker','run','-d','--name',name,'--label','rikaz.storage-qa='+nonce,'--network','container:'+s.name,'--read-only','--user',str(uid)+':'+str(gid),'--cap-drop','ALL','--security-opt','no-new-privileges','--memory','768m','--cpus','1','--tmpfs','/tmp:rw,mode=1777,size=64m','--mount','type=volume,src='+volume+',dst=/qa-socket,readonly','--mount','type=bind,src='+str(d/'files')+',dst=/files','--env-file',str(env),image],timeout=30)
+  run(['docker','run','--pull=never','-d','--name',name,'--label','rikaz.storage-qa='+nonce,'--network','container:'+s.name,'--read-only','--user',str(uid)+':'+str(gid),'--cap-drop','ALL','--security-opt','no-new-privileges','--memory','768m','--cpus','1','--tmpfs','/tmp:rw,mode=1777,size=64m','--mount','type=volume,src='+volume+',dst=/qa-socket,readonly','--mount','type=bind,src='+str(d/'files')+',dst=/files','--env-file',str(env),image],timeout=30)
   def api(path,method='GET',body=None,key=service):
    program="let x='';for await(const b of process.stdin)x+=b;const d=JSON.parse(x);const r=await fetch('http://127.0.0.1:5000'+d.path,{method:d.method,headers:{Authorization:'Bearer '+d.key,apikey:d.key,'Content-Type':'application/json'},...(d.body===null?{}:{body:JSON.stringify(d.body)}),signal:AbortSignal.timeout(10000)});console.log(JSON.stringify({status:r.status,body:await r.text()}))"
    return json.loads(run(['docker','exec','-i',name,'node','--input-type=module','-e',program],input=json.dumps({'path':path,'method':method,'body':body,'key':key}).encode(),timeout=15))

@@ -1,8 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { isConnectionTestClient } from "@/lib/connection-test-policy";
 import { queryOptions } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/text-edit-test")({
+  beforeLoad: () => {
+    if (!isConnectionTestClient()) throw notFound();
+  },
   loader: ({ context }) =>
     context.queryClient.ensureQueryData(
       queryOptions({
