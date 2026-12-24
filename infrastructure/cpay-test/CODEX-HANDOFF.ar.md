@@ -26,7 +26,7 @@
 ## 4. التثبيت بعد الموافقة
 
 1. ضع ملف الأسرار في `/etc/rikaz-cpay-test/runtime.env` بملكية root وصلاحية 0600، مستخدمًا أسماء `runtime.env.example`. يلزم `SUPABASE_SERVICE_ROLE_KEY` للاختبار، و`PAYMENT_GATEWAY_CRED_KEY` الخاص بمخزن الاختبار، و`CPAY_TEST_GATEWAY_ID`. استخدم مفتاح HMAC واحدًا للمنتج؛ لا تستخدم أسماء incoming/outgoing القديمة.
-2. ثبّت صورة الالتزام المعتمد بمتغير `CPAY_TEST_IMAGE` ومفتاح النشر العام للاختبار `CPAY_TEST_PUBLIC_KEY`. نفّذ `docker compose -f infrastructure/cpay-test/compose.review.yml config` وراجع ألا يظهر سر في المخرجات قبل أي build/up.
+2. ثبّت صورة الالتزام المعتمد بمتغير `CPAY_TEST_IMAGE` ومفتاح النشر العام للاختبار `CPAY_TEST_PUBLIC_KEY`. تحقّق بالأمر `docker compose -f infrastructure/cpay-test/compose.review.yml config --quiet`؛ لا تطبع التهيئة المحلولة لأن ملف البيئة يحتوي أسرارًا. قالب المراجعة يمرّر صورة Bun 1.5.0 المثبتة بالبصمة لبناء اعتماديات التطبيق، دون تغيير أداة حزمة البنك المستقلة أو تشغيلها. لا build/up قبل الاعتماد.
 3. ثبّت مرحلة HTTP من `nginx.review.conf` فقط لتحدي ACME. لا تثبّت HTTPS قبل وجود الشهادة.
 4. أصدر شهادة مستقلة باسم `rikaz-cpay-test` لـ`cpay.kalmalki.com` باستخدام webroot `/var/www/rikaz-cpay-test-acme`. لا تعدّل شهادات app/banking.
 5. ثبّت مرحلة HTTPS، ونفّذ `nginx -t`. لا reload إلا بعد نجاحه وبعد عرض النتيجة ضمن الموافقة.

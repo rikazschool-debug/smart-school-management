@@ -1610,3 +1610,6 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 
 
 2026-12-24 (readiness review, PR #31): no original grants/RLS/MCP/identity changed. Narrow public RPC metadata types preserve SQL authority; central context deliberately sends NULL via the same session-bound SDK client, without editing generated database types or using an admin client. The historical disabled teacher-private-message button is removed as unreachable; SQL restrictions remain. Private org-logo uploads/deletes remain owner-only, member reads remain scoped, automation report writes remain service-only and reads require the actual report scope; 26 offline API checks passed including revoked access. Three synthetic callback tests prove only current-instance status updates and no old/foreign queue drain. New catalogue entries remain blocked. Resource preparation uses the existing root coordinator, adds only missing private buckets and an inactive scheduler; no application role receives a privilege.
+# 2026-12-24 C-Pay build review
+
+The independent receiver build-tool argument and quiet Compose validation do not grant database/provider access or activate a school. Existing environment, owner, merchant, signature and canonical collection guards remain unchanged; the review template is not installed or started.

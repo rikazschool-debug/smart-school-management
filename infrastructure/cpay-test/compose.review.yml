@@ -8,6 +8,7 @@ services:
       context: ../..
       dockerfile: infrastructure/vps-app/Dockerfile
       args:
+        BUN_IMAGE: oven/bun@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8
         VITE_SUPABASE_URL: https://czoaudsfbinpkwqsmhrd.supabase.co
         VITE_SUPABASE_PUBLISHABLE_KEY: ${CPAY_TEST_PUBLIC_KEY:?test publishable key required}
     env_file:

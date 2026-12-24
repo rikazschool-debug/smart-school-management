@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-24 — Independent C-Pay build preparation
+
+- Passed the same pinned Bun 1.5.0 app-dependency build argument in the uninstalled C-Pay review template. The immutable production Dockerfile and bank package's 1.3.11 tool remain unchanged. The handoff now validates Compose quietly, avoiding resolved secret output. This prepares an isolated build only; no service, DNS, certificate, original database or provider changed.
+
 ## 2026-12-22 — C-Pay official protocol and isolated handoff
 - Adopted the official single product HMAC key with lowercase hex64, signed alphabetical financial Callback JSON, Webhook 17/18 and mandatory Payment Inquiry 7/8 before collection. Status 10 alone is paid; 3 is approved without collection; 4/7/13/14 are rejection/refund/not-paid states. Refunds remain reconciliation-only, preserve the original receipt and never execute accounting or refund writes.
 - Test-only merchant/order/student/invoice/school matching, amount/currency/transaction checks and replay prevention stay inside `_pg_confirm` and its existing owner/activation/revision/amount guards. No Wafeq sending, parallel ledger, real payment or school activation.
