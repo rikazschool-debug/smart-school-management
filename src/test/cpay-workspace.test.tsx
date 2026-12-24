@@ -27,6 +27,7 @@ vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 import { CpayCard, CpayWorkspace } from "@/components/integrations/cpay";
 
 const empty: CpayWorkspaceData = {
+  access: "sandbox",
   gateways: [],
   schools: [
     { id: "s1", name: "مدرسة أ", kind: "school" },
@@ -153,6 +154,8 @@ describe("C-Pay connected-service card", () => {
     });
     expect(await within(card).findByText("اجتاز آخر اختبار اتصال")).toBeInTheDocument();
     expect(within(card).getByAltText("C-Pay")).toBeInTheDocument();
+    fireEvent.error(within(card).getByAltText("C-Pay"));
+    expect(within(card).getByRole("img", { name: "C-Pay" })).toHaveTextContent("C-Pay");
     expect(within(card).getByText("البيئة التجريبية (Sandbox)")).toBeInTheDocument();
     for (const label of ["آخر اختبار اتصال:", "آخر عملية دفع:", "آخر خطأ:"])
       expect(within(card).getByText(label)).toBeInTheDocument();
@@ -450,6 +453,24 @@ describe("C-Pay management page", () => {
     expect(await screen.findByText("Connection test passed")).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "Reconciliation" })).toBeInTheDocument();
     expect(screen.getByText("C-Pay – Classera electronic payments")).toBeInTheDocument();
+  });
+  it("allows all production panels without payment links, key inputs or sandbox actions", async () => {
+    fns.workspace.mockResolvedValue({ ...ready, access: "production-read" });
+    ui(<CpayWorkspace orgId="org-1" />);
+    const tabs = await screen.findAllByRole("tab");
+    expect(tabs).toHaveLength(6);
+    for (const t of tabs) {
+      fireEvent.click(t);
+      expect(t).toHaveAttribute("aria-selected", "true");
+      expect(document.querySelector('input[type="password"], a[href*="classera"]')).toBeNull();
+    }
+    fireEvent.click(tabs[1]!);
+    expect(screen.getByRole("heading", { name: "مدرسة أ" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /فرع ب/ })).toBeInTheDocument();
+    expect(screen.getByText(/HMAC/)).toBeInTheDocument();
+    fireEvent.click(tabs[2]!);
+    expect(screen.getByText(/cpay-test\/webhook/)).toBeInTheDocument();
+    for (const f of [fns.test, fns.check, fns.save, fns.inquire]) expect(f).not.toHaveBeenCalled();
   });
   it("falls back to an unknown URL section safely", async () => {
     ui(<Page start="not-a-section" />);

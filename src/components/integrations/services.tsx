@@ -98,10 +98,13 @@ export function ServicesTab({
         />
       </div>
     );
-  if (q.isLoading) return <LoadingState />;
-  if (q.error || !q.data)
-    return <ErrorState message={tr("w31.loadError")} onRetry={() => void q.refetch()} />;
-  const st = states(q.data);
+  const providerState = q.isLoading ? (
+    <LoadingState />
+  ) : q.error || !q.data ? (
+    <ErrorState message={tr("w31.loadError")} onRetry={() => void q.refetch()} />
+  ) : null;
+  const providers = providerState ? undefined : q.data;
+  const st = providers && states(providers);
   const ready = (service: ServiceKey, method: string) => {
     if (service === "wafeq")
       return (
@@ -116,13 +119,14 @@ export function ServicesTab({
           initialMethod={method === "direct_push" ? "legacy_push" : "adms_bridge"}
         />
       );
+    if (!providers || !st) return providerState;
     return (
       <div className="space-y-4">
-        <ServiceCard k={service} s={q.data} state={st[service]} />
+        <ServiceCard k={service} s={providers} state={st[service]} />
         {service === "maqsam" ? (
           <MqSettingsPanel orgId={orgId} />
         ) : (
-          <WatiPanel orgId={orgId} s={q.data.wati} />
+          <WatiPanel orgId={orgId} s={providers.wati} />
         )}
       </div>
     );
@@ -138,13 +142,15 @@ export function ServicesTab({
             <FingerprintCard st={fq.data} />
             <FingerprintPanel org={orgId} />
           </>
+        ) : !providers || !st ? (
+          providerState
         ) : (
           <>
-            <ServiceCard k={svc} s={q.data} state={st[svc]} />
+            <ServiceCard k={svc} s={providers} state={st[svc]} />
             {svc === "maqsam" ? (
               <MqSettingsPanel orgId={orgId} />
             ) : (
-              <WatiPanel orgId={orgId} s={q.data.wati} />
+              <WatiPanel orgId={orgId} s={providers.wati} />
             )}
           </>
         )}
@@ -159,9 +165,11 @@ export function ServicesTab({
         {tr("w31.intro")} {tr("w31.yearNote")}
       </p>
       <div className="grid gap-4 lg:grid-cols-2">
-        {(["maqsam", "wati"] as const).map((k) => (
-          <ServiceCard key={k} k={k} s={q.data} state={st[k]} onManage={() => open(k)} />
-        ))}
+        {!providers || !st
+          ? providerState
+          : (["maqsam", "wati"] as const).map((k) => (
+              <ServiceCard key={k} k={k} s={providers} state={st[k]} onManage={() => open(k)} />
+            ))}
         <FingerprintCard st={fq.data} onManage={() => open("fingerprint")} />
         <WafeqCard orgId={orgId} onManage={() => open("wafeq")} />
         <CpayCard orgId={orgId} onManage={() => open("cpay")} />

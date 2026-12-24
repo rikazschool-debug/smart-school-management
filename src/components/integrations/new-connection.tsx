@@ -216,7 +216,7 @@ export function NewConnection({
                   <dd>{p?.operation}</dd>
                 </div>
               </dl>
-              {provider === "wafeq" ? (
+              {provider === "wafeq" && isConnectionTestClient() ? (
                 <>
                   <WafeqNewConnectionForm
                     key={method}

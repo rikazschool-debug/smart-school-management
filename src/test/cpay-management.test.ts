@@ -22,7 +22,9 @@ const state = vi.hoisted(() => ({
   merchants: vi.fn(),
   update: vi.fn(),
 }));
-vi.mock("@/lib/payment-gateway.server", () => ({
+vi.mock("@/lib/payment-gateway.server", async (original) => ({
+  productionEnvironment: (await original<typeof import("@/lib/payment-gateway.server")>())
+    .productionEnvironment,
   gateway: state.gateway,
   encryptCredentials: state.encrypt,
   paymentRequest: state.request,
@@ -281,6 +283,56 @@ describe("C-Pay saved configuration and workspace reads", () => {
     await expect(cpaySaveConfiguration("owner", input, local)).rejects.toThrow(
       "بعد ارتباط طلبات دفع",
     );
+  });
+  it("reads the pinned VPS workspace without decrypting, probing, saving, or returning checkout links", async () => {
+    vi.stubEnv("RIKAZ_PAYMENT_RUNTIME", "production");
+    vi.stubEnv("RIKAZ_PUBLIC_ORIGIN", "https://app.kalmalki.com");
+    vi.stubEnv("SUPABASE_URL", "http://local-gateway.invalid");
+    vi.stubEnv("RIKAZ_PAYMENT_DATABASE_ORIGIN", "http://local-gateway.invalid");
+    const url = "https://app.kalmalki.com/_serverFn/example";
+    state.rpc.mockResolvedValueOnce({
+      data: {
+        gateways: [
+          {
+            id: "g1",
+            config: { environment: "test", unexpected: "private-marker" },
+            credential_cipher: "private-marker",
+            merchants: [],
+          },
+        ],
+        operations: [{ checkout_url: "private-marker" }],
+        schools: [],
+        counts: {},
+        notifications: [],
+        events: [],
+      },
+      error: null,
+    });
+    const result = await cpayWorkspaceRead("owner", "org-1", url);
+    expect(result.access).toBe("production-read");
+    expect(JSON.stringify(result)).not.toContain("private-marker");
+    expect(state.gateway).not.toHaveBeenCalled();
+    expect(state.rpc).toHaveBeenCalledExactlyOnceWith("_cpay_workspace", {
+      _actor: "owner",
+      _org: "org-1",
+    });
+    const transport = vi.fn<typeof fetch>();
+    await expect(cpayCheckReceivers(url, transport)).rejects.toThrow("Test environment only");
+    await expect(cpayRunConnectionTest("owner", "org-1", "g1", url, transport)).rejects.toThrow(
+      "Test environment only",
+    );
+    await expect(cpaySaveConfiguration("owner", input, url)).rejects.toThrow(
+      "Test environment only",
+    );
+    const { cpayInquire } = await import("@/lib/cpay-management.server");
+    await expect(cpayInquire("org-1", "req-1", url)).rejects.toThrow("Test environment only");
+    expect(transport).not.toHaveBeenCalled();
+    expect(state.rpc).toHaveBeenCalledTimes(1);
+    vi.stubEnv("SUPABASE_URL", "https://czoaudsfbinpkwqsmhrd.supabase.co");
+    await expect(cpayWorkspaceRead("owner", "org-1", url)).rejects.toThrow("Unidentified");
+    vi.stubEnv("SUPABASE_URL", "https://wrong.invalid");
+    await expect(cpayWorkspaceRead("owner", "org-1", url)).rejects.toThrow("Unidentified");
+    expect(state.rpc).toHaveBeenCalledTimes(1);
   });
   it("returns key presence only", async () => {
     state.rpc.mockResolvedValue({

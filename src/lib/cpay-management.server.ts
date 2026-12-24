@@ -136,14 +136,65 @@ export async function cpayWorkspaceRead(
   orgId: string,
   requestUrl: string,
 ): Promise<CpayWorkspaceData> {
-  cpayTestEnvironment(requestUrl);
+  // The VPS can use a pinned private database origin. Never infer access from a client flag.
+  const production = process.env["RIKAZ_PAYMENT_RUNTIME"] === "production";
+  if (production) {
+    const { productionEnvironment } = await import("./payment-gateway.server");
+    if (
+      !productionEnvironment() ||
+      process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") !== "https://app.kalmalki.com"
+    )
+      throw new Error("Unidentified payment environment");
+  } else {
+    cpayTestEnvironment(requestUrl);
+  }
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const result = (await supabaseAdmin.rpc(
     "_cpay_workspace" as never,
     { _actor: actor, _org: orgId } as never,
   )) as { data: unknown; error: unknown };
   if (result.error || !result.data) throw new Error("تعذّرت قراءة مساحة C-Pay");
-  const data = result.data as unknown as CpayWorkspaceData;
+  const data = result.data as CpayWorkspaceData;
+  // The RPC rechecks membership and the integrations section. No decryption or test credentials on VPS.
+  if (production) {
+    return {
+      access: "production-read",
+      schools: data.schools,
+      counts: data.counts,
+      gateways: data.gateways.map((g) => ({
+        id: g.id,
+        revision: g.revision,
+        created_at: g.created_at,
+        last_test_at: g.last_test_at,
+        last_test_ok: g.last_test_ok,
+        last_operation_at: g.last_operation_at,
+        last_payment_test_at: g.last_payment_test_at,
+        last_error: null,
+        config: {
+          name: g.config.name,
+          environment: g.config.environment,
+          baseUrl: g.config.baseUrl,
+        },
+        merchants: g.merchants.map((m) => ({
+          merchant_id: m.merchant_id,
+          product_id: m.product_id,
+          school_id: m.school_id,
+          school_name: m.school_name,
+          school_kind: m.school_kind,
+          merchant_name: m.merchant_name,
+          merchant_email: null,
+          merchant_phone: null,
+          updated_at: m.updated_at,
+          active: m.active,
+          default: m.default,
+        })),
+      })),
+      operations: data.operations.map((o) => ({ ...o, checkout_url: null })),
+      notifications: data.notifications,
+      events: data.events,
+    };
+  }
+  data.access = "sandbox";
   const bound = process.env["CPAY_TEST_GATEWAY_ID"];
   for (const g of data.gateways) {
     try {

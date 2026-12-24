@@ -1,5 +1,9 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+## 2026-12-24 — Integrations on the VPS
+
+Integration management on the pinned VPS uses the existing C-Pay owner and enabled-section checks. The read projection omits checkout links, credential state and merchant contact fields. All setup, receiver probes, inquiry and payment actions retain the original test-only gates. The Wafeq technical view uses existing authorized local reads for connection status, monitor and audit only. No grants, policies or roles changed.
+
 2026-12-22 (C-Pay official protocol and refunds): No user roles or general RLS policies changed. C-Pay configuration, testing and inquiry remain owner-only through session + is_org_owner + cpayTestEnvironment on every call. Test receiver tables/functions are service_role only with explicit REVOKE from anon/authenticated; the browser receives key-presence booleans, never keys or ciphertext. One product HMAC key signs and verifies; only status 10 may collect after signed Inquiry and exact merchant/order/invoice/school/student/amount/currency/transaction matching and replay prevention. Statuses 3/4/7/13/14 never record a payment. Refund states are reconciliation-only, preserve the original receipt, and create neither accounting entries nor refund execution. No school activation, sf_collect authority change, Wafeq sending or sign-in permission change.
 
 2026-12-22 (C-Pay VPS hosting preparation): Review-only independent host configuration exposes the existing test Callback/Webhook only. No RLS/RPC grants, production config, authority or collection change. Actual server/IP and deployment approval remain outstanding.

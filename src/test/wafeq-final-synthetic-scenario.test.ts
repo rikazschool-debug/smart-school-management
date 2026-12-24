@@ -1,6 +1,8 @@
 // @vitest-environment node
 import { PGlite } from "@electric-sql/pglite";
 import { mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, it, vi } from "vitest";
 import { buildSourcePreview, type JsonRow } from "../lib/wafeq/financial";
 import { createIsolatedProvider } from "../lib/wafeq/isolated-provider";
@@ -181,9 +183,10 @@ it("prepares one synthetic cash fallback with a fully linked invoice and recover
         after: { net: 1000, recorded: 100, remaining: 900 },
       },
     };
-    mkdirSync("/tmp/wafeq-1655", { recursive: true });
+    const scenarioDirectory = join(tmpdir(), "wafeq-1655");
+    mkdirSync(scenarioDirectory, { recursive: true });
     writeFileSync(
-      "/tmp/wafeq-1655/scenario.json",
+      join(scenarioDirectory, "scenario.json"),
       JSON.stringify({
         source,
         snapshot,
