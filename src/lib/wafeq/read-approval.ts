@@ -9,7 +9,7 @@ export interface ReadApproval {
   organization: string;
   resources: string[];
   expiresAt: string | null;
-  duration?: ReadApprovalDuration;
+  duration?: ReadApprovalDuration | "fixed";
   origin: string;
 }
 export interface ReadContext {
@@ -29,6 +29,40 @@ export function requireDatabaseReadApproval(
 ): ReadApproval {
   requireWafeqTestDemo(backend, context.environment);
   if (context.status === "disabled") throw new Error("wafeq_test_demo_only");
+  return checkedApproval(context, resource, approval, now);
+}
+// Called only by the pinned connection reader. No write worker or demo exception uses this.
+export function requireLiveRead(
+  context: ReadContext,
+  resource: string,
+  approval: unknown,
+  now = Date.now(),
+): ReadApproval {
+  if (
+    context.environment !== "live" ||
+    !["connected", "pending", "disconnected", "invalid", "insufficient"].includes(
+      String(context.status),
+    ) ||
+    (resource !== "oauth" && !Object.hasOwn(REFERENCE_PATHS, resource))
+  )
+    throw new Error("wafeq_read_resource_only");
+  const a = checkedApproval(context, resource, approval, now);
+  if (
+    a.origin !== "https://app.kalmalki.com" ||
+    a.duration !== "fixed" ||
+    !a.expiresAt ||
+    Date.parse(a.expiresAt) > now + 30 * 86400000 + 600000 ||
+    !a.id
+  )
+    throw new Error("wafeq_read_approval_required");
+  return a;
+}
+function checkedApproval(
+  context: ReadContext,
+  resource: string,
+  approval: unknown,
+  now: number,
+): ReadApproval {
   if (!approval || typeof approval !== "object" || Array.isArray(approval))
     throw new Error("wafeq_read_approval_required");
   const a = approval as Record<string, unknown>;

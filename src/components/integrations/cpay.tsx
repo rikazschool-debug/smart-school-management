@@ -1,5 +1,5 @@
 // «C-Pay – كلاسيرا للدفع الإلكتروني»: one card plus one management page over the existing payment-gateway store
-// (pg_* + cpay_test_*). Sandbox only; nothing here enables a school for payment or creates a payment.
+// (pg_* + cpay_test_*). Production configuration and signed authentication only; nothing here enables a school for payment or creates a payment.
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -38,6 +38,7 @@ import {
   saveCpayConfiguration,
   testCpayConnection,
 } from "@/lib/cpay-management.functions";
+import { MerchantPanel, MerchantSummary } from "./cpay-merchant";
 import { Badge, fmt } from "./shared";
 
 const TABS = ["overview", "settings", "receivers", "operations", "reconciliation", "logs"] as const;
@@ -54,6 +55,10 @@ const TONE = {
   info: "bg-primary/10 text-primary",
 };
 const EVENTS: Record<string, [string, string]> = {
+  cpay_profile_saved: ["حُفظ ملف التاجر", "Merchant saved"],
+  cpay_probe_started: ["بدأ فحص المصادقة", "Authentication started"],
+  cpay_probe_passed: ["نجح فحص المصادقة", "Authentication passed"],
+  cpay_probe_failed: ["فشل فحص المصادقة", "Authentication failed"],
   cpay_configuration_saved: ["حفظ إعداد الاتصال", "Connection settings saved"],
   cpay_test_merchant_bound: ["ربط تاجر بمدرسة", "Merchant linked to school"],
   cpay_connection_test_passed: ["نجاح اختبار الاتصال", "Connection test passed"],
@@ -192,7 +197,13 @@ export function CpayCard({ orgId, onManage }: { orgId: string; onManage: () => v
           <div className="flex flex-wrap gap-2">
             <Badge cls={st.cls}>{t(st.k)}</Badge>
             <Badge cls={TONE.info}>
-              {t(q.data?.access === "sandbox" ? "cpay.environment" : "cpay.readOnly")}
+              {t(
+                q.data?.access === "sandbox"
+                  ? "cpay.environment"
+                  : q.data?.merchantSetup
+                    ? "cpay.productionSetup"
+                    : "cpay.readOnly",
+              )}
             </Badge>
           </div>
           <dl className="space-y-1.5">
@@ -260,14 +271,20 @@ export function CpayWorkspace({
           <div className="mt-1 flex flex-wrap gap-2">
             <Badge cls={st.cls}>{t(st.k)}</Badge>
             <Badge cls={TONE.info}>
-              {t(q.data?.access === "sandbox" ? "cpay.environment" : "cpay.readOnly")}
+              {t(
+                q.data?.access === "sandbox"
+                  ? "cpay.environment"
+                  : q.data?.merchantSetup
+                    ? "cpay.productionSetup"
+                    : "cpay.readOnly",
+              )}
             </Badge>
           </div>
         </div>
       </header>
       {data.access !== "sandbox" && (
         <p role="note" className="rounded-lg bg-muted p-3 text-sm">
-          {t("cpay.isolation")}
+          {t(data.merchantSetup ? "cpay.setupNotice" : "cpay.isolation")}
         </p>
       )}
       <div
@@ -289,10 +306,17 @@ export function CpayWorkspace({
           </Button>
         ))}
       </div>
-      {current === "overview" && <Overview data={data} onSetup={() => go("settings")} />}
+      {current === "overview" && data.merchantSetup && !g && (
+        <MerchantSummary orgId={orgId} schools={data.schools} start={() => go("settings")} />
+      )}
+      {current === "overview" && (!data.merchantSetup || g) && (
+        <Overview data={data} onSetup={() => go("settings")} />
+      )}
       {current === "settings" &&
         (data.access === "sandbox" ? (
           <Settings orgId={orgId} data={data} />
+        ) : data.merchantSetup ? (
+          <MerchantPanel orgId={orgId} schools={data.schools} />
         ) : (
           <ConnectionReview data={data} />
         ))}
@@ -932,7 +956,10 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
         </select>
       </div>
       {!rows.length ? (
-        <EmptyState title={t("cpay.noOperations")} hint={t("cpay.linksNote")} />
+        <EmptyState
+          title={t(data.merchantSetup ? "cpay.noLiveOperations" : "cpay.noOperations")}
+          hint={t("cpay.linksNote")}
+        />
       ) : (
         <Grid
           head={[

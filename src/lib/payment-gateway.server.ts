@@ -57,7 +57,7 @@ export async function encryptCredentials(value: Row, gatewayId: string) {
   );
   return JSON.stringify({ iv: Array.from(iv), ct: Array.from(ct) });
 }
-async function decryptCredentials(value: string, gatewayId: string): Promise<Row> {
+export async function decryptCredentials(value: string, gatewayId: string): Promise<Row> {
   const d = JSON.parse(value) as { iv: number[]; ct: number[] };
   const plain = await crypto.subtle.decrypt(
     {

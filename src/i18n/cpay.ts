@@ -1,6 +1,10 @@
 import { registerDict } from "./core";
 
 const ar: Record<string, string> = {
+  "cpay.productionSetup": "إعداد تجار الإنتاج",
+  "cpay.setupNotice":
+    "التحصيل مغلق. احفظ بيانات الإنتاج واختبر المصادقة من الاتصال والمفاتيح. روابط الاستقبال التجريبية لا تصلح للإنتاج.",
+  "cpay.noLiveOperations": "لا توجد عمليات إنتاجية مسجّلة",
   "cpay.readOnly": "إدارة للقراءة فقط",
   "cpay.isolation":
     "التحصيل مغلق. تُحفظ مفاتيح التجربة ويُختبر الاتصال داخل بيئة الاختبار المستقلة فقط. لا تعرض هذه الصفحة بيانات تلك البيئة.",
@@ -134,6 +138,10 @@ const ar: Record<string, string> = {
   "cpay.currency": "ر.س",
 };
 const en: Record<string, string> = {
+  "cpay.productionSetup": "Production merchant setup",
+  "cpay.setupNotice":
+    "Collection is off. Manage production credentials and authentication in Settings. Sandbox URLs are not production endpoints.",
+  "cpay.noLiveOperations": "No production payments recorded",
   "cpay.readOnly": "Read-only administration",
   "cpay.isolation":
     "Collection is off. Save test keys and test the connection only in the separate sandbox. Its records are not displayed here.",

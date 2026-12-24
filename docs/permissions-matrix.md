@@ -1,5 +1,9 @@
 # Permission matrix (after package 4 — 2026-11-01)
 
+## 2026-12-25 — Production integration setup and controlled reads
+
+C-Pay setup requires the enabled section, owner and current organization, an active school or branch, an exact revision and the service-only merchant RPC. No grants on business tables. School enrollment and fund collection remain disabled. Live Wafeq grants bind a current owner, connection, version, external organization, fixed origin and allowlisted resource for at most 30 days. They do not authorize posting or callbacks. Production document and reference reads require both owner and sync access.
+
 ## 2026-12-24 — Integrations on the VPS
 
 Integration management on the pinned VPS uses the existing C-Pay owner and enabled-section checks. The read projection omits checkout links, credential state and merchant contact fields. All setup, receiver probes, inquiry and payment actions retain the original test-only gates. The Wafeq technical view uses existing authorized local reads for connection status, monitor and audit only. No grants, policies or roles changed.

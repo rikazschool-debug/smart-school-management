@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-25 — Production integration setup and controlled reads
+
+Two VPS migrations only. The first stores revision-bound C-Pay merchant profiles with scoped encrypted credentials and audit events. The second restricts Wafeq production approvals to explicit manual reads and resets stale OAuth credentials. The cloud demo and test provider remain independent. No external receiver or finance worker is enabled. Release checks include the live-read, merchant, SQL isolation and production view tests. The live C-Pay API contract, receiver and Wafeq posting require independent validation before money movement.
+
 ## 2026-12-24 — Integrations on the VPS
 
 Separated read-only C-Pay administration and Wafeq status from sandbox operations. A failure of the shared WATI/Maqsam status request no longer hides independently authorized service cards. Added a local wordmark fallback for missing hosted C-Pay artwork and production/sandbox regression tests. No migrations or deployment steps.
