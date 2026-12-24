@@ -1,5 +1,10 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-24 — Fresh Axios advisory and clean-checkout verification
+
+- The exact-head CI audit found GHSA-26pv-57r2-4g6r in Axios 1.21.0 through Agora's dependency graph. Pin the compatible 1.22.0 fix, published more than 24 hours ago, without an audit exclusion or minimum-age exception. Audit now runs before the expensive database replays; every original check remains required.
+- The callback harness stages reviewed source in its disposable image filesystem, preserving the clean host checkout and using the image's frozen dependencies. It must not depend on a workstation node_modules link. All listeners remain in the network-none QA namespace, with independent synthetic credentials.
+
 ## 2026-12-24 — Independent C-Pay build preparation
 
 - Passed the same pinned Bun 1.5.0 app-dependency build argument in the uninstalled C-Pay review template. The immutable production Dockerfile and bank package's 1.3.11 tool remain unchanged. The handoff now validates Compose quietly, avoiding resolved secret output. This prepares an isolated build only; no service, DNS, certificate, original database or provider changed.

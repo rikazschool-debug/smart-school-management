@@ -1613,3 +1613,6 @@ Load diagnostic22:43 UTC:10 independent synthetic owners passed500 sources/3000 
 # 2026-12-24 C-Pay build review
 
 The independent receiver build-tool argument and quiet Compose validation do not grant database/provider access or activate a school. Existing environment, owner, merchant, signature and canonical collection guards remain unchanged; the review template is not installed or started.
+# 2026-12-24 dependency and isolated-harness follow-up
+
+Axios 1.22.0 and the callback checkout preparation change no application role, RLS, credential, provider switch or original database. Fresh CI audit failure remains a blocker; no live Agora call is made to validate this dependency patch.

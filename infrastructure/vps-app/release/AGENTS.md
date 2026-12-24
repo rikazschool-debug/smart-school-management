@@ -8,3 +8,4 @@
 
 - Create-only resource preparation verifies the existing Storage metadata before creating au-files/org-logos; never alter/delete old buckets or objects. The central automation schedule is installed inactive in one transaction, retains every existing cron row and requires a separate cutover review before activation. Why: resource parity must not drain historical work.
 - Preserve the pinned baseline Dockerfile/Compose bytes; reviewed app build-tool changes use its existing BUN_IMAGE argument in the trusted coordinator and CI. The independently pinned bank package tool remains separate. Why: no runtime guard/hash relaxation or silent bank runtime upgrade.
+- Callback QA must work from a clean checkout without host node_modules: copy the reviewed source into the disposable verifier filesystem and use its frozen dependencies, never mutate the mounted checkout or contact a provider. Why: local dependency symlinks are not present on GitHub runners.

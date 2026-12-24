@@ -39,6 +39,10 @@ jobs:
           mkdir -p release-artifacts
           python infrastructure/vps-app/release/release.py manifest --root . --commit "$RELEASE_SHA" --output release-artifacts/manifest.json
           python infrastructure/vps-app/release/release.py summary --manifest release-artifacts/manifest.json --output release-artifacts/summary.md
+      - name: Build isolated verifier with the frozen dependencies
+        run: docker build -f infrastructure/vps-app/Dockerfile.verify -t rikaz-release-verify .
+      - name: Audit the frozen dependency graph
+        run: docker run --rm --memory 1g --cpus 1 rikaz-release-verify bun audit --json
       - name: Test transactional migrations, concurrency and backups
         env:
           RK_RELEASE_DB_TESTS: "1"
@@ -70,12 +74,9 @@ jobs:
         run: python infrastructure/vps-app/release/bank_configuration_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/bank-configuration-qa.json
       - name: Existing unit tests and TypeScript
         run: |
-          docker build -f infrastructure/vps-app/Dockerfile.verify -t rikaz-release-verify .
           docker run --rm --network none --memory 2g --cpus 2 rikaz-release-verify
           docker run --rm --network none --memory 3g --cpus 2 rikaz-release-verify node --max-old-space-size=2304 node_modules/typescript/bin/tsc --noEmit --pretty false
           docker run --rm --network none --memory 1g --cpus 1 rikaz-release-verify node node_modules/typescript/bin/tsc --project ops/banking-vps/tsconfig.json --pretty false
-      - name: Audit the frozen dependency graph
-        run: docker run --rm --memory 1g --cpus 1 rikaz-release-verify bun audit --json
       - name: ESLint on the complete checkout with every current rule
         run: |
           docker run --rm --network none --memory 3g --cpus 2 --tmpfs /work:rw,size=1g --mount type=bind,src="$PWD",dst=/source,readonly rikaz-release-verify /bin/sh -ec 'cp -a /source/. /work/; ln -s /app/node_modules /work/node_modules; cd /work; node --max-old-space-size=2304 /app/node_modules/eslint/bin/eslint.js .'
