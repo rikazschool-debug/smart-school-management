@@ -3486,3 +3486,7 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 ## 2026-12-24 — GitHub UID boundary for callback acceptance
 
 - The exact-head CI passed all units and full lint, then exposed ownership preservation in the callback staging command under cap-drop ALL. Run the callback client as the host runner UID in a private writable tmpfs, keep the reviewed source read-only, use non-preserving copies and read-only dependency links, and retain both cap-drop ALL and no-new-privileges. No chmod of the checkout, added capability or original service change. Validate private fixture reads and report writes under UID 1001 before rerunning CI.
+
+### 2026-12-24 · Private Storage provisioning
+
+The public proxy blocks bucket administration. The installed release coordinator now checks the pinned Storage container and credential fingerprint, then uses authenticated container loopback only. The first listing must match the read-only database inventory. Resume only with a matching release ledger. Tests cover wrong identity, redirects, conflicting metadata, repeated creation and tenant isolation.
