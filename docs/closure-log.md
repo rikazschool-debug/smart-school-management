@@ -3482,3 +3482,7 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 
 - The final clean-checkout lint found 25 bridge files and five authentication/delivery source or test files whose reviewed formatting had not reached the branch. Exported the exact 30 corrections, preserved all existing local files first, verified their original hashes and unchanged parsed JavaScript/TypeScript structure, and reran full lint. No rule was disabled and no bridge service or device was updated. Evidence: docs/evidence/release-format-ast-20261224.json.
 - Record hashes for every linted source file and compare them to the committed Git archive before pushing. CI also exports machine-readable unit and ESLint results for its exact SHA; reporting does not reuse a successful result from an incomplete delivered tree.
+
+## 2026-12-24 — GitHub UID boundary for callback acceptance
+
+- The exact-head CI passed all units and full lint, then exposed ownership preservation in the callback staging command under cap-drop ALL. Run the callback client as the host runner UID in a private writable tmpfs, keep the reviewed source read-only, use non-preserving copies and read-only dependency links, and retain both cap-drop ALL and no-new-privileges. No chmod of the checkout, added capability or original service change. Validate private fixture reads and report writes under UID 1001 before rerunning CI.
