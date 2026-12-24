@@ -56,20 +56,12 @@ describe("isolated provider delivery boundaries", () => {
     expect(deliveryPhoneAllowed(phone)).toBe(false);
   });
   it("requires exact approved variables and template category", () => {
-    expect(checkAutomaticTemplate(tpl, "rikaz_guardian_account_ready")).toBe(
-      true,
-    );
+    expect(checkAutomaticTemplate(tpl, "rikaz_guardian_account_ready")).toBe(true);
     expect(() =>
-      checkAutomaticTemplate(
-        { ...tpl, body_original: "{{name}}" },
-        "rikaz_guardian_account_ready",
-      ),
+      checkAutomaticTemplate({ ...tpl, body_original: "{{name}}" }, "rikaz_guardian_account_ready"),
     ).toThrow();
     expect(() =>
-      checkAutomaticTemplate(
-        { ...tpl, status: "pending" },
-        "rikaz_guardian_account_ready",
-      ),
+      checkAutomaticTemplate({ ...tpl, status: "pending" }, "rikaz_guardian_account_ready"),
     ).toThrow();
   });
   it("accepts the existing event and authentication contracts", () => {
@@ -99,25 +91,15 @@ describe("isolated provider delivery boundaries", () => {
   it("distinguishes definite failure from uncertain provider results", () => {
     expect(templateSendResult(503, {}, ref).status).toBe("unknown");
     expect(templateSendResult(400, {}, ref).status).toBe("failed");
-    expect(templateSendResult(200, { success: false }, ref).status).toBe(
-      "failed",
-    );
-    expect(templateSendResult(200, { success: true }, ref).status).toBe(
-      "unknown",
-    );
+    expect(templateSendResult(200, { success: false }, ref).status).toBe("failed");
+    expect(templateSendResult(200, { success: true }, ref).status).toBe("unknown");
     expect(
-      templateSendResult(
-        200,
-        { success: true, recipients: [{ local_message_id: ref }] },
-        ref,
-      ).status,
+      templateSendResult(200, { success: true, recipients: [{ local_message_id: ref }] }, ref)
+        .status,
     ).toBe("accepted");
     expect(
-      templateSendResult(
-        200,
-        { success: true, recipients: [{ local_message_id: "other" }] },
-        ref,
-      ).status,
+      templateSendResult(200, { success: true, recipients: [{ local_message_id: "other" }] }, ref)
+        .status,
     ).toBe("unknown");
   });
   it("never retries a timeout", async () => {
@@ -125,14 +107,9 @@ describe("isolated provider delivery boundaries", () => {
     vi.stubGlobal("fetch", f);
     expect(
       (
-        await sendAutomatic(
-          "https://example.invalid",
-          "synthetic",
-          "rikaz_login_otp",
-          phone,
-          ref,
-          { "1": "000000" },
-        )
+        await sendAutomatic("https://example.invalid", "synthetic", "rikaz_login_otp", phone, ref, {
+          "1": "000000",
+        })
       ).status,
     ).toBe("unknown");
     expect(f).toHaveBeenCalledTimes(1);
@@ -181,9 +158,7 @@ describe("isolated provider delivery boundaries", () => {
           : { data: null },
       ),
     );
-    expect(
-      await dispatchMessages("acct", { ids: ["qa-id"], actor: "qa-owner" }),
-    ).toBe(1);
+    expect(await dispatchMessages("acct", { ids: ["qa-id"], actor: "qa-owner" })).toBe(1);
     expect(m.rpc).toHaveBeenLastCalledWith(
       "_rk_delivery_done",
       expect.objectContaining({ _status: "unknown" }),
@@ -220,9 +195,7 @@ describe("isolated provider delivery boundaries", () => {
     await expect(
       dispatchMessages("acct", { ids: ["first", "second"], actor: "qa-owner" }),
     ).rejects.toThrow("persistence failed");
-    const claims = m.rpc.mock.calls.filter(
-      (x) => x[0] === "_rk_delivery_claim",
-    );
+    const claims = m.rpc.mock.calls.filter((x) => x[0] === "_rk_delivery_claim");
     expect(claims).toHaveLength(1);
     expect(claims[0]![1]._ids).toEqual(["first"]);
   });
@@ -241,9 +214,7 @@ describe("isolated provider delivery boundaries", () => {
   });
   it("ignores another environment before inbox ingestion or status mutation", async () => {
     m.rpc.mockResolvedValue({ data: { instance } });
-    expect(
-      (await handleWatiWebhook(event(`rk-${"b".repeat(32)}-acct-qa`))).status,
-    ).toBe(200);
+    expect((await handleWatiWebhook(event(`rk-${"b".repeat(32)}-acct-qa`))).status).toBe(200);
     expect(m.rpc).toHaveBeenCalledTimes(1);
     expect(m.rpc).toHaveBeenCalledWith("_rk_delivery_identity");
   });
@@ -277,10 +248,7 @@ describe("isolated provider delivery boundaries", () => {
     expect(
       (
         await handleMessageWorker(
-          new Request(
-            "https://example.invalid/api/internal/messages/dispatch",
-            { method: "POST" },
-          ),
+          new Request("https://example.invalid/api/internal/messages/dispatch", { method: "POST" }),
         )
       ).status,
     ).toBe(401);
@@ -292,10 +260,10 @@ describe("isolated provider delivery boundaries", () => {
     expect(
       (
         await handleMessageWorker(
-          new Request(
-            "https://example.invalid/api/internal/messages/dispatch",
-            { method: "POST", headers: { authorization: `Bearer ${secret}` } },
-          ),
+          new Request("https://example.invalid/api/internal/messages/dispatch", {
+            method: "POST",
+            headers: { authorization: `Bearer ${secret}` },
+          }),
         )
       ).status,
     ).toBe(503);

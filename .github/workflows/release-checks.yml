@@ -74,12 +74,12 @@ jobs:
         run: python infrastructure/vps-app/release/bank_configuration_qa.py --root . --archive release-artifacts/vps-empty.dump --output release-artifacts/bank-configuration-qa.json
       - name: Existing unit tests and TypeScript
         run: |
-          docker run --rm --network none --memory 2g --cpus 2 rikaz-release-verify
+          docker run --rm --network none --memory 2g --cpus 2 --mount type=bind,src="$PWD/release-artifacts",dst=/proof rikaz-release-verify node node_modules/vitest/vitest.mjs run --reporter=default --reporter=json --outputFile=/proof/unit-results.json
           docker run --rm --network none --memory 3g --cpus 2 rikaz-release-verify node --max-old-space-size=2304 node_modules/typescript/bin/tsc --noEmit --pretty false
           docker run --rm --network none --memory 1g --cpus 1 rikaz-release-verify node node_modules/typescript/bin/tsc --project ops/banking-vps/tsconfig.json --pretty false
       - name: ESLint on the complete checkout with every current rule
         run: |
-          docker run --rm --network none --memory 3g --cpus 2 --tmpfs /work:rw,size=1g --mount type=bind,src="$PWD",dst=/source,readonly rikaz-release-verify /bin/sh -ec 'cp -a /source/. /work/; ln -s /app/node_modules /work/node_modules; cd /work; node --max-old-space-size=2304 /app/node_modules/eslint/bin/eslint.js .'
+          docker run --rm --network none --memory 3g --cpus 2 --tmpfs /work:rw,size=1g --mount type=bind,src="$PWD",dst=/source,readonly --mount type=bind,src="$PWD/release-artifacts",dst=/proof rikaz-release-verify /bin/sh -ec 'cp -a /source/. /work/; ln -s /app/node_modules /work/node_modules; cd /work; node --max-old-space-size=2304 /app/node_modules/eslint/bin/eslint.js . --format json --output-file /proof/eslint.json'
       - name: Private Storage policies and delivery callbacks without providers
         run: python infrastructure/vps-app/release/storage_qa.py --root . --archive release-artifacts/vps-empty.dump --verify-image rikaz-release-verify --output release-artifacts/storage-access-qa.json
       - name: Restricted production worker TLS without a host listener
