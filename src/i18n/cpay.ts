@@ -1,6 +1,15 @@
 import { registerDict } from "./core";
 
 const ar: Record<string, string> = {
+  "cpay.readOnly": "إدارة للقراءة فقط",
+  "cpay.isolation":
+    "التحصيل مغلق. تُحفظ مفاتيح التجربة ويُختبر الاتصال داخل بيئة الاختبار المستقلة فقط. لا تعرض هذه الصفحة بيانات تلك البيئة.",
+  "cpay.testLinksOnly":
+    "روابط مقترحة للاختبار فقط. لا تسجّلها لدى كلاسيرا قبل التحقق من نشر المستقبل التجريبي وعزله.",
+  "cpay.keysInfo": "المفاتيح المطلوبة لدى كلاسيرا",
+  "cpay.loadFailed": "تعذّر تحميل بيانات C-Pay. راجع صلاحية الوصول أو أعد المحاولة.",
+  "cpay.reviewSetup": "عرض المدارس ومتطلبات الربط",
+  "cpay.branch": "فرع",
   "cpay.environmentLabel": "البيئة",
   "cpay.saveFailed": "تعذّر حفظ الإعداد؛ راجع الحقول",
   "cpay.testNeeds": "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey وربط تاجر.",
@@ -125,6 +134,15 @@ const ar: Record<string, string> = {
   "cpay.currency": "ر.س",
 };
 const en: Record<string, string> = {
+  "cpay.readOnly": "Read-only administration",
+  "cpay.isolation":
+    "Collection is off. Save test keys and test the connection only in the separate sandbox. Its records are not displayed here.",
+  "cpay.testLinksOnly":
+    "Proposed sandbox links only. Verify receiver deployment and isolation before registering them with Classera.",
+  "cpay.keysInfo": "Required Classera keys",
+  "cpay.loadFailed": "Could not load C-Pay. Check access or retry.",
+  "cpay.reviewSetup": "Review schools and connection requirements",
+  "cpay.branch": "Branch",
   "cpay.environmentLabel": "Environment",
   "cpay.saveFailed": "Could not save; review the fields",
   "cpay.testNeeds":

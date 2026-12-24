@@ -70,6 +70,7 @@ export type CpayOperation = {
   cpay_transaction_id: number | null;
 };
 export type CpayWorkspaceData = {
+  access: "sandbox" | "production-read";
   gateways: CpayGateway[];
   schools: { id: string; name: string; kind: string }[];
   counts: {

@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// Every entry point: signed-in session → organization owner → test-environment guard inside the server helper.
+// All reads require the owner and an identified runtime. Every mutation and probe remains sandbox-only.
 const org = z.object({ orgId: z.string().uuid() });
 const secret = z.string().max(4000);
 

@@ -57,7 +57,7 @@ import {
   wafeqSearch,
 } from "@/lib/wafeq-model";
 import { wafeqNames, type WafeqRow } from "@/lib/wafeq-display";
-import { isConnectionTestClient } from "@/lib/connection-test-policy";
+import { isConnectionTestClient, isProductionPaymentClient } from "@/lib/connection-test-policy";
 
 type Row = WafeqRow;
 const list = (v: unknown): Row[] => (Array.isArray(v) ? v : []);
@@ -143,8 +143,11 @@ export function WafeqPhase1Workspace({
   const id = String(connection?.["id"] ?? "");
   const organization = String(connection?.["wafeq_organization_id"] ?? "");
   const base = { orgId, connectionId: id };
+  const production = isProductionPaymentClient() && !isConnectionTestClient();
   const enabled = !!id && isConnectionTestClient();
-  const monitor = useWafeqLiveRefresh(orgId, id, enabled);
+  // getWafeqSyncMonitor reads the local _wf_sync_monitor RPC only, without a provider call.
+  const localMonitor = production && !!id && !scope.unavailable;
+  const monitor = useWafeqLiveRefresh(orgId, id, enabled || localMonitor);
   const monitorData = monitor.data ?? {};
   const openDocuments = (resource?: string, documentId?: string) =>
     void navigate({
@@ -165,7 +168,7 @@ export function WafeqPhase1Workspace({
   });
   const auditQuery = useQuery({
     queryKey: ["wafeq", orgId, id, "connection-audit"],
-    enabled,
+    enabled: enabled || (production && !!id && tab === "logs" && !scope.unavailable),
     queryFn: () => rpc<Row[]>("wf_audit_list", { _org: orgId, _connection: id }),
   });
   const getReference = useServerFn(getWafeqSetupReference);
@@ -192,7 +195,7 @@ export function WafeqPhase1Workspace({
   });
   const readiness = useQuery({
     queryKey: ["wafeq", orgId, id, "readiness"],
-    enabled: !!id,
+    enabled,
     queryFn: () => rpc<Row>("wf_readiness", { _org: orgId, _connection: id }),
   });
   const summary = useQuery({
@@ -275,8 +278,134 @@ export function WafeqPhase1Workspace({
       if (!result.ok) throw new Error("تعذر تحديث بعض المراجع؛ راجع سجل المزامنة.");
       return "حُدثت البيانات المرجعية بالقراءة فقط؛ لم تُعدل بيانات وافق.";
     });
-  if (!isConnectionTestClient())
-    return <EmptyState title="تهيئة المرحلة الأولى متاحة في بيئة الاختبار فقط" />;
+  const workspaceHeader = (
+    <WafeqWorkspaceHeader
+      area="technical"
+      connection={connection}
+      connections={connections}
+      schools={schools}
+      filters={filters}
+      disabled={busy}
+      monitor={monitor.data}
+      pending={(enabled || localMonitor) && monitor.isPending}
+      failed={monitor.isError}
+      onConnection={(wf_connection) => {
+        setNewConnection(false);
+        void navigate({
+          to: "/app/integrations",
+          search: {
+            tab: "services",
+            svc: "wafeq",
+            wf_connection,
+            wf_tab: tab,
+          },
+          replace: true,
+        });
+      }}
+      onSchool={(wf_school) =>
+        update({
+          wf_school,
+          wf_connection: id,
+          wf_doc_school: "",
+          wf_doc_student: "",
+          wf_q: "",
+          wf_filter: "",
+          wf_offset: "",
+        })
+      }
+    />
+  );
+  const auditPanel = (
+    <Card title="سجل تدقيق الاتصال" collapsible={!production}>
+      {auditQuery.isPending ? (
+        <LoadingState />
+      ) : auditQuery.isError ? (
+        <ErrorState message="تعذر تحميل تدقيق الاتصال" onRetry={() => void auditQuery.refetch()} />
+      ) : (
+        <div className="space-y-2">
+          {list(auditQuery.data).map((entry, index) => (
+            <p key={String(entry["id"] ?? index)} className="rounded-lg border p-3 text-sm">
+              {String(entry["action"] ?? "إجراء")} · {fmt(entry["created_at"] as string)}
+            </p>
+          ))}
+          {!list(auditQuery.data).length && <EmptyState title="لا توجد إجراءات مسجلة" />}
+        </div>
+      )}
+    </Card>
+  );
+  // Local, permission-checked RPCs only. Do not mount the editor, OAuth, sync or posting controls.
+  if (production) {
+    if (overview.isPending) return <LoadingState />;
+    if (overview.isError)
+      return <ErrorState message="تعذر تحميل الاتصالات" onRetry={() => void overview.refetch()} />;
+    const flag = (value: unknown) =>
+      value === true ? "محفوظ" : value === false ? "غير محفوظ" : "غير معلوم";
+    return (
+      <div dir="rtl" data-testid="wafeq-local" className="space-y-4">
+        {workspaceHeader}
+        <p className="rounded-lg bg-muted p-3 text-sm">
+          عرض سجلات ركاز فقط. إعداد الاتصال التجريبي واختباره متاحان في بيئة الاختبار المنفصلة. لا
+          تتصل هذه الصفحة بوافق.
+        </p>
+        {scope.unavailable || invalidSchool ? (
+          <WafeqUnavailableConnection />
+        ) : !connection ? (
+          <EmptyState
+            title="لا توجد اتصالات وافق محلية محددة"
+            hint="تظهر حالة الاتصال وسجل التدقيق عند وجود ربط داخل المؤسسة."
+          />
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-2">
+              {(["connection", "logs"] as const).map((k) => (
+                <Button
+                  key={k}
+                  aria-pressed={tab === k}
+                  variant={tab === k ? "default" : "outline"}
+                  onClick={() => update({ wf_tab: k, wf_connection: id })}
+                >
+                  {k === "connection" ? "الاتصال" : "سجل الاتصال"}
+                </Button>
+              ))}
+            </div>
+            {tab === "logs" ? (
+              auditPanel
+            ) : (
+              <PlainCard title="تفاصيل الاتصال المحلي">
+                <dl className="space-y-2 text-sm">
+                  <dt>بيانات المصادقة</dt>
+                  <dd>{flag(connection["credentials_saved"])}</dd>
+                  <dt>مفتاح الإشعارات</dt>
+                  <dd>{flag(connection["webhook_saved"])}</dd>
+                  <dt>آخر اختبار</dt>
+                  <dd>
+                    {connection["last_test_at"]
+                      ? fmt(String(connection["last_test_at"]))
+                      : "لم يجر بعد"}
+                  </dd>
+                  <dt>المزامنة التلقائية</dt>
+                  <dd>
+                    {connection["sync_enabled"] === true
+                      ? "مفعّلة"
+                      : connection["sync_enabled"] === false
+                        ? "موقوفة"
+                        : "غير معلوم"}
+                  </dd>
+                  <dt>آخر مزامنة</dt>
+                  <dd>
+                    {connection["last_sync_at"]
+                      ? fmt(String(connection["last_sync_at"]))
+                      : "لم تجر بعد"}
+                  </dd>
+                </dl>
+              </PlainCard>
+            )}
+          </>
+        )}
+      </div>
+    );
+  }
+  if (!isConnectionTestClient()) return <EmptyState title="تعذر تحديد بيئة الاتصال" />;
   return (
     <div dir="rtl" className="space-y-4 font-sans">
       {overview.isPending ? (
@@ -285,41 +414,7 @@ export function WafeqPhase1Workspace({
         <ErrorState message="تعذر تحميل الاتصالات" onRetry={() => void overview.refetch()} />
       ) : (
         <>
-          <WafeqWorkspaceHeader
-            area="technical"
-            connection={connection}
-            connections={connections}
-            schools={schools}
-            filters={filters}
-            disabled={busy}
-            monitor={monitor.data}
-            pending={monitor.isPending}
-            failed={monitor.isError}
-            onConnection={(wf_connection) => {
-              setNewConnection(false);
-              void navigate({
-                to: "/app/integrations",
-                search: {
-                  tab: "services",
-                  svc: "wafeq",
-                  wf_connection,
-                  wf_tab: tab,
-                },
-                replace: true,
-              });
-            }}
-            onSchool={(wf_school) =>
-              update({
-                wf_school,
-                wf_connection: id,
-                wf_doc_school: "",
-                wf_doc_student: "",
-                wf_q: "",
-                wf_filter: "",
-                wf_offset: "",
-              })
-            }
-          />
+          {workspaceHeader}
           {scope.unavailable && <WafeqUnavailableConnection />}
           {!scope.unavailable && tab === "connection" && (!connection || step > 0) && (
             <WafeqSetupGuide
@@ -820,28 +915,7 @@ export function WafeqPhase1Workspace({
                 run={run}
                 onOpenDocument={openDocuments}
               />
-              <Card title="سجل تدقيق الاتصال" collapsible>
-                {auditQuery.isPending ? (
-                  <LoadingState />
-                ) : auditQuery.isError ? (
-                  <ErrorState
-                    message="تعذر تحميل تدقيق الاتصال"
-                    onRetry={() => void auditQuery.refetch()}
-                  />
-                ) : (
-                  <div className="space-y-2">
-                    {list(auditQuery.data).map((entry, index) => (
-                      <p
-                        key={String(entry["id"] ?? index)}
-                        className="rounded-lg border p-3 text-sm"
-                      >
-                        {String(entry["action"] ?? "إجراء")} · {fmt(entry["created_at"] as string)}
-                      </p>
-                    ))}
-                    {!list(auditQuery.data).length && <EmptyState title="لا توجد إجراءات مسجلة" />}
-                  </div>
-                )}
-              </Card>
+              {auditPanel}
               <MissingItems items={summary.data?.missing ?? []} />
               <Card title="السجلات الحالية">
                 <div className="space-y-2">

@@ -1,5 +1,9 @@
 # Rikaz — Closure log (packages 2 + 3 + class groups)
 
+## 2026-12-24 — Integrations on the VPS
+
+Separated read-only C-Pay administration and Wafeq status from sandbox operations. A failure of the shared WATI/Maqsam status request no longer hides independently authorized service cards. Added a local wordmark fallback for missing hosted C-Pay artwork and production/sandbox regression tests. No migrations or deployment steps.
+
 ## 2026-12-24 — Fresh Axios advisory and clean-checkout verification
 
 - The exact-head CI audit found GHSA-26pv-57r2-4g6r in Axios 1.21.0 through Agora's dependency graph. Pin the compatible 1.22.0 fix, published more than 24 hours ago, without an audit exclusion or minimum-age exception. Audit now runs before the expensive database replays; every original check remains required.

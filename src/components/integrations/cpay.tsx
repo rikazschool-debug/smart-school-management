@@ -81,15 +81,23 @@ function gatewayState(g: CpayGateway | undefined) {
   return { k: "cpay.configured", cls: TONE.warn };
 }
 function Logo() {
+  const [unavailable, setUnavailable] = useState(false);
   return (
     <span className="grid h-10 w-24 shrink-0 place-items-center rounded-lg border border-border bg-white px-2">
-      <img
-        src={logo.url}
-        alt="C-Pay"
-        width={102}
-        height={40}
-        className="h-7 w-auto object-contain"
-      />
+      {unavailable ? (
+        <span dir="ltr" role="img" aria-label="C-Pay" className="font-bold text-slate-800">
+          C-Pay
+        </span>
+      ) : (
+        <img
+          onError={() => setUnavailable(true)}
+          src={logo.url}
+          alt="C-Pay"
+          width={102}
+          height={40}
+          className="h-7 w-auto object-contain"
+        />
+      )}
     </span>
   );
 }
@@ -170,13 +178,22 @@ export function CpayCard({ orgId, onManage }: { orgId: string; onManage: () => v
         <LoadingState rows={1} />
       ) : q.error ? (
         <p role="alert" className="rounded-lg bg-muted p-2 text-xs text-muted-foreground">
-          {readable(q.error, t("cpay.productionDisabled"))}
+          {readable(
+            q.error,
+            t(
+              q.error instanceof Error && q.error.message === "Test environment only"
+                ? "cpay.productionDisabled"
+                : "cpay.loadFailed",
+            ),
+          )}
         </p>
       ) : (
         <>
           <div className="flex flex-wrap gap-2">
             <Badge cls={st.cls}>{t(st.k)}</Badge>
-            <Badge cls={TONE.info}>{t("cpay.environment")}</Badge>
+            <Badge cls={TONE.info}>
+              {t(q.data?.access === "sandbox" ? "cpay.environment" : "cpay.readOnly")}
+            </Badge>
           </div>
           <dl className="space-y-1.5">
             <Line label={t("cpay.lastTest")}>
@@ -220,7 +237,14 @@ export function CpayWorkspace({
   if (q.error || !q.data)
     return (
       <ErrorState
-        message={readable(q.error, t("cpay.productionDisabled"))}
+        message={readable(
+          q.error,
+          t(
+            q.error instanceof Error && q.error.message === "Test environment only"
+              ? "cpay.productionDisabled"
+              : "cpay.loadFailed",
+          ),
+        )}
         onRetry={() => void q.refetch()}
       />
     );
@@ -228,21 +252,28 @@ export function CpayWorkspace({
     g = data.gateways[0],
     st = gatewayState(g);
   return (
-    <div className="space-y-4" data-testid="cpay-workspace">
+    <div key={orgId} className="space-y-4" data-testid="cpay-workspace">
       <header className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 rounded-xl border border-border bg-card p-4">
         <Logo />
         <div className="min-w-0">
           <h2 className="text-lg font-bold sm:text-xl">{t("cpay.title")}</h2>
           <div className="mt-1 flex flex-wrap gap-2">
             <Badge cls={st.cls}>{t(st.k)}</Badge>
-            <Badge cls={TONE.info}>{t("cpay.environment")}</Badge>
+            <Badge cls={TONE.info}>
+              {t(q.data?.access === "sandbox" ? "cpay.environment" : "cpay.readOnly")}
+            </Badge>
           </div>
         </div>
       </header>
+      {data.access !== "sandbox" && (
+        <p role="note" className="rounded-lg bg-muted p-3 text-sm">
+          {t("cpay.isolation")}
+        </p>
+      )}
       <div
         role="tablist"
         aria-label={t("cpay.title")}
-        className="flex gap-2 overflow-x-auto border-b border-border pb-2"
+        className="flex flex-wrap gap-2 border-b border-border pb-2"
       >
         {TABS.map((x) => (
           <Button
@@ -259,8 +290,15 @@ export function CpayWorkspace({
         ))}
       </div>
       {current === "overview" && <Overview data={data} onSetup={() => go("settings")} />}
-      {current === "settings" && <Settings orgId={orgId} data={data} />}
-      {current === "receivers" && <Receivers orgId={orgId} gateway={g} />}
+      {current === "settings" &&
+        (data.access === "sandbox" ? (
+          <Settings orgId={orgId} data={data} />
+        ) : (
+          <ConnectionReview data={data} />
+        ))}
+      {current === "receivers" && (
+        <Receivers key={orgId} orgId={orgId} gateway={g} sandbox={data.access === "sandbox"} />
+      )}
       {current === "operations" && <Operations orgId={orgId} data={data} />}
       {current === "reconciliation" && <Reconciliation data={data} />}
       {current === "logs" && <Logs data={data} />}
@@ -276,11 +314,11 @@ function Overview({ data, onSetup }: { data: CpayWorkspaceData; onSetup: () => v
     return (
       <EmptyState
         title={t("cpay.notConfigured")}
-        hint={t("cpay.noGateway")}
+        hint={t(data.access === "sandbox" ? "cpay.noGateway" : "cpay.readOnly")}
         action={
           <Button onClick={onSetup}>
             <Plus className="size-4" />
-            {t("cpay.start")}
+            {t(data.access === "sandbox" ? "cpay.start" : "cpay.reviewSetup")}
           </Button>
         }
       />
@@ -333,11 +371,13 @@ function Overview({ data, onSetup }: { data: CpayWorkspaceData; onSetup: () => v
               </span>
             </Line>
           </dl>
-          <ul className="mt-3 text-sm">
-            {check(!!g.credentials?.secretKey, t("cpay.secretKey"))}
-            {check(!!g.credentials?.productKey, t("cpay.productKey"))}
-            {check(!!g.credentials?.tokenKey, t("cpay.tokenKey"))}
-          </ul>
+          {data.access === "sandbox" && (
+            <ul className="mt-3 text-sm">
+              {check(!!g.credentials?.secretKey, t("cpay.secretKey"))}
+              {check(!!g.credentials?.productKey, t("cpay.productKey"))}
+              {check(!!g.credentials?.tokenKey, t("cpay.tokenKey"))}
+            </ul>
+          )}
         </Panel>
         <Panel title={t("cpay.merchants")}>
           <MerchantList merchants={g.merchants} />
@@ -401,6 +441,43 @@ const EMPTY = {
   merchantPhone: "",
 };
 const NO_SECRETS = { secretKey: "", productKey: "", tokenKey: "" };
+function ConnectionReview({ data }: { data: CpayWorkspaceData }) {
+  const t = useT();
+  const merchants = data.gateways.flatMap((g) => g.merchants);
+  return (
+    <div className="space-y-4">
+      <Panel title={t("cpay.keysInfo")}>
+        <ul className="list-inside list-disc text-sm">
+          {["secretKey", "productKey", "tokenKey"].map((k) => (
+            <li key={k}>{t("cpay." + k)}</li>
+          ))}
+        </ul>
+      </Panel>
+      <Panel title={t("cpay.merchants")}>
+        {!data.schools.length ? (
+          <p>{t("cpay.none")}</p>
+        ) : (
+          data.schools.map((s) => {
+            const links = merchants.filter((m) => m.school_id === s.id);
+            return (
+              <div key={s.id} className="border-b py-3 text-sm">
+                <h4 className="font-bold">
+                  {s.name}{" "}
+                  {s.kind === "branch" && <Badge cls={TONE.info}>{t("cpay.branch")}</Badge>}
+                </h4>
+                {links.length ? (
+                  <MerchantList merchants={links} />
+                ) : (
+                  <p>{t("cpay.notConfigured")}</p>
+                )}
+              </div>
+            );
+          })
+        )}
+      </Panel>
+    </div>
+  );
+}
 function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
   const t = useT(),
     qc = useQueryClient(),
@@ -607,7 +684,15 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
 }
 
 type Probe = { reachable: boolean; status: number | null };
-function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | undefined }) {
+function Receivers({
+  orgId,
+  gateway,
+  sandbox,
+}: {
+  orgId: string;
+  gateway: CpayGateway | undefined;
+  sandbox: boolean;
+}) {
   const t = useT(),
     fn = useServerFn(checkCpayReceivers);
   const [busy, setBusy] = useState(false);
@@ -619,11 +704,8 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
   } | null>(null);
   const merchants = gateway?.merchants ?? [];
   const merchant = merchants.find((m) => m.school_id === merchantKey) ?? merchants[0];
-  const registrationComplete = !!(
-    merchant?.merchant_name &&
-    merchant.merchant_email &&
-    merchant.merchant_phone
-  );
+  const registrationComplete =
+    sandbox && !!(merchant?.merchant_name && merchant.merchant_email && merchant.merchant_phone);
   const copy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -648,6 +730,7 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
     );
   };
   const run = async () => {
+    if (!sandbox) return;
     setBusy(true);
     try {
       setRes(await fn({ data: { orgId } }));
@@ -696,7 +779,7 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
     <Panel
       title={t("cpay.receivers")}
       action={
-        <Button size="sm" variant="outline" disabled={busy} onClick={() => void run()}>
+        <Button size="sm" variant="outline" disabled={busy || !sandbox} onClick={() => void run()}>
           <RefreshCw className="size-4" />
           {busy ? t("cpay.checking") : t("cpay.checkReceivers")}
         </Button>
@@ -706,37 +789,43 @@ function Receivers({ orgId, gateway }: { orgId: string; gateway: CpayGateway | u
         {row("callback", CPAY_CALLBACK_URL)}
         {row("webhook", CPAY_WEBHOOK_URL)}
       </div>
-      <div className="mt-4 rounded-lg border border-border bg-muted/20 p-3">
-        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-          <div className="space-y-1">
-            <Label htmlFor="cpay-registration-merchant">{t("cpay.merchantForRegistration")}</Label>
-            <select
-              id="cpay-registration-merchant"
-              className={selectCls("w-full")}
-              value={merchant?.school_id ?? ""}
-              onChange={(e) => setMerchantKey(e.target.value)}
+      {sandbox ? (
+        <div className="mt-4 rounded-lg border border-border bg-muted/20 p-3">
+          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+            <div className="space-y-1">
+              <Label htmlFor="cpay-registration-merchant">
+                {t("cpay.merchantForRegistration")}
+              </Label>
+              <select
+                id="cpay-registration-merchant"
+                className={selectCls("w-full")}
+                value={merchant?.school_id ?? ""}
+                onChange={(e) => setMerchantKey(e.target.value)}
+              >
+                {!merchants.length && <option value="">{t("cpay.none")}</option>}
+                {merchants.map((m) => (
+                  <option key={m.school_id} value={m.school_id}>
+                    {m.school_name} — {m.merchant_name || m.merchant_id}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <Button
+              variant="outline"
+              disabled={!registrationComplete}
+              onClick={() => void copyRegistration()}
             >
-              {!merchants.length && <option value="">{t("cpay.none")}</option>}
-              {merchants.map((m) => (
-                <option key={m.school_id} value={m.school_id}>
-                  {m.school_name} — {m.merchant_name || m.merchant_id}
-                </option>
-              ))}
-            </select>
+              <Copy className="size-4" />
+              {t("cpay.copyRegistration")}
+            </Button>
           </div>
-          <Button
-            variant="outline"
-            disabled={!registrationComplete}
-            onClick={() => void copyRegistration()}
-          >
-            <Copy className="size-4" />
-            {t("cpay.copyRegistration")}
-          </Button>
+          <p className="mt-2 text-xs text-muted-foreground">
+            {t(registrationComplete ? "cpay.registrationNote" : "cpay.registrationNeedsMerchant")}
+          </p>
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">
-          {t(registrationComplete ? "cpay.registrationNote" : "cpay.registrationNeedsMerchant")}
-        </p>
-      </div>
+      ) : (
+        <p className="mt-3 text-sm text-muted-foreground">{t("cpay.testLinksOnly")}</p>
+      )}
       {res && (
         <p className="mt-3 text-xs text-muted-foreground">
           {t("cpay.time")}: {fmt(res.checkedAt)}
@@ -877,7 +966,7 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
               <Td>{fmt(o.created_at)}</Td>
               <Td>
                 <div className="flex flex-wrap gap-2">
-                  {o.checkout_url && o.status === "pending" && (
+                  {data.access === "sandbox" && o.checkout_url && o.status === "pending" && (
                     <Button asChild size="sm" variant="outline">
                       <a href={o.checkout_url} target="_blank" rel="noreferrer noopener">
                         <ExternalLink className="size-4" />
@@ -885,7 +974,7 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
                       </a>
                     </Button>
                   )}
-                  {o.status === "pending" && o.transaction_id && (
+                  {data.access === "sandbox" && o.status === "pending" && o.transaction_id && (
                     <Button
                       size="sm"
                       variant="outline"
