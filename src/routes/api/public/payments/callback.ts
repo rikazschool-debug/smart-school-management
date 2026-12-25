@@ -11,6 +11,10 @@ export const Route = createFileRoute("/api/public/payments/callback")({
   server: {
     handlers: {
       GET: async ({ request }) => {
+        if (new URL(request.url).searchParams.has("cpay")) {
+          const { liveCpayReceiver } = await import("@/lib/cpay-live.server");
+          return liveCpayReceiver(request);
+        }
         const url = new URL(request.url);
         const gatewayId = url.searchParams.get("gateway") ?? "";
         const requestId = url.searchParams.get("request") ?? "";

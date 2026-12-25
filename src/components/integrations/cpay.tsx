@@ -23,6 +23,7 @@ import { useLang, useT } from "@/i18n";
 import logo from "@/assets/cpay-logo.png.asset.json";
 import {
   CPAY_CALLBACK_URL,
+  CPAY_RECEIVER_ORIGIN,
   CPAY_WEBHOOK_URL,
   cpayCredentialsReady,
   cpayOperationState,
@@ -320,9 +321,37 @@ export function CpayWorkspace({
         ) : (
           <ConnectionReview data={data} />
         ))}
-      {current === "receivers" && (
-        <Receivers key={orgId} orgId={orgId} gateway={g} sandbox={data.access === "sandbox"} />
-      )}
+      {current === "receivers" &&
+        (data.access === "sandbox" || !data.merchantSetup ? (
+          <Receivers key={orgId} orgId={orgId} gateway={g} sandbox={data.access === "sandbox"} />
+        ) : (
+          <Panel title={t("cpay.receivers")}>
+            <p>
+              روابط الإنتاج لكل مدرسة مستقلة عن الاختبار. تحقّق من جاهزية المستقبل قبل مشاركتها.
+            </p>
+            {!data.gateways.length && <p>احفظ بيانات التاجر أولًا لتوليد الرابطين.</p>}
+            {data.gateways
+              .filter((x) => x.config.environment === "production")
+              .map((x) => (
+                <section key={x.id} className="my-3 rounded-lg border p-3">
+                  <strong>{x.merchants[0]?.school_name}</strong>
+                  {(["callback", "webhook"] as const).map((route) => (
+                    <label key={route} className="block">
+                      {route}
+                      <input
+                        dir="ltr"
+                        className="w-full"
+                        readOnly
+                        value={
+                          CPAY_RECEIVER_ORIGIN + "/api/public/payments/" + route + "?cpay=" + x.id
+                        }
+                      />
+                    </label>
+                  ))}
+                </section>
+              ))}
+          </Panel>
+        ))}
       {current === "operations" && <Operations orgId={orgId} data={data} />}
       {current === "reconciliation" && <Reconciliation data={data} />}
       {current === "logs" && <Logs data={data} />}
@@ -1001,16 +1030,31 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
                       </a>
                     </Button>
                   )}
-                  {data.access === "sandbox" && o.status === "pending" && o.transaction_id && (
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      disabled={!!busy}
-                      onClick={() => void inquire(o.id)}
-                    >
-                      {busy === o.id ? t("cpay.inquiring") : t("cpay.inquire")}
-                    </Button>
-                  )}
+                  {(data.access === "sandbox" ||
+                    (data.merchantSetup &&
+                      data.gateways.some(
+                        (g) =>
+                          g.config.environment === "production" &&
+                          g.id === o.gateway_id &&
+                          g.last_payment_test_at,
+                      ))) &&
+                    o.status === "pending" &&
+                    o.transaction_id && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        disabled={!!busy}
+                        onClick={() => {
+                          if (
+                            data.access === "sandbox" ||
+                            window.confirm(t("cpay.confirmLiveInquiry"))
+                          )
+                            void inquire(o.id);
+                        }}
+                      >
+                        {busy === o.id ? t("cpay.inquiring") : t("cpay.inquire")}
+                      </Button>
+                    )}
                 </div>
               </Td>
             </tr>

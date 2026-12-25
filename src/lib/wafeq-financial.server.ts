@@ -15,7 +15,7 @@ import {
   type JsonRow,
 } from "./wafeq/financial";
 import { createWafeqHttpProvider } from "./wafeq-transport.server";
-import { wafeqSecret } from "./wafeq.server";
+import { liveReadRuntime, refreshOAuth, wafeqSecret } from "./wafeq.server";
 import { isConnectionTestBackend } from "./connection-test-policy";
 import { resolveSimulationDependencies } from "./wafeq-journey.server";
 import { createWafeqAlternateFetch } from "./wafeq-alternate.server";
@@ -475,8 +475,8 @@ export async function prepareWafeqOutbox(actor: string, org: string, connection:
 
 /** Called after the RLS-bound collection action. A paused integration never stages or sends. */
 export async function processRecordedCollection(actor: string, org: string, collectionId: string) {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-    throw new Error("wafeq_test_backend_required");
+  const postingEnv = postingEnvironment();
+  if (!postingEnv) throw new Error("wafeq_test_backend_required");
   const saved = await supabaseAdmin
     .from("sf_collections")
     .select("id,org_id,method,status,wafeq_id,accounting_confirmed")
@@ -507,7 +507,8 @@ export async function processRecordedCollection(actor: string, org: string, coll
   if (connections.error) throw new Error("worker_connections_unavailable");
   if (
     !connections.data.some(
-      (c) => c.financial_posting_enabled && c.status === "connected" && c.environment === "demo",
+      (c) =>
+        c.financial_posting_enabled && c.status === "connected" && c.environment === postingEnv,
     )
   )
     return { queued: true, postingEnabled: false };
@@ -531,8 +532,8 @@ export async function processRecordedCollection(actor: string, org: string, coll
 /** Called after the RLS-bound student save. Sends only this student's own unsent invoices, and only when the owner
  * opened sending for their academic year and the caller holds Wafeq authority; otherwise they stay held. */
 export async function issueStudentInvoices(actor: string, org: string, studentId: string) {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-    return { state: "closed" as const, total: 0, sent: 0 };
+  const postingEnv = postingEnvironment();
+  if (!postingEnv) return { state: "closed" as const, total: 0, sent: 0 };
   const rows = await supabaseAdmin
     .from("sf_obligations")
     .select("id,year_id,wafeq_id,status,school_id,invoice_manual_required,schools!inner(org_id)")
@@ -552,7 +553,7 @@ export async function issueStudentInvoices(actor: string, org: string, studentId
     .eq("org_id", org);
   if (connections.error) throw new Error("worker_connections_unavailable");
   const live = connections.data.filter(
-    (c) => c.financial_posting_enabled && c.status === "connected" && c.environment === "demo",
+    (c) => c.financial_posting_enabled && c.status === "connected" && c.environment === postingEnv,
   );
   if (!live.length) return { state: "closed" as const, total: open.length, sent: 0 };
   const targets = open.filter((o) =>
@@ -862,8 +863,8 @@ async function invoiceBatchScope(
   connection: string,
   yearId: string,
 ): Promise<InvoiceBatchScope> {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-    throw new Error("wafeq_test_backend_required");
+  const postingEnv = postingEnvironment();
+  if (!postingEnv) throw new Error("wafeq_test_backend_required");
   await rpc("_wf_connection_authorize", {
     _actor: actor,
     _org: org,
@@ -882,7 +883,7 @@ async function invoiceBatchScope(
     current.error ||
     !current.data.financial_posting_enabled ||
     current.data.status !== "connected" ||
-    current.data.environment !== "demo"
+    current.data.environment !== postingEnv
   )
     throw new Error("financial_posting_disabled");
   if (
@@ -1056,7 +1057,8 @@ export async function processWafeqInvoiceBatch(
 }
 /** Existing scheduler: recover/process already-staged financial operations only; new facts still use their source handoff. */
 export async function runScheduledWafeqFinancialWorker(limit = 5) {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
+  const postingEnv = postingEnvironment();
+  if (!postingEnv)
     return {
       enabled: false as const,
       connections: 0,
@@ -1070,7 +1072,7 @@ export async function runScheduledWafeqFinancialWorker(limit = 5) {
     .select("id,org_id")
     .eq("financial_posting_enabled", true)
     .eq("status", "connected")
-    .eq("environment", "demo");
+    .eq("environment", postingEnv);
   if (live.error) throw new Error("worker_connections_unavailable");
   let processed = 0,
     deferred = 0;
@@ -1126,8 +1128,8 @@ export async function runExternalWafeqWorker(
   obligationIds?: string[],
   options?: { connectionId?: string; prepareSources?: boolean; limit?: number },
 ) {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-    throw new Error("wafeq_test_backend_required");
+  const postingEnv = postingEnvironment();
+  if (!postingEnv) throw new Error("wafeq_test_backend_required");
   const listed = await supabaseAdmin
     .from("wf_connections")
     .select(
@@ -1139,7 +1141,7 @@ export async function runExternalWafeqWorker(
     (c) =>
       c.financial_posting_enabled &&
       c.status === "connected" &&
-      c.environment === "demo" &&
+      c.environment === postingEnv &&
       (!options?.connectionId || c.id === options.connectionId),
   );
   if (!connections.length)
@@ -1160,6 +1162,37 @@ export async function runExternalWafeqWorker(
     });
     // Immediate collection handoff visits only its own graph, not the entire historical backlog.
     let targetIds: string[] | undefined;
+    let approvedSince: string | undefined;
+    if (postingEnv === "live") {
+      const eligible = await rpc<{
+        since: string;
+        facts: Array<{ id: string; source: string; kind: string }>;
+      }>("_wf_live_facts", {
+        _actor: actor,
+        _org: org,
+        _connection: connection.id,
+        _limit: options?.limit ?? 5,
+      });
+      if (!Number.isFinite(Date.parse(eligible.since)))
+        throw new Error("posting_approval_required");
+      approvedSince = eligible.since;
+      if (!recordedCollectionId && !obligationIds) {
+        for (const fact of eligible.facts) {
+          try {
+            await stageWafeqSourceJourney(
+              actor,
+              org,
+              connection.id,
+              fact.kind,
+              fact.source,
+              fact.id,
+            );
+          } catch {
+            deferred++;
+          }
+        }
+      }
+    }
     if (recordedCollectionId) {
       const event = await supabaseAdmin
         .from("sf_events")
@@ -1213,7 +1246,7 @@ export async function runExternalWafeqWorker(
         }
       }
       if (!targetIds.length) continue;
-    } else if (options?.prepareSources !== false)
+    } else if (postingEnv === "demo" && options?.prepareSources !== false)
       await prepareWafeqOutbox(actor, org, connection.id);
     await rpc("_wf_fin_recover_expired", {
       _actor: actor,
@@ -1227,6 +1260,10 @@ export async function runExternalWafeqWorker(
       .in("state", ["blocked", "pending", "failed", "unknown"])
       .or("state.eq.unknown,and(attempts.lt.5,or(last_error.is.null,last_error.neq.dead_letter))")
       .or(`next_retry_at.is.null,next_retry_at.lte.${new Date().toISOString()}`);
+    if (approvedSince)
+      pending = pending
+        .gte("created_at", approvedSince)
+        .in("source_type", ["sf_obligations", "sf_collections"]);
     if (targetIds) pending = pending.in("id", targetIds);
     const queue = await pending
       .order("created_at")
@@ -1302,8 +1339,32 @@ export async function runExternalWafeqWorker(
             _id: item.id,
           },
         );
+        const verifyLive = async () => {
+          if (postingEnv !== "live") return;
+          if (!liveReadRuntime()) throw new Error("wafeq_environment");
+          const ok = await rpc<boolean>("_wf_live_dispatch_check", {
+            _actor: actor,
+            _org: org,
+            _connection: connection.id,
+            _id: item.id,
+            _revision: claim.revision,
+            _fence: claim.fence,
+          });
+          if (ok !== true) throw new Error("financial_posting_disabled");
+        };
+        await verifyLive();
         const secret = await wafeqSecret(connection.id);
+        if (
+          postingEnv === "live" &&
+          secret["auth_method"] === "oauth" &&
+          (!secret["token_expires_at"] ||
+            Date.parse(String(secret["token_expires_at"])) <= Date.now() + 30000)
+        ) {
+          await refreshOAuth({ ...secret, connection_id: connection.id }, fetch, actor);
+          Object.assign(secret, await wafeqSecret(connection.id));
+        }
         const authorize = async () => {
+          await verifyLive();
           await rpc("_wf_connection_authorize", {
             _actor: actor,
             _org: org,
@@ -1991,4 +2052,10 @@ export async function inspectExistingWafeqPayment(
     financialPostingEnabled: false,
     requiresSeparateApproval: true,
   };
+}
+
+function postingEnvironment() {
+  if (process.env["RIKAZ_PAYMENT_RUNTIME"] === "production")
+    return liveReadRuntime() ? "live" : null;
+  return isConnectionTestBackend(process.env["SUPABASE_URL"]) ? "demo" : null;
 }

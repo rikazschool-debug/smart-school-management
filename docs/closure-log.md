@@ -3494,3 +3494,11 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 ## 2026-12-24 — GitHub UID boundary for callback acceptance
 
 - The exact-head CI passed all units and full lint, then exposed ownership preservation in the callback staging command under cap-drop ALL. Run the callback client as the host runner UID in a private writable tmpfs, keep the reviewed source read-only, use non-preserving copies and read-only dependency links, and retain both cap-drop ALL and no-new-privileges. No chmod of the checkout, added capability or original service change. Validate private fixture reads and report writes under UID 1001 before rerunning CI.
+
+
+### 2026-12-25 · Integration delivery review on 1b8e40c2d
+
+- Add the two VPS overlays in timestamp order, 20261225020000 (Wafeq live delivery scopes) and 20261225020100 (C-Pay checkout binding). No edits to the shared migration history. They do not activate posting or payment collection.
+- Wafeq live branch and year mappings, explicit posting consent, grant/revision checks on read, queued dispatch, retry and recovery. Existing scheduled synchronization requires the authorized worker, a current read grant and the corresponding owner switches. No bulk replay of historical data.
+- C-Pay v2 uses a scoped merchant profile, one checkout identifier, signed inquiry and a deduplicated notice with matching amount and identity before collection. The browser callback never establishes payment. The production receiver requires separate routing and readiness approval. Sandbox and production credentials remain separate.
+- Evidence is isolated. Run the C-Pay contract/checkout and Wafeq tests and docs/qa/cpay-wafeq-live-isolated.sql in a disposable offline clone. No real provider, collection, posting, scheduler or public listener enabled by this review. Keep gates closed until the provider confirms the API and checkout origins, signed response format, identifiers and authentication, and the receiver passes its independent acceptance checks.

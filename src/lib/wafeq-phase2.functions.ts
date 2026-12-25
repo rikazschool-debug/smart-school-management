@@ -152,8 +152,12 @@ export const getWafeqStudentConnections = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ studentId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    const { wafeqDiscoveryEnvironment } = await import("./wafeq/environment");
-    const environment = wafeqDiscoveryEnvironment(process.env["SUPABASE_URL"]);
+    const { authorizedWafeqPlane } = await import("./wafeq/environment");
+    const environment = authorizedWafeqPlane(
+      process.env["SUPABASE_URL"],
+      process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" &&
+        (await import("./wafeq.server")).liveReadRuntime(),
+    );
     if (!environment) return [];
     const student = await context.supabase
       .from("students")
@@ -209,8 +213,12 @@ export const getWafeqReceiptConnections = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    const { wafeqDiscoveryEnvironment } = await import("./wafeq/environment");
-    const environment = wafeqDiscoveryEnvironment(process.env["SUPABASE_URL"]);
+    const { authorizedWafeqPlane } = await import("./wafeq/environment");
+    const environment = authorizedWafeqPlane(
+      process.env["SUPABASE_URL"],
+      process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" &&
+        (await import("./wafeq.server")).liveReadRuntime(),
+    );
     if (!environment) throw new Error("قراءة وافق غير متاحة في هذه البيئة");
     const school = await context.supabase
       .from("schools")
@@ -880,8 +888,12 @@ export const getWafeqStudentSyncStatus = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ studentId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    const { wafeqDiscoveryEnvironment } = await import("./wafeq/environment");
-    const environment = wafeqDiscoveryEnvironment(process.env["SUPABASE_URL"]);
+    const { authorizedWafeqPlane } = await import("./wafeq/environment");
+    const environment = authorizedWafeqPlane(
+      process.env["SUPABASE_URL"],
+      process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" &&
+        (await import("./wafeq.server")).liveReadRuntime(),
+    );
     if (!environment) throw new Error("قراءة وافق غير متاحة في هذه البيئة");
     const student = await context.supabase
       .from("students")

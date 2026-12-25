@@ -5,7 +5,7 @@ import { WafeqFollowUp } from "./wafeq-follow-up";
 import { channelTarget } from "@/components/student-finance/channel-workspace-state";
 import { Card as PlainCard } from "./shared";
 import { WafeqSection as Card, WafeqDetailPanel } from "./wafeq-ui";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { arabicError } from "@/lib/session";
 import { useBlocker, useNavigate, useSearch } from "@tanstack/react-router";
@@ -148,6 +148,14 @@ export function WafeqPhase1Workspace({
   const enabled = !!id && isConnectionTestClient();
   // getWafeqSyncMonitor reads the local _wf_sync_monitor RPC only, without a provider call.
   const localMonitor = production && !!id && !scope.unavailable;
+  const ownerAccess = useQuery({
+    queryKey: ["wafeq", orgId, "production-access"],
+    enabled:
+      localMonitor &&
+      connection?.["status"] === "connected" &&
+      connection?.["environment"] === "live",
+    queryFn: () => rpc<Row>("wf_access", { _org: orgId }),
+  });
   const monitor = useWafeqLiveRefresh(orgId, id, enabled || localMonitor);
   const monitorData = monitor.data ?? {};
   const openDocuments = (resource?: string, documentId?: string) =>
@@ -162,9 +170,16 @@ export function WafeqPhase1Workspace({
         wf_doc_q: documentId ?? "",
       },
     });
+  const liveBranches =
+    localMonitor &&
+    ownerAccess.data?.["owner"] === true &&
+    connection?.["environment"] === "live" &&
+    connection["status"] === "connected" &&
+    connection["last_test_ok"] === true &&
+    !!organization;
   const details = useQuery({
     queryKey: ["wafeq", orgId, id, "details"],
-    enabled,
+    enabled: enabled || liveBranches,
     queryFn: () => rpc<Row>("wf_details", { _org: orgId, _connection: id }),
   });
   const auditQuery = useQuery({
@@ -176,7 +191,7 @@ export function WafeqPhase1Workspace({
   const getSummary = useServerFn(getWafeqSetupSummary);
   const branchQuery = useQuery({
     queryKey: ["wafeq", orgId, id, "phase1-branches"],
-    enabled,
+    enabled: enabled || liveBranches,
     queryFn: async () => {
       const items: Row[] = [];
       let offset = 0;
@@ -374,8 +389,66 @@ export function WafeqPhase1Workspace({
                 </Button>
               ))}
             </div>
+            {connection["environment"] === "live" &&
+              !!id &&
+              ownerAccess.data?.["owner"] === true &&
+              tab === "connection" && (
+                <>
+                  {liveBranches && (
+                    <PlainCard title="ربط المدارس بفروع المنشأة في وافق">
+                      {branchQuery.isError || details.isError ? (
+                        <ErrorState
+                          message="تعذر قراءة الفروع"
+                          onRetry={() => {
+                            void branchQuery.refetch();
+                            void details.refetch();
+                          }}
+                        />
+                      ) : branchQuery.isPending || details.isPending ? (
+                        <LoadingState />
+                      ) : branches.length === 0 ? (
+                        <p>زامن الفروع بعد منح تصريح القراءة ثم اختر فرع كل مدرسة.</p>
+                      ) : (
+                        <BranchEditor
+                          key={id}
+                          schools={schools}
+                          links={links}
+                          branches={branches}
+                          today={today}
+                          connection={connection}
+                          missingOnly={false}
+                          disabled={
+                            busy ||
+                            connectionDirty ||
+                            connection["financial_posting_enabled"] === true
+                          }
+                          onDirty={setBranchDirty}
+                          onSave={async (draft) => {
+                            await saveBranch({ data: { ...base, ...draft, organization } });
+                            await cache.invalidateQueries({ queryKey: ["wafeq", orgId] });
+                          }}
+                        />
+                      )}
+                    </PlainCard>
+                  )}
+                  <WafeqScopes key={id} orgId={orgId} connectionId={id} postingOnly />
+                </>
+              )}
             {tab === "logs" ? (
-              auditPanel
+              <>
+                {connection["environment"] === "live" && !!id && (
+                  <WafeqSyncMonitor
+                    orgId={orgId}
+                    connectionId={id}
+                    owner={ownerAccess.data?.["owner"] === true}
+                    defaultOpen
+                    busy={busy}
+                    run={run}
+                    onOpenDocument={openDocuments}
+                  />
+                )}
+                {auditPanel}
+              </>
             ) : (
               <PlainCard title="تفاصيل الاتصال المحلي">
                 <dl className="space-y-2 text-sm">
@@ -1107,8 +1180,19 @@ export function BranchEditor({
   const [draft, setDraft] = useState<BranchDraft | null>(null);
   const [original, setOriginal] = useState<BranchDraft | null>(null);
   const [saving, setSaving] = useState(false);
+  const lastTarget = useRef<string | undefined>(undefined);
   useEffect(() => {
-    if (!targetSchool || disabled || !schools.some((s) => s["id"] === targetSchool)) return;
+    if (!targetSchool) {
+      lastTarget.current = undefined;
+      return;
+    }
+    if (
+      lastTarget.current === targetSchool ||
+      disabled ||
+      !schools.some((s) => s["id"] === targetSchool)
+    )
+      return;
+    lastTarget.current = targetSchool;
     const link = links.find((l) => l["school_id"] === targetSchool && !l["cancelled_at"]);
     const next = {
       id: link ? String(link["id"]) : null,
@@ -1118,7 +1202,7 @@ export function BranchEditor({
     };
     setDraft(next);
     setOriginal(next);
-  }, [targetSchool]);
+  }, [targetSchool, disabled, schools, links]);
   const valid =
     !!draft &&
     schools.some((s) => s["id"] === draft.schoolId) &&

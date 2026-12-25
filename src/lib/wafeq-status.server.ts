@@ -2,7 +2,13 @@ import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, createReferenceClient } from "./wafeq";
 import { FINANCIAL_CONTRACTS, type DocumentKind, type JsonRow } from "./wafeq/financial";
 import { sameDocument, type DispatchRequest } from "./wafeq/worker";
-import { wafeqSecret, approvedRead, syncReferences, type SyncResource } from "./wafeq.server";
+import {
+  wafeqSecret,
+  approvedRead,
+  connectionRead,
+  syncReferences,
+  type SyncResource,
+} from "./wafeq.server";
 import { createWafeqAlternateFetch } from "./wafeq-alternate.server";
 const kinds: Record<string, { kind: DocumentKind; resource: SyncResource }> = {
   invoice: { kind: "invoice", resource: "invoices" },
@@ -35,8 +41,10 @@ export async function syncAccountingEvents(
     _connection: connection,
     _action: "manage",
   });
+  const read =
+    process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" ? connectionRead : approvedRead;
   const initial = await wafeqSecret(connection);
-  const initialApproval = approvedRead(initial, connection, "organization");
+  const initialApproval = read(initial, connection, "organization");
   let processed = 0,
     needsReview = 0;
   for (let count = 0; count < 20; count += 1) {
@@ -72,12 +80,12 @@ export async function syncAccountingEvents(
       connection_id: connection,
     };
     const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
-    const approval = approvedRead(secret, connection, contract.resource);
+    const approval = read(secret, connection, contract.resource);
     if (approval.organization !== event["organization_id"])
       throw new Error("event_organization_changed");
     const guardedFetch: typeof fetch = async (input, init) => {
       const current = await wafeqSecret(connection);
-      const a = approvedRead(current, connection, contract.resource);
+      const a = read(current, connection, contract.resource);
       if (a.id !== approval.id || current["revision"] !== secret["revision"])
         throw new Error("event_approval_changed");
       await rpc("_wf_read_check", {

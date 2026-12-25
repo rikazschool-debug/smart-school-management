@@ -57,6 +57,7 @@ export function LiveConnection({
   const oauth = connection?.["auth_method"] === "oauth";
   const disabled = connection?.["status"] === "disabled";
   const [open, setOpen] = useState(false);
+  const [write, setWrite] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [form, setForm] = useState<"new" | "edit" | null>(null);
@@ -175,8 +176,8 @@ export function LiveConnection({
   return (
     <Card title="إدارة اتصال وافق على الإنتاج">
       <p className="mb-3 text-sm">
-        عرض سجلات ركاز لا يتصل بوافق. يبدأ الاتصال بإجراء صريح بعد منح تصريح القراءة. الترحيل المالي
-        الخارجي مغلق.
+        عرض سجلات ركاز لا يتصل بوافق. يبدأ الاتصال بإجراء صريح بعد منح تصريح القراءة. الإرسال المالي
+        يتطلب موافقة منفصلة على المدارس والأعوام.
       </p>
       <fieldset disabled={busy} className="space-y-3">
         {!open ? (
@@ -357,12 +358,24 @@ export function LiveConnection({
                   >
                     إلغاء التصريح
                   </Button>
+                  {oauth && locked && (
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        checked={write}
+                        onChange={(e) => setWrite(e.target.checked)}
+                      />
+                      طلب صلاحية كتابة الفواتير والسندات عند التفويض دون تفعيل الإرسال
+                    </label>
+                  )}
                   {oauth && (
                     <Button
                       variant="outline"
                       onClick={() =>
                         run(async () => {
-                          const r = await authorize({ data: scope });
+                          const r = await authorize({
+                            data: { ...scope, write: !!locked && write },
+                          });
                           const u = new URL(r.url);
                           if (u.origin !== "https://app.wafeq.com") throw new Error("origin");
                           window.location.assign(u.href);

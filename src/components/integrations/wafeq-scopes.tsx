@@ -1,3 +1,4 @@
+import { isConnectionTestClient, isProductionPaymentClient } from "@/lib/connection-test-policy";
 import { WafeqSection as Card } from "./wafeq-ui";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -200,6 +201,9 @@ function PostingSwitch({
   const [editing, setEditing] = useState(false);
   const [busy, setBusy] = useState(false);
   if (d["is_owner"] !== true) return null;
+  const eligible = isProductionPaymentClient()
+    ? !isConnectionTestClient() && d["environment"] === "live"
+    : d["environment"] === "demo";
   const label = (y: YearOption) => `${y.school} — ${formatAcademicYear(y.name)}`;
   // Retain saved years even if a later reference refresh omits them from new choices.
   const choices = [...options, ...approved.filter((y) => !options.some((o) => o.id === y.id))];
@@ -321,7 +325,7 @@ function PostingSwitch({
             </>
           ) : (
             <div className="flex flex-wrap gap-2">
-              {d["environment"] === "demo" && d["status"] === "connected" && (
+              {eligible && d["status"] === "connected" && (
                 <Button
                   variant="outline"
                   disabled={busy}
@@ -339,8 +343,10 @@ function PostingSwitch({
             </div>
           )}
         </>
-      ) : d["environment"] !== "demo" || d["status"] !== "connected" ? (
-        <p className="text-xs text-muted-foreground">يُفتح الإرسال لاتصال تجريبي متصل فقط.</p>
+      ) : !eligible || d["status"] !== "connected" ? (
+        <p className="text-xs text-muted-foreground">
+          يتطلب الإرسال اتصالًا متحققًا في البيئة الحالية.
+        </p>
       ) : (
         <>
           <p className="text-xs text-muted-foreground">

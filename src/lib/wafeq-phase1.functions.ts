@@ -29,7 +29,7 @@ export const getWafeqSetupReference = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-      throw new Error("test_environment_only");
+      await requireLocalBranchAccess(context.userId, data.orgId, data.connectionId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const result = await supabaseAdmin.rpc(
       "_wf_phase1_reference" as never,
@@ -76,7 +76,7 @@ export const saveWafeqSetupBranch = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
-      throw new Error("test_environment_only");
+      await requireLocalBranchAccess(context.userId, data.orgId, data.connectionId);
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const result = await supabaseAdmin.rpc(
       "_wf_phase1_branch_save" as never,
@@ -95,3 +95,20 @@ export const saveWafeqSetupBranch = createServerFn({ method: "POST" })
       throw new Error("تعذر حفظ الربط؛ تحقق من المنشأة والفرع الحالي وأعد تحميل البيانات.");
     return { id: String(result.data) };
   });
+async function requireLocalBranchAccess(actor: string, org: string, id: string) {
+  const { liveReadRuntime } = await import("./wafeq.server");
+  if (!liveReadRuntime()) throw new Error("test_environment_only");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const owner = await supabaseAdmin.rpc("_wf_owner", { _org: org, _actor: actor });
+  if (owner.error || owner.data !== true) throw new Error("branch_access_refused");
+  const result = await supabaseAdmin
+    .from("wf_connections")
+    .select("id")
+    .eq("org_id", org)
+    .eq("id", id)
+    .eq("environment", "live")
+    .eq("status", "connected")
+    .eq("last_test_ok", true)
+    .maybeSingle();
+  if (result.error || !result.data) throw new Error("live_connection_required");
+}

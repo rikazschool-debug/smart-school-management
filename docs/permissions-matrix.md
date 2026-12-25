@@ -1628,3 +1628,14 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 2026-12-24: the final 30-file remainder changes presentation only, with parsed code structure, operators, literal text and semantic flags checked unchanged. No message, OTP, device reception, permission or original database action is authorized by formatting.
 
 2026-12-24: callback acceptance uses the existing runner UID and private test workdir. Secret fixture mode 0600 and readonly source mounts remain intact; no CHOWN/DAC capability or application/database permission is added.
+
+
+### 2026-12-25 · VPS integration delivery
+
+| Capability | Authority | Boundary |
+|---|---|---|
+| Wafeq live reads and mappings | Organization owner with current revision, identity and resource grant | Live origin, approved provider organization and branches, no grant inheritance from test |
+| Wafeq posting and recovery | Owner explicitly enables posting for agreed scope. Worker claims through guarded server functions | Approval, year, school and revision checked again. Ambiguous remote outcomes require reconciliation |
+| C-Pay live profile, inquiry and workspace | Authenticated owner in the organization, via checked server calls | Scoped merchant and school, no secret or checkout URL in list views |
+| C-Pay checkout | Authorized guardian with eligible outstanding request, live readiness and verified enabled merchant | Bound amount and merchant. Signed notice and provider inquiry before collection, no settlement from callback |
+| C-Pay private evidence | Service-only checked RPCs | No direct browser grants on live checks, customers, orders or notices. No financial or integration role granted by this change |
