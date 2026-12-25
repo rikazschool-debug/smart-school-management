@@ -12,15 +12,56 @@ import type { ProfileInput, ProfileResult, MerchantProfile } from "./cpay-mercha
 
 import { cpayOrderProfile } from "./cpay-v2-profile";
 import { cpayInquiryEnvelope, cpayInquiryResult } from "./cpay-test.server";
-const vault = z.object({
-  merchantName: z.string(),
-  checkout: cpayOrderProfile.optional(),
-  merchantEmail: z.string(),
-  merchantPhone: z.string(),
+const merchant = z
+  .object({
+    merchantName: z.string(),
+    checkout: cpayOrderProfile.optional(),
+    merchantEmail: z.string(),
+    merchantPhone: z.string(),
+  })
+  .strict();
+const keysSchema = z.object({
   secretKey: z.string().min(1),
   productKey: z.string().min(1),
   tokenKey: z.string().min(1),
 });
+const connectionSchema = z.object({
+  productId: z.number().int().positive().safe(),
+  revision: z.number().int().positive(),
+  cipher: z.string().min(40),
+  testedAt: z.string().nullable(),
+  ok: z.boolean(),
+});
+type Connection = z.infer<typeof connectionSchema>;
+const productScope = (org: string, product: number, revision: number) =>
+  ["cpay", "production", "central-v1", org, product, revision].join(":");
+async function readKeys(org: string, connection: Connection) {
+  try {
+    return keysSchema.parse(
+      await decryptCredentials(
+        connection.cipher,
+        productScope(org, connection.productId, connection.revision),
+      ),
+    );
+  } catch {
+    throw new Error("تعذّر التحقق من مفاتيح المجموعة");
+  }
+}
+async function groupRpc(
+  actor: string,
+  org: string,
+  action: string,
+  revision: number,
+  args: Record<string, unknown> = {},
+): Promise<unknown> {
+  const result = (await supabaseAdmin.rpc(
+    "_cpay_group_admin" as never,
+    { _actor: actor, _org: org, _action: action, _revision: revision, ...args } as never,
+  )) as { data: unknown; error: unknown };
+  if (result.error || !result.data)
+    throw new Error("تعذّر تثبيت التغيير. راجع حالة المدارس والطلبات المفتوحة ثم حدّث الصفحة.");
+  return result.data;
+}
 const record = z.object({
   id: z.string().uuid(),
   revision: z.number().int(),
@@ -116,7 +157,7 @@ export const pinnedPost: typeof fetch = async (input, init) => {
 };
 async function openRecord(org: string, row: RecordRow) {
   try {
-    return vault.parse(await decryptCredentials(row.credential_cipher, aad(org, row.config)));
+    return merchant.parse(await decryptCredentials(row.credential_cipher, aad(org, row.config)));
   } catch {
     throw new Error("تعذّر التحقق من مفاتيح التاجر. لم تُستبدل البيانات.");
   }
@@ -136,8 +177,73 @@ export async function manageCpayMerchant(
   const verified = await cpayWorkspaceRead(actor, org, url);
   if (verified.access !== "production-read" || !verified.merchantSetup) throw new Error("غير مصرح");
   const allowed = new Set(verified.schools.map((s) => s.id));
-  if (input.action !== "list" && !allowed.has(input.schoolId))
-    throw new Error("المدرسة خارج النطاق");
+  if ("schoolId" in input && !allowed.has(input.schoolId)) throw new Error("المدرسة خارج النطاق");
+  const origin = approvedCpayOrigin();
+  const current = z
+    .object({
+      connection: connectionSchema.nullable(),
+      events: z.array(
+        z.object({
+          id: z.string().uuid(),
+          event: z.string(),
+          actor: z.string().optional(),
+          created_at: z.string(),
+        }),
+      ),
+    })
+    .parse(await groupRpc(actor, org, "read", 0));
+  const central = current.connection;
+  const done = (outcome: ProfileResult["outcome"]): ProfileResult => ({
+    profiles: [],
+    testReady: !!origin,
+    outcome,
+  });
+  if (input.action === "connect") {
+    if (
+      (central?.revision ?? 0) !== input.revision ||
+      (central && central.productId !== input.productId)
+    )
+      throw new Error("تغير اتصال المجموعة");
+    const old = central ? await readKeys(org, central) : undefined;
+    if (!input.secretKey && !input.productKey && !input.tokenKey)
+      throw new Error("أدخل مفاتيح الاتصال");
+    const keys = keysSchema.parse({
+      secretKey: input.secretKey || old?.secretKey,
+      productKey: input.productKey || old?.productKey,
+      tokenKey: input.tokenKey || old?.tokenKey,
+    });
+    await groupRpc(actor, org, "save", input.revision, {
+      _product: input.productId,
+      _cipher: await encryptCredentials(
+        keys,
+        productScope(org, input.productId, input.revision + 1),
+      ),
+    });
+    return done("saved");
+  }
+  if (input.action === "probe") {
+    if (!central || !origin || central.revision !== input.revision)
+      throw new Error("يلزم إعداد الاتصال واعتماد عنوان كلاسيرا");
+    const keys = await readKeys(org, central);
+    const { probe } = z
+      .object({ probe: z.string().uuid() })
+      .parse(await groupRpc(actor, org, "start", central.revision));
+    let ok = false;
+    try {
+      await signedCpayAuthentication(
+        central.productId,
+        keys.secretKey,
+        { productKey: keys.productKey, token: keys.tokenKey },
+        pinnedPost,
+        origin,
+      );
+      ok = true;
+    } catch {
+      ok = false;
+    }
+    await groupRpc(actor, org, ok ? "success" : "failure", central.revision, { _probe: probe });
+    return done(ok ? "verified" : "failed");
+  }
   const rows = await supabaseAdmin
     .from("pg_gateways")
     .select(
@@ -150,7 +256,6 @@ export async function manageCpayMerchant(
   const parsed = z.array(record).safeParse(rows.data);
   if (rows.error || !parsed.success) throw new Error("تعذّرت قراءة التجار");
   const records = parsed.data.filter((r) => allowed.has(r.config.schoolId));
-  const origin = approvedCpayOrigin();
   const answer = (
     outcome: ProfileResult["outcome"],
     profiles: MerchantProfile[] = [],
@@ -190,54 +295,49 @@ export async function manageCpayMerchant(
         };
       }),
     );
-    return answer("list", profiles);
+    return {
+      ...answer("list", profiles),
+      audit: current.events,
+      connection: central
+        ? {
+            revision: central.revision,
+            productId: central.productId,
+            ok: central.ok,
+            testedAt: central.testedAt,
+          }
+        : undefined,
+    };
   }
   const row = records.find((r) => r.config.schoolId === input.schoolId);
   if ((row?.revision ?? 0) !== input.revision) throw new Error("تغيّر إعداد التاجر. حدّث الصفحة.");
-  async function action(op: "save" | "probe" | "passed" | "failed", cipher: string | null = null) {
-    if (input.action === "list") throw new Error("غير مصرح");
-    const res = await supabaseAdmin.rpc(
-      "_cpay_merchant_setup" as never,
-      {
-        _actor: actor,
-        _org: org,
-        _school: input.schoolId,
-        _revision: input.revision,
-        _action: op,
-        _merchant: input.action === "save" ? input.merchantId : null,
-        _product: input.action === "save" ? input.productId : null,
-        _cipher: cipher,
-      } as never,
-    );
-    if (res.error || !res.data)
-      throw new Error(
-        res.error?.message?.includes("cpay_wait")
-          ? "انتظر دقيقة قبل تكرار الفحص"
-          : res.error?.code === "23505"
-            ? "راجع ارتباط التاجر بالمدرسة"
-            : "تعذّر تثبيت الإجراء. حدّث حالة التاجر قبل المحاولة مجددًا.",
-      );
-  }
   if (input.action === "save") {
-    const same =
-      row && row.config.merchantId === input.merchantId && row.config.productId === input.productId;
-    const old = same && row ? await openRecord(org, row) : undefined;
-    const saved = vault.safeParse({
-      ...input,
-      checkout: input.checkout ?? old?.checkout,
-      secretKey: input.secretKey || old?.secretKey,
-      productKey: input.productKey || old?.productKey,
-      tokenKey: input.tokenKey || old?.tokenKey,
+    if (!central || central.revision !== input.connectionRevision)
+      throw new Error("حدّث اتصال المجموعة أولًا");
+    const details = merchant.parse({
+      merchantName: input.merchantName,
+      merchantPhone: input.merchantPhone,
+      merchantEmail: input.merchantEmail,
+      checkout: input.checkout,
     });
-    if (!saved.success)
-      throw new Error("أدخل المفاتيح الثلاثة عند إضافة تاجر أو تغيير هوية التاجر أو المنتج");
-    await action("save", await encryptCredentials(saved.data, aad(org, input)));
+    const cipher = await encryptCredentials(
+      details,
+      aad(org, { ...input, productId: central.productId }),
+    );
+    await groupRpc(actor, org, "bind", central.revision, {
+      _cipher: cipher,
+      _merchant: input.merchantId,
+      _product: central.productId,
+      _school: input.schoolId,
+      _school_revision: input.revision,
+    });
     return answer("saved");
   }
   if (input.action === "disable" || input.action === "enable" || input.action === "attest") {
     if (!row) throw new Error("التاجر غير موجود");
     if (input.action !== "disable") {
-      const keys = await openRecord(org, row);
+      if (!central?.ok || row.config.productId !== central.productId)
+        throw new Error("اختبر اتصال المجموعة أولًا");
+      const keys = { ...(await openRecord(org, row)), ...(await readKeys(org, central)) };
       if (!row.last_test_ok || !keys.checkout || !origin)
         throw new Error("يلزم إعداد التاجر واختبار المصادقة");
       if (input.action === "enable" && !cpayReceiverReady()) throw new Error("المستقبل غير جاهز");
@@ -273,24 +373,7 @@ export async function manageCpayMerchant(
       input.action === "enable" ? "enabled" : input.action === "disable" ? "disabled" : "attested",
     );
   }
-  if (!row || !origin) throw new Error("يلزم حفظ التاجر واعتماد عنوان إنتاج كلاسيرا أولًا");
-  await action("probe");
-  const keys = await openRecord(org, row);
-  let ok = false;
-  try {
-    await signedCpayAuthentication(
-      row.config.productId,
-      keys.secretKey,
-      { productKey: keys.productKey, token: keys.tokenKey },
-      pinnedPost,
-      origin,
-    );
-    ok = true;
-  } catch {
-    ok = false;
-  }
-  await action(ok ? "passed" : "failed");
-  return answer(ok ? "verified" : "failed");
+  throw new Error("غير مصرح");
 }
 
 export function cpayReceiverReady() {
@@ -314,9 +397,24 @@ export async function liveCpayGateway(id: string) {
   if (raw.error || !row.last_payment_test_at || row.live_verified_revision !== row.revision)
     throw new Error("cpay_unverified");
   const org = z.object({ org_id: z.string().uuid() }).parse(raw.data).org_id;
-  return { row, keys: await openRecord(org, row), org };
+  const res = await supabaseAdmin.rpc(
+    "_cpay_group_runtime" as never,
+    { _org: org, _gateway: row.id, _revision: row.revision } as never,
+  );
+  const connection = connectionSchema.safeParse(res.data);
+  if (res.error || !connection.success || connection.data.productId !== row.config.productId)
+    throw new Error("cpay_unverified");
+  return {
+    row,
+    keys: { ...(await openRecord(org, row)), ...(await readKeys(org, connection.data)) },
+    org,
+  };
 }
-export async function liveInquiry(row: RecordRow, keys: z.infer<typeof vault>, order: number) {
+export async function liveInquiry(
+  row: RecordRow,
+  keys: z.infer<typeof keysSchema> & z.infer<typeof merchant>,
+  order: number,
+) {
   const origin = approvedCpayOrigin();
   if (!origin || !productionEnvironment()) throw new Error("cpay_pin");
   const { accessToken } = await signedCpayAuthentication(

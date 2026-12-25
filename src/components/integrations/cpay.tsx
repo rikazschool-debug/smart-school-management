@@ -1,5 +1,6 @@
 // «C-Pay – كلاسيرا للدفع الإلكتروني»: one card plus one management page over the existing payment-gateway store
-// (pg_* + cpay_test_*). Production configuration and signed authentication only; nothing here enables a school for payment or creates a payment.
+// Product authentication and explicit school enrollment remain distinct.
+import { cpayMerchantAdmin } from "@/lib/cpay-merchant.functions";
 import { useMemo, useState, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -56,6 +57,19 @@ const TONE = {
   info: "bg-primary/10 text-primary",
 };
 const EVENTS: Record<string, [string, string]> = {
+  cpay_live_enable: ["فُعّل الدفع للمدرسة", "Payments enabled"],
+  cpay_live_disable: ["أُوقف الدفع للمدرسة", "Payments disabled"],
+  cpay_live_attest: ["تم التحقق من إثبات التاجر", "Merchant proof verified"],
+  cpay_inquiry_paid: ["تأكيد السداد", "Payment confirmed"],
+  cpay_inquiry_approved: ["تمت الموافقة دون تحصيل", "Approved, not collected"],
+  cpay_inquiry_rejected: ["رُفضت العملية", "Rejected"],
+  cpay_inquiry_refunded: ["استرداد قيد المراجعة", "Refund under review"],
+  cpay_inquiry_partially_refunded: ["استرداد جزئي قيد المراجعة", "Partial refund under review"],
+  cpay_inquiry_not_paid: ["لم يتم السداد", "Not paid"],
+  cpay_group_save: ["حُفظ اتصال المجموعة", "Group connection saved"],
+  cpay_group_start: ["بدأ اختبار الاتصال المركزي", "Group authentication started"],
+  cpay_group_success: ["نجحت مصادقة المجموعة", "Group authenticated"],
+  cpay_group_failure: ["فشلت مصادقة المجموعة", "Group authentication failed"],
   cpay_profile_saved: ["حُفظ ملف التاجر", "Merchant saved"],
   cpay_probe_started: ["بدأ فحص المصادقة", "Authentication started"],
   cpay_probe_passed: ["نجح فحص المصادقة", "Authentication passed"],
@@ -163,6 +177,46 @@ function Grid({ head, children }: { head: string[]; children: ReactNode }) {
   );
 }
 
+function latestPayment(data?: CpayWorkspaceData) {
+  if (!data?.merchantSetup) return data?.gateways[0]?.last_operation_at;
+  return data.gateways
+    .map((g) => g.last_operation_at)
+    .filter((d): d is string => !!d)
+    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+}
+function GroupStatus({ orgId, time = false }: { orgId: string; time?: boolean }) {
+  const invoke = useServerFn(cpayMerchantAdmin),
+    en = useLang() === "en";
+  const q = useQuery({
+    queryKey: ["cpay-merchant", orgId],
+    queryFn: () => invoke({ data: { orgId, action: "list" } }),
+    retry: false,
+    gcTime: 0,
+  });
+  const c = q.data?.connection;
+  if (time) return <>{c?.testedAt ? fmt(c.testedAt) : "—"}</>;
+  return (
+    <Badge cls={c?.ok ? TONE.ok : TONE.info}>
+      {q.isError
+        ? en
+          ? "Unavailable"
+          : "تعذّرت القراءة"
+        : q.isLoading
+          ? "…"
+          : c?.ok
+            ? en
+              ? "Group authenticated"
+              : "نجحت مصادقة المجموعة"
+            : c
+              ? en
+                ? "Verify connection"
+                : "يلزم التحقق من الاتصال"
+              : en
+                ? "Not configured"
+                : "لم يُعدّ الربط"}
+    </Badge>
+  );
+}
 export function CpayCard({ orgId, onManage }: { orgId: string; onManage: () => void }) {
   const t = useT(),
     q = useCpay(orgId);
@@ -196,7 +250,11 @@ export function CpayCard({ orgId, onManage }: { orgId: string; onManage: () => v
       ) : (
         <>
           <div className="flex flex-wrap gap-2">
-            <Badge cls={st.cls}>{t(st.k)}</Badge>
+            {q.data?.merchantSetup ? (
+              <GroupStatus orgId={orgId} />
+            ) : (
+              <Badge cls={st.cls}>{t(st.k)}</Badge>
+            )}
             <Badge cls={TONE.info}>
               {t(
                 q.data?.access === "sandbox"
@@ -209,10 +267,16 @@ export function CpayCard({ orgId, onManage }: { orgId: string; onManage: () => v
           </div>
           <dl className="space-y-1.5">
             <Line label={t("cpay.lastTest")}>
-              {g?.last_test_at ? fmt(g.last_test_at) : t("cpay.never")}
+              {q.data?.merchantSetup ? (
+                <GroupStatus orgId={orgId} time />
+              ) : g?.last_test_at ? (
+                fmt(g.last_test_at)
+              ) : (
+                t("cpay.never")
+              )}
             </Line>
             <Line label={t("cpay.lastPayment")}>
-              {g?.last_operation_at ? fmt(g.last_operation_at) : t("cpay.none")}
+              {latestPayment(q.data) ? fmt(latestPayment(q.data)!) : t("cpay.none")}
             </Line>
             <Line label={t("cpay.lastError")}>
               <span className={g?.last_error ? "text-destructive" : ""}>
@@ -270,7 +334,11 @@ export function CpayWorkspace({
         <div className="min-w-0">
           <h2 className="text-lg font-bold sm:text-xl">{t("cpay.title")}</h2>
           <div className="mt-1 flex flex-wrap gap-2">
-            <Badge cls={st.cls}>{t(st.k)}</Badge>
+            {q.data?.merchantSetup ? (
+              <GroupStatus orgId={orgId} />
+            ) : (
+              <Badge cls={st.cls}>{t(st.k)}</Badge>
+            )}
             <Badge cls={TONE.info}>
               {t(
                 q.data?.access === "sandbox"
@@ -307,7 +375,7 @@ export function CpayWorkspace({
           </Button>
         ))}
       </div>
-      {current === "overview" && data.merchantSetup && !g && (
+      {current === "overview" && data.merchantSetup && (
         <MerchantSummary orgId={orgId} schools={data.schools} start={() => go("settings")} />
       )}
       {current === "overview" && (!data.merchantSetup || g) && (
@@ -334,7 +402,9 @@ export function CpayWorkspace({
               .filter((x) => x.config.environment === "production")
               .map((x) => (
                 <section key={x.id} className="my-3 rounded-lg border p-3">
-                  <strong>{x.merchants[0]?.school_name}</strong>
+                  <strong>
+                    {x.merchants[0]?.school_name} · Merchant ID {x.merchants[0]?.merchant_id}
+                  </strong>
                   {(["callback", "webhook"] as const).map((route) => (
                     <label key={route} className="block">
                       {route}
@@ -354,7 +424,7 @@ export function CpayWorkspace({
         ))}
       {current === "operations" && <Operations orgId={orgId} data={data} />}
       {current === "reconciliation" && <Reconciliation data={data} />}
-      {current === "logs" && <Logs data={data} />}
+      {current === "logs" && <Logs data={data} orgId={orgId} />}
     </div>
   );
 }
@@ -416,7 +486,7 @@ function Overview({ data, onSetup }: { data: CpayWorkspaceData; onSetup: () => v
                 : t("cpay.never")}
             </Line>
             <Line label={t("cpay.lastPayment")}>
-              {g.last_operation_at ? fmt(g.last_operation_at) : t("cpay.none")}
+              {latestPayment(data) ? fmt(latestPayment(data)!) : t("cpay.none")}
             </Line>
             <Line label={t("cpay.lastError")}>
               <span className={g.last_error ? "text-destructive" : ""}>
@@ -433,7 +503,9 @@ function Overview({ data, onSetup }: { data: CpayWorkspaceData; onSetup: () => v
           )}
         </Panel>
         <Panel title={t("cpay.merchants")}>
-          <MerchantList merchants={g.merchants} />
+          <MerchantList
+            merchants={data.merchantSetup ? data.gateways.flatMap((x) => x.merchants) : g.merchants}
+          />
           <p className="mt-3 text-xs text-muted-foreground">{t("cpay.activationNote")}</p>
         </Panel>
       </div>
@@ -1010,7 +1082,14 @@ function Operations({ orgId, data }: { orgId: string; data: CpayWorkspaceData })
                   {o.student_number ?? "—"}
                 </p>
               </Td>
-              <Td>{o.school_name}</Td>
+              <Td>
+                {o.school_name}
+                {o.merchant_id && (
+                  <span className="block text-xs text-muted-foreground" dir="ltr">
+                    Merchant ID · {o.merchant_id}
+                  </span>
+                )}
+              </Td>
               <Td ltr>{o.invoice_no ?? "—"}</Td>
               <Td ltr>{o.order_id ?? o.transaction_id ?? "—"}</Td>
               <Td>
@@ -1095,7 +1174,14 @@ function Reconciliation({ data }: { data: CpayWorkspaceData }) {
               <tr key={o.id}>
                 <Td>{o.student_name}</Td>
                 <Td ltr>{o.student_number ?? "—"}</Td>
-                <Td>{o.school_name}</Td>
+                <Td>
+                  {o.school_name}
+                  {o.merchant_id && (
+                    <span className="block text-xs text-muted-foreground" dir="ltr">
+                      Merchant ID · {o.merchant_id}
+                    </span>
+                  )}
+                </Td>
                 <Td>{o.fee_kind}</Td>
                 <Td ltr>{o.invoice_no ?? "—"}</Td>
                 <Td>
@@ -1119,7 +1205,25 @@ function Reconciliation({ data }: { data: CpayWorkspaceData }) {
   );
 }
 
-function Logs({ data }: { data: CpayWorkspaceData }) {
+function Logs({ data, orgId }: { data: CpayWorkspaceData; orgId: string }) {
+  const invoke = useServerFn(cpayMerchantAdmin);
+  const q = useQuery({
+    queryKey: ["cpay-merchant", orgId],
+    queryFn: () => invoke({ data: { orgId, action: "list" } }),
+    enabled: !!data.merchantSetup,
+    retry: false,
+    gcTime: 0,
+  });
+  const events = [
+    ...data.events,
+    ...(q.data?.audit ?? []).map((e) => ({ ...e, gateway_id: null, actor: e.actor ?? "—" })),
+  ].sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+  const school = (id: string | null) =>
+    id
+      ? (data.gateways.find((g) => g.id === id)?.merchants[0]?.school_name ?? "—")
+      : en
+        ? "Group"
+        : "المجموعة";
   const t = useT(),
     en = useLang() === "en",
     g = data.gateways[0];
@@ -1129,15 +1233,18 @@ function Logs({ data }: { data: CpayWorkspaceData }) {
         {!data.notifications.length ? (
           <p className="text-sm text-muted-foreground">{t("cpay.noNotifications")}</p>
         ) : (
-          <Grid head={[t("cpay.time"), t("cpay.guid"), t("cpay.result")]}>
+          <Grid head={[t("cpay.time"), t("cpay.schoolColumn"), t("cpay.guid"), t("cpay.result")]}>
             {data.notifications.map((n) => (
-              <tr key={n.guid}>
+              <tr key={n.gateway_id + ":" + n.guid}>
                 <Td>{fmt(n.created_at)}</Td>
+                <Td>{school(n.gateway_id)}</Td>
                 <Td ltr>
                   <span className="font-mono text-xs">{n.guid}</span>
                 </Td>
                 <Td>
-                  {n.status ?? "—"}
+                  {n.status === "paid"
+                    ? t("cpay.paid")
+                    : (EVENTS["cpay_inquiry_" + n.status]?.[en ? 1 : 0] ?? n.status ?? "—")}
                   {n.duplicate ? ` — ${t("cpay.duplicate")}` : ""}
                 </Td>
               </tr>
@@ -1146,13 +1253,17 @@ function Logs({ data }: { data: CpayWorkspaceData }) {
         )}
       </Panel>
       <Panel title={t("cpay.audit")}>
-        {!data.events.length ? (
+        {q.isError && data.merchantSetup && (
+          <p role="alert">{en ? "Group audit unavailable" : "تعذّرت قراءة سجل اتصال المجموعة"}</p>
+        )}
+        {!events.length ? (
           <p className="text-sm text-muted-foreground">{t("cpay.noEvents")}</p>
         ) : (
-          <Grid head={[t("cpay.time"), t("cpay.event"), t("cpay.actor")]}>
-            {data.events.map((e) => (
+          <Grid head={[t("cpay.time"), t("cpay.schoolColumn"), t("cpay.event"), t("cpay.actor")]}>
+            {events.map((e) => (
               <tr key={e.id}>
                 <Td>{fmt(e.created_at)}</Td>
+                <Td>{school(e.gateway_id)}</Td>
                 <Td>{EVENTS[e.event]?.[en ? 1 : 0] ?? e.event}</Td>
                 <Td>{e.actor}</Td>
               </tr>

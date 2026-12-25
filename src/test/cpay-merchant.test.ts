@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cpaySign } from "@/lib/cpay-test.server";
 import { approvedCpayOrigin, manageCpayMerchant } from "@/lib/cpay-merchant.server";
+import * as cpayTransport from "@/lib/cpay-management.server";
 import { signedCpayAuthentication } from "@/lib/cpay-management.server";
 const f = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn() }));
 vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: f }));
@@ -13,37 +14,65 @@ const item = {
   orgId: org,
   schoolId: school,
   merchantId: 341,
-  productId: 123,
+  connectionRevision: 1,
   merchantEmail: "qa@example.invalid",
   merchantPhone: "+966500000000",
   merchantName: "QA",
   revision: 0,
+};
+const group = {
+  action: "connect" as const,
+  orgId: org,
+  revision: 0,
+  productId: 123,
   secretKey: "synthetic-secret",
   productKey: "synthetic-product",
   tokenKey: "synthetic-token",
 };
 let records: unknown[] = [];
+let current: {
+  productId: number;
+  cipher: string;
+  revision: number;
+  testedAt: null;
+  ok: boolean;
+} | null = null;
 beforeEach(() => {
   vi.resetAllMocks();
   records = [];
+  current = null;
   vi.stubEnv("RIKAZ_PAYMENT_RUNTIME", "production");
   vi.stubEnv("SUPABASE_URL", "https://api.kalmalki.com");
   vi.stubEnv("RIKAZ_PUBLIC_ORIGIN", url);
   vi.stubEnv("PAYMENT_GATEWAY_CRED_KEY", "x".repeat(40));
   vi.stubEnv("CPAY_PRODUCTION_API_ORIGIN", "");
-  f.rpc.mockImplementation(async (k: string) => ({
-    data:
-      k === "_cpay_workspace"
-        ? {
-            schools: [{ id: school }],
-            gateways: [],
-            operations: [],
-            events: [],
-            notifications: [],
-            counts: {},
-          }
-        : { id: school, revision: 1 },
-  }));
+  f.rpc.mockImplementation(async (k: string, args) => {
+    if (k === "_cpay_group_admin") {
+      if (args._action === "read") return { data: { connection: current, events: [] } };
+      if (args._action === "save")
+        current = {
+          productId: args._product,
+          cipher: args._cipher,
+          revision: args._revision + 1,
+          ok: false,
+          testedAt: null,
+        };
+      return { data: { revision: 1 } };
+    }
+    return {
+      data:
+        k === "_cpay_workspace"
+          ? {
+              schools: [{ id: school }],
+              gateways: [],
+              operations: [],
+              events: [],
+              notifications: [],
+              counts: {},
+            }
+          : { id: school, revision: 1 },
+    };
+  });
   f.from.mockImplementation(() => {
     const r = { select: () => r, eq: () => r, data: records };
     return r;
@@ -51,11 +80,21 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 it("keeps production secrets and merchant contact encrypted, authenticates the scope and never passes keys to the browser", async () => {
+  await expect(manageCpayMerchant("owner", item, url)).rejects.toThrow();
+  await manageCpayMerchant("owner", group, url);
+  expect(JSON.stringify(f.rpc.mock.calls)).not.toContain(group.secretKey);
   const saved = await manageCpayMerchant("owner", item, url);
   expect(saved.outcome).toBe("saved");
   const call = f.rpc.mock.calls.at(-1)!;
-  expect(call[0]).toBe("_cpay_merchant_setup");
-  for (const k of [item.productKey, item.secretKey, item.tokenKey, item.merchantEmail])
+  expect(call[0]).toBe("_cpay_group_admin");
+  expect(call[1]._action).toBe("bind");
+  const { decryptCredentials } = await import("@/lib/payment-gateway.server");
+  const decoded = await decryptCredentials(
+    call[1]._cipher,
+    ["cpay", "production", "setup-v1", org, school, 341, 123].join(":"),
+  );
+  expect(Object.keys(decoded).sort()).toEqual(["merchantEmail", "merchantName", "merchantPhone"]);
+  for (const k of [group.productKey, group.secretKey, group.tokenKey, item.merchantEmail])
     expect(JSON.stringify(call)).not.toContain(k);
   const config = {
     provider: "cpay",
@@ -78,24 +117,16 @@ it("keeps production secrets and merchant contact encrypted, authenticates the s
   ];
   const list = await manageCpayMerchant("owner", { action: "list", orgId: org }, url);
   expect(list.profiles[0]?.merchantName).toBe(item.merchantName);
-  for (const k of [item.productKey, item.secretKey, item.tokenKey, "credential_cipher"])
+  for (const k of [group.productKey, group.secretKey, group.tokenKey, "credential_cipher"])
     expect(JSON.stringify(list)).not.toContain(k);
   await expect(
-    manageCpayMerchant("owner", { ...item, revision: 1, productId: 321, secretKey: "" }, url),
+    manageCpayMerchant("owner", { ...group, revision: 1, productId: 321, secretKey: "" }, url),
   ).rejects.toThrow();
   await expect(manageCpayMerchant("owner", { ...item, revision: 2 }, url)).rejects.toThrow();
   await expect(
-    manageCpayMerchant(
-      "owner",
-      { orgId: org, schoolId: school, action: "probe", revision: 1 },
-      url,
-    ),
+    manageCpayMerchant("owner", { orgId: org, action: "probe", revision: 1 }, url),
   ).rejects.toThrow();
-  const edited = await manageCpayMerchant(
-    "owner",
-    { ...item, revision: 1, secretKey: "", tokenKey: "", productKey: "" },
-    url,
-  );
+  const edited = await manageCpayMerchant("owner", { ...item, revision: 1 }, url);
   expect(edited.outcome).toBe("saved");
   config.merchantId = 999;
   await expect(manageCpayMerchant("owner", { action: "list", orgId: org }, url)).rejects.toThrow();
@@ -126,24 +157,92 @@ it("checks signed authentication with synthetic transport and never requests pay
   const mock = vi.fn<typeof fetch>(async (_url, options) => {
     const headers = new Headers(options?.headers);
     expect(headers.get("MessageTypeId")).toBe("1");
-    expect(headers.get("Signature")).toBe(cpaySign(String(options?.body), item.productKey));
+    expect(headers.get("Signature")).toBe(cpaySign(String(options?.body), group.productKey));
     return new Response(raw, {
       headers: {
         GUID: headers.get("GUID")!,
         ErrorCode: "1",
         MessageTypeId: "2",
-        Signature: cpaySign(raw, item.productKey),
+        Signature: cpaySign(raw, group.productKey),
       },
     });
   });
-  const settings = { productKey: item.productKey, token: item.tokenKey };
+  const settings = { productKey: group.productKey, token: group.tokenKey };
   await signedCpayAuthentication(
-    item.productId,
-    item.secretKey,
+    group.productId,
+    group.secretKey,
     settings,
     mock,
     "https://test.invalid",
   );
   expect(mock).toHaveBeenCalledOnce();
   expect(mock.mock.calls[0]?.[0]).toBe("https://test.invalid/api/GenerateToken");
+});
+it("rotates one product key, retains untouched keys, rejects stale writes and cross-organization ciphertext", async () => {
+  await manageCpayMerchant("owner", group, url);
+  const old = current!.cipher;
+  await manageCpayMerchant(
+    "owner",
+    { ...group, revision: 1, productKey: "new-synthetic", tokenKey: "", secretKey: "" },
+    url,
+  );
+  const { decryptCredentials } = await import("@/lib/payment-gateway.server");
+  expect(current!.cipher).not.toBe(old);
+  expect(
+    await decryptCredentials(current!.cipher, "cpay:production:central-v1:" + org + ":123:2"),
+  ).toEqual({ productKey: "new-synthetic", secretKey: group.secretKey, tokenKey: group.tokenKey });
+  await expect(
+    decryptCredentials(current!.cipher, "cpay:production:central-v1:" + school + ":123:2"),
+  ).rejects.toThrow();
+  await expect(
+    decryptCredentials(current!.cipher, "cpay:test:central-v1:" + org + ":123:2"),
+  ).rejects.toThrow();
+  await expect(manageCpayMerchant("owner", item, url)).rejects.toThrow();
+  await expect(manageCpayMerchant("owner", group, url)).rejects.toThrow();
+  const list = await manageCpayMerchant("owner", { action: "list", orgId: org }, url);
+  expect(list.connection).toEqual({ productId: 123, revision: 2, ok: false, testedAt: null });
+  expect(JSON.stringify(list)).not.toContain(current!.cipher);
+});
+it("authenticates the group before any merchant exists and never invokes checkout or school activation", async () => {
+  await manageCpayMerchant("owner", group, url);
+  vi.stubEnv("CPAY_PRODUCTION_API_ORIGIN", "https://cpay.classera.com");
+  const auth = vi.spyOn(cpayTransport, "signedCpayAuthentication").mockResolvedValue({
+    accessToken: "synthetic-authorized",
+    settings: { productKey: group.productKey, token: group.tokenKey },
+  });
+  const original = f.rpc.getMockImplementation()!;
+  f.rpc.mockImplementation(async (name, params) =>
+    params?._action === "start" ? { data: { probe: school } } : original(name, params),
+  );
+  try {
+    const result = await manageCpayMerchant(
+      "owner",
+      { action: "probe", orgId: org, revision: 1 },
+      url,
+    );
+    expect(result.outcome).toBe("verified");
+    expect(auth).toHaveBeenCalledOnce();
+    expect(auth.mock.calls[0]?.slice(0, 3)).toEqual([
+      123,
+      group.secretKey,
+      { productKey: group.productKey, token: group.tokenKey },
+    ]);
+    expect(
+      f.rpc.mock.calls.filter((c) => c[0] === "_cpay_group_admin").map((c) => c[1]._action),
+    ).toEqual(["read", "save", "read", "start", "success"]);
+    expect(
+      f.rpc.mock.calls.some((c) => c[0] === "_cpay_live_manage" || c[0] === "_cpay_live_checkout"),
+    ).toBe(false);
+    auth.mockRejectedValueOnce(new Error("synthetic failure"));
+    const failed = await manageCpayMerchant(
+      "owner",
+      { action: "probe", orgId: org, revision: 1 },
+      url,
+    );
+    expect(failed.outcome).toBe("failed");
+    expect(f.rpc.mock.calls.at(-1)?.[1]._action).toBe("failure");
+    expect(JSON.stringify(result)).not.toContain("synthetic");
+  } finally {
+    auth.mockRestore();
+  }
 });
