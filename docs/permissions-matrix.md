@@ -1624,3 +1624,7 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 2026-12-24: the final 30-file remainder changes presentation only, with parsed code structure, operators, literal text and semantic flags checked unchanged. No message, OTP, device reception, permission or original database action is authorized by formatting.
 
 2026-12-24: callback acceptance uses the existing runner UID and private test workdir. Secret fixture mode 0600 and readonly source mounts remain intact; no CHOWN/DAC capability or application/database permission is added.
+
+### 2026-12-24 · Private Storage provisioning
+
+Only the trusted coordinator may prepare the two approved private buckets via Storage API loopback using the existing service identity. No grants, public routes, browser credentials or RLS changes. The storage container never exports its service key.

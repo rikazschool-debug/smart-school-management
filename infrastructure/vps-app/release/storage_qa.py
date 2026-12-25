@@ -54,6 +54,11 @@ try:
    time.sleep(.5)
   else:raise RuntimeError('storage_qa_startup_failed')
   before=api('/bucket');assert before['status']==200;before=json.loads(before['body']);assert len(before)==6
+  from storage_prepare import bucket_transport
+  from policy import ReleaseError
+  try:bucket_transport(anon,container=name)('/bucket','GET',None)
+  except ReleaseError as exc:assert str(exc)=='storage_private_request_failed'
+  else:raise RuntimeError('mismatched_storage_credential_accepted')
   created=[]
   def ensure(items):
    current={b['id']:b for b in json.loads(api('/bucket')['body'])}
@@ -61,8 +66,8 @@ try:
     assert b['public']is False
     if b['id']in current:
      row=current[b['id']];assert all(row.get(k)==b.get(k)for k in ['public','file_size_limit','allowed_mime_types']),'existing_bucket_metadata_conflict';continue
-   from storage_prepare import ensure_private_buckets
-   created.extend(ensure_private_buckets(definitions,lambda path,method,body:api(path,method,body))['created'])
+   from storage_prepare import bucket_transport,ensure_private_buckets
+   created.extend(ensure_private_buckets(definitions, bucket_transport(service,container=name), existing_ids=set(current))['created'])
   ensure(definitions);ensure(definitions)
   after=json.loads(api('/bucket')['body']);byid={b['id']:b for b in after};assert len(after)==8 and created==['au-files','org-logos']and all(byid[b['id']]==b for b in before)
   wrong=[{**definitions[0],'file_size_limit':1}]

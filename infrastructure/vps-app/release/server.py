@@ -11,7 +11,7 @@ from policy import (ReleaseError,canonical,digest,make_manifest,verify_manifest,
                     registry_prerequisite_codes,registry_prerequisite_query)
 from database import Database,apply_pending,dump_backup,verify_backup_restore
 from qa import replay
-from storage_prepare import ensure_private_buckets
+from storage_prepare import bucket_transport,ensure_private_buckets
 from automation_prepare import prepare_inactive_automation
 
 REPOSITORY='rikazschool-debug/smart-school-management'
@@ -226,16 +226,9 @@ class ProductionOperations:
         if path.is_symlink()or path.stat().st_mode&0o077:raise ReleaseError('storage_admin_environment_not_protected')
         key=env_values(path).get('SUPABASE_SERVICE_ROLE_KEY','')
         if not key:raise ReleaseError('existing_storage_admin_credential_required')
-        class NoRedirect(urllib.request.HTTPRedirectHandler):
-            def redirect_request(self,*args,**kwargs):return None
-        opener=urllib.request.build_opener(NoRedirect())
-        def request(route,method,body):
-            if route!='/bucket' or method not in ['GET','POST']:raise ReleaseError('storage_operation_not_allowed')
-            req=urllib.request.Request('https://api.kalmalki.com/storage/v1'+route,method=method,data=None if body is None else json.dumps(body).encode(),headers={'Authorization':'Bearer '+key,'apikey':key,'Content-Type':'application/json'})
-            try:
-                with opener.open(req,timeout=15)as response:return {'status':response.status,'body':json.load(response)}
-            except urllib.error.HTTPError as exc:return {'status':exc.code,'body':None}
-        result=ensure_private_buckets(json.loads((self.root/'infrastructure/vps-app/storage-buckets.json').read_text()),request)
+        request=bucket_transport(key)
+        ids=self.db.json("SELECT jsonb_build_object('ids',coalesce(jsonb_agg(id),'[]'::jsonb)) FROM storage.buckets")['ids']
+        result=ensure_private_buckets(json.loads((self.root/'infrastructure/vps-app/storage-buckets.json').read_text()),request,existing_ids=ids)
         result['automation_schedule']=prepare_inactive_automation(self.db,self.config['database_identity'])
         return result
     def _compose(self,image,source):
