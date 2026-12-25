@@ -1,6 +1,8 @@
 import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
+import { KeyRound, ShieldCheck, Building2 } from "lucide-react";
+import type { GroupConnection } from "@/lib/cpay-merchant.functions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { selectCls } from "@/components/ui/native-select";
@@ -21,15 +23,32 @@ export function MerchantSummary({ orgId, schools, start }: Props & { start: () =
     retry: false,
   });
   const profiles = q.data?.profiles;
+  const c = q.data?.connection;
   return (
     <div className="space-y-3">
+      <div className="flex items-center justify-between rounded-xl border bg-card p-4">
+        <strong>{en ? "Group connection" : "اتصال المجموعة"}</strong>
+        <span>
+          {c?.ok
+            ? en
+              ? "Verified"
+              : "نجحت المصادقة"
+            : c
+              ? en
+                ? "Requires verification"
+                : "بانتظار التحقق"
+              : en
+                ? "Not configured"
+                : "غير مُعدّ"}
+        </span>
+      </div>
       <div className="grid gap-3 sm:grid-cols-3">
         {[
           [en ? "Schools and branches" : "المدارس والفروع", schools.length],
           [en ? "Saved merchants" : "التجار المحفوظون", profiles?.length],
           [
-            en ? "Verified merchants" : "التجار الذين نجحت مصادقتهم",
-            profiles?.filter((p) => p.ok && p.testedAt).length,
+            en ? "Schools accepting payments" : "المدارس المفعّل لها الدفع",
+            profiles?.filter((p) => p.enabled).length,
           ],
         ].map(([label, value]) => (
           <div className="rounded-xl border p-4" key={label}>
@@ -86,8 +105,8 @@ export function MerchantPanel({ orgId, schools }: Props) {
                   : "حُفظت البيانات مشفّرة دون إنشاء دفعة."
                 : result.outcome === "verified"
                   ? en
-                    ? "Authentication verified. Collection is still off."
-                    : "نجحت المصادقة. التحصيل ما زال متوقفًا."
+                    ? "Group authenticated. No payment settings changed."
+                    : "نجحت مصادقة المجموعة. لم تتغير حالة الدفع في أي مدرسة."
                   : en
                     ? "Authentication failed. No payment was created."
                     : "تعذّرت المصادقة. لم تُنشأ دفعة.",
@@ -106,6 +125,7 @@ export function MerchantPanel({ orgId, schools }: Props) {
       setBusy(false);
     }
   }
+  const central = q.data?.connection;
   return (
     <section className="space-y-4 rounded-xl border bg-card p-4 text-sm">
       <label className="block">
@@ -139,9 +159,14 @@ export function MerchantPanel({ orgId, schools }: Props) {
               target="_blank"
               href="https://kalmalki.lovable.app/app/integrations?tab=services&svc=cpay&cp=settings"
             >
-              {en ? "Open sandbox in a new tab" : "فتح إدارة التجربة في تبويب مستقل"}
+              {en ? "Open separate sandbox" : "فتح بيئة الاختبار المستقلة"}
             </a>
           </Button>
+          <p>
+            {en
+              ? "Manage test merchants in the separate sandbox. No live API calls here."
+              : "تُدار بيانات الاختبار في بيئتها المستقلة. لا يُرسل هذا الخيار أي بيانات إليها."}
+          </p>
         </div>
       ) : q.isLoading ? (
         <p>{en ? "Loading merchants…" : "جارٍ تحميل التجار…"}</p>
@@ -149,7 +174,23 @@ export function MerchantPanel({ orgId, schools }: Props) {
         <p role="alert">{en ? "Unable to read merchants" : "تعذّرت قراءة التجار"}</p>
       ) : (
         <>
-          <h3 className="font-bold">
+          <ConnectionForm
+            key={orgId + ":" + (central?.revision ?? 0)}
+            en={en}
+            current={central}
+            orgId={orgId}
+            ready={q.data.testReady}
+            busy={busy}
+            commit={commit}
+            active={q.data.profiles.some((p) => p.enabled)}
+          />
+          {message && (
+            <p role="status" className="rounded-lg bg-muted p-3">
+              {message}
+            </p>
+          )}
+          <h3 className="flex items-center gap-2 font-bold">
+            <Building2 size={18} />
             {en ? "Merchants by school and branch" : "التجار حسب المدرسة والفرع"}
           </h3>
           <div className="grid gap-2 sm:grid-cols-2">
@@ -167,25 +208,37 @@ export function MerchantPanel({ orgId, schools }: Props) {
                     setMessage("");
                   }}
                 >
-                  <strong>{s.name}</strong>
+                  <span className="flex items-center justify-between gap-2">
+                    <strong>{s.name}</strong>
+                    <span
+                      className={
+                        "rounded-full px-2 py-1 text-xs " +
+                        (p?.enabled
+                          ? "bg-primary text-primary-foreground"
+                          : "bg-muted text-muted-foreground")
+                      }
+                    >
+                      {p?.enabled
+                        ? en
+                          ? "Payments on"
+                          : "الدفع مفعّل"
+                        : en
+                          ? "Payments off"
+                          : "الدفع متوقف"}
+                    </span>
+                  </span>
                   <span className="block text-xs">
                     {p ? p.merchantName + " · " + p.merchantId : en ? "Add merchant" : "إضافة تاجر"}
                   </span>
                   {p && (
-                    <span className="text-xs">
-                      {p.testedAt
-                        ? (p.ok
-                            ? en
-                              ? "Verified"
-                              : "نجحت المصادقة"
-                            : en
-                              ? "Failed"
-                              : "فشلت المصادقة") +
-                          " · " +
-                          new Date(p.testedAt).toLocaleString(en ? "en" : "ar-SA")
+                    <span className="text-xs text-muted-foreground">
+                      {p.verified
+                        ? en
+                          ? "Merchant verified"
+                          : "تم التحقق من إثبات التاجر"
                         : en
-                          ? "Not tested"
-                          : "لم يُختبر"}
+                          ? "Merchant proof pending"
+                          : "بانتظار إثبات التاجر"}
                     </span>
                   )}
                 </button>
@@ -195,13 +248,21 @@ export function MerchantPanel({ orgId, schools }: Props) {
           {!schools.length && (
             <p>{en ? "No active schools or branches" : "لا توجد مدارس أو فروع نشطة"}</p>
           )}
-          {school && (
+          {!central && (
+            <p>
+              {en
+                ? "Save the group connection before assigning merchants."
+                : "احفظ اتصال المجموعة أولًا، ثم اختر المدرسة لتخصيص التاجر."}
+            </p>
+          )}
+          {school && central && (
             <MerchantForm
+              connectionRevision={central.revision}
               key={school + "-" + (saved?.revision ?? 0)}
               schoolId={school}
               orgId={orgId}
               saved={saved}
-              busy={busy}
+              busy={busy || !!saved?.enabled}
               commit={commit}
               en={en}
             />
@@ -327,37 +388,13 @@ export function MerchantPanel({ orgId, schools }: Props) {
                 : "اختبار المصادقة ينتظر اعتماد عنوان خادم الإنتاج من كلاسيرا."}
             </p>
           )}
-          {saved && (
-            <Button
-              disabled={busy || !q.data.testReady}
-              type="button"
-              variant="outline"
-              onClick={() => {
-                if (
-                  window.confirm(
-                    en
-                      ? "Authenticate the saved production merchant with Classera without a payment?"
-                      : "اختبار مصادقة التاجر المحفوظ لدى كلاسيرا دون إنشاء دفعة؟",
-                  )
-                )
-                  void commit({
-                    action: "probe",
-                    orgId,
-                    schoolId: school,
-                    revision: saved.revision,
-                  });
-              }}
-            >
-              {en ? "Test saved connection" : "اختبار الاتصال المحفوظ"}
-            </Button>
-          )}
-          {message && <p role="status">{message}</p>}
         </>
       )}
     </section>
   );
 }
 function MerchantForm({
+  connectionRevision,
   schoolId,
   orgId,
   saved,
@@ -365,6 +402,7 @@ function MerchantForm({
   en,
   commit,
 }: {
+  connectionRevision: number;
   schoolId: string;
   orgId: string;
   saved: MerchantProfile | undefined;
@@ -372,26 +410,13 @@ function MerchantForm({
   en: boolean;
   commit: (p: ProfileInput) => Promise<void>;
 }) {
-  const [invalid, setInvalid] = useState(false);
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (busy) return;
     const form = e.currentTarget;
     const f = new FormData(form);
     const str = (k: string) => String(f.get(k) ?? "");
-    const merchantId = Number(str("merchantId")),
-      productId = Number(str("productId"));
-    const secretKey = str("secretKey"),
-      productKey = str("productKey"),
-      tokenKey = str("tokenKey");
-    if (
-      (saved?.merchantId !== merchantId || saved?.productId !== productId) &&
-      (!secretKey.trim() || !productKey.trim() || !tokenKey.trim())
-    ) {
-      setInvalid(true);
-      return;
-    }
-    setInvalid(false);
+    const merchantId = Number(str("merchantId"));
     if (
       !window.confirm(
         en
@@ -408,7 +433,7 @@ function MerchantForm({
       schoolId,
       revision: saved?.revision ?? 0,
       merchantId,
-      productId,
+      connectionRevision,
       ...(str("invoiceTypeId")
         ? {
             checkout: {
@@ -428,9 +453,6 @@ function MerchantForm({
       merchantName: str("merchantName"),
       merchantEmail: str("merchantEmail"),
       merchantPhone: str("merchantPhone"),
-      secretKey,
-      productKey,
-      tokenKey,
     });
   }
   return (
@@ -442,7 +464,6 @@ function MerchantForm({
             ["merchantEmail", en ? "Merchant email" : "بريد التاجر", "email"],
             ["merchantPhone", en ? "Merchant phone" : "هاتف التاجر", "tel"],
             ["merchantId", "Merchant ID", "number"],
-            ["productId", "Product ID", "number"],
           ] as const
         ).map(([id, label, type]) => (
           <label key={id}>
@@ -495,41 +516,191 @@ function MerchantForm({
             </label>
           ))}
         </details>
-        <p className="sm:col-span-2">
-          {en
-            ? "Use production credentials only. Empty keys keep saved values for the same merchant and product."
-            : "أدخل مفاتيح الإنتاج فقط. ترك المفتاح فارغًا يحتفظ بالمحفوظ لنفس التاجر والمنتج."}
-        </p>
-        {(
-          [
-            ["secretKey", "SecretKey"],
-            ["productKey", "ProductKey (HMAC)"],
-            ["tokenKey", "TokenKey"],
-          ] as const
-        ).map(([name, label]) => (
-          <label key={name}>
-            {label}
-            <Input
-              type="password"
-              name={name}
-              maxLength={4000}
-              required={!saved}
-              autoComplete="new-password"
-              dir="ltr"
-            />
-          </label>
-        ))}
-        {invalid && (
-          <p role="alert">
-            {en
-              ? "All three keys are required for a different merchant or product."
-              : "أدخل المفاتيح الثلاثة عند تغيير التاجر أو المنتج."}
-          </p>
-        )}
         <Button type="submit" className="sm:col-span-2">
-          {en ? "Save encrypted settings" : "حفظ الإعدادات مشفّرة"}
+          {en ? "Save merchant" : "حفظ بيانات التاجر"}
         </Button>
       </fieldset>
     </form>
+  );
+}
+function ConnectionForm({
+  en,
+  current,
+  orgId,
+  busy,
+  ready,
+  active,
+  commit,
+}: {
+  en: boolean;
+  current: GroupConnection | undefined;
+  orgId: string;
+  busy: boolean;
+  ready: boolean;
+  active: boolean;
+  commit: (input: ProfileInput) => Promise<void>;
+}) {
+  const [edit, setEdit] = useState(!current);
+  const [invalid, setInvalid] = useState(false);
+  const labels = { secretKey: "SecretKey", productKey: "ProductKey (HMAC)", tokenKey: "TokenKey" };
+  function save(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (busy || active) return;
+    const f = new FormData(e.currentTarget);
+    const value = (k: string) => String(f.get(k) ?? "");
+    const keys = {
+      secretKey: value("secretKey"),
+      productKey: value("productKey"),
+      tokenKey: value("tokenKey"),
+    };
+    if (!Object.values(keys).some((k) => k.trim())) {
+      setInvalid(true);
+      return;
+    }
+    if (
+      !window.confirm(
+        current
+          ? en
+            ? "Update the shared keys? All merchant proofs must be verified again."
+            : "تحديث المفاتيح المشتركة؟ سيلزم إعادة مصادقة الاتصال والتحقق من إثبات كل تاجر."
+          : en
+            ? "Save the group connection without enabling payments?"
+            : "حفظ اتصال المجموعة دون تفعيل الدفع؟",
+      )
+    )
+      return;
+    const productId = Number(value("productId"));
+    e.currentTarget.reset();
+    setInvalid(false);
+    void commit({ action: "connect", orgId, revision: current?.revision ?? 0, productId, ...keys });
+  }
+  return (
+    <section className="space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="flex items-center gap-2 font-bold">
+          <KeyRound size={18} />
+          {en ? "Group API connection" : "اتصال API المركزي للمجموعة"}
+        </h3>
+        <span className="inline-flex items-center gap-1 rounded-full border bg-card px-3 py-1 text-xs">
+          <ShieldCheck size={14} />
+          {current?.ok
+            ? en
+              ? "Authenticated"
+              : "نجحت المصادقة"
+            : current?.testedAt
+              ? en
+                ? "Authentication failed"
+                : "فشلت المصادقة"
+              : current
+                ? en
+                  ? "Not tested"
+                  : "لم يُختبر"
+                : en
+                  ? "Not configured"
+                  : "غير مُعدّ"}
+        </span>
+      </div>
+      <p className="text-sm">
+        {en
+          ? "One product and key set for all authorized merchants. Verify each merchant before enabling payments."
+          : "منتج واحد ومفاتيح مشتركة للتجار الذين تعتمدهم كلاسيرا. يلزم التحقق من كل تاجر قبل تفعيل الدفع."}
+      </p>
+      {current && (
+        <div className="flex flex-wrap items-center gap-3 text-xs">
+          <b dir="ltr">Product ID · {current.productId}</b>
+          <span>{en ? "Keys encrypted" : "المفاتيح مشفّرة"}</span>
+          {current.testedAt && (
+            <span>
+              {en ? "Last test" : "آخر اختبار"} ·{" "}
+              {new Date(current.testedAt).toLocaleString(en ? "en" : "ar-SA")}
+            </span>
+          )}
+        </div>
+      )}
+      {edit ? (
+        <form autoComplete="off" method="post" onSubmit={save} className="space-y-3">
+          <fieldset disabled={busy || active} className="grid gap-3 sm:grid-cols-2">
+            <label>
+              Product ID
+              <Input
+                dir="ltr"
+                name="productId"
+                type="number"
+                required
+                min={1}
+                readOnly={!!current}
+                defaultValue={current?.productId}
+              />
+            </label>
+            {Object.entries(labels).map(([name, label]) => (
+              <label key={name}>
+                {label}
+                <Input
+                  dir="ltr"
+                  name={name}
+                  autoComplete="new-password"
+                  type="password"
+                  required={!current}
+                  maxLength={4000}
+                  placeholder={current ? (en ? "Keep existing key" : "احتفظ بالمفتاح الحالي") : ""}
+                />
+              </label>
+            ))}
+          </fieldset>
+          {current && (
+            <p>
+              {en
+                ? "Blank keys keep their current values. Finish pending orders first."
+                : "الحقول الفارغة تحتفظ بمفاتيحها الحالية. أكمل الطلبات المعلقة أولًا."}
+            </p>
+          )}
+          {invalid && <p role="alert">{en ? "Enter a new key" : "أدخل مفتاحًا جديدًا"}</p>}
+          <Button disabled={busy || active} type="submit">
+            {en ? "Encrypt and save" : "حفظ الاتصال مشفّرًا"}
+          </Button>{" "}
+          {current && (
+            <Button variant="outline" type="button" onClick={() => setEdit(false)}>
+              {en ? "Cancel" : "إلغاء"}
+            </Button>
+          )}
+        </form>
+      ) : (
+        current && (
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              disabled={!ready || busy}
+              onClick={() => {
+                if (
+                  window.confirm(
+                    en
+                      ? "Authenticate only, without a payment?"
+                      : "اختبار المصادقة مع كلاسيرا دون إنشاء عملية دفع؟",
+                  )
+                )
+                  void commit({ action: "probe", orgId, revision: current.revision });
+              }}
+            >
+              {en ? "Test group connection" : "اختبار الاتصال المركزي"}
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={active || busy}
+              onClick={() => setEdit(true)}
+            >
+              {en ? "Rotate keys" : "تحديث المفاتيح"}
+            </Button>
+          </div>
+        )
+      )}
+      {active && (
+        <p className="text-xs">
+          {en
+            ? "Pause all schools and settle pending payments before rotating keys."
+            : "لتحديث المفاتيح، أوقف الدفع في جميع المدارس وأكمل الطلبات المعلقة أولًا."}
+        </p>
+      )}
+    </section>
   );
 }

@@ -14,7 +14,20 @@ const ids = z.object({
 });
 export const profileInput = z.discriminatedUnion("action", [
   z.object({ action: z.literal("list"), orgId: z.string().uuid() }).strict(),
-  ids.extend({ action: z.literal("probe") }).strict(),
+  z
+    .object({
+      action: z.literal("connect"),
+      orgId: z.string().uuid(),
+      revision: ids.shape.revision,
+      productId: z.number().int().positive().safe(),
+      secretKey: key,
+      productKey: key,
+      tokenKey: key,
+    })
+    .strict(),
+  z
+    .object({ action: z.literal("probe"), orgId: z.string().uuid(), revision: ids.shape.revision })
+    .strict(),
   ids
     .extend({
       action: z.literal("attest"),
@@ -29,16 +42,13 @@ export const profileInput = z.discriminatedUnion("action", [
     .extend({
       action: z.literal("save"),
       merchantId: z.number().int().positive().safe(),
-      productId: z.number().int().positive().safe(),
+      connectionRevision: z.number().int().positive().safe(),
       merchantName: z.string().trim().min(1).max(100),
       merchantEmail: z.string().trim().email().max(254),
       merchantPhone: z
         .string()
         .trim()
         .regex(/^\+?[0-9][0-9 -]{5,23}$/),
-      secretKey: key,
-      productKey: key,
-      tokenKey: key,
       checkout: cpayOrderProfile.optional(),
     })
     .strict(),
@@ -60,7 +70,15 @@ export type MerchantProfile = {
   receiverReady?: boolean;
   ok: boolean;
 };
+export type GroupConnection = {
+  productId: number;
+  revision: number;
+  testedAt: string | null;
+  ok: boolean;
+};
 export type ProfileResult = {
+  connection?: GroupConnection | undefined;
+  audit?: { id: string; event: string; actor?: string | undefined; created_at: string }[];
   profiles: MerchantProfile[];
   testReady: boolean;
   outcome: "list" | "saved" | "verified" | "failed" | "attested" | "enabled" | "disabled";

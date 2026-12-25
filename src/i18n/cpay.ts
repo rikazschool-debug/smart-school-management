@@ -1,9 +1,9 @@
 import { registerDict } from "./core";
 
 const ar: Record<string, string> = {
-  "cpay.productionSetup": "إعداد تجار الإنتاج",
+  "cpay.productionSetup": "اتصال المجموعة · الإنتاج",
   "cpay.setupNotice":
-    "تُعرض حالة التحصيل لكل مدرسة في الاتصال والمفاتيح. لا يفعّل حفظ البيانات الدفع. روابط الاختبار مستقلة عن الإنتاج.",
+    "تُحفظ مفاتيح المجموعة مرة واحدة. تفعيل الدفع مستقل لكل مدرسة وفرع، وروابط الاختبار منفصلة.",
   "cpay.confirmLiveInquiry": "الاستعلام عن العملية من كلاسيرا وتسجيل السداد إذا تأكدت المطابقة؟",
   "cpay.noLiveOperations": "لا توجد عمليات إنتاجية مسجّلة",
   "cpay.readOnly": "إدارة للقراءة فقط",
@@ -134,12 +134,12 @@ const ar: Record<string, string> = {
   "cpay.ownerOnly":
     "الإعداد والاختبار والاستعلام متاحة لمدير النظام فقط، وتُراجع الصلاحية على الخادم في كل مرة.",
   "cpay.noSecrets":
-    "لا تعرض الصفحة المفاتيح أو النص المشفّر أو بيانات البطاقات. تظهر آخر 500 عملية و200 إشعار و200 حدث كحد أقصى.",
+    "لا تعرض الصفحة المفاتيح أو النص المشفّر أو بيانات البطاقات. تُعرض أحدث العمليات والإشعارات والأحداث ضمن حدود السجل.",
   "cpay.latestError": "آخر خطأ مسجل",
   "cpay.currency": "ر.س",
 };
 const en: Record<string, string> = {
-  "cpay.productionSetup": "Production merchant setup",
+  "cpay.productionSetup": "Group connection · Production",
   "cpay.setupNotice":
     "Check each school’s collection status in Settings. Saving credentials never enables payments. Sandbox URLs are separate.",
   "cpay.confirmLiveInquiry": "Check this order with Classera and record payment if verified?",
@@ -278,7 +278,7 @@ const en: Record<string, string> = {
   "cpay.ownerOnly":
     "Only the system manager can configure, test and inquire. The server checks authority on every call.",
   "cpay.noSecrets":
-    "The page never displays keys, ciphertext or card data. At most the latest 500 payments and 200 notifications and 200 events are shown.",
+    "The page never displays keys, ciphertext or card data. Recent records are shown within the log limits.",
   "cpay.latestError": "Latest recorded error",
   "cpay.currency": "SAR",
 };
