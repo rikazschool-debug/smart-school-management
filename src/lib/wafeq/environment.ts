@@ -32,3 +32,10 @@ export function requireWafeqTestDemo(
 export function wafeqDiscoveryEnvironment(backend: string | undefined): "demo" | null {
   return isConnectionTestBackend(backend) ? "demo" : null;
 }
+
+/** A live match also needs a server-verified deployment pin. No browser or provider may supply that pin. */
+export function authorizedWafeqPlane(backend: string | undefined, pinned: boolean) {
+  if (!pinned) return wafeqDiscoveryEnvironment(backend);
+  if (!backend || isConnectionTestBackend(backend)) return null;
+  return "live" as const;
+}

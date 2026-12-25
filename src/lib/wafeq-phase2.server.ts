@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { authHeaders } from "./wafeq";
-import { approvedRead, wafeqSecret } from "./wafeq.server";
+import { approvedRead, connectionRead, liveReadRuntime, wafeqSecret } from "./wafeq.server";
 import { requireWafeqTestDemo } from "./wafeq/environment";
 import {
   matchStudent,
@@ -146,13 +146,19 @@ export type Phase2Scope = {
   student: string;
   action: "read" | "preview" | "reference";
 };
+function scopedRead(s: Record<string, unknown>, id: string, resource: string) {
+  return process.env["RIKAZ_PAYMENT_RUNTIME"] === "production"
+    ? connectionRead(s, id, resource)
+    : approvedRead(s, id, resource);
+}
 export async function phase2Access(
   actor: string,
   org: string,
   connection: string,
   scope?: Phase2Scope,
 ) {
-  requireWafeqTestDemo(process.env["SUPABASE_URL"], "demo", "بيئة الاختبار فقط");
+  const live = process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" && liveReadRuntime();
+  if (!live) requireWafeqTestDemo(process.env["SUPABASE_URL"], "demo", "بيئة الاختبار فقط");
   if (scope)
     await rpc("_wf_p2_authorize", {
       _actor: actor,
@@ -178,11 +184,18 @@ export async function phase2Access(
     !secret["wafeq_organization_id"]
   )
     throw new Error("يلزم اتصال متحقق في بيئة الاختبار");
-  requireWafeqTestDemo(
-    process.env["SUPABASE_URL"],
-    secret["environment"],
-    "يلزم اتصال متحقق في بيئة الاختبار",
-  );
+  if (live) {
+    if (
+      secret["environment"] !== "live" ||
+      String(secret["api_key"] ?? "").startsWith("synthetic_")
+    )
+      throw new Error("wafeq_environment");
+  } else
+    requireWafeqTestDemo(
+      process.env["SUPABASE_URL"],
+      secret["environment"],
+      "يلزم اتصال متحقق في بيئة الاختبار",
+    );
   return secret;
 }
 /** Strict GET-only, rechecked before and after every page. No provider write capability. */
@@ -215,7 +228,7 @@ export async function phase2Read(
   scope?: Phase2Scope,
 ) {
   const initial = await phase2Access(actor, org, connection, scope),
-    approval = approvedRead(initial, connection, resource);
+    approval = scopedRead(initial, connection, resource);
   if (document && !/^[A-Za-z0-9_-]{1,200}$/.test(document)) throw new Error("معرّف مستند غير صالح");
   const base = `https://api.wafeq.com/v1/${path}/`,
     expectedPath = new URL(`${base}${document ? `${document}/` : ""}`).pathname;
@@ -225,7 +238,7 @@ export async function phase2Read(
     result: P2Row[] = [];
   const recheck = async () => {
     const current = await phase2Access(actor, org, connection, scope);
-    const a = approvedRead(current, connection, resource);
+    const a = scopedRead(current, connection, resource);
     if (
       a.id !== approval.id ||
       current["revision"] !== initial["revision"] ||
@@ -828,7 +841,7 @@ export async function phase2ReadCheck(
   resource: string,
   scope?: Phase2Scope,
 ) {
-  const approval = approvedRead(secret, connection, resource);
+  const approval = scopedRead(secret, connection, resource);
   return scope
     ? rpc("_wf_p2_read_check", {
         _actor: actor,
@@ -1224,7 +1237,7 @@ export async function phase2Download(
     throw new Error("المستند خارج نطاق الطالب");
   const scope: Phase2Scope = { student: studentId, action: "read" };
   const secret = await phase2Access(actor, org, connection, scope),
-    approval = approvedRead(secret, connection, resource);
+    approval = scopedRead(secret, connection, resource);
   await phase2ReadCheck(actor, org, connection, secret, resource, scope);
   const r = await fetch(
     `https://api.wafeq.com/v1/${path}/${encodeURIComponent(invoiceId)}/download/`,
@@ -1266,7 +1279,7 @@ export async function phase2Download(
   const current = await phase2Access(actor, org, connection, scope);
   await phase2ReadCheck(actor, org, connection, current, resource, scope);
   if (
-    approvedRead(current, connection, resource).id !== approval.id ||
+    scopedRead(current, connection, resource).id !== approval.id ||
     current["revision"] !== secret["revision"] ||
     current["wafeq_organization_id"] !== secret["wafeq_organization_id"]
   )

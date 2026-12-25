@@ -179,7 +179,7 @@ export const startGuardianPayment = createServerFn({ method: "POST" })
     if (r.error) throw new Error(r.error.message);
     const row = r.data as { id?: string } | null;
     if (!row?.id) throw new Error("تعذّر إنشاء طلب الدفع");
-    return s.createHosted(row.id, origin);
+    return s.createHosted(row.id, origin, context.userId);
   });
 export const verifyGuardianPayment = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -195,8 +195,12 @@ export const verifyGuardianPayment = createServerFn({ method: "POST" })
     });
     if (permitted.error) throw new Error("غير مصرح");
     const s = await import("./payment-gateway.server");
-    const r = await s.paymentRequest(data.requestId),
-      g = await s.gateway(r.gateway_id);
+    const r = await s.paymentRequest(data.requestId);
+    if (s.productionEnvironment() && !data.simulation && (await s.isLiveCpay(r.gateway_id))) {
+      const { checkLiveRequest } = await import("./cpay-live.server");
+      return checkLiveRequest(r, context.userId);
+    }
+    const g = await s.gateway(r.gateway_id);
     let body: unknown;
     if (s.productionEnvironment() && data.simulation)
       throw new Error("المحاكاة غير مسموحة على الإنتاج");

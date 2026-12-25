@@ -86,6 +86,10 @@ export const inquireCpayPayment = createServerFn({ method: "POST" })
     });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
+    if (process.env["RIKAZ_PAYMENT_RUNTIME"] === "production") {
+      const { checkMerchantRequest } = await import("./cpay-live.server");
+      return checkMerchantRequest(context.userId, data.orgId, data.requestId);
+    }
     const { cpayInquire } = await import("./cpay-management.server");
     return cpayInquire(data.orgId, data.requestId, getRequest().url);
   });

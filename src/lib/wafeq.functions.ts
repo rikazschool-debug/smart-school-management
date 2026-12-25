@@ -104,7 +104,7 @@ export const syncWafeqReference = createServerFn({ method: "POST" })
 
 export const startWafeqOAuth = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(connection)
+  .inputValidator(connection.extend({ write: z.boolean().optional() }))
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId, "manage", data.connectionId);
     const { getRequest } = await import("@tanstack/react-start/server");
@@ -112,7 +112,12 @@ export const startWafeqOAuth = createServerFn({ method: "POST" })
     if (origin !== "http://localhost:8080" && !origin.startsWith("https://"))
       throw new Error("عنوان OAuth غير آمن");
     const s = await import("./wafeq.server");
-    const prepared = await s.beginOAuth(context.userId, data.connectionId, origin);
+    const prepared = await s.beginOAuth(
+      context.userId,
+      data.connectionId,
+      origin,
+      data.write === true,
+    );
     const { setCookie } = await import("@tanstack/react-start/server");
     setCookie("wf_oauth_state", prepared.state, {
       httpOnly: true,
@@ -409,11 +414,14 @@ export const setWafeqAutoSync = createServerFn({ method: "POST" })
           ? "مدير النظام فقط"
           : "تعذر تغيير المزامنة التلقائية",
       );
-    if (data.enabled)
-      await supabaseAdmin.rpc(
+    // Live enqueue is atomic with the owner switch in the VPS function.
+    if (data.enabled && !(await import("./wafeq.server")).liveReadRuntime()) {
+      const queued = await supabaseAdmin.rpc(
         "_wf_sync_request" as never,
         { _connection: data.connectionId, _reason: "enabled" } as never,
       );
+      if (queued.error || queued.data !== true) throw new Error("تعذرت جدولة مزامنة وافق");
+    }
     return { ok: true };
   });
 

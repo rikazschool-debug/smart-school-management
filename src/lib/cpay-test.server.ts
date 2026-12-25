@@ -29,7 +29,7 @@ const infoSchema = z.object({
   // Not required by the documented PaymentInfo shape; when supplied it must agree with Rikaz SAR requests.
   CurrencyCode: z.literal("SAR").optional(),
 });
-const notificationSchema = z.object({
+export const notificationSchema = z.object({
   EventTypeId: z.literal(1),
   PaymentInfo: infoSchema,
 });
@@ -60,7 +60,7 @@ export function cpayVerify(raw: string, signature: string | null, key: string) {
   const received = Buffer.from(signature, "hex");
   return timingSafeEqual(expected, received);
 }
-function sameSecret(actual: string | null, expected: string) {
+export function sameSecret(actual: string | null, expected: string) {
   if (!actual || !expected) return false;
   const a = createHmac("sha256", expected).update(actual).digest();
   const b = createHmac("sha256", expected).update(expected).digest();

@@ -3,6 +3,10 @@ export const Route = createFileRoute("/api/public/payments/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
+        if (new URL(request.url).searchParams.has("cpay")) {
+          const { liveCpayReceiver } = await import("@/lib/cpay-live.server");
+          return liveCpayReceiver(request);
+        }
         try {
           const s = await import("@/lib/payment-gateway.server");
           s.paymentEnvironment();

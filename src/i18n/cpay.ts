@@ -3,7 +3,8 @@ import { registerDict } from "./core";
 const ar: Record<string, string> = {
   "cpay.productionSetup": "إعداد تجار الإنتاج",
   "cpay.setupNotice":
-    "التحصيل مغلق. احفظ بيانات الإنتاج واختبر المصادقة من الاتصال والمفاتيح. روابط الاستقبال التجريبية لا تصلح للإنتاج.",
+    "تُعرض حالة التحصيل لكل مدرسة في الاتصال والمفاتيح. لا يفعّل حفظ البيانات الدفع. روابط الاختبار مستقلة عن الإنتاج.",
+  "cpay.confirmLiveInquiry": "الاستعلام عن العملية من كلاسيرا وتسجيل السداد إذا تأكدت المطابقة؟",
   "cpay.noLiveOperations": "لا توجد عمليات إنتاجية مسجّلة",
   "cpay.readOnly": "إدارة للقراءة فقط",
   "cpay.isolation":
@@ -140,7 +141,8 @@ const ar: Record<string, string> = {
 const en: Record<string, string> = {
   "cpay.productionSetup": "Production merchant setup",
   "cpay.setupNotice":
-    "Collection is off. Manage production credentials and authentication in Settings. Sandbox URLs are not production endpoints.",
+    "Check each school’s collection status in Settings. Saving credentials never enables payments. Sandbox URLs are separate.",
+  "cpay.confirmLiveInquiry": "Check this order with Classera and record payment if verified?",
   "cpay.noLiveOperations": "No production payments recorded",
   "cpay.readOnly": "Read-only administration",
   "cpay.isolation":

@@ -227,8 +227,18 @@ export async function confirm(id: string, c: GatewayConfig, body: unknown) {
     duplicate?: boolean;
   };
 }
-export async function createHosted(id: string, origin: string) {
+export async function isLiveCpay(id: string) {
+  if (!productionEnvironment()) return false;
+  const g = await supabaseAdmin.from("pg_gateways").select("config").eq("id", id).single();
+  if (g.error || !g.data) throw new Error("بوابة غير متاحة");
+  return (g.data.config as Row)["provider"] === "cpay";
+}
+export async function createHosted(id: string, origin: string, actor?: string) {
   const r = await paymentRequest(id);
+  if (actor && (await isLiveCpay(r.gateway_id))) {
+    const { createLiveCheckout } = await import("./cpay-live.server");
+    return createLiveCheckout(r, actor);
+  }
   if (r.checkout_url && r.transaction_id) return { id, url: r.checkout_url };
   const g = await gateway(r.gateway_id);
   const c = g.config;

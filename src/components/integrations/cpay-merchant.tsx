@@ -68,17 +68,29 @@ export function MerchantPanel({ orgId, schools }: Props) {
     try {
       const result = await invoke({ data: input });
       setMessage(
-        result.outcome === "saved"
+        result.outcome === "enabled"
           ? en
-            ? "Saved encrypted. No payment was created."
-            : "حُفظت البيانات مشفّرة دون إنشاء دفعة."
-          : result.outcome === "verified"
+            ? "Enabled for this school"
+            : "تم التفعيل لهذه المدرسة"
+          : result.outcome === "disabled"
             ? en
-              ? "Authentication verified. Collection is still off."
-              : "نجحت المصادقة. التحصيل ما زال متوقفًا."
-            : en
-              ? "Authentication failed. No payment was created."
-              : "تعذّرت المصادقة. لم تُنشأ دفعة.",
+              ? "New payments stopped"
+              : "توقفت طلبات الدفع الجديدة"
+            : result.outcome === "attested"
+              ? en
+                ? "Order verified. No payment created."
+                : "تم التحقق من الطلب دون إنشاء دفعة."
+              : result.outcome === "saved"
+                ? en
+                  ? "Saved encrypted. No payment was created."
+                  : "حُفظت البيانات مشفّرة دون إنشاء دفعة."
+                : result.outcome === "verified"
+                  ? en
+                    ? "Authentication verified. Collection is still off."
+                    : "نجحت المصادقة. التحصيل ما زال متوقفًا."
+                  : en
+                    ? "Authentication failed. No payment was created."
+                    : "تعذّرت المصادقة. لم تُنشأ دفعة.",
       );
     } catch {
       setMessage(
@@ -109,7 +121,7 @@ export function MerchantPanel({ orgId, schools }: Props) {
           }}
         >
           <option value="production">
-            {en ? "Production · collection disabled" : "الإنتاج · التحصيل مغلق"}
+            {en ? "Production · school controls" : "الإنتاج · تحكم لكل مدرسة"}
           </option>
           <option value="test">{en ? "Independent sandbox" : "الاختبار المستقل"}</option>
         </select>
@@ -193,6 +205,120 @@ export function MerchantPanel({ orgId, schools }: Props) {
               commit={commit}
               en={en}
             />
+          )}
+          {saved && (
+            <section key={school + saved.revision} className="space-y-2 rounded-lg border p-3">
+              <strong>
+                {saved.enabled
+                  ? en
+                    ? "Payments enabled"
+                    : "الدفع مفعّل"
+                  : en
+                    ? "Payments off"
+                    : "الدفع متوقف"}
+              </strong>
+              {saved.gatewayId &&
+                (["webhook", "callback"] as const).map((route) => (
+                  <label key={route} className="block">
+                    {route}{" "}
+                    <input
+                      className="w-full"
+                      dir="ltr"
+                      readOnly
+                      value={
+                        "https://cpay.kalmalki.com/api/public/payments/" +
+                        route +
+                        "?cpay=" +
+                        saved.gatewayId
+                      }
+                    />
+                  </label>
+                ))}
+              {!saved.receiverReady && (
+                <p>
+                  {en
+                    ? "Production receiver pending independent verification."
+                    : "مستقبل الإنتاج ينتظر فحص الجاهزية. لا تُرسل هذه الروابط قبل اعتماده."}
+                </p>
+              )}
+              {!saved.verified && saved.ok && saved.checkout && (
+                <form
+                  className="space-y-2"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const f = new FormData(e.currentTarget);
+                    if (
+                      window.confirm(
+                        en
+                          ? "Read the provider’s existing proof without collecting money?"
+                          : "استعلام موقّع عن إثبات سابق من كلاسيرا دون إنشاء دفعة؟",
+                      )
+                    )
+                      void commit({
+                        action: "attest",
+                        orgId,
+                        schoolId: school,
+                        revision: saved.revision,
+                        order: Number(f.get("order")),
+                        invoice: String(f.get("invoice")),
+                        amountHalalas: Math.round(Number(f.get("amount")) * 100),
+                      });
+                  }}
+                >
+                  <label>
+                    Order ID
+                    <Input required name="order" type="number" min={1} />
+                  </label>
+                  <label>
+                    Invoice No
+                    <Input required name="invoice" maxLength={25} pattern="[A-Za-z0-9]+" />
+                  </label>
+                  <label>
+                    {en ? "Amount in SAR" : "المبلغ بالريال"}
+                    <Input required name="amount" type="number" step="0.01" min="0.01" />
+                  </label>
+                  <Button type="submit" disabled={busy}>
+                    {en ? "Verify provider proof" : "التحقق من إثبات كلاسيرا"}
+                  </Button>
+                </form>
+              )}
+              <Button
+                disabled={
+                  busy ||
+                  (!saved.enabled &&
+                    (!saved.receiverReady || !saved.verified || !saved.ok || !saved.checkout))
+                }
+                type="button"
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      saved.enabled
+                        ? en
+                          ? "Stop new payment requests?"
+                          : "إيقاف طلبات الدفع الجديدة لهذه المدرسة؟"
+                        : en
+                          ? "Enable real payments for this school?"
+                          : "تفعيل التحصيل المالي الحقيقي لهذه المدرسة؟",
+                    )
+                  )
+                    void commit({
+                      orgId,
+                      schoolId: school,
+                      revision: saved.revision,
+                      confirm: true,
+                      action: saved.enabled ? "disable" : "enable",
+                    });
+                }}
+              >
+                {saved.enabled
+                  ? en
+                    ? "Stop payments"
+                    : "إيقاف الدفع"
+                  : en
+                    ? "Enable payments"
+                    : "تفعيل الدفع"}
+              </Button>
+            </section>
           )}
           {!q.data.testReady && (
             <p role="note">
@@ -283,6 +409,22 @@ function MerchantForm({
       revision: saved?.revision ?? 0,
       merchantId,
       productId,
+      ...(str("invoiceTypeId")
+        ? {
+            checkout: {
+              invoiceTypeId: Number(str("invoiceTypeId")),
+              methodId: Number(str("methodId")),
+              replies: {
+                methodsMessage: str("methodsMessage"),
+                orderMessage: str("orderMessage"),
+                methodsPath: str("methodsPath"),
+                methodIdPath: str("methodIdPath"),
+                orderPath: str("orderPath"),
+                linkPath: str("linkPath"),
+              },
+            },
+          }
+        : {}),
       merchantName: str("merchantName"),
       merchantEmail: str("merchantEmail"),
       merchantPhone: str("merchantPhone"),
@@ -315,6 +457,44 @@ function MerchantForm({
             />
           </label>
         ))}
+        <details className="sm:col-span-2">
+          <summary>
+            {en ? "Payment contract from Classera" : "بيانات دورة الدفع من كلاسيرا"}
+          </summary>
+          <p>
+            {en
+              ? "Use the provider's confirmed response field names and message IDs."
+              : "أدخل معرّفات الرد ومسارات حقول الاستجابة التي تؤكدها كلاسيرا. لا تضع مفاتيح هنا."}
+          </p>
+          <label>
+            Invoice Type ID
+            <Input
+              type="number"
+              name="invoiceTypeId"
+              min={1}
+              defaultValue={saved?.checkout?.invoiceTypeId}
+            />
+          </label>
+          <label>
+            PSP Payment Method ID
+            <Input type="number" name="methodId" min={1} defaultValue={saved?.checkout?.methodId} />
+          </label>
+          {(
+            [
+              ["methodsMessage", "رقم رسالة رد طرق الدفع"],
+              ["orderMessage", "رقم رسالة رد إنشاء الطلب"],
+              ["methodsPath", "مسار قائمة الوسائل"],
+              ["methodIdPath", "مسار معرّف الوسيلة داخل العنصر"],
+              ["orderPath", "مسار رقم الطلب"],
+              ["linkPath", "مسار رابط الدفع"],
+            ] as const
+          ).map(([k, label]) => (
+            <label key={k}>
+              {en ? k : label}
+              <Input dir="ltr" name={k} defaultValue={saved?.checkout?.replies[k]} />
+            </label>
+          ))}
+        </details>
         <p className="sm:col-span-2">
           {en
             ? "Use production credentials only. Empty keys keep saved values for the same merchant and product."

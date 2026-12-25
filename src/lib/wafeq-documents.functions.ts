@@ -40,7 +40,11 @@ export const proposeWafeqDocumentScope = createServerFn({ method: "POST" })
   .inputValidator(review.extend({ schoolId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     const { isConnectionTestBackend } = await import("./connection-test-policy");
-    if (!isConnectionTestBackend(process.env["SUPABASE_URL"])) throw new Error("بيئة الاختبار فقط");
+    if (
+      !isConnectionTestBackend(process.env["SUPABASE_URL"]) &&
+      !(await import("./wafeq.server")).liveReadRuntime()
+    )
+      throw new Error("بيئة اتصال غير معتمدة");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const r = await supabaseAdmin.rpc(
       "wf_document_scope_propose" as never,
@@ -62,7 +66,11 @@ export const decideWafeqDocumentScope = createServerFn({ method: "POST" })
   .inputValidator(review.extend({ approve: z.boolean() }))
   .handler(async ({ data, context }) => {
     const { isConnectionTestBackend } = await import("./connection-test-policy");
-    if (!isConnectionTestBackend(process.env["SUPABASE_URL"])) throw new Error("بيئة الاختبار فقط");
+    if (
+      !isConnectionTestBackend(process.env["SUPABASE_URL"]) &&
+      !(await import("./wafeq.server")).liveReadRuntime()
+    )
+      throw new Error("بيئة اتصال غير معتمدة");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const r = await supabaseAdmin.rpc(
       "wf_document_scope_decide" as never,

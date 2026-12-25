@@ -32,7 +32,7 @@ export type CpayGateway = {
   merchants: CpayMerchant[];
   config: {
     name: string;
-    environment: "test";
+    environment: "test" | "production";
     baseUrl: string;
     signatureProfile?: string;
     receiverOrigin?: string;

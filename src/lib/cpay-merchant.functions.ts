@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
+import { cpayOrderProfile, type CpayOrderProfile } from "./cpay-v2-profile";
 const key = z
   .string()
   .max(4000)
@@ -16,6 +17,16 @@ export const profileInput = z.discriminatedUnion("action", [
   ids.extend({ action: z.literal("probe") }).strict(),
   ids
     .extend({
+      action: z.literal("attest"),
+      order: z.number().int().positive().safe(),
+      invoice: z.string().regex(/^[a-zA-Z0-9]{1,25}$/),
+      amountHalalas: z.number().int().positive().safe(),
+    })
+    .strict(),
+  ids.extend({ action: z.literal("enable"), confirm: z.literal(true) }).strict(),
+  ids.extend({ action: z.literal("disable"), confirm: z.literal(true) }).strict(),
+  ids
+    .extend({
       action: z.literal("save"),
       merchantId: z.number().int().positive().safe(),
       productId: z.number().int().positive().safe(),
@@ -28,6 +39,7 @@ export const profileInput = z.discriminatedUnion("action", [
       secretKey: key,
       productKey: key,
       tokenKey: key,
+      checkout: cpayOrderProfile.optional(),
     })
     .strict(),
 ]);
@@ -41,12 +53,17 @@ export type MerchantProfile = {
   merchantEmail: string;
   merchantPhone: string;
   testedAt: string | null;
+  checkout?: CpayOrderProfile;
+  gatewayId?: string;
+  verified?: boolean;
+  enabled?: boolean;
+  receiverReady?: boolean;
   ok: boolean;
 };
 export type ProfileResult = {
   profiles: MerchantProfile[];
   testReady: boolean;
-  outcome: "list" | "saved" | "verified" | "failed";
+  outcome: "list" | "saved" | "verified" | "failed" | "attested" | "enabled" | "disabled";
 };
 export const cpayMerchantAdmin = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])

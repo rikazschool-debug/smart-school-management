@@ -41,7 +41,7 @@ export function approvedRead(secret: Row, connection: string, resource: string) 
     secret["read_approval"],
   );
 }
-// Production reads are independent of the demo-only authority imported by the posting workers.
+// Server pins are necessary, never sufficient financial authorization.
 export function liveReadRuntime() {
   const db = process.env["SUPABASE_URL"];
   return (
@@ -442,7 +442,18 @@ export async function syncReferences(
   const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"])
     throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
-  if (liveReadRuntime() && trigger !== "manual") throw new Error("wafeq_manual_only");
+  const checkSync = async () => {
+    if (!liveReadRuntime() || trigger === "manual") return;
+    if (trigger !== "auto") throw new Error("wafeq_manual_only");
+    const authorized = await rpc<boolean>("_wf_live_sync_check", {
+      _actor: actor,
+      _connection: connection,
+      _revision: secret["revision"],
+      _approval: connectionRead(secret, connection, "organization").id,
+    });
+    if (authorized !== true) throw new Error("automatic_sync_disabled");
+  };
+  await checkSync();
   resources.forEach((resource) => connectionRead(secret, connection, resource));
   let access = String(secret["access_token"] ?? "");
   if (
@@ -481,6 +492,7 @@ export async function syncReferences(
     stats[key] = stat;
     try {
       const guardedFetch: typeof fetch = async (input, init) => {
+        await checkSync();
         await recheckRead(actor, connection, secret, resource, "sync");
         return transport(input, init);
       };
@@ -514,6 +526,7 @@ export async function syncReferences(
           if (full) {
             for (const r of normalized as Row[]) seen.push(String(r["id"]));
           }
+          await checkSync();
           await recheckRead(actor, connection, secret, resource, "sync");
           const approval = connectionRead(secret, connection, resource);
           count += await rpc<number>("_wf_reference_page", {
@@ -534,6 +547,7 @@ export async function syncReferences(
           }
         },
       );
+      await checkSync();
       await recheckRead(actor, connection, secret, resource, "sync");
       const approval = connectionRead(secret, connection, resource);
       await rpc<number>("_wf_reference_page", {
@@ -611,7 +625,7 @@ export const WAFEQ_TEST_WRITE_SCOPES = [
   "journals.write",
 ];
 export const WAFEQ_WRITE_TEST_CONNECTIONS = new Set(["b95a27b8-6adc-4f04-b752-1b8e1d7850f5"]);
-export async function beginOAuth(actor: string, connection: string, origin: string) {
+export async function beginOAuth(actor: string, connection: string, origin: string, write = false) {
   const secret = await wafeqSecret(connection);
   const approval = connectionRead(secret, connection, "oauth");
   if (origin !== approval.origin) throw new Error("wafeq_oauth_origin_unapproved");
@@ -621,6 +635,13 @@ export async function beginOAuth(actor: string, connection: string, origin: stri
   // Read scopes stay in the request: Wafeq drops scopes the OAuth app is not allowed, and the reads must survive that.
   const scopes = [
     ...WAFEQ_READ_SCOPES,
+    ...(write &&
+    liveReadRuntime() &&
+    secret["environment"] === "live" &&
+    approval.organization &&
+    approval.organization === secret["wafeq_organization_id"]
+      ? ["invoices.write", "payments.write"]
+      : []),
     ...(isConnectionTestBackend(process.env["SUPABASE_URL"]) &&
     secret["environment"] === "demo" &&
     WAFEQ_WRITE_TEST_CONNECTIONS.has(connection)

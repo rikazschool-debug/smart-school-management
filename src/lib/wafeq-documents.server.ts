@@ -10,7 +10,7 @@ import {
   type DocumentRow,
 } from "./wafeq-documents";
 import { wafeqNames } from "./wafeq-display";
-import { approvedRead } from "./wafeq.server";
+import { approvedRead, connectionRead, liveReadRuntime } from "./wafeq.server";
 async function call(name: string, args: DocumentRow) {
   const r = await supabaseAdmin.rpc(name as never, args as never);
   if (r.error) throw new Error("تعذر قراءة المستندات؛ تحقق من الصلاحية ونطاق الاتصال");
@@ -22,7 +22,11 @@ export async function approvedDocumentScopes(
   connection: string,
   student?: string,
 ) {
-  if (connection !== "b95a27b8-6adc-4f04-b752-1b8e1d7850f5") return []; // Existing unrelated demo readers retain their original branch guards.
+  if (
+    !(process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" && liveReadRuntime()) &&
+    connection !== "b95a27b8-6adc-4f04-b752-1b8e1d7850f5"
+  )
+    return []; // Existing unrelated demo readers retain their original branch guards.
   return documentRows(
     await call("_wf_document_scopes", {
       _actor: actor,
@@ -384,7 +388,9 @@ export async function inspectDocumentBranch(
   // Owner-only unscoped provider inspection; student-scoped paths use phase2Documents instead.
   if (!allowed.owner) throw new Error("فحص القيد غير محدد الفرع متاح لمدير النظام فقط");
   const secret = await phase2Access(actor, org, connection);
-  approvedRead(secret, connection, "journals");
+  if (process.env["RIKAZ_PAYMENT_RUNTIME"] === "production")
+    connectionRead(secret, connection, "journals");
+  else approvedRead(secret, connection, "journals");
   const path =
     resource === "invoices" ? "invoices" : resource === "payments" ? "payments" : "credit-notes";
   const d = (
