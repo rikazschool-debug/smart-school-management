@@ -3,7 +3,7 @@ import { verifyOAuthState, WafeqError } from "./wafeq";
 import { oauthMessage } from "./wafeq-oauth-result";
 import { wafeqOAuthRedirectUri } from "./wafeq-oauth";
 import {
-  approvedRead,
+  connectionRead,
   oauthToken,
   testConnection,
   wafeqSecret,
@@ -98,7 +98,7 @@ export async function handleWafeqOAuthCallback(
     if (!code || code.length > 4000) return failure(origin, connection, "invalid_callback");
     stage = "unapproved_callback";
     const secret = await deps.secret(connection);
-    const approval = approvedRead(secret, connection, "oauth");
+    const approval = connectionRead(secret, connection, "oauth");
     if (approval.origin !== origin || secret["revision"] !== pending["revision"])
       throw new Error(stage);
     stage = "token_failed";

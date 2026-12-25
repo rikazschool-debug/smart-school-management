@@ -1,3 +1,4 @@
+import { LiveConnection } from "./wafeq-live";
 import { WafeqSchoolReadiness } from "./wafeq-school-readiness";
 import { WafeqSetupGuide } from "./wafeq-setup-guide";
 import { WafeqFollowUp } from "./wafeq-follow-up";
@@ -333,7 +334,7 @@ export function WafeqPhase1Workspace({
       )}
     </Card>
   );
-  // Local, permission-checked RPCs only. Do not mount the editor, OAuth, sync or posting controls.
+  // No remote reads on mount. The owner must explicitly open setup and authorize the connection.
   if (production) {
     if (overview.isPending) return <LoadingState />;
     if (overview.isError)
@@ -343,10 +344,15 @@ export function WafeqPhase1Workspace({
     return (
       <div dir="rtl" data-testid="wafeq-local" className="space-y-4">
         {workspaceHeader}
-        <p className="rounded-lg bg-muted p-3 text-sm">
-          عرض سجلات ركاز فقط. إعداد الاتصال التجريبي واختباره متاحان في بيئة الاختبار المنفصلة. لا
-          تتصل هذه الصفحة بوافق.
-        </p>
+        {!scope.unavailable && !invalidSchool && tab === "connection" && (
+          <LiveConnection
+            key={orgId + ":" + id + ":" + String(connection?.["revision"])}
+            orgId={orgId}
+            connection={connection}
+            refresh={() => cache.invalidateQueries({ queryKey: ["wafeq", orgId] })}
+            select={setSavedConnection}
+          />
+        )}
         {scope.unavailable || invalidSchool ? (
           <WafeqUnavailableConnection />
         ) : !connection ? (

@@ -71,6 +71,7 @@ export type CpayOperation = {
 };
 export type CpayWorkspaceData = {
   access: "sandbox" | "production-read";
+  merchantSetup?: boolean;
   gateways: CpayGateway[];
   schools: { id: string; name: string; kind: string }[];
   counts: {

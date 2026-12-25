@@ -76,11 +76,21 @@ export async function cpayGenerateToken(
   const productId = Number((merchants.data?.[0] as Row | undefined)?.["product_id"] ?? 0);
   if (merchants.error || !Number.isSafeInteger(productId) || productId <= 0)
     throw new Error("اربط تاجر C-Pay بمدرسة أولًا");
+  return signedCpayAuthentication(productId, secretKey, settings, transport, CPAY_API_ORIGIN);
+}
+
+export async function signedCpayAuthentication(
+  productId: number,
+  secretKey: string,
+  settings: CpayTestSettings,
+  transport: typeof fetch,
+  origin: string,
+) {
   const body = JSON.stringify({ ProductId: productId, SecretKey: secretKey });
   const guid = crypto.randomUUID();
   let response: Response;
   try {
-    response = await transport(`${CPAY_API_ORIGIN}/api/GenerateToken`, {
+    response = await transport(`${origin}/api/GenerateToken`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -95,7 +105,11 @@ export async function cpayGenerateToken(
       signal: AbortSignal.timeout(10000),
     });
   } catch {
-    throw new Error("تعذّر الوصول إلى خادم C-Pay التجريبي");
+    throw new Error(
+      origin === CPAY_API_ORIGIN
+        ? "تعذّر الوصول إلى خادم C-Pay التجريبي"
+        : "تعذّر الوصول إلى خادم C-Pay",
+    );
   }
   if (!response.ok) {
     await response.body?.cancel();
@@ -159,6 +173,7 @@ export async function cpayWorkspaceRead(
   if (production) {
     return {
       access: "production-read",
+      merchantSetup: Buffer.byteLength(process.env["PAYMENT_GATEWAY_CRED_KEY"] ?? "") >= 32,
       schools: data.schools,
       counts: data.counts,
       gateways: data.gateways.map((g) => ({

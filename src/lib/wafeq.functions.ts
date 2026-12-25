@@ -98,6 +98,7 @@ export const syncWafeqReference = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     await authorize(context, data.orgId, "sync", data.connectionId);
     const s = await import("./wafeq.server");
+    if (s.liveReadRuntime()) await authorize(context, data.orgId, "manage", data.connectionId);
     return s.syncReferences(context.userId, data.connectionId, data.resources);
   });
 

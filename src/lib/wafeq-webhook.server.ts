@@ -1,6 +1,6 @@
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, authHeaders } from "./wafeq";
-import { approvedRead, wafeqSecret } from "./wafeq.server";
+import { approvedRead, wafeqSecret, liveReadRuntime } from "./wafeq.server";
 import { isConnectionTestBackend } from "./connection-test-policy";
 import { createWafeqAlternateFetch } from "./wafeq-alternate.server";
 import { readApprovalExpiry, type ReadApprovalDuration } from "./wafeq/read-approval-duration";
@@ -29,7 +29,14 @@ export async function approveConnectionRead(
   origin: string,
   duration: ReadApprovalDuration = "30d",
 ) {
-  if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
+  if (liveReadRuntime()) {
+    if (
+      origin !== "https://app.kalmalki.com" ||
+      !["1d", "7d", "30d"].includes(duration) ||
+      resources.includes("webhooks")
+    )
+      throw new Error("invalid_read_approval");
+  } else if (!isConnectionTestBackend(process.env["SUPABASE_URL"]))
     throw new Error("wafeq_test_backend_required");
   await call<Row>("_wf_read_approve", {
     _actor: actor,

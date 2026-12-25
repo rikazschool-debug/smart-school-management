@@ -683,4 +683,58 @@ describe("C-Pay management SQL on the installed migrations", () => {
       }
     },
   );
+
+  it("keeps production merchant revisions, probe results and authority isolated from payment activation", async () => {
+    await db.exec(
+      "ALTER TABLE pg_gateways ADD COLUMN live_verified_revision integer; ALTER TABLE pg_events ADD COLUMN details jsonb NOT NULL DEFAULT '{}'::jsonb;",
+    );
+    await db.exec(
+      readFileSync("supabase/vps-migrations/20261225010000_cpay_merchant_profiles.sql", "utf8"),
+    );
+    const call = (action: string, rev: number, who = owner, where = school, merchant = 582) =>
+      db.query<{ result: { id: string; revision: number } }>(
+        "select _cpay_merchant_setup($1,$2,$3,$4,$5,$6,$7,$8) result",
+        [who, org, where, rev, action, merchant, 711, "synthetic".repeat(8)],
+      );
+    for (const role of ["anon", "authenticated"]) {
+      await db.exec("SET ROLE " + role);
+      try {
+        await expect(call("save", 0)).rejects.toThrow(/permission denied/);
+      } finally {
+        await db.exec("RESET ROLE");
+      }
+    }
+    await expect(call("save", 0, outsider)).rejects.toThrow("cpay_access");
+    await expect(call("save", 0, owner, id(20))).rejects.toThrow("cpay_scope");
+    const first = (await call("save", 0)).rows[0]!.result;
+    expect(first.revision).toBe(1);
+    await expect(call("save", 0)).rejects.toThrow("cpay_stale");
+    await expect(call("save", 0, owner, school2)).rejects.toThrow(/duplicate key/);
+    await expect(call("passed", 1)).rejects.toThrow("cpay_stale");
+    await call("probe", 1);
+    await call("passed", 1);
+    await expect(call("probe", 1)).rejects.toThrow("cpay_wait");
+    await expect(
+      db.query("update pg_gateways set config='{}' where id=$1", [first.id]),
+    ).rejects.toThrow("cpay_profile_locked");
+    await expect(
+      db.query("update pg_gateways set live_verified_revision=1 where id=$1", [first.id]),
+    ).rejects.toThrow("cpay_profile_locked");
+    await call("save", 1);
+    expect(
+      await one(
+        "select revision,last_test_ok,live_verified_revision from pg_gateways where id=$1",
+        [first.id],
+      ),
+    ).toEqual({ revision: 2, last_test_ok: false, live_verified_revision: null });
+    expect(
+      await one("select count(*)::int n from pg_school_gateways where gateway_id=$1", [first.id]),
+    ).toEqual({ n: 0 });
+    expect(
+      await one("select count(*)::int n from pg_requests where gateway_id=$1", [first.id]),
+    ).toEqual({ n: 0 });
+    expect(
+      await one("select count(*)::int n from pg_events where gateway_id=$1", [first.id]),
+    ).toEqual({ n: 4 });
+  });
 });

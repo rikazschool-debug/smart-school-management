@@ -7,7 +7,8 @@ import {
   createReferenceClient,
   type Reference,
 } from "./wafeq";
-import { requireDatabaseReadApproval } from "./wafeq/read-approval";
+import { isConnectionTestBackend } from "./connection-test-policy";
+import { requireDatabaseReadApproval, requireLiveRead } from "./wafeq/read-approval";
 import { createWafeqAlternateFetch } from "./wafeq-alternate.server";
 import { wafeqOAuthRedirectUri } from "./wafeq-oauth";
 import { normalizeWafeqReference, wafeqNames } from "./wafeq-display";
@@ -40,6 +41,33 @@ export function approvedRead(secret: Row, connection: string, resource: string) 
     secret["read_approval"],
   );
 }
+// Production reads are independent of the demo-only authority imported by the posting workers.
+export function liveReadRuntime() {
+  const db = process.env["SUPABASE_URL"];
+  return (
+    !!db &&
+    !isConnectionTestBackend(db) &&
+    db === process.env["RIKAZ_PAYMENT_DATABASE_ORIGIN"] &&
+    process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" &&
+    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === "https://app.kalmalki.com"
+  );
+}
+export function connectionRead(secret: Row, connection: string, resource: string) {
+  if (!liveReadRuntime()) return approvedRead(secret, connection, resource);
+  if (String(secret["api_key"] ?? "").startsWith("synthetic_"))
+    throw new Error("wafeq_environment");
+  return requireLiveRead(
+    {
+      connection,
+      revision: Number(secret["revision"]),
+      organization: String(secret["wafeq_organization_id"] ?? ""),
+      environment: secret["environment"],
+      status: secret["status"],
+    },
+    resource,
+    secret["read_approval"],
+  );
+}
 async function recheckRead(
   actor: string,
   connection: string,
@@ -48,13 +76,13 @@ async function recheckRead(
   action: "manage" | "sync",
 ) {
   const current = await wafeqSecret(connection);
-  const approval = approvedRead(current, connection, resource);
+  const approval = connectionRead(current, connection, resource);
   if (
     current["revision"] !== initial["revision"] ||
     current["wafeq_organization_id"] !== initial["wafeq_organization_id"]
   )
     throw new Error("wafeq_connection_changed");
-  if (approval.id !== approvedRead(initial, connection, resource).id)
+  if (approval.id !== connectionRead(initial, connection, resource).id)
     throw new Error("wafeq_approval_changed");
   await rpc("_wf_connection_authorize", {
     _actor: actor,
@@ -125,11 +153,12 @@ export async function oauthToken(
   return JSON.parse(text || "{}") as Row;
 }
 export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch, actor?: string) {
-  approvedRead(secret, String(secret["connection_id"] ?? secret["id"] ?? ""), "oauth");
+  connectionRead(secret, String(secret["connection_id"] ?? secret["id"] ?? ""), "oauth");
   const refresh = String(secret["refresh_token"] ?? "");
   if (!refresh) throw new Error("رمز تحديث OAuth غير متاح");
   if (!actor) throw new Error("oauth_actor_required");
   const connection = String(secret["connection_id"] ?? secret["id"] ?? "");
+  if (liveReadRuntime()) await recheckRead(actor, connection, secret, "oauth", "manage");
   const generation = Number(secret["token_generation"] ?? 0);
   const claim = await rpc<Row>("_wf_refresh_claim", {
     _actor: actor,
@@ -159,7 +188,7 @@ export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch,
     _tokens: tokens,
   });
   const current = await wafeqSecret(connection);
-  approvedRead(current, connection, "oauth");
+  connectionRead(current, connection, "oauth");
   if (
     current["revision"] !== secret["revision"] ||
     Number(current["token_generation"]) !== generation + 1
@@ -168,6 +197,27 @@ export async function refreshOAuth(secret: Row, fetchImpl: typeof fetch = fetch,
   return String(tokens["access_token"]);
 }
 export async function saveConnection(actor: string, orgId: string, id: string | null, input: Row) {
+  if (liveReadRuntime()) {
+    if (
+      input["environment"] !== "live" ||
+      /^synthetic_/i.test(String(input["apiKey"] ?? "").trim())
+    )
+      throw new Error("wafeq_environment");
+    if (id) {
+      const prior = await wafeqSecret(id);
+      if (
+        prior["org_id"] !== orgId ||
+        prior["environment"] !== "live" ||
+        prior["status"] === "disabled" ||
+        prior["status"] === "archived"
+      )
+        throw new Error("wafeq_connection_changed");
+    }
+  } else if (
+    !isConnectionTestBackend(process.env["SUPABASE_URL"]) ||
+    !["demo", "test"].includes(String(input["environment"]))
+  )
+    throw new Error("wafeq_environment");
   return rpc<string>("_wf_connection_save", {
     _actor: actor,
     _org: orgId,
@@ -195,7 +245,7 @@ export async function testConnection(
   const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   let access = String(secret["access_token"] ?? "");
   try {
-    const approval = approvedRead(secret, connection, "organizations");
+    const approval = connectionRead(secret, connection, "organizations");
     if (secret["status"] === "disabled") throw new Error("الاتصال معطل");
     if (secret["auth_method"] === "oauth" && !access) throw new Error("أكمل ربط OAuth أولًا");
     if (
@@ -392,7 +442,8 @@ export async function syncReferences(
   const transport = createWafeqAlternateFetch(secret) ?? fetchImpl;
   if (secret["status"] !== "connected" || !secret["wafeq_organization_id"])
     throw new Error("اختبار الاتصال وهوية المنشأة مطلوبان قبل المزامنة");
-  resources.forEach((resource) => approvedRead(secret, connection, resource));
+  if (liveReadRuntime() && trigger !== "manual") throw new Error("wafeq_manual_only");
+  resources.forEach((resource) => connectionRead(secret, connection, resource));
   let access = String(secret["access_token"] ?? "");
   if (
     secret["auth_method"] === "oauth" &&
@@ -464,7 +515,7 @@ export async function syncReferences(
             for (const r of normalized as Row[]) seen.push(String(r["id"]));
           }
           await recheckRead(actor, connection, secret, resource, "sync");
-          const approval = approvedRead(secret, connection, resource);
+          const approval = connectionRead(secret, connection, resource);
           count += await rpc<number>("_wf_reference_page", {
             _actor: actor,
             _connection: connection,
@@ -484,7 +535,7 @@ export async function syncReferences(
         },
       );
       await recheckRead(actor, connection, secret, resource, "sync");
-      const approval = approvedRead(secret, connection, resource);
+      const approval = connectionRead(secret, connection, resource);
       await rpc<number>("_wf_reference_page", {
         _actor: actor,
         _connection: connection,
@@ -562,14 +613,19 @@ export const WAFEQ_TEST_WRITE_SCOPES = [
 export const WAFEQ_WRITE_TEST_CONNECTIONS = new Set(["b95a27b8-6adc-4f04-b752-1b8e1d7850f5"]);
 export async function beginOAuth(actor: string, connection: string, origin: string) {
   const secret = await wafeqSecret(connection);
-  const approval = approvedRead(secret, connection, "oauth");
+  const approval = connectionRead(secret, connection, "oauth");
   if (origin !== approval.origin) throw new Error("wafeq_oauth_origin_unapproved");
   if (secret["auth_method"] !== "oauth") throw new Error("هذا الاتصال لا يستخدم OAuth");
+  if (liveReadRuntime()) await recheckRead(actor, connection, secret, "oauth", "manage");
   const callback = wafeqOAuthRedirectUri(origin);
   // Read scopes stay in the request: Wafeq drops scopes the OAuth app is not allowed, and the reads must survive that.
   const scopes = [
     ...WAFEQ_READ_SCOPES,
-    ...(WAFEQ_WRITE_TEST_CONNECTIONS.has(connection) ? WAFEQ_TEST_WRITE_SCOPES : []),
+    ...(isConnectionTestBackend(process.env["SUPABASE_URL"]) &&
+    secret["environment"] === "demo" &&
+    WAFEQ_WRITE_TEST_CONNECTIONS.has(connection)
+      ? WAFEQ_TEST_WRITE_SCOPES
+      : []),
   ];
   const prepared = createOAuthAuthorization(
     String(secret["oauth_client_id"] ?? ""),
@@ -594,7 +650,7 @@ export async function revokeConnection(
   let providerRevoked = false;
   if (secret["auth_method"] === "oauth" && (secret["refresh_token"] || secret["access_token"])) {
     try {
-      approvedRead(secret, connection, "oauth");
+      connectionRead(secret, connection, "oauth");
       await oauthToken(
         "/oauth/token/revoke/",
         String(secret["oauth_client_id"] ?? ""),
