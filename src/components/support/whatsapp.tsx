@@ -1,3 +1,4 @@
+import { useWaScope } from "./use-wa-scope";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -70,13 +71,14 @@ import { waWhen as when } from "@/lib/wa-time";
 
 /** «واتساب» tab: conversations visible per WATI assignment (owner = all; «محادثاتي» / «محادثات الفرع» by permission). The server filters. */
 export function WhatsAppInbox() {
+  const waScope = useWaScope();
   const [q, setQ] = useState("");
   const [open, setOpen] = useState<string | null>(null);
   const sync = useServerFn(waSync);
   const syncAssign = useServerFn(waSyncAssign);
   const qc = useQueryClient();
   const me = useQuery({
-    queryKey: ["wa-me"],
+    queryKey: ["wa-me", waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_me" as never);
       if (r.error) throw r.error;
@@ -86,9 +88,9 @@ export function WhatsAppInbox() {
   });
   const runtimeFn = useServerFn(waInboxRuntime);
   const runtime = useQuery({
-    queryKey: ["wa-runtime"],
+    queryKey: ["wa-runtime", waScope],
     enabled: !!me.data,
-    queryFn: () => runtimeFn(),
+    queryFn: () => runtimeFn({ data: { orgId: waScope.orgId } }),
   });
   const boxes: { k: string; l: string }[] = me.data
     ? [
@@ -101,7 +103,7 @@ export function WhatsAppInbox() {
   const [box, setBox] = useState<string | null>(null);
   const b = box ?? boxes[0]?.k ?? "";
   const list = useQuery({
-    queryKey: ["wa-convs", q, b],
+    queryKey: ["wa-convs", q, b, waScope],
     enabled: !!me.data && runtime.data?.enabled === true,
     queryFn: async () => {
       const r = await supabase.rpc(
@@ -356,9 +358,10 @@ function WatiId({
 }
 
 export function WaLinks({ onBack }: { onBack?: () => void }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const d = useQuery({
-    queryKey: ["wa-codes"],
+    queryKey: ["wa-codes", waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_codes" as never);
       if (r.error) throw r.error;
@@ -558,12 +561,13 @@ export function WaLinks({ onBack }: { onBack?: () => void }) {
 }
 
 function Thread({ id, owner }: { id: string; owner: boolean }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const sync = useServerFn(waSync);
   const send = useServerFn(waSend);
   const media = useServerFn(waMedia);
   const t = useQuery({
-    queryKey: ["wa-msgs", id],
+    queryKey: ["wa-msgs", id, waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_messages_list" as never, { _conv: id } as never);
       if (r.error) throw r.error;
@@ -720,8 +724,9 @@ function Thread({ id, owner }: { id: string; owner: boolean }) {
 
 /** Server gate mirror (wa_org_ok): owner of the linked org, or a wa_inbox mine/branch holder there. */
 export function useWaOrgOk(orgId: string | null | undefined) {
+  const waScope = useWaScope();
   return useQuery({
-    queryKey: ["wa-org-ok", orgId],
+    queryKey: ["wa-org-ok", orgId, waScope],
     enabled: !!orgId,
     staleTime: 60_000,
     queryFn: async () => {
@@ -734,9 +739,10 @@ export function useWaOrgOk(orgId: string | null | undefined) {
 
 /** Owner-only: bot list options (by WATI row id, title as fallback) → Rikaz branch. Informational; never grants access. */
 function BotBranches() {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const d = useQuery({
-    queryKey: ["wa-bot"],
+    queryKey: ["wa-bot", waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_bot_choices" as never);
       if (r.error) throw r.error;

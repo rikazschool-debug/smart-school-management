@@ -1655,3 +1655,5 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | Server and browser writes | Existing grants remain the upper bound | New integrity triggers validate tenant dimensions. Nine restrictive policies, no extra client EXECUTE grants. |
 
 See [review](qa/tenant-isolation-20261226.ar.md) and [schema inventory](qa/tenant-scope-inventory.ar.md). No hosted migration applied.
+
+- 2026-12-26 · WhatsApp access requires the configured inbox organization and a successful wa_org_ok check. Scope client caches by user, organization, school, role and context. Do not infer authorization from a cached result. The authenticated role retains existing policy-bound DML. Migration 20261226185500 removes direct TRUNCATE, REFERENCES and TRIGGER grants on postgres-owned public application tables and corresponding public defaults without changing service grants.

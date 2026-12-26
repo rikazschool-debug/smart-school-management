@@ -1,3 +1,4 @@
+import { useWaScope } from "./use-wa-scope";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -68,9 +69,10 @@ export function ActionBar({
   windowOpen: boolean;
   owner: boolean;
 }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const c = useQuery({
-    queryKey: ["wa-card", conv, "acts"],
+    queryKey: ["wa-card", conv, "acts", waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_act_caps" as never, { _conv: conv } as never);
       if (r.error) throw r.error;
@@ -78,7 +80,7 @@ export function ActionBar({
     },
   });
   const log = useQuery({
-    queryKey: ["wa-card", conv, "alog"],
+    queryKey: ["wa-card", conv, "alog", waScope],
     queryFn: async () => {
       const r = await supabase.rpc("wa_act_log" as never, { _conv: conv } as never);
       if (r.error) throw r.error;
@@ -184,11 +186,12 @@ function TemplateDialog({
   onClose: () => void;
   onDone: () => void;
 }) {
+  const waScope = useWaScope();
   const list = useServerFn(waTemplates);
   const send = useServerFn(waSendTemplate);
   const sync = useServerFn(waSync);
   const q = useQuery({
-    queryKey: ["wa-tpls", conv],
+    queryKey: ["wa-tpls", conv, waScope],
     queryFn: () => list({ data: { conv } }),
     staleTime: 60_000,
   });
@@ -416,10 +419,11 @@ function BotDialog({
   onClose: () => void;
   onDone: () => void;
 }) {
+  const waScope = useWaScope();
   const list = useServerFn(waBots);
   const run = useServerFn(waRunBot);
   const q = useQuery({
-    queryKey: ["wa-bots", conv],
+    queryKey: ["wa-bots", conv, waScope],
     queryFn: () => list({ data: { conv } }),
     staleTime: 60_000,
   });

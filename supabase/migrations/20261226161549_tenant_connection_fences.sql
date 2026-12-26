@@ -74,10 +74,14 @@ begin
     ok:=school is not null and tenant is not null;
     if tg_table_name='sf_collections' then ok:=ok and new.org_id=tenant; end if;
   when 'sf_allocations' then
-    select c.org_id,c.school_id into tenant,school from public.sf_collections c
+    -- Validate both financial parents and the school's owner in one indexed lookup.
+    if exists(select 1 from public.sf_collections c
       join public.sf_obligations f on c.student_id=f.student_id and c.school_id=f.school_id
-      where c.id=new.collection_id and f.id=new.obligation_id;
-    ok:=tenant is not null;
+      join public.schools s on s.id=c.school_id and s.org_id=c.org_id
+      where c.id=new.collection_id and f.id=new.obligation_id) then
+      return new;
+    end if;
+    raise exception 'tenant_relation_mismatch' using errcode='23514';
   when 'sf_receipts' then
     tenant:=new.org_id; school:=new.school_id;
     ok:=exists(select 1 from public.sf_collections c where c.id=new.collection_id

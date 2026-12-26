@@ -158,7 +158,7 @@ function Page() {
             ) : tab === "reports" ? (
               <SupportReports ctx={ctx} />
             ) : tab === "whatsapp" ? (
-              <WhatsAppInbox />
+              <WhatsAppInbox key={JSON.stringify([user.id, active.key, active.orgId])} />
             ) : (
               <TicketList
                 key={tab + (search.st ?? "")}
