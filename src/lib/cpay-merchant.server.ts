@@ -384,6 +384,53 @@ export function cpayReceiverReady() {
     process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === "https://app.kalmalki.com"
   );
 }
+async function runtimeConnection(org: string, row: Pick<RecordRow, "id" | "revision" | "config">) {
+  const res = await supabaseAdmin.rpc(
+    "_cpay_group_runtime" as never,
+    { _org: org, _gateway: row.id, _revision: row.revision } as never,
+  );
+  const connection = connectionSchema.safeParse(res.data);
+  if (res.error || !connection.success || connection.data.productId !== row.config.productId)
+    throw new Error("cpay_unverified");
+  return connection.data;
+}
+
+// Reuse the existing service-only group credential guard. A current verified profile
+// witnesses group membership only. It never selects the school to receive a payment.
+export async function liveCpayGroup(org: string) {
+  if (!cpayReceiverReady()) throw new Error("cpay_receiver_closed");
+  const raw = await supabaseAdmin
+    .from("pg_gateways")
+    .select("id,org_id,revision,config,live_verified_revision,last_payment_test_at")
+    .eq("org_id", org)
+    .eq("config->>provider", "cpay")
+    .eq("config->>environment", "production")
+    .eq("config->>profile", "setup-v1")
+    .not("live_verified_revision", "is", null)
+    .not("last_payment_test_at", "is", null);
+  if (raw.error) throw new Error("cpay_group_scope");
+  const profile = record
+    .pick({
+      id: true,
+      revision: true,
+      config: true,
+      live_verified_revision: true,
+      last_payment_test_at: true,
+    })
+    .extend({ org_id: z.literal(org) });
+  const profiles = z
+    .array(profile)
+    .parse(raw.data)
+    .filter((p) => p.revision === p.live_verified_revision && p.last_payment_test_at);
+  const witness = profiles[0];
+  if (!witness) throw new Error("cpay_unverified");
+  const connection = await runtimeConnection(org, witness);
+  if (profiles.some((p) => p.config.productId !== connection.productId))
+    throw new Error("cpay_group_scope");
+  const { productKey, tokenKey } = await readKeys(org, connection);
+  return { profiles, productId: connection.productId, productKey, tokenKey };
+}
+
 export async function liveCpayGateway(id: string) {
   if (!cpayReceiverReady()) throw new Error("cpay_receiver_closed");
   const raw = await supabaseAdmin
@@ -397,16 +444,10 @@ export async function liveCpayGateway(id: string) {
   if (raw.error || !row.last_payment_test_at || row.live_verified_revision !== row.revision)
     throw new Error("cpay_unverified");
   const org = z.object({ org_id: z.string().uuid() }).parse(raw.data).org_id;
-  const res = await supabaseAdmin.rpc(
-    "_cpay_group_runtime" as never,
-    { _org: org, _gateway: row.id, _revision: row.revision } as never,
-  );
-  const connection = connectionSchema.safeParse(res.data);
-  if (res.error || !connection.success || connection.data.productId !== row.config.productId)
-    throw new Error("cpay_unverified");
+  const connection = await runtimeConnection(org, row);
   return {
     row,
-    keys: { ...(await openRecord(org, row)), ...(await readKeys(org, connection.data)) },
+    keys: { ...(await openRecord(org, row)), ...(await readKeys(org, connection)) },
     org,
   };
 }

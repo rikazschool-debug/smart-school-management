@@ -7,6 +7,25 @@ export const CPAY_RECEIVER_ORIGIN = "https://cpay.kalmalki.com";
 export const CPAY_CALLBACK_URL = `${CPAY_RECEIVER_ORIGIN}/api/public/payments/cpay-test/callback`;
 export const CPAY_WEBHOOK_URL = `${CPAY_RECEIVER_ORIGIN}/api/public/payments/cpay-test/webhook`;
 
+// Public routing hint only. Never use it as authorization or as a school/gateway identifier.
+const groupId = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+export function cpayGroupLinks(org: string) {
+  if (!groupId.test(org)) throw new Error("cpay_group_scope");
+  const base = CPAY_RECEIVER_ORIGIN + "/api/public/payments/";
+  return {
+    WebhookUrl: base + "webhook?cpay=group." + org,
+    CallbackUrl: base + "callback?cpay=group." + org,
+  };
+}
+
+export function cpayReceiverGroup(params: URLSearchParams) {
+  const values = params.getAll("cpay");
+  const value = values[0];
+  if (values.length !== 1 || !value?.startsWith("group.") || !groupId.test(value.slice(6)))
+    throw new Error("cpay_group_scope");
+  return value.slice(6);
+}
+
 export type CpayMerchant = {
   merchant_id: number;
   product_id: number;
