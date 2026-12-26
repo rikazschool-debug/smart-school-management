@@ -367,6 +367,11 @@ export async function cpayRunConnectionTest(
 /** Reachability only: an answer proves the host serves the path, never that collection is ready. */
 export async function cpayCheckReceivers(requestUrl: string, transport: typeof fetch = fetch) {
   cpayTestEnvironment(requestUrl);
+  return probeCpayTestPaths(transport);
+}
+
+// No merchant, tenant data, cookies or keys cross this boundary. No caller-controlled URL.
+export async function probeCpayTestPaths(transport: typeof fetch = fetch) {
   const probe = async (url: string, init: RequestInit) => {
     try {
       const r = await transport(url, {
@@ -375,9 +380,14 @@ export async function cpayCheckReceivers(requestUrl: string, transport: typeof f
         signal: AbortSignal.timeout(8000),
       });
       await r.body?.cancel();
-      return { reachable: true, status: r.status as number | null };
+      return {
+        reachable: true,
+        status: r.status as number | null,
+        confirmed:
+          r.status === 400 && r.headers.get("X-Rikaz-Cpay-Mode") === "unpaired-test-transport",
+      };
     } catch {
-      return { reachable: false, status: null as number | null };
+      return { reachable: false, status: null as number | null, confirmed: false };
     }
   };
   const [callback, webhook] = await Promise.all([

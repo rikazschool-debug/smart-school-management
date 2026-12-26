@@ -51,6 +51,7 @@ vi.mock("@/integrations/supabase/client.server", () => ({
 }));
 import {
   cpayCheckReceivers,
+  probeCpayTestPaths,
   cpayGenerateToken,
   cpayRunConnectionTest,
   cpaySaveConfiguration,
@@ -737,4 +738,25 @@ describe("C-Pay management SQL on the installed migrations", () => {
       await one("select count(*)::int n from pg_events where gateway_id=$1", [first.id]),
     ).toEqual({ n: 4 });
   });
+});
+
+it("only recognizes the isolated test transport and expected empty-request rejection", async () => {
+  for (const [status, mode, confirmed] of [
+    [400, "unpaired-test-transport", true],
+    [400, "", false],
+    [503, "unpaired-test-transport", false],
+    [302, "", false],
+  ] as const) {
+    const mock = vi
+      .fn<typeof fetch>()
+      .mockImplementation(
+        async () => new Response(null, { status, headers: { "X-Rikaz-Cpay-Mode": mode } }),
+      );
+    const r = await probeCpayTestPaths(mock);
+    expect([r.callback.confirmed, r.webhook.confirmed]).toEqual([confirmed, confirmed]);
+    expect(mock.mock.calls.map(([url, i]) => [url, i?.method, i?.redirect, i?.body])).toEqual([
+      [CPAY_CALLBACK_URL, "GET", "manual", undefined],
+      [CPAY_WEBHOOK_URL, "POST", "manual", "{}"],
+    ]);
+  }
 });
