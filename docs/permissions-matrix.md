@@ -1655,3 +1655,6 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | Server and browser writes | Existing grants remain the upper bound | New integrity triggers validate tenant dimensions. Nine restrictive policies, no extra client EXECUTE grants. |
 
 See [review](qa/tenant-isolation-20261226.ar.md) and [schema inventory](qa/tenant-scope-inventory.ar.md). No hosted migration applied.
+
+## Synthetic tenant QA 2026-12-26
+The isolated benchmark has read-only repository permissions, ephemeral database roles and a private Unix socket. No user-facing grants change.

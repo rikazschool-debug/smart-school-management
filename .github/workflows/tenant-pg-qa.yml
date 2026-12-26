@@ -1,0 +1,33 @@
+name: SaaS isolated PostgreSQL acceptance
+on:
+  push:
+    branches: [codex/saas26-pg-isolated]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    if: github.repository == 'rikazschool-debug/smart-school-management' && github.ref == 'refs/heads/codex/saas26-pg-isolated'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare PostgreSQL sessions without host listeners or provider credentials
+        run: |
+          set -euo pipefail
+          umask 077
+          bin=/usr/lib/postgresql/17/bin
+          if ! test -x "$bin/pgbench"; then bin=$(find /usr/lib/postgresql -name pgbench | sort -V | tail -1 | xargs dirname); fi
+          export PATH="$bin:$PATH"
+          export PGHOST="$(mktemp -d)" PGDATABASE=postgres
+          initdb -D "$PGHOST/base" --auth-local=trust --auth-host=reject --locale=C -E UTF8
+          pg_ctl -D "$PGHOST/base" -o "-k $PGHOST -c listen_addresses='' -c unix_socket_permissions=0700" -l "$PGHOST/pg.log" -w start
+          trap 'pg_ctl -D "$PGHOST/base" -m fast -w stop' EXIT
+          python3 infrastructure/saas26-qa/bench.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tenant-postgres-synthetic
+          path: tenant-bench.json
+          if-no-files-found: error
+          retention-days: 10
