@@ -1,4 +1,4 @@
-name: Isolated inbox ownership on synthetic release
+name: Restricted catalog review on synthetic release
 on:
   push:
     branches: [codex/saas26-pg-isolated]
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
-      - name: Verify PostgreSQL owner and conversation isolation without external messaging
+      - name: Verify catalog and narrow owner privilege rehearsal
         run: |
           python -m pip install --require-hashes -r infrastructure/vps-app/release/requirements.txt
-          python infrastructure/saas26-qa/inbox.py "$RUNNER_TEMP/empty.dump"
+          python infrastructure/saas26-qa/catalog.py "$RUNNER_TEMP/empty.dump"

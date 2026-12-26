@@ -3510,3 +3510,4 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 ## 2026-12-26 — Isolated PostgreSQL verification
 QA branch only. The tenant fixture from 429643fc3d73 runs with one, four and eight PostgreSQL sessions before and after the migration. No customer records, provider calls or deployments. Require a passing job and retained measurements for acceptance.
 - Isolated QA only. Exercise WATI RPC isolation on the restored synthetic release using three distinct organizations. No runtime change.
+- Isolated QA only. Rehearse restricted owner table grants and compare the SQL helper catalog on a disposable database. No runtime change.
