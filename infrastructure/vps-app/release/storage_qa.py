@@ -99,7 +99,10 @@ try:
   check('private_logo_has_no_public_route',access('/object/public/org-logos/'+logo),False)
   signed=access('/object/sign/org-logos/'+logo,'POST',tokens['owner'],{'expiresIn':60});check('owner_signs_logo',signed);signedpath=json.loads(signed['body']).get('signedURL')or json.loads(signed['body']).get('signedUrl');assert signedpath
   check('authorized_signed_logo_download',access(signedpath,key=anon,rawResult=True));check('foreign_cannot_sign_logo',access('/object/sign/org-logos/'+logo,'POST',tokens['foreign'],{'expiresIn':60}),False)
-  pdf=b'%PDF-1.4\n% Synthetic isolated access test\n%%EOF';filePath=orgA+'/'+report+'/qa.pdf'
+  fileId=str(uuid.UUID(s.db.sql("SELECT id FROM public.au_files WHERE report_id='"+report+"' AND format='pdf';").strip()))
+  # A friendly filename must never bypass the org/report/file binding.
+  s.db.sql("DO $$ BEGIN UPDATE public.au_files SET path='"+orgA+"/"+report+"/qa.pdf',status='ready' WHERE id='"+fileId+"'; RAISE EXCEPTION 'invalid_report_path_accepted'; EXCEPTION WHEN check_violation THEN IF SQLERRM <> 'tenant_relation_mismatch' THEN RAISE; END IF; END $$;")
+  pdf=b'%PDF-1.4\n% Synthetic isolated access test\n%%EOF';filePath=orgA+'/'+report+'/'+fileId+'.pdf'
   check('service_uploads_private_report',access('/object/au-files/'+filePath,'POST',service,raw=pdf,mime='application/pdf'))
   s.db.sql("UPDATE au_files SET path='"+filePath+"',status='ready',bytes="+str(len(pdf))+" WHERE report_id='"+report+"' AND format='pdf';")
   for role in ['owner','reader']:

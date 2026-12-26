@@ -3509,3 +3509,4 @@ Read formatting call sites across the following files. Direct Arabic formatters 
 
 - 2026-12-26 · Tenant review follow-up. Scoped the support inbox and server status check to the selected organization, combined allocation validation into a single join and restricted authenticated table administration. Tested cache switching and synthetic PostgreSQL concurrency, rollback and grants. Both new migrations remain pending a verified backup and restoration. No external messaging, billing or production activation.
 - 2026-12-26 · Include the read-only tenant preflight SQL in the isolated Linux verifier so that the restored-fixture test reads the same tracked inventory as local QA. Runtime image unchanged.
+- 2026-12-26 · Storage QA now asserts that the legacy qa.pdf fixture fails its tenant check and uses the real file ID for upload and access tests.
