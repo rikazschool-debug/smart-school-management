@@ -1,20 +1,25 @@
 // @vitest-environment node
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { cpaySign, cpayVerify } from "../lib/cpay-test.server";
+import { cpaySign, cpayVerify, cpayCallbackCanonical } from "../lib/cpay-test.server";
 import { createCpayCheckout, checkoutOrigin } from "../lib/cpay-v2-checkout.server";
-import { CPAY_API_ORIGIN, CPAY_RECEIVER_ORIGIN } from "../lib/cpay-management";
+import { CPAY_API_ORIGIN, CPAY_RECEIVER_ORIGIN, cpayGroupLinks } from "../lib/cpay-management";
 import { liveCpayReceiver } from "../lib/cpay-live.server";
 const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   inquiry: vi.fn(),
   ready: vi.fn(),
   gateway: vi.fn(),
+  group: vi.fn(),
+  from: vi.fn(),
 }));
-vi.mock("@/integrations/supabase/client.server", () => ({ supabaseAdmin: { rpc: mocks.rpc } }));
+vi.mock("@/integrations/supabase/client.server", () => ({
+  supabaseAdmin: { rpc: mocks.rpc, from: mocks.from },
+}));
 vi.mock("../lib/cpay-merchant.server", () => ({
   liveInquiry: mocks.inquiry,
   cpayReceiverReady: mocks.ready,
   liveCpayGateway: mocks.gateway,
+  liveCpayGroup: mocks.group,
 }));
 const key = "synthetic-signing-key",
   token = "synthetic-token";
@@ -61,7 +66,7 @@ type MockOptions = {
   badProfile?: boolean;
   live?: boolean;
 };
-function setup(opts: MockOptions = {}) {
+function setup(opts: MockOptions = {}, targetScope = scope) {
   const url = opts.live ? "https://cpay.classera.com" : CPAY_API_ORIGIN;
   const authorize = vi.fn(async (_b: unknown, step: string) => step !== opts.stop);
   const bind = vi.fn(async () => !opts.rejectBind);
@@ -79,10 +84,16 @@ function setup(opts: MockOptions = {}) {
     if (!methods) {
       expect(body.pspPaymentMethodId).toBe(8);
       expect(body.dueAmount).toBe(151.25);
+      expect(body.CallbackUrl).toBe(
+        CPAY_RECEIVER_ORIGIN +
+          (opts.live
+            ? "/api/public/payments/callback?cpay=group." + scope.organization
+            : "/api/public/payments/cpay-test/callback"),
+      );
       expect(body.WebhookUrl).toBe(
         CPAY_RECEIVER_ORIGIN +
           (opts.live
-            ? "/api/public/payments/webhook?cpay=" + scope.gateway
+            ? "/api/public/payments/webhook?cpay=group." + scope.organization
             : "/api/public/payments/cpay-test/webhook"),
       );
     }
@@ -109,7 +120,7 @@ function setup(opts: MockOptions = {}) {
   });
   const run = () =>
     createCpayCheckout(
-      binding,
+      { ...binding, scope: targetScope },
       customer,
       8,
       { token, productKey: key },
@@ -131,6 +142,24 @@ describe("V2 signed checkout with synthetic reply selectors and no network", () 
     const c = setup({ live: true });
     await c.run();
     expect(c.bind).toHaveBeenCalledOnce();
+  });
+  it("uses the same pair for four different school checkouts, with different merchant identities", async () => {
+    const links = new Set();
+    for (let i = 0; i < 4; i++) {
+      const c = setup(
+        { live: true },
+        { ...scope, school: crypto.randomUUID(), gateway: crypto.randomUUID(), merchantId: 11 + i },
+      );
+      await c.run();
+      const request = JSON.parse(String(c.transport.mock.calls[1]?.[1]?.body));
+      expect(request.MerchantId ?? request.merchantId).toBe(11 + i);
+      links.add(request.WebhookUrl);
+      links.add(request.CallbackUrl);
+    }
+    expect(links).toEqual(new Set(Object.values(cpayGroupLinks(scope.organization))));
+    expect(cpayGroupLinks(crypto.randomUUID()).WebhookUrl).not.toBe(
+      cpayGroupLinks(scope.organization).WebhookUrl,
+    );
   });
   it.each([
     "https://cpay-stg.classera.com",
@@ -189,7 +218,7 @@ const info = {
   ProductId: 8,
   CurrencyCode: "SAR",
 };
-const base = CPAY_RECEIVER_ORIGIN + "/api/public/payments/webhook?cpay=" + scope.gateway;
+const base = CPAY_RECEIVER_ORIGIN + "/api/public/payments/webhook?cpay=group." + scope.organization;
 function notification(
   extra: Record<string, unknown> = {},
   headers: Record<string, string> = {},
@@ -209,12 +238,47 @@ function notification(
     },
   });
 }
+const first = {
+  id: scope.gateway,
+  org_id: scope.organization,
+  revision: 4,
+  config: { schoolId: scope.school, merchantId: 11, productId: 8 },
+};
+const second = {
+  ...first,
+  id: crypto.randomUUID(),
+  config: { ...first.config, schoolId: crypto.randomUUID(), merchantId: 12 },
+};
+const connection = { profiles: [first], productKey: key, tokenKey: token, productId: 8 };
+const receipt = {
+  gateway_id: first.id,
+  gateway_revision: 4,
+  school_id: scope.school,
+  org_id: scope.organization,
+  transaction_id: "99",
+};
+function returned(signatureKey = key) {
+  const url = new URL(cpayGroupLinks(scope.organization).CallbackUrl);
+  const params = url.searchParams;
+  for (const [k, v] of Object.entries({
+    OrderId: "99",
+    ErrorCode: "1",
+    ErrorDesc: "Success",
+    PaidAmount: "151.250",
+    PaymentStatusId: "10",
+  }))
+    params.set(k, v);
+  params.set("Signature", cpaySign(cpayCallbackCanonical(params), signatureKey));
+  return new Request(url);
+}
 describe("V2 production envelope, mocked authority and provider", () => {
   beforeEach(() => {
     vi.resetAllMocks();
     mocks.ready.mockReturnValue(true);
+    mocks.group.mockResolvedValue(connection);
     mocks.gateway.mockResolvedValue({
-      row: { id: scope.gateway, revision: 4, config: { merchantId: 11, productId: 8 } },
+      org: scope.organization,
+      row: first,
       keys: { productKey: key, tokenKey: token },
     });
     mocks.inquiry.mockResolvedValue({ PaymentInfo: { ...info, OrderId: 99 } });
@@ -222,6 +286,87 @@ describe("V2 production envelope, mocked authority and provider", () => {
       error: null,
       data: args._order ? { replay: { status: "paid" } } : { order: 99 },
     }));
+  });
+  it("routes to the signed merchant, never the first school", async () => {
+    mocks.group.mockResolvedValue({ ...connection, profiles: [first, second] });
+    mocks.gateway.mockResolvedValue({
+      org: scope.organization,
+      row: second,
+      keys: { productKey: key, tokenKey: token },
+    });
+    mocks.inquiry.mockResolvedValue({ PaymentInfo: { ...info, MerchantId: 12, OrderId: 99 } });
+    expect((await liveCpayReceiver(notification({ MerchantId: 12 }))).status).toBe(200);
+    expect(mocks.gateway).toHaveBeenCalledWith(second.id);
+    expect(
+      mocks.rpc.mock.calls.every(
+        ([, args]) => args._gateway === second.id && args._merchant === 12,
+      ),
+    ).toBe(true);
+  });
+  it("fails closed on a conflicting invoice from another school", async () => {
+    mocks.group.mockResolvedValue({ ...connection, profiles: [second, first] });
+    mocks.rpc.mockResolvedValueOnce({ error: { message: "cpay_binding" }, data: null });
+    expect((await liveCpayReceiver(notification({ InvoiceNo: "OTHER" }))).status).toBe(400);
+    expect(mocks.inquiry).not.toHaveBeenCalled();
+    expect(mocks.rpc).toHaveBeenCalledOnce();
+  });
+  it("refuses legacy school URLs and duplicate group selectors", async () => {
+    for (const url of [
+      base.replace("group." + scope.organization, scope.gateway),
+      base + "&cpay=group." + scope.organization,
+      base.replace("group.", ""),
+    ]) {
+      expect((await liveCpayReceiver(notification({}, {}, url))).status).toBe(400);
+    }
+    expect(mocks.group).not.toHaveBeenCalled();
+  });
+  it("rejects cross-group replay even with the same signing key", async () => {
+    const other = crypto.randomUUID();
+    const url = cpayGroupLinks(other).WebhookUrl;
+    expect((await liveCpayReceiver(notification({}, {}, url))).status).toBe(400);
+    expect(mocks.group).toHaveBeenCalledWith(other);
+    expect(mocks.gateway).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("rejects ambiguous merchant matches and stale gateway revisions", async () => {
+    mocks.group.mockResolvedValueOnce({ ...connection, profiles: [first, first] });
+    expect((await liveCpayReceiver(notification())).status).toBe(400);
+    expect(mocks.gateway).not.toHaveBeenCalled();
+    mocks.gateway.mockResolvedValueOnce({
+      org: scope.organization,
+      row: { ...first, revision: 5 },
+      keys: { productKey: key, tokenKey: token },
+    });
+    expect((await liveCpayReceiver(notification())).status).toBe(400);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("requires the signed return to match exactly one bound order and never posts from a browser", async () => {
+    const query = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      in: vi.fn().mockReturnThis(),
+      limit: vi.fn(),
+    };
+    mocks.from.mockReturnValue(query);
+    expect((await liveCpayReceiver(returned("wrong"))).status).toBe(400);
+    expect(mocks.from).not.toHaveBeenCalled();
+    for (const rows of [
+      [],
+      [receipt, receipt],
+      [{ ...receipt, org_id: crypto.randomUUID() }],
+      [{ ...receipt, school_id: second.config.schoolId }],
+      [{ ...receipt, gateway_revision: 5 }],
+      [{ ...receipt, transaction_id: "100" }],
+    ]) {
+      query.limit.mockResolvedValueOnce({ data: rows });
+      expect((await liveCpayReceiver(returned())).status).toBe(400);
+    }
+    query.limit.mockResolvedValueOnce({ data: [receipt] });
+    expect((await liveCpayReceiver(returned())).status).toBe(200);
+    expect(query.eq).toHaveBeenCalledWith("org_id", scope.organization);
+    expect(query.eq).toHaveBeenCalledWith("transaction_id", "99");
+    expect(mocks.rpc).not.toHaveBeenCalled();
+    expect(mocks.inquiry).not.toHaveBeenCalled();
   });
   it("acknowledges only after a matching inquiry", async () => {
     const res = await liveCpayReceiver(notification());
