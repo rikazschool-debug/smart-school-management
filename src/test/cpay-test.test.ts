@@ -10,6 +10,7 @@ import {
   cpayTestEnvironment,
   cpayTestWebhook,
   cpayVerify,
+  cpayWebhookTimestamp,
 } from "@/lib/cpay-test.server";
 const db = vi.hoisted(() => ({
   rows: [{ id: "synthetic-request" }],
@@ -114,6 +115,29 @@ describe("Classera C-Pay official isolated contract", () => {
   it.each(["GUID", "TimeStamp"])("requires header %s", async (key) =>
     expect((await cpayTestWebhook(post(undefined, { [key]: "" }), settings)).status).toBe(400),
   );
+  it.each(["2026-08-12 10:25:10", "2026-08-12 10:25:10.648778199 +0000 UTC"])(
+    "accepts documented webhook timestamp %s without changing the signed body",
+    async (TimeStamp) => {
+      expect(cpayWebhookTimestamp(TimeStamp)).toBe(true);
+      const result = await cpayTestWebhook(
+        post(undefined, { TimeStamp }),
+        settings,
+        vi.fn().mockResolvedValue(verifiedInquiry()),
+      );
+      expect(result.headers.get("ErrorCode")).toBe("1");
+    },
+  );
+  it.each([
+    "",
+    "2026-02-30 10:25:10",
+    "2026-08-12 25:25:10",
+    "2026-08-12 10:25:10.1234567890 +0000 UTC",
+    "2026-08-12 10:25:10.12 +0300 UTC",
+  ])("rejects invalid webhook timestamp %s", async (TimeStamp) => {
+    expect(cpayWebhookTimestamp(TimeStamp)).toBe(false);
+    expect((await cpayTestWebhook(post(undefined, { TimeStamp }), settings)).status).toBe(400);
+    expect(db.rpc).not.toHaveBeenCalled();
+  });
   it("requires the configured product key instead of a manual profile checkbox", async () =>
     expect((await cpayTestWebhook(post(), { ...settings, productKey: "" })).status).toBe(503));
   it("acknowledges invalid type with code 5", async () => {
@@ -225,6 +249,88 @@ describe("Classera C-Pay official isolated contract", () => {
   });
 });
 
+describe("V2 refund event (EventTypeId 2)", () => {
+  const refund = {
+    OrderId: 123,
+    ProductId: 1,
+    MerchantId: 1,
+    RefundStatusId: 1,
+    RefundedAmount: 25,
+    TotalRefundedAmount: 25,
+  };
+  const refundPost = (over: Record<string, unknown> = {}, headers: Record<string, string> = {}) =>
+    post(
+      { EventTypeId: 2, RefundInfo: { ...refund, ...over } },
+      { TimeStamp: "2026-08-09 06:16:51.931329452 +0000 UTC", ...headers },
+    );
+  it.each([
+    [7, "refunded", 100],
+    [13, "partially_refunded", 25],
+  ])("records only Inquiry refund status %s", async (PaymentStatusId, status, total) => {
+    db.outcome = { status };
+    const inquiry = vi
+      .fn()
+      .mockResolvedValue(verifiedInquiry({ PaymentStatusId, CurrencyCode: "SAR" }));
+    const res = await cpayTestWebhook(
+      refundPost({ RefundedAmount: total, TotalRefundedAmount: total }),
+      settings,
+      inquiry,
+    );
+    expect(inquiry).toHaveBeenCalledWith(123);
+    expect(res.headers.get("ErrorCode")).toBe("1");
+    expect(res.headers.get("MessageTypeId")).toBe("18");
+    const raw = await res.text();
+    expect(raw).toBe("{}");
+    expect(cpayVerify(raw, res.headers.get("Signature"), settings.productKey)).toBe(true);
+    expect(db.rpc).toHaveBeenCalledWith(
+      "_cpay_test_confirm",
+      expect.objectContaining({ _status: PaymentStatusId, _merchant: 1, _product: 1 }),
+    );
+  });
+  it.each([
+    { PaymentStatusId: 10 },
+    { PaymentStatusId: 3 },
+    { OrderId: 124 },
+    { MerchantId: 2 },
+    { ProductId: 2 },
+    { CurrencyCode: "USD" },
+    { DueAmount: 10 },
+  ])("refuses unconfirmed or mismatched refund %j", async (change) => {
+    const inquiry = vi
+      .fn()
+      .mockResolvedValue(verifiedInquiry({ PaymentStatusId: 13, CurrencyCode: "SAR", ...change }));
+    const res = await cpayTestWebhook(refundPost(), settings, inquiry);
+    expect(res.headers.get("ErrorCode")).toBe("7");
+    expect(db.rpc).not.toHaveBeenCalled();
+  });
+  it.each([{ RefundedAmount: -1 }, { TotalRefundedAmount: 10 }, { OrderId: 0 }])(
+    "rejects invalid refund data %j before inquiry",
+    async (change) => {
+      const inquiry = vi.fn();
+      const res = await cpayTestWebhook(refundPost(change), settings, inquiry);
+      expect(res.headers.get("ErrorCode")).toBe("7");
+      expect(inquiry).not.toHaveBeenCalled();
+    },
+  );
+  it("rejects forged refund signatures before any inquiry", async () => {
+    const inquiry = vi.fn();
+    expect(
+      (await cpayTestWebhook(refundPost({}, { Signature: "a".repeat(64) }), settings, inquiry))
+        .status,
+    ).toBe(401);
+    expect(inquiry).not.toHaveBeenCalled();
+  });
+  it("never confirms an already recorded refund notification again", async () => {
+    db.replay = { status: "partially_refunded" };
+    const inquiry = vi
+      .fn()
+      .mockResolvedValue(verifiedInquiry({ PaymentStatusId: 7, CurrencyCode: "SAR" }));
+    const res = await cpayTestWebhook(refundPost(), settings, inquiry);
+    expect(res.headers.get("ErrorCode")).toBe("1");
+    expect(db.rpc).not.toHaveBeenCalledWith("_cpay_test_confirm", expect.anything());
+  });
+});
+
 describe("official Callback canonical JSON and display-only return", () => {
   const callbackRequest = (change: Record<string, string> = {}, signed = true) => {
     const params = new URLSearchParams({
@@ -244,9 +350,10 @@ describe("official Callback canonical JSON and display-only return", () => {
     return new Request(`${origin}/callback?${params}`);
   };
   it("matches the official alphabetical compact JSON and shortest amount", () => {
-    const params = new URL(callbackRequest({ PaidAmount: "10.000" }).url).searchParams;
+    const params = new URL(callbackRequest({ OrderId: "12345", PaidAmount: "10.000" }).url)
+      .searchParams;
     expect(cpayCallbackCanonical(params)).toBe(
-      '{"ErrorCode":1,"ErrorDesc":"Success","OrderId":123,"PaidAmount":10,"PaymentStatusId":10}',
+      '{"ErrorCode":1,"ErrorDesc":"Success","OrderId":12345,"PaidAmount":10,"PaymentStatusId":10}',
     );
   });
   it("sorts optional fields and normalizes decimal amounts", () => {
@@ -277,6 +384,12 @@ describe("official Callback canonical JSON and display-only return", () => {
     url.searchParams.set("Signature", "a".repeat(64));
     expect((await cpayTestCallback(new Request(url), settings)).status).toBe(401);
     expect(db.rpc).not.toHaveBeenCalledWith("_cpay_test_order_get", expect.anything());
+  });
+  it("rejects the old Callback example without the confirmed PaymentStatusId", async () => {
+    const url = new URL(callbackRequest().url);
+    url.searchParams.delete("PaymentStatusId");
+    expect((await cpayTestCallback(new Request(url), settings)).status).toBe(400);
+    expect(db.rpc).not.toHaveBeenCalled();
   });
   it.each(["missing", "duplicate"])("rejects %s OrderId", async (kind) => {
     const url = new URL(callbackRequest().url);

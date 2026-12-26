@@ -224,7 +224,10 @@ function notification(
   headers: Record<string, string> = {},
   url = base,
 ) {
-  const body = JSON.stringify({ EventTypeId: 1, PaymentInfo: { ...info, ...extra } });
+  return signedNotification({ EventTypeId: 1, PaymentInfo: { ...info, ...extra } }, headers, url);
+}
+function signedNotification(payload: unknown, headers: Record<string, string> = {}, url = base) {
+  const body = JSON.stringify(payload);
   return new Request(url, {
     method: "POST",
     body,
@@ -379,6 +382,132 @@ describe("V2 production envelope, mocked authority and provider", () => {
       _merchant: 11,
       _paid: 151.25,
     });
+  });
+  it("accepts the V2 nanosecond UTC timestamp on a signed payment notice", async () => {
+    expect(
+      (
+        await liveCpayReceiver(
+          notification({}, { TimeStamp: "2026-08-12 10:25:10.648778199 +0000 UTC" }),
+        )
+      ).status,
+    ).toBe(200);
+  });
+  const refund = {
+    OrderId: 99,
+    MerchantId: 11,
+    ProductId: 8,
+    RefundStatusId: 1,
+    RefundedAmount: 25,
+    TotalRefundedAmount: 25,
+  };
+  const refundNotice = (
+    changes: Record<string, unknown> = {},
+    headers: Record<string, string> = {},
+  ) =>
+    signedNotification(
+      { EventTypeId: 2, RefundInfo: { ...refund, ...changes } },
+      { TimeStamp: "2026-08-09 06:16:51.931329452 +0000 UTC", ...headers },
+    );
+  it.each([
+    { status: 7, label: "refunded", amount: 151.25 },
+    { status: 13, label: "partially_refunded", amount: 25 },
+  ])(
+    "reconciles signed refund status $status without collection",
+    async ({ status, label, amount }) => {
+      mocks.inquiry.mockResolvedValue({
+        PaymentInfo: { ...info, OrderId: 99, PaymentStatusId: status },
+      });
+      mocks.rpc.mockResolvedValue({ data: { replay: { status: label } }, error: null });
+      const res = await liveCpayReceiver(
+        refundNotice({ RefundedAmount: amount, TotalRefundedAmount: amount }),
+      );
+      expect(res.status).toBe(200);
+      expect(res.headers.get("MessageTypeId")).toBe("18");
+      const raw = await res.text();
+      expect(raw).toBe("{}");
+      expect(cpayVerify(raw, res.headers.get("Signature"), key)).toBe(true);
+      expect(mocks.rpc).toHaveBeenCalledOnce();
+      expect(mocks.rpc).toHaveBeenCalledWith(
+        "_cpay_live_result",
+        expect.objectContaining({ _order: 99, _status: status, _merchant: 11 }),
+      );
+    },
+  );
+  it("routes a refund to the signed second school's merchant using the shared group URL", async () => {
+    mocks.group.mockResolvedValue({ ...connection, profiles: [first, second] });
+    mocks.gateway.mockResolvedValue({
+      org: scope.organization,
+      row: second,
+      keys: { productKey: key, tokenKey: token },
+    });
+    mocks.inquiry.mockResolvedValue({
+      PaymentInfo: { ...info, MerchantId: 12, OrderId: 99, PaymentStatusId: 13 },
+    });
+    mocks.rpc.mockResolvedValue({
+      data: { replay: { status: "partially_refunded" } },
+      error: null,
+    });
+    expect((await liveCpayReceiver(refundNotice({ MerchantId: 12 }))).status).toBe(200);
+    expect(mocks.gateway).toHaveBeenCalledWith(second.id);
+    expect(mocks.inquiry).toHaveBeenCalledWith(second, expect.anything(), 99);
+    expect(mocks.rpc).toHaveBeenCalledWith(
+      "_cpay_live_result",
+      expect.objectContaining({ _gateway: second.id, _merchant: 12, _order: 99, _status: 13 }),
+    );
+  });
+  it("refuses refund notices for ambiguous merchants or stale profile revisions before Inquiry", async () => {
+    mocks.group.mockResolvedValueOnce({ ...connection, profiles: [first, first] });
+    expect((await liveCpayReceiver(refundNotice())).status).toBe(400);
+    expect(mocks.gateway).not.toHaveBeenCalled();
+    mocks.gateway.mockResolvedValueOnce({
+      org: scope.organization,
+      row: { ...first, revision: 5 },
+      keys: { productKey: key, tokenKey: token },
+    });
+    expect((await liveCpayReceiver(refundNotice())).status).toBe(400);
+    expect(mocks.inquiry).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it.each([
+    { MerchantId: 12 },
+    { ProductId: 9 },
+    { RefundedAmount: -1 },
+    { TotalRefundedAmount: 10 },
+  ])("rejects malformed or foreign refund %o", async (changes) => {
+    expect((await liveCpayReceiver(refundNotice(changes))).status).toBe(400);
+    expect(mocks.inquiry).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it.each([
+    { PaymentStatusId: 10 },
+    { PaymentStatusId: 3 },
+    { OrderId: 100 },
+    { MerchantId: 12 },
+    { ProductId: 9 },
+    { CurrencyCode: "USD" },
+    { DueAmount: 10 },
+  ])("rejects mismatched refund Inquiry %o", async (changes) => {
+    mocks.inquiry.mockResolvedValue({
+      PaymentInfo: { ...info, OrderId: 99, PaymentStatusId: 13, ...changes },
+    });
+    expect((await liveCpayReceiver(refundNotice())).status).toBe(400);
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("rejects a forged refund before Inquiry", async () => {
+    expect((await liveCpayReceiver(refundNotice({}, { Signature: "invalid" }))).status).toBe(400);
+    expect(mocks.inquiry).not.toHaveBeenCalled();
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("acknowledges an identical durable refund replay after the provider state advances", async () => {
+    mocks.inquiry.mockResolvedValue({
+      PaymentInfo: { ...info, OrderId: 99, PaymentStatusId: 7 },
+    });
+    mocks.rpc.mockResolvedValue({
+      data: { replay: { status: "partially_refunded", duplicate: true } },
+      error: null,
+    });
+    expect((await liveCpayReceiver(refundNotice())).status).toBe(200);
+    expect(mocks.rpc).toHaveBeenCalledOnce();
   });
   it("does not inquire or collect twice", async () => {
     mocks.rpc.mockResolvedValueOnce({ data: { replay: { status: "paid", duplicate: true } } });

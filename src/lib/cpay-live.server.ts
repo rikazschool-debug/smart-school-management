@@ -16,6 +16,9 @@ import {
   cpayVerify,
   sameSecret,
   notificationSchema,
+  refundNotificationSchema,
+  cpayRefundStatus,
+  cpayWebhookTimestamp,
   cpaySign,
   CPAY_PAYMENT_STATUSES,
 } from "./cpay-test.server";
@@ -226,6 +229,20 @@ async function bodyText(req: Request) {
   }
   return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(Buffer.concat(parts));
 }
+function acknowledgement(guid: string, key: string, body: string) {
+  return new Response(body, {
+    headers: {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store",
+      GUID: guid,
+      MessageTypeId: "18",
+      ErrorCode: "1",
+      ErrorDesc: "Success",
+      Timestamp: new Date().toISOString().slice(0, 19).replace("T", " "),
+      Signature: cpaySign(body, key),
+    },
+  });
+}
 export async function liveCpayReceiver(req: Request) {
   try {
     const url = new URL(req.url);
@@ -285,21 +302,28 @@ export async function liveCpayReceiver(req: Request) {
     if (
       h.get("MessageTypeId") !== "17" ||
       !sameSecret(h.get("TokenKey"), group.tokenKey) ||
-      !/^\d{4}-\d\d-\d\d \d\d:\d\d:\d\d$/.test(h.get("Timestamp") ?? "")
+      !cpayWebhookTimestamp(h.get("Timestamp"))
     )
       return rejection();
     const raw = await bodyText(req);
     if (!cpayVerify(raw, h.get("Signature"), key)) return rejection();
-    const p = notificationSchema.parse(JSON.parse(raw)).PaymentInfo;
-    const expected = CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
-    if (!expected || p.ProductId !== group.productId) return rejection();
-    // Match only authenticated fields. The existing result RPC then binds the
-    // invoice, gateway, school, revision and amount before any provider inquiry.
+    const payload: unknown = JSON.parse(raw);
+    const hash = createHash("sha256").update(raw).digest("hex");
+    const refund = refundNotificationSchema.safeParse(payload);
+    const payment = notificationSchema.safeParse(payload);
+    const notice = refund.success
+      ? refund.data.RefundInfo
+      : payment.success
+        ? payment.data.PaymentInfo
+        : null;
+    if (!notice || notice.ProductId !== group.productId) return rejection();
+    // Resolve both payment and refund notices by authenticated merchant/product,
+    // never by profile order or a browser-supplied school. Retain PR #41's revision/key checks.
     const profiles = group.profiles.filter(
       (profile) =>
         profile.org_id === org &&
-        profile.config.merchantId === p.MerchantId &&
-        profile.config.productId === p.ProductId,
+        profile.config.merchantId === notice.MerchantId &&
+        profile.config.productId === notice.ProductId,
     );
     const profile = profiles[0];
     if (profiles.length !== 1 || !profile) return rejection();
@@ -309,11 +333,34 @@ export async function liveCpayReceiver(req: Request) {
       bound.row.id !== profile.id ||
       bound.row.revision !== profile.revision ||
       bound.row.config.schoolId !== profile.config.schoolId ||
+      bound.row.config.merchantId !== notice.MerchantId ||
+      bound.row.config.productId !== notice.ProductId ||
       !sameSecret(bound.keys.productKey, key) ||
       !sameSecret(bound.keys.tokenKey, group.tokenKey)
     )
       return rejection();
-    const hash = createHash("sha256").update(raw).digest("hex");
+    if (refund.success) {
+      const verified = (await liveInquiry(bound.row, bound.keys, refund.data.RefundInfo.OrderId))
+        .PaymentInfo;
+      const expected = cpayRefundStatus(refund.data.RefundInfo, verified);
+      // The existing RPC verifies exact order, gateway revision, invoice and GUID/hash replay.
+      // Only Inquiry statuses 7/13 can reach it on this branch; the original receipt remains intact.
+      const saved = (await result(bound, verified, guid, hash, refund.data.RefundInfo.OrderId))
+        .replay;
+      if (
+        saved?.status !== expected &&
+        !(
+          saved?.duplicate &&
+          (saved.status === "refunded" || saved.status === "partially_refunded")
+        )
+      )
+        return rejection();
+      return acknowledgement(guid, key, "{}");
+    }
+    if (!payment.success) return rejection();
+    const p = payment.data.PaymentInfo;
+    const expected = CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
+    if (!expected) return rejection();
     const binding = await result(bound, p, guid, hash, null);
     let saved = binding.replay;
     if (!saved && binding.order) {
@@ -345,18 +392,7 @@ export async function liveCpayReceiver(req: Request) {
           }
         : {},
     );
-    return new Response(body, {
-      headers: {
-        "Content-Type": "application/json",
-        "Cache-Control": "no-store",
-        GUID: guid,
-        MessageTypeId: "18",
-        ErrorCode: "1",
-        ErrorDesc: "Success",
-        Timestamp: new Date().toISOString().slice(0, 19).replace("T", " "),
-        Signature: cpaySign(body, key),
-      },
-    });
+    return acknowledgement(guid, key, body);
   } catch {
     return rejection();
   }

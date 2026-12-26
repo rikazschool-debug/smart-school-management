@@ -1641,3 +1641,15 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | C-Pay private evidence | Service-only checked RPCs | No direct browser grants on live checks, customers, orders or notices. No financial or integration role granted by this change |
 
 - C-Pay Sandbox group setup and credential rotation require an authenticated organization owner, enabled integrations, the designated test backend and the existing server-only RPCs. Merchant edits use the scoped test mapping and cannot enable collections. Only credential-presence flags reach the browser. Production management and school activation stay separate.
+
+
+### 2026-12-26 — C-Pay V2 refund notification compatibility (review)
+
+| Surface | Authorization and scope | Financial behavior |
+| --- | --- | --- |
+| Sandbox / production EventTypeId 2 webhook | Existing receiver and merchant scope; authenticated raw-body HMAC and TokenKey; verified Payment Inquiry; existing service-only order binding, gateway revision and GUID/hash replay checks | Inquiry status 7 or 13 only, review state; no new receipt, automatic reversal, or refund request |
+| Webhook Timestamp | Accept the existing seconds-only format and the V2 fractional UTC format; validate calendar time without modifying signed body | No authorization expansion or financial change |
+
+No new grants, policies, database migrations, or public routes. Callback HMAC, PaymentStatusId 10-only collection, and MessageTypeId 17/18 and 7/8 remain unchanged per the provider clarification supplied by the owner. Refund retries may repeat a read-only Inquiry; durable replay protects accounting.
+
+Shared production group URL (PR #41): payment and refund envelopes resolve exactly one matching verified school merchant/product and recheck organization, school, gateway revision and group keys; no scope expansion.
