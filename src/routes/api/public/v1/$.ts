@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { apiPath, bearer, keyEnv, sha256Hex } from "@/lib/api-gateway";
+import { apiParameters, readApiBody, apiPath, bearer, keyEnv, sha256Hex } from "@/lib/api-gateway";
 
 /**
  * Public Rikaz API v1. The key (Bearer rk_live_/rk_test_) is hashed here and every check — scope, fields, limits,
@@ -23,19 +23,13 @@ async function handle(request: Request, splat: string | undefined): Promise<Resp
   if (!path) return err(404, "not_found", "المسار غير موجود");
   const token = bearer(request.headers);
   const env = keyEnv(token);
-  const q: Record<string, string> = {};
-  const url = new URL(request.url);
-  let n = 0;
-  for (const [k, v] of url.searchParams) {
-    if (++n > 30 || k.length > 40 || v.length > 200)
-      return err(400, "bad_parameter", "معاملات كثيرة أو طويلة");
-    q[k] = v;
-  }
+  const q = apiParameters(new URL(request.url).searchParams);
+  if (!q) return err(400, "bad_parameter", "معاملات مكررة أو غير صالحة");
   let body: unknown = null;
   if (method === "POST" || method === "PATCH" || method === "PUT") {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY) return err(413, "too_large", "جسم الطلب أكبر من المسموح");
     try {
+      const raw = await readApiBody(request, MAX_BODY);
+      if (raw === null) return err(413, "too_large", "جسم الطلب أكبر من المسموح");
       body = raw ? JSON.parse(raw) : {};
     } catch {
       return err(400, "bad_json", "جسم الطلب ليس JSON صالحًا");

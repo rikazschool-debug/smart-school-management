@@ -30,7 +30,18 @@ vi.mock("@tanstack/react-start/server", () => ({
 vi.mock("@/integrations/supabase/client.server", () => ({
   supabaseAdmin: { rpc: state.admin },
 }));
-vi.mock("@/lib/payment-gateway.server", () => ({ gateway: state.gateway }));
+vi.mock("@/lib/payment-gateway.server", () => ({
+  gateway: state.gateway,
+  paymentRequest: async () => ({ org_id: "synthetic-org" }),
+}));
+vi.mock("@/lib/cpay-management.server", () => ({
+  cpayInquire: state.recover,
+  cpayWorkspaceRead: async () => ({
+    gateways: [
+      { credentials: { productKey: true, tokenKey: true, secretKey: true }, receiverBound: true },
+    ],
+  }),
+}));
 vi.mock("@/lib/cpay-test.server", () => ({
   cpayTestEnvironment: state.environment,
   cpayRecoverRequest: state.recover,
@@ -112,7 +123,11 @@ describe("C-Pay authenticated server-handler authority (framework middleware is 
     expect(state.scope).toHaveBeenCalledWith("pg_request_get", {
       _request: "synthetic-request",
     });
-    expect(state.recover).toHaveBeenCalledWith("synthetic-request");
+    expect(state.recover).toHaveBeenCalledWith(
+      "synthetic-org",
+      "synthetic-request",
+      "http://localhost:8080/",
+    );
   });
   it("revoked request access prevents Inquiry and collection", async () => {
     state.scope.mockResolvedValue({

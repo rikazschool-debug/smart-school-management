@@ -29,7 +29,6 @@ services:
         test "$${RIKAZ_PAYMENT_RUNTIME}" = test &&
         test -n "$${SUPABASE_SERVICE_ROLE_KEY}" &&
         test -n "$${PAYMENT_GATEWAY_CRED_KEY}" &&
-        test -n "$${CPAY_TEST_GATEWAY_ID}" &&
         test "$${RIKAZ_ISOLATED_STACK:-0}" != 1 &&
         exec node .output/server/index.mjs
     init: true

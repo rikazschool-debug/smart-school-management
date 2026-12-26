@@ -1,14 +1,30 @@
+import { integrationOrigins } from "./integration-origins";
 import type { GatewayConfig } from "./payment-gateway";
 
 export const CPAY_PROVIDER = "cpay" as const;
 export const CPAY_TITLE = "C-Pay – كلاسيرا للدفع الإلكتروني";
-export const CPAY_API_ORIGIN = "https://cpay-stg.classera.com";
-export const CPAY_RECEIVER_ORIGIN = "https://cpay.kalmalki.com";
+export const CPAY_API_ORIGIN = integrationOrigins.classeraSandbox;
+export const CPAY_RECEIVER_ORIGIN = integrationOrigins.payments;
 export const CPAY_CALLBACK_URL = `${CPAY_RECEIVER_ORIGIN}/api/public/payments/cpay-test/callback`;
 export const CPAY_WEBHOOK_URL = `${CPAY_RECEIVER_ORIGIN}/api/public/payments/cpay-test/webhook`;
 
 // Public routing hint only. Never use it as authorization or as a school/gateway identifier.
 const groupId = /^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/;
+export function cpaySandboxLinks(org: string) {
+  if (!groupId.test(org)) throw new Error("cpay_group_scope");
+  return {
+    WebhookUrl: CPAY_WEBHOOK_URL + "?cpay=sandbox." + org,
+    CallbackUrl: CPAY_CALLBACK_URL + "?cpay=sandbox." + org,
+  };
+}
+export function cpaySandboxGroup(params: URLSearchParams) {
+  const keys = [...params.keys()].filter((k) => k.toLowerCase() === "cpay");
+  if (!keys.length) return null;
+  const value = params.get("cpay");
+  if (keys.length !== 1 || !value?.startsWith("sandbox.") || !groupId.test(value.slice(8)))
+    throw new Error("cpay_group_scope");
+  return value.slice(8);
+}
 export function cpayGroupLinks(org: string) {
   if (!groupId.test(org)) throw new Error("cpay_group_scope");
   const base = CPAY_RECEIVER_ORIGIN + "/api/public/payments/";
@@ -21,7 +37,12 @@ export function cpayGroupLinks(org: string) {
 export function cpayReceiverGroup(params: URLSearchParams) {
   const values = params.getAll("cpay");
   const value = values[0];
-  if (values.length !== 1 || !value?.startsWith("group.") || !groupId.test(value.slice(6)))
+  if (
+    [...params.keys()].some((k) => k !== "cpay" && k.toLowerCase() === "cpay") ||
+    values.length !== 1 ||
+    !value?.startsWith("group.") ||
+    !groupId.test(value.slice(6))
+  )
     throw new Error("cpay_group_scope");
   return value.slice(6);
 }

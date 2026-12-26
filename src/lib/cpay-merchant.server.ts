@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { request } from "node:https";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -169,7 +170,7 @@ export async function manageCpayMerchant(
 ): Promise<ProfileResult> {
   if (
     !productionEnvironment() ||
-    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") !== "https://app.kalmalki.com" ||
+    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") !== integrationOrigins.app ||
     Buffer.byteLength(process.env["PAYMENT_GATEWAY_CRED_KEY"] ?? "") < 32
   )
     throw new Error("إعداد الإنتاج غير متاح");
@@ -381,7 +382,7 @@ export function cpayReceiverReady() {
     productionEnvironment() &&
     !!approvedCpayOrigin() &&
     process.env["CPAY_LIVE_RECEIVER_READY"] === "1" &&
-    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === "https://app.kalmalki.com"
+    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === integrationOrigins.app
   );
 }
 async function runtimeConnection(org: string, row: Pick<RecordRow, "id" | "revision" | "config">) {

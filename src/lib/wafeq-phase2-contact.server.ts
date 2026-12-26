@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Owner-confirmed contact-only execution; financial transport is never available here. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { phase2Access, phase2Read, phase2Students, phase2Lookup } from "./wafeq-phase2.server";
@@ -261,13 +262,16 @@ export async function executePhase2Contact(
     );
     headers.set("Content-Type", "application/json");
     headers.set("X-Wafeq-Idempotency-Key", run);
-    const response = await fetch(`https://api.wafeq.com/v1/contacts/${id ? `${id}/` : ""}`, {
-      method: patch ? "PATCH" : "POST",
-      redirect: "manual",
-      signal: AbortSignal.timeout(15000),
-      headers,
-      body: JSON.stringify(payload),
-    });
+    const response = await fetch(
+      `${integrationOrigins.wafeqApi}/v1/contacts/${id ? `${id}/` : ""}`,
+      {
+        method: patch ? "PATCH" : "POST",
+        redirect: "manual",
+        signal: AbortSignal.timeout(15000),
+        headers,
+        body: JSON.stringify(payload),
+      },
+    );
     // Do not log response prose or interpret a failed/unknown response as safe to resend.
     if (!response.ok) {
       rejected =

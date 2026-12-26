@@ -24,8 +24,7 @@ import { EmptyState, ErrorState, LoadingState } from "@/components/states";
 import { useLang, useT } from "@/i18n";
 import logo from "@/assets/cpay-logo.png.asset.json";
 import {
-  CPAY_CALLBACK_URL,
-  CPAY_WEBHOOK_URL,
+  cpaySandboxLinks,
   cpayCredentialsReady,
   cpayOperationState,
   type CpayGateway,
@@ -397,7 +396,7 @@ export function CpayWorkspace({
           canManage={data.access === "sandbox" || !!data.merchantSetup}
           sandbox={data.access === "sandbox" ? { gateway: g } : undefined}
         >
-          {data.access === "sandbox" && g && <SavedRegistration gateway={g} />}
+          {data.access === "sandbox" && g && <SavedRegistration orgId={orgId} gateway={g} />}
         </ReceiverLinks>
       )}
       {current === "operations" && <Operations orgId={orgId} data={data} />}
@@ -872,7 +871,8 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
   );
 }
 
-function SavedRegistration({ gateway }: { gateway: CpayGateway }) {
+function SavedRegistration({ gateway, orgId }: { gateway: CpayGateway; orgId: string }) {
+  const links = cpaySandboxLinks(orgId);
   const t = useT();
   const [merchantKey, setMerchantKey] = useState("");
   const merchants = gateway.merchants;
@@ -900,8 +900,8 @@ function SavedRegistration({ gateway }: { gateway: CpayGateway }) {
         `Merchant Name: ${merchant.merchant_name}`,
         `Email Address: ${merchant.merchant_email}`,
         `Phone Number: ${merchant.merchant_phone}`,
-        `Webhook URL: ${CPAY_WEBHOOK_URL}`,
-        `Callback URL: ${CPAY_CALLBACK_URL}`,
+        `Webhook URL: ${links.WebhookUrl}`,
+        `Callback URL: ${links.CallbackUrl}`,
       ].join("\n"),
     );
   };

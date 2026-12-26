@@ -8,7 +8,8 @@ export const Route = createFileRoute("/api/public/maqsam/recording")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const t = new URL(request.url).searchParams.get("t") ?? "";
+        const tokens = new URL(request.url).searchParams.getAll("t");
+        const t = tokens.length === 1 ? (tokens[0] ?? "") : "";
         if (!/^[0-9a-f]{48}$/.test(t)) return new Response("bad request", { status: 400 });
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const r = await supabaseAdmin.rpc("_mq_rec_consume" as never, { _token: t } as never);
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/api/public/maqsam/recording")({
         if (!cr) return new Response("unavailable", { status: 503 });
         const up = await fetch(`https://api.${cr.base}/v1/recording/${d.ext_id}`, {
           headers: { Authorization: cr.auth },
+          redirect: "error",
         });
         if (up.status === 404)
           return new Response("التسجيل غير متاح لهذه المكالمة", {

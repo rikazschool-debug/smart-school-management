@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Owner-authorized creation of exactly the two approved workbook course items. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { phase2Access, phase2Read } from "./wafeq-phase2.server";
@@ -163,7 +164,7 @@ export async function executePhase2CourseItem(
     );
     headers.set("Content-Type", "application/json");
     headers.set("X-Wafeq-Idempotency-Key", run);
-    const response = await fetch("https://api.wafeq.com/v1/items/", {
+    const response = await fetch(integrationOrigins.wafeqApi + "/v1/items/", {
       method: "POST",
       redirect: "manual",
       signal: AbortSignal.timeout(15000),

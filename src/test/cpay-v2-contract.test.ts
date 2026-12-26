@@ -54,8 +54,12 @@ describe("Classera v2 – request contract only, no network or account", () => {
       dueAmount: 105.25,
       pspPaymentMethodId: 8,
       allowPartialPayment: false,
-      WebhookUrl: "https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook",
-      CallbackUrl: "https://cpay.kalmalki.com/api/public/payments/cpay-test/callback",
+      WebhookUrl:
+        "https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook?cpay=sandbox." +
+        scope.organization,
+      CallbackUrl:
+        "https://cpay.kalmalki.com/api/public/payments/cpay-test/callback?cpay=sandbox." +
+        scope.organization,
     });
     expect(cpayVerify(options.body, options.headers.Signature, keys.productKey)).toBe(true);
     expect(cpayVerify(options.body + " ", options.headers.Signature, keys.productKey)).toBe(false);

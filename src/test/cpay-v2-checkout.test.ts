@@ -88,13 +88,13 @@ function setup(opts: MockOptions = {}, targetScope = scope) {
         CPAY_RECEIVER_ORIGIN +
           (opts.live
             ? "/api/public/payments/callback?cpay=group." + scope.organization
-            : "/api/public/payments/cpay-test/callback"),
+            : "/api/public/payments/cpay-test/callback?cpay=sandbox." + scope.organization),
       );
       expect(body.WebhookUrl).toBe(
         CPAY_RECEIVER_ORIGIN +
           (opts.live
             ? "/api/public/payments/webhook?cpay=group." + scope.organization
-            : "/api/public/payments/cpay-test/webhook"),
+            : "/api/public/payments/cpay-test/webhook?cpay=sandbox." + scope.organization),
       );
     }
     const raw = opts.size

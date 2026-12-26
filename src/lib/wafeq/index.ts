@@ -1,7 +1,8 @@
+import { integrationOrigins } from "../integration-origins";
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
-export const API_BASE = "https://api.wafeq.com/v1";
-export const OAUTH_BASE = "https://app.wafeq.com";
+export const API_BASE = integrationOrigins.wafeqApi + "/v1";
+export const OAUTH_BASE = integrationOrigins.wafeqOAuth;
 export const DEFAULT_TIMEOUT_MS = 15_000;
 export const REFERENCE_PATHS = Object.freeze({
   organization: "/organization/",
@@ -66,7 +67,7 @@ export function apiUrl(input: string, allowDocument = false): URL {
         /^[A-Za-z0-9_-]{1,200}\/$/.test(url.pathname.slice(path.length)),
     );
   if (
-    url.origin !== "https://api.wafeq.com" ||
+    url.origin !== integrationOrigins.wafeqApi ||
     url.username ||
     url.password ||
     (!paths.has(url.pathname) && !documentPath)

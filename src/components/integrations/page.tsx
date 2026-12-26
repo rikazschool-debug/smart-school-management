@@ -19,7 +19,7 @@ export function IntegrationsPage({
   cp?: string | undefined;
 }) {
   return (
-    <div className="space-y-4" dir="rtl">
+    <div key={orgId} className="space-y-4" dir="rtl">
       {tab === "overview" && <OverviewTab orgId={orgId} />}
       {tab === "banking" && <BankingPage orgId={orgId} tab="overview" />}
       {tab === "services" && <ServicesTab orgId={orgId} svc={svc} cp={cp} />}

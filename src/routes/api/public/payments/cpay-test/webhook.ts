@@ -4,10 +4,8 @@ export const Route = createFileRoute("/api/public/payments/cpay-test/webhook")({
     handlers: {
       POST: async ({ request }) => {
         try {
-          const { cpayTestWebhook } = await import("@/lib/cpay-test.server");
-          const { cpayReceiverInquiry, cpayReceiverSettings } =
-            await import("@/lib/cpay-management.server");
-          return await cpayTestWebhook(request, await cpayReceiverSettings(), cpayReceiverInquiry);
+          const { sandboxReceiver } = await import("@/lib/cpay-management.server");
+          return await sandboxReceiver(request);
         } catch {
           return new Response("C-Pay test receiver unavailable", {
             status: 403,

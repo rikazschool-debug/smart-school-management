@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CPAY_API_ORIGIN, CPAY_CALLBACK_URL, CPAY_WEBHOOK_URL } from "./cpay-management";
+import { CPAY_API_ORIGIN, cpaySandboxLinks } from "./cpay-management";
 import { cpaySign } from "./cpay-test.server";
 
 /**
@@ -113,8 +113,7 @@ export function initiateRequest(
   const checked = payer.safeParse(customer);
   if (!checked.success) throw new Error("Invalid CPay payer");
   return envelope("initiate", guid, at, credentials, {
-    WebhookUrl: CPAY_WEBHOOK_URL,
-    CallbackUrl: CPAY_CALLBACK_URL,
+    ...cpaySandboxLinks(s.organization),
     ...checked.data,
     currencyCode: s.currencyCode,
     invoiceTypeId: s.invoiceTypeId,

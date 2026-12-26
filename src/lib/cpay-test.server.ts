@@ -1,9 +1,18 @@
+import { integrationOrigins } from "./integration-origins";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { isConnectionTestBackend } from "./connection-test-policy";
 
 // C-Pay confirmed HMAC-SHA256 as lowercase 64-character hex, using one product HMAC key.
-export type CpayTestSettings = { productKey: string; token: string };
+export type CpayTestSettings = {
+  productKey: string;
+  token: string;
+  gatewayId?: string;
+  orgId?: string;
+  receiverOrg?: string;
+  revision?: number;
+  productId?: number;
+};
 const amount = z.number().finite().nonnegative();
 const infoSchema = z.object({
   MerchantId: z.number().int().positive(),
@@ -46,7 +55,7 @@ export function cpayTestEnvironment(url: string) {
   if (
     !isConnectionTestBackend(process.env["SUPABASE_URL"]) ||
     process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" ||
-    new URL(url).hostname === "app.kalmalki.com"
+    new URL(url).hostname === new URL(integrationOrigins.app).hostname
   )
     throw new Error("Test environment only");
 }
@@ -91,7 +100,7 @@ function integer(value: string) {
 /** Compact JSON, alphabetical financial keys, integer identifiers and the shortest numeric PaidAmount. */
 export function cpayCallbackCanonical(params: URLSearchParams) {
   const paidRaw = one(params, "PaidAmount");
-  if (!/^\d+(?:\.\d+)?$/.test(paidRaw)) throw new Error("Invalid C-Pay return");
+  if (!/^\d{1,12}(?:\.\d{1,3})?$/.test(paidRaw)) throw new Error("Invalid C-Pay return");
   const paid = Number(paidRaw);
   if (!Number.isFinite(paid)) throw new Error("Invalid C-Pay return");
   const orderId = integer(one(params, "OrderId"));
@@ -128,7 +137,7 @@ export async function cpayTestCallback(request: Request, settings = cpaySettings
   } catch {
     return new Response("Invalid C-Pay return", { status: 400 });
   }
-  const id = process.env["CPAY_TEST_GATEWAY_ID"];
+  const id = settings.gatewayId ?? process.env["CPAY_TEST_GATEWAY_ID"];
   if (!id) return new Response("C-Pay test gateway not configured", { status: 503 });
   const url = new URL(request.url);
   const orderId = integer(url.searchParams.get("OrderId") ?? "");
@@ -161,8 +170,22 @@ export async function cpayTestWebhook(
   inquire?: CpayInquiryRunner,
 ) {
   cpayTestEnvironment(request.url);
-  const raw = await request.text();
-  if (Buffer.byteLength(raw) > 100000) return new Response("Payload too large", { status: 413 });
+  const reader = request.body?.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  while (reader) {
+    const part = await reader.read();
+    if (part.done) break;
+    size += part.value.byteLength;
+    if (size > 100000) {
+      await reader.cancel();
+      return new Response("Payload too large", { status: 413 });
+    }
+    chunks.push(part.value);
+  }
+  const raw = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(
+    Buffer.concat(chunks),
+  );
   if (!settings.productKey || !settings.token)
     return new Response("C-Pay test credentials are not configured", {
       status: 503,
@@ -179,7 +202,7 @@ export async function cpayTestWebhook(
     !cpayVerify(raw, h.get("Signature"), settings.productKey)
   )
     return new Response("Invalid authentication", { status: 401 });
-  const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+  const gatewayId = settings.gatewayId ?? process.env["CPAY_TEST_GATEWAY_ID"];
   if (!gatewayId) return new Response("C-Pay test gateway not configured", { status: 503 });
 
   // Only authenticated envelopes receive signed protocol acknowledgments.
@@ -193,6 +216,8 @@ export async function cpayTestWebhook(
     try {
       const parsed = notificationSchema.parse(JSON.parse(raw));
       const p = parsed.PaymentInfo;
+      if (settings.productId && p.ProductId !== settings.productId)
+        throw new Error("cpay_product_scope");
       const expectedStatus =
         CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
       if (!expectedStatus) {
@@ -285,7 +310,7 @@ export function cpayInquiryEnvelope(orderId: number, token: string, productKey: 
   if (!Number.isSafeInteger(orderId) || orderId <= 0 || !token) throw new Error("Invalid inquiry");
   const body = JSON.stringify({ OrderId: orderId });
   return {
-    url: "https://cpay-stg.classera.com/api/PaymentInquiry/",
+    url: integrationOrigins.classeraSandbox + "/api/PaymentInquiry/",
     body,
     headers: {
       "Content-Type": "application/json",

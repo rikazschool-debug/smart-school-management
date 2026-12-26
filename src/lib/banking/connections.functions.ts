@@ -1,3 +1,4 @@
+import { integrationOrigins } from "../integration-origins";
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
@@ -334,7 +335,7 @@ export const bankNotificationAddress = createServerFn({ method: "POST" })
     if (!env || env !== conn.environment) return { url: null };
     const base =
       env === "test" && process.env["RIKAZ_ISOLATED_STACK"] === "1"
-        ? (process.env["RIKAZ_BANK_NOTIFY_ORIGIN"] ?? "https://banking-test.kalmalki.com")
+        ? (process.env["RIKAZ_BANK_NOTIFY_ORIGIN"] ?? integrationOrigins.bankTest)
         : (await import("./environment-policy")).bankNotificationOrigin(env);
     const p = await import("./snb-profile");
     return { url: p.snbNotificationUrl(base, conn.notify_token) };

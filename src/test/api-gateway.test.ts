@@ -1,5 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { apiPath, keyEnv, webhookDispatchUrl, webhookUrlOk } from "@/lib/api-gateway";
+import {
+  apiParameters,
+  bearer,
+  readApiBody,
+  apiPath,
+  keyEnv,
+  webhookDispatchUrl,
+  webhookUrlOk,
+} from "@/lib/api-gateway";
 
 describe("webhook target guard", () => {
   it("accepts a public https host", () =>
@@ -47,5 +55,23 @@ describe("api keys and paths", () => {
     expect(apiPath("students/abc")).toEqual(["students", "abc"]);
     expect(apiPath("a/b/c")).toBeNull();
     expect(apiPath("students/../x")).toBeNull();
+  });
+});
+
+describe("unambiguous tenant parameters", () => {
+  it("rejects conflicting selectors or competing credentials", () => {
+    expect(apiParameters(new URLSearchParams("school=A&School=B"))).toBeNull();
+    expect(apiParameters(new URLSearchParams("org=A&%6frg=B"))).toBeNull();
+    expect(apiParameters(new URLSearchParams("school=A&page=2"))).toEqual({
+      school: "A",
+      page: "2",
+    });
+    expect(bearer(new Headers({ authorization: "Bearer A", "x-api-key": "B" }))).toBe("");
+    expect(bearer(new Headers({ "x-api-key": "B" }))).toBe("B");
+  });
+  it("checks actual UTF-8 payload bytes even without Content-Length", async () => {
+    const request = () => new Request("https://example.invalid/", { method: "POST", body: "أب" });
+    expect(await readApiBody(request(), 4)).toBe("أب");
+    expect(await readApiBody(request(), 3)).toBeNull();
   });
 });

@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import {
   allowedGatewayUrl,
@@ -30,7 +31,7 @@ export function paymentPublicOrigin(requestUrl: string) {
   paymentEnvironment();
   if (!productionEnvironment()) return new URL(requestUrl).origin;
   const origin = process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "");
-  if (origin !== "https://app.kalmalki.com")
+  if (origin !== integrationOrigins.app)
     throw new Error("عنوان عودة الدفع الإنتاجي غير مهيّأ على الخادم");
   return origin;
 }

@@ -1,3 +1,4 @@
+import { testDatabaseOrigin } from "./test-backend-pin";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { buildSourcePreview, type JsonRow } from "./wafeq/financial";
 import { applyServiceItem } from "./wafeq-service-item.server";
@@ -151,7 +152,7 @@ export async function issueSelectedInvoices(
   input: SelectedInvoiceInput,
   simulation: boolean,
 ) {
-  if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
+  if (process.env["SUPABASE_URL"] !== testDatabaseOrigin)
     throw new Error("متاح في بيئة الاختبار فقط");
   const preview = await previewSelectedInvoices(actor, input);
   const targets = preview.items.filter((i) => i.state === "new");

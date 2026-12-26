@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { authHeaders } from "./wafeq";
 import { approvedRead, connectionRead, liveReadRuntime, wafeqSecret } from "./wafeq.server";
@@ -230,7 +231,7 @@ export async function phase2Read(
   const initial = await phase2Access(actor, org, connection, scope),
     approval = scopedRead(initial, connection, resource);
   if (document && !/^[A-Za-z0-9_-]{1,200}$/.test(document)) throw new Error("معرّف مستند غير صالح");
-  const base = `https://api.wafeq.com/v1/${path}/`,
+  const base = `${integrationOrigins.wafeqApi}/v1/${path}/`,
     expectedPath = new URL(`${base}${document ? `${document}/` : ""}`).pathname;
   let url = `${base}${document ? `${document}/` : ""}?${new URLSearchParams(params)}`,
     visits = 0;
@@ -253,7 +254,7 @@ export async function phase2Read(
     if (
       visited.has(url) ||
       ++visits > 100 ||
-      u.origin !== "https://api.wafeq.com" ||
+      u.origin !== integrationOrigins.wafeqApi ||
       u.pathname !== expectedPath ||
       u.username ||
       u.password ||
@@ -1240,7 +1241,7 @@ export async function phase2Download(
     approval = scopedRead(secret, connection, resource);
   await phase2ReadCheck(actor, org, connection, secret, resource, scope);
   const r = await fetch(
-    `https://api.wafeq.com/v1/${path}/${encodeURIComponent(invoiceId)}/download/`,
+    `${integrationOrigins.wafeqApi}/v1/${path}/${encodeURIComponent(invoiceId)}/download/`,
     {
       method: "GET",
       redirect: "manual",

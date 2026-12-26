@@ -61,6 +61,11 @@ export async function handleWafeqOAuthCallback(
     origin = url.origin;
   const state = url.searchParams.get("state") ?? "",
     code = url.searchParams.get("code") ?? "";
+  if (
+    ["state", "code", "error"].some((k) => url.searchParams.getAll(k).length > 1) ||
+    (url.searchParams.has("code") && url.searchParams.has("error"))
+  )
+    return failure(origin, "", "invalid_callback");
   if (!state || state.length > 500) return failure(origin, "", "invalid_callback");
   if (!verifyOAuthState(browserState, state)) return failure(origin, "", "invalid_state");
   let connection = "",
@@ -99,7 +104,14 @@ export async function handleWafeqOAuthCallback(
     stage = "unapproved_callback";
     const secret = await deps.secret(connection);
     const approval = connectionRead(secret, connection, "oauth");
-    if (approval.origin !== origin || secret["revision"] !== pending["revision"])
+    if (
+      approval.origin !== origin ||
+      secret["revision"] !== pending["revision"] ||
+      !pending["org_id"] ||
+      secret["org_id"] !== pending["org_id"] ||
+      !pending["approval_id"] ||
+      pending["approval_id"] !== approval.id
+    )
       throw new Error(stage);
     stage = "token_failed";
     const tokens = await deps.token(

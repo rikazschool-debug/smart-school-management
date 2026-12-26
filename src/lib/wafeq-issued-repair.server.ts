@@ -1,3 +1,4 @@
+import { testDatabaseOrigin } from "./test-backend-pin";
 import type { WafeqInvoiceClaim } from "./wafeq/rpc-results";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, authHeaders } from "./wafeq";
@@ -52,8 +53,7 @@ export async function repairIssuedTrialInvoice(
   org: string,
   transport: typeof fetch = fetch,
 ) {
-  if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
-    throw Error("test_backend_required");
+  if (process.env["SUPABASE_URL"] !== testDatabaseOrigin) throw Error("test_backend_required");
   const claim = await repairRpc<WafeqInvoiceClaim>(actor, org, "claim");
   const authorize = async () =>
     (await repairRpc(actor, org, "authorize", claim.fence, claim.revision)) === true;
@@ -160,8 +160,7 @@ export async function repairIssuedTrialInvoice(
 
 /** Explicit owner action: continue just the saved500, with duplicate-proof and original identity. */
 export async function continueSavedTrialReceipt(actor: string, org: string) {
-  if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
-    throw Error("test_backend_required");
+  if (process.env["SUPABASE_URL"] !== testDatabaseOrigin) throw Error("test_backend_required");
   const saved = await supabaseAdmin
     .from("sf_collections")
     .select("id,student_id,org_id,amount,status,wafeq_id,accounting_confirmed")

@@ -135,7 +135,7 @@ function ui(node: ReactNode) {
   return render(<QueryClientProvider client={client}>{node}</QueryClientProvider>);
 }
 function Page({ start = "overview" }: { start?: string }) {
-  return <CpayWorkspace orgId="org-1" tab={start} onTab={vi.fn()} />;
+  return <CpayWorkspace orgId="00000000-0000-4000-8000-000000000011" tab={start} onTab={vi.fn()} />;
 }
 beforeEach(() => {
   for (const f of Object.values(fns)) f.mockReset();
@@ -150,7 +150,7 @@ afterEach(() => {
 describe("C-Pay connected-service card", () => {
   it("shows logo, status, environment, last test, last payment and last error, and opens management", async () => {
     const manage = vi.fn();
-    ui(<CpayCard orgId="org-1" onManage={manage} />);
+    ui(<CpayCard orgId="00000000-0000-4000-8000-000000000011" onManage={manage} />);
     const card = await screen.findByRole("region", {
       name: "C-Pay – كلاسيرا للدفع الإلكتروني",
     });
@@ -166,7 +166,7 @@ describe("C-Pay connected-service card", () => {
   });
   it("is honest before setup and after a failed test", async () => {
     fns.workspace.mockResolvedValue(empty);
-    ui(<CpayCard orgId="org-1" onManage={vi.fn()} />);
+    ui(<CpayCard orgId="00000000-0000-4000-8000-000000000011" onManage={vi.fn()} />);
     expect(await screen.findByText("لم يُعدّ الربط")).toBeInTheDocument();
     expect(screen.getByText("لم يُجرَ بعد")).toBeInTheDocument();
     cleanup();
@@ -180,13 +180,13 @@ describe("C-Pay connected-service card", () => {
         },
       ],
     });
-    ui(<CpayCard orgId="org-1" onManage={vi.fn()} />);
+    ui(<CpayCard orgId="00000000-0000-4000-8000-000000000011" onManage={vi.fn()} />);
     expect(await screen.findByText("فشل آخر اختبار اتصال")).toBeInTheDocument();
     expect(screen.getByText("رفض C-Pay طلب المصادقة (401)")).toBeInTheDocument();
   });
   it("explains a refused environment instead of showing a status", async () => {
     fns.workspace.mockRejectedValue(new Error("Test environment only"));
-    ui(<CpayCard orgId="org-1" onManage={vi.fn()} />);
+    ui(<CpayCard orgId="00000000-0000-4000-8000-000000000011" onManage={vi.fn()} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("البيئة الفعلية غير متاحة هنا");
   });
 });
@@ -194,7 +194,7 @@ describe("C-Pay connected-service card", () => {
 describe("C-Pay management page", () => {
   it("has the six sections and reports the chosen one", async () => {
     const onTab = vi.fn();
-    ui(<CpayWorkspace orgId="org-1" tab="overview" onTab={onTab} />);
+    ui(<CpayWorkspace orgId="00000000-0000-4000-8000-000000000011" tab="overview" onTab={onTab} />);
     const tabs = await screen.findByRole("tablist");
     expect(
       within(tabs)
@@ -217,7 +217,7 @@ describe("C-Pay management page", () => {
   it("starts from an empty state that leads to setup", async () => {
     fns.workspace.mockResolvedValue(empty);
     const onTab = vi.fn();
-    ui(<CpayWorkspace orgId="org-1" tab="overview" onTab={onTab} />);
+    ui(<CpayWorkspace orgId="00000000-0000-4000-8000-000000000011" tab="overview" onTab={onTab} />);
     fireEvent.click(await screen.findByRole("button", { name: "إعداد C-Pay التجريبي" }));
     expect(onTab).toHaveBeenCalledWith("settings");
   });
@@ -235,7 +235,7 @@ describe("C-Pay management page", () => {
       expect(fns.save).toHaveBeenCalledExactlyOnceWith({
         data: {
           action: "group",
-          orgId: "org-1",
+          orgId: "00000000-0000-4000-8000-000000000011",
           gatewayId: null,
           revision: 0,
           productId: 7,
@@ -279,7 +279,7 @@ describe("C-Pay management page", () => {
     ui(<Page start="receivers" />);
     fireEvent.click(await screen.findByRole("button", { name: "نسخ بيانات الاختبار لكلاسيرا" }));
     expect(writeText).toHaveBeenCalledWith(
-      "C-Pay | Sandbox\nWebhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook\nCallback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback",
+      "C-Pay | Sandbox\nWebhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011\nCallback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback?cpay=sandbox.00000000-0000-4000-8000-000000000011",
     );
     expect(fns.merchant).not.toHaveBeenCalled();
     expect(fns.check).not.toHaveBeenCalled();
@@ -315,7 +315,7 @@ describe("C-Pay management page", () => {
     fireEvent.click(save);
     await waitFor(() => expect(fns.save).toHaveBeenCalledTimes(1));
     expect(fns.save.mock.calls[0]![0].data).toEqual({
-      orgId: "org-1",
+      orgId: "00000000-0000-4000-8000-000000000011",
       gatewayId: null,
       schoolId: "s2",
       merchantId: 11,
@@ -356,7 +356,7 @@ describe("C-Pay management page", () => {
     fireEvent.click(button);
     expect(await screen.findByText(/اجتاز GenerateToken/)).toBeInTheDocument();
     expect(fns.test).toHaveBeenCalledWith({
-      data: { orgId: "org-1", gatewayId: "g1" },
+      data: { orgId: "00000000-0000-4000-8000-000000000011", gatewayId: "g1" },
     });
     fireEvent.click(await screen.findByRole("button", { name: "اختبار الاتصال" }));
     expect(await screen.findByText(/لم يجتز اختبار الاتصال: رفض C-Pay/)).toBeInTheDocument();
@@ -388,17 +388,21 @@ describe("C-Pay management page", () => {
     });
     ui(<Page start="receivers" />);
     expect(
-      await screen.findByText("https://cpay.kalmalki.com/api/public/payments/cpay-test/callback"),
+      await screen.findByText(
+        "https://cpay.kalmalki.com/api/public/payments/cpay-test/callback?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+      ),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook"),
+      screen.getByText(
+        "https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+      ),
     ).toBeInTheDocument();
     expect(screen.getAllByText("لم يُفحص بعد")).toHaveLength(2);
     expect(screen.getByText(/رابطا الإنتاج موحّدان لجميع مدارس المجموعة/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "نسخ — webhook" }));
     await waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(
-        "https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook",
+        "https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011",
       ),
     );
     fireEvent.click(screen.getByRole("button", { name: "التحقق من الوصول الخارجي" }));
@@ -424,8 +428,8 @@ describe("C-Pay management page", () => {
           "Merchant Name: تاجر أ",
           "Email Address: a@example.test",
           "Phone Number: +966500000000",
-          "Webhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook",
-          "Callback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback",
+          "Webhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+          "Callback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback?cpay=sandbox.00000000-0000-4000-8000-000000000011",
         ].join("\n"),
       ),
     );
@@ -464,7 +468,7 @@ describe("C-Pay management page", () => {
     fireEvent.click(screen.getByRole("button", { name: "الاستعلام والمطابقة" }));
     await waitFor(() =>
       expect(fns.inquire).toHaveBeenCalledWith({
-        data: { orgId: "org-1", requestId: "1" },
+        data: { orgId: "00000000-0000-4000-8000-000000000011", requestId: "1" },
       }),
     );
     fireEvent.change(screen.getByLabelText("الحالة"), {
@@ -523,7 +527,7 @@ describe("C-Pay management page", () => {
   });
   it("allows all production panels without payment links, key inputs or sandbox actions", async () => {
     fns.workspace.mockResolvedValue({ ...ready, access: "production-read" });
-    ui(<CpayWorkspace orgId="org-1" />);
+    ui(<CpayWorkspace orgId="00000000-0000-4000-8000-000000000011" />);
     const tabs = await screen.findAllByRole("tab");
     expect(tabs).toHaveLength(6);
     for (const t of tabs) {
@@ -551,7 +555,7 @@ describe("C-Pay management page", () => {
 });
 
 describe("C-Pay pre-registration from production", () => {
-  it("copies fixed test links without a merchant, keys, saving or a network probe", async () => {
+  it("copies scoped test links without a merchant, keys, saving or a network probe", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
     fns.workspace.mockResolvedValue({ ...empty, access: "production-read", merchantSetup: true });
@@ -561,14 +565,16 @@ describe("C-Pay pre-registration from production", () => {
     const prefix = "https://cpay.kalmalki.com/api/public/payments/cpay-test/";
     for (const name of ["Webhook", "Callback"]) {
       fireEvent.click(screen.getByRole("button", { name: "نسخ — " + name }));
-      expect(writeText).toHaveBeenLastCalledWith(prefix + name.toLowerCase());
+      expect(writeText).toHaveBeenLastCalledWith(
+        prefix + name.toLowerCase() + "?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+      );
     }
     fireEvent.click(button);
     expect(writeText).toHaveBeenLastCalledWith(
       [
         "C-Pay | Sandbox",
-        "Webhook URL: " + prefix + "webhook",
-        "Callback URL: " + prefix + "callback",
+        "Webhook URL: " + prefix + "webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+        "Callback URL: " + prefix + "callback?cpay=sandbox.00000000-0000-4000-8000-000000000011",
       ].join("\n"),
     );
     fireEvent.click(screen.getByText(/بيانات التاجر للنسخ فقط/));
@@ -584,17 +590,20 @@ describe("C-Pay pre-registration from production", () => {
         "Email Address: qa@example.invalid",
         "Phone Number: 0000",
         "C-Pay | Sandbox",
-        "Webhook URL: " + prefix + "webhook",
-        "Callback URL: " + prefix + "callback",
+        "Webhook URL: " + prefix + "webhook?cpay=sandbox.00000000-0000-4000-8000-000000000011",
+        "Callback URL: " + prefix + "callback?cpay=sandbox.00000000-0000-4000-8000-000000000011",
       ].join("\n"),
     );
     expect(await screen.findAllByText("لم يُضف تاجر")).toHaveLength(2);
-    expect(screen.queryByText(/cpay=group/)).not.toBeInTheDocument();
+    expect(screen.getAllByText(/cpay=group/)).toHaveLength(2);
+    expect(screen.getByText(/للتسجيل فقط/)).toBeInTheDocument();
     expect(fns.save).not.toHaveBeenCalled();
     expect(fns.check).not.toHaveBeenCalled();
-    expect(fns.merchant).toHaveBeenCalledWith({ data: { orgId: "org-1", action: "list" } });
+    expect(fns.merchant).toHaveBeenCalledWith({
+      data: { orgId: "00000000-0000-4000-8000-000000000011", action: "list" },
+    });
   });
-  it("keeps unready URLs out of the view, preserves school scope and rejects unavailable receivers", async () => {
+  it("marks unready school connections, preserves school scope and rejects unavailable receivers", async () => {
     fns.workspace.mockResolvedValue({ ...empty, access: "production-read", merchantSetup: true });
     const profile = {
       schoolId: "s1",
@@ -653,7 +662,7 @@ describe("C-Pay pre-registration from production", () => {
     ui(<CpayWorkspace orgId={org} tab="receivers" onTab={vi.fn()} />);
     const button = await screen.findByRole("button", { name: "نسخ رابطَي الإنتاج للمجموعة" });
     expect(screen.getAllByText(/cpay=group/)).toHaveLength(2);
-    expect(screen.getAllByText("الدفع مفعّل")).toHaveLength(1);
+    expect(await screen.findAllByText("الدفع مفعّل")).toHaveLength(1);
     expect(screen.getAllByText("الدفع متوقف")).toHaveLength(3);
     await act(async () => {
       fireEvent.click(button);

@@ -90,8 +90,7 @@ const ar: Record<string, string> = {
   "cpay.registrationNeedsMerchant": "احفظ اسم التاجر وبريده وهاتفه أولًا؛ لا تُنشأ بيانات بديلة.",
   "cpay.checkReceivers": "التحقق من الوصول الخارجي",
   "cpay.checking": "جارٍ التحقق…",
-  "cpay.notPublished":
-    "خدمة الاستقبال على cpay.kalmalki.com غير منشورة أو غير مربوطة بهذا الإعداد بعد؛ لا ترسل الرابطين إلى C-Pay قبل اعتماد النشر.",
+  "cpay.notPublished": "نسخ الروابط لا يفعّل الاستقبال. تحقّق من اتصال المجموعة قبل اختبار الدفع.",
   "cpay.reachable": "الخادم يستجيب — هذا لا يثبت جاهزية التحصيل",
   "cpay.unreachable": "تعذّر الوصول أو لم يُنشر المسار",
   "cpay.httpStatus": "حالة HTTP",
@@ -235,7 +234,7 @@ const en: Record<string, string> = {
   "cpay.checkReceivers": "Check external access",
   "cpay.checking": "Checking…",
   "cpay.notPublished":
-    "The receiver on cpay.kalmalki.com is not published or not bound to this setup yet; do not send the URLs to C-Pay before deployment is approved.",
+    "Registration does not enable processing. Verify the group connection before testing payments.",
   "cpay.reachable": "Server responds — this does not prove collection readiness",
   "cpay.unreachable": "Unreachable or not published",
   "cpay.httpStatus": "HTTP status",

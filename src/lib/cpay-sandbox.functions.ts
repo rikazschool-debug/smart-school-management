@@ -49,9 +49,12 @@ export const inquireCpaySandboxPayment = createServerFn({ method: "POST" })
     });
     if (permitted.error || !permitted.data) throw new Error("غير مصرح بقراءة طلب الدفع");
     const { getRequest } = await import("@tanstack/react-start/server");
-    const { cpayRecoverRequest, cpayTestEnvironment } = await import("./cpay-test.server");
+    const { cpayTestEnvironment } = await import("./cpay-test.server");
     cpayTestEnvironment(getRequest().url);
-    return cpayRecoverRequest(data.requestId);
+    const { paymentRequest } = await import("./payment-gateway.server");
+    const request = await paymentRequest(data.requestId);
+    const { cpayInquire } = await import("./cpay-management.server");
+    return cpayInquire(request.org_id, data.requestId, getRequest().url);
   });
 
 export const cpaySandboxReadiness = createServerFn({ method: "POST" })
@@ -62,14 +65,16 @@ export const cpaySandboxReadiness = createServerFn({ method: "POST" })
       _org: data.orgId,
     });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
-    const { cpaySettings, cpayTestEnvironment } = await import("./cpay-test.server");
     const { getRequest } = await import("@tanstack/react-start/server");
+    const { cpayTestEnvironment } = await import("./cpay-test.server");
     cpayTestEnvironment(getRequest().url);
-    const settings = cpaySettings();
+    const { cpayWorkspaceRead } = await import("./cpay-management.server");
+    const workspace = await cpayWorkspaceRead(context.userId, data.orgId, getRequest().url);
+    const g = workspace.gateways.length === 1 ? workspace.gateways[0] : undefined;
     return {
-      productKeyReady: !!settings.productKey,
-      tokenReady: !!settings.token,
-      inquiryAccessReady: !!process.env["CPAY_TEST_ACCESS_TOKEN"],
-      gatewayConfigured: !!process.env["CPAY_TEST_GATEWAY_ID"],
+      productKeyReady: !!g?.credentials?.productKey,
+      tokenReady: !!g?.credentials?.tokenKey,
+      inquiryAccessReady: !!g?.credentials?.secretKey,
+      gatewayConfigured: !!g?.receiverBound,
     };
   });
