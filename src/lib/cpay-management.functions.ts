@@ -22,24 +22,37 @@ export const cpayWorkspace = createServerFn({ method: "POST" })
 export const saveCpayConfiguration = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(
-    org.extend({
-      gatewayId: z.string().uuid().nullable(),
-      schoolId: z.string().uuid(),
-      merchantId: z.number().int().positive().safe(),
-      productId: z.number().int().positive().safe(),
-      merchantName: z.string().trim().max(100),
-      merchantEmail: z.union([z.literal(""), z.string().trim().email().max(100)]),
-      merchantPhone: z
-        .string()
-        .trim()
-        .max(25)
-        .regex(/^[+0-9 ]*$/),
-      secrets: z.object({
-        secretKey: secret,
-        productKey: secret,
-        tokenKey: secret,
-      }),
-    }),
+    z.union([
+      org
+        .extend({
+          action: z.literal("group"),
+          gatewayId: z.string().uuid().nullable(),
+          revision: z.number().int().nonnegative(),
+          productId: z.number().int().positive().safe(),
+          secrets: z.object({ secretKey: secret, productKey: secret, tokenKey: secret }),
+        })
+        .strict(),
+      org
+        .extend({
+          gatewayId: z.string().uuid().nullable(),
+          schoolId: z.string().uuid(),
+          merchantId: z.number().int().positive().safe(),
+          productId: z.number().int().positive().safe(),
+          merchantName: z.string().trim().max(100),
+          merchantEmail: z.union([z.literal(""), z.string().trim().email().max(100)]),
+          merchantPhone: z
+            .string()
+            .trim()
+            .max(25)
+            .regex(/^[+0-9 ]*$/),
+          secrets: z.object({
+            secretKey: secret,
+            productKey: secret,
+            tokenKey: secret,
+          }),
+        })
+        .strict(),
+    ]),
   )
   .handler(async ({ data, context }) => {
     const own = await context.supabase.rpc("is_org_owner", {
@@ -47,8 +60,12 @@ export const saveCpayConfiguration = createServerFn({ method: "POST" })
     });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
-    const { cpaySaveConfiguration } = await import("./cpay-management.server");
-    return cpaySaveConfiguration(context.userId, data, getRequest().url);
+    const { cpaySaveConfiguration, saveSandboxGroup, validateSandboxTarget } =
+      await import("./cpay-management.server");
+    const url = getRequest().url;
+    if ("action" in data) return saveSandboxGroup(context.userId, data, url);
+    await validateSandboxTarget(context.userId, data, url);
+    return cpaySaveConfiguration(context.userId, data, url);
   });
 
 export const testCpayConnection = createServerFn({ method: "POST" })

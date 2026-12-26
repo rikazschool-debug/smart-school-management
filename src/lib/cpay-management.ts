@@ -43,6 +43,7 @@ export type CpayGateway = {
     tokenKey: boolean;
   };
   receiverBound?: boolean;
+  sandboxProductId?: number;
 };
 export type CpayOperation = {
   id: string;

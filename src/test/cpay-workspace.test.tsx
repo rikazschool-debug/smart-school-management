@@ -221,7 +221,70 @@ describe("C-Pay management page", () => {
     fireEvent.click(await screen.findByRole("button", { name: "إعداد C-Pay التجريبي" }));
     expect(onTab).toHaveBeenCalledWith("settings");
   });
-  it("saves merchant contact data before keys arrive and clears any typed keys", async () => {
+  it("saves a single group connection before linking schools and clears secrets", async () => {
+    fns.workspace.mockResolvedValue(empty);
+    fns.save.mockResolvedValue({ id: "g1" });
+    ui(<Page start="settings" />);
+    const button = await screen.findByRole("button", { name: "حفظ الاتصال مشفّرًا" });
+    expect(button).toBeDisabled();
+    fireEvent.change(screen.getByLabelText("معرّف المنتج ProductId"), { target: { value: "7" } });
+    for (const el of document.querySelectorAll('input[type="password"]'))
+      fireEvent.change(el, { target: { value: "synthetic" } });
+    fireEvent.click(button);
+    await waitFor(() =>
+      expect(fns.save).toHaveBeenCalledExactlyOnceWith({
+        data: {
+          action: "group",
+          orgId: "org-1",
+          gatewayId: null,
+          revision: 0,
+          productId: 7,
+          secrets: { secretKey: "synthetic", productKey: "synthetic", tokenKey: "synthetic" },
+        },
+      }),
+    );
+    await waitFor(() => expect(button).toBeDisabled());
+    for (const el of document.querySelectorAll('input[type="password"]'))
+      expect(el).toHaveValue("");
+    expect(fns.merchant).not.toHaveBeenCalled();
+  });
+  it("uses shared product on a new branch without revealing or resubmitting the group keys", async () => {
+    fns.workspace.mockResolvedValue({
+      ...ready,
+      gateways: [{ ...ready.gateways[0], sandboxProductId: 7, merchants: [] }],
+    });
+    fns.save.mockResolvedValue({ id: "g1" });
+    ui(<Page start="settings" />);
+    expect(await screen.findByRole("button", { name: "اختبار الاتصال" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("button", { name: /فرع ب/ }));
+    expect(screen.getByLabelText("معرّف المنتج ProductId")).toHaveAttribute("readonly");
+    fireEvent.change(screen.getByLabelText("معرّف التاجر MerchantId"), { target: { value: "13" } });
+    fireEvent.click(screen.getByRole("button", { name: "حفظ الإعداد التجريبي" }));
+    await waitFor(() =>
+      expect(fns.save).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          schoolId: "s2",
+          productId: 7,
+          merchantId: 13,
+          secrets: { secretKey: "", tokenKey: "", productKey: "" },
+        }),
+      }),
+    );
+    expect(fns.merchant).not.toHaveBeenCalled();
+  });
+  it("offers registration links without any Sandbox credentials and never lists live merchants", async () => {
+    fns.workspace.mockResolvedValue(empty);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    ui(<Page start="receivers" />);
+    fireEvent.click(await screen.findByRole("button", { name: "نسخ بيانات الاختبار لكلاسيرا" }));
+    expect(writeText).toHaveBeenCalledWith(
+      "C-Pay | Sandbox\nWebhook URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook\nCallback URL: https://cpay.kalmalki.com/api/public/payments/cpay-test/callback",
+    );
+    expect(fns.merchant).not.toHaveBeenCalled();
+    expect(fns.check).not.toHaveBeenCalled();
+  });
+  it("saves merchant contact data before keys arrive without sending any credentials", async () => {
     fns.workspace.mockResolvedValue(empty);
     fns.save.mockResolvedValue({ id: "g1" });
     ui(<Page start="settings" />);
@@ -246,6 +309,8 @@ describe("C-Pay management page", () => {
     const key = screen.getByLabelText("TokenKey للتحقق من الإشعارات") as HTMLInputElement;
     expect(key.type).toBe("password");
     fireEvent.change(key, { target: { value: "typed-token" } });
+    expect(save).toBeDisabled();
+    fireEvent.change(key, { target: { value: "" } });
     expect(screen.queryByRole("checkbox")).not.toBeInTheDocument();
     fireEvent.click(save);
     await waitFor(() => expect(fns.save).toHaveBeenCalledTimes(1));
@@ -258,7 +323,7 @@ describe("C-Pay management page", () => {
       merchantName: "تاجر ب",
       merchantEmail: "",
       merchantPhone: "",
-      secrets: { secretKey: "", productKey: "", tokenKey: "typed-token" },
+      secrets: { secretKey: "", productKey: "", tokenKey: "" },
     });
     expect(await screen.findByRole("status")).toHaveTextContent("دون تفعيل السداد");
     expect((screen.getByLabelText("TokenKey للتحقق من الإشعارات") as HTMLInputElement).value).toBe(
@@ -329,7 +394,9 @@ describe("C-Pay management page", () => {
       screen.getByText("https://cpay.kalmalki.com/api/public/payments/cpay-test/webhook"),
     ).toBeInTheDocument();
     expect(screen.getAllByText("لم يُفحص بعد")).toHaveLength(2);
-    expect(screen.getByText(/لا ترسل الرابطين إلى C-Pay قبل اعتماد النشر/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/تُدار روابط الإنتاج لكل مدرسة وفرع من ركاز الإنتاج فقط/),
+    ).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "نسخ — webhook" }));
     await waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(

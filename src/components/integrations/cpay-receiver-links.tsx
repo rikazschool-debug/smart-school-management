@@ -26,8 +26,12 @@ export function ReceiverLinks({
   orgId,
   schools,
   canManage,
+  sandbox,
+  children,
 }: {
   canManage: boolean;
+  sandbox: { gateway: CpayWorkspaceData["gateways"][number] | undefined } | undefined;
+  children?: React.ReactNode;
   orgId: string;
   schools: CpayWorkspaceData["schools"];
 }) {
@@ -40,18 +44,18 @@ export function ReceiverLinks({
   const merchant = useQuery({
     queryKey: ["cpay-merchant", orgId],
     queryFn: () => list({ data: { orgId, action: "list" } }),
-    enabled: canManage,
+    enabled: canManage && !sandbox,
     gcTime: 0,
     retry: false,
   });
   const health = useQuery({
-    queryKey: ["cpay-test-paths", orgId],
+    queryKey: ["cpay-test-paths", orgId, !!sandbox],
     queryFn: () => check({ data: { orgId } }),
     enabled: false,
     retry: false,
   });
   const status = health.isError || health.isFetching ? undefined : health.data;
-  const group = canManage ? merchant.data?.connection : undefined;
+  const group = canManage && !sandbox ? merchant.data?.connection : undefined;
   const https = status?.callback.reachable && status.webhook.reachable;
   const ready = status?.callback.confirmed && status.webhook.confirmed;
   async function copy(text: string) {
@@ -69,10 +73,24 @@ export function ReceiverLinks({
       <div className="min-w-0 space-y-2 rounded-lg border bg-card p-3" key={label}>
         <div className="flex items-center justify-between gap-2">
           <strong dir="ltr">{label}</strong>
+          {sandbox && (
+            <span className="text-xs">
+              {!status
+                ? t("cpay.notChecked")
+                : status[label === "Callback" ? "callback" : "webhook"].reachable
+                  ? t("cpay.reachable")
+                  : t("cpay.unreachable")}
+            </span>
+          )}
+          {sandbox && status && (
+            <span className="text-xs">
+              {status[label === "Callback" ? "callback" : "webhook"].status}
+            </span>
+          )}
           <Button
             size="sm"
             variant="outline"
-            aria-label={t("cpay.copy") + " — " + label}
+            aria-label={t("cpay.copy") + " — " + (sandbox ? label.toLowerCase() : label)}
             onClick={() => void copy(value)}
           >
             <Copy className="size-4" />
@@ -207,96 +225,123 @@ export function ReceiverLinks({
           onFocus={(e) => e.target.select()}
         />
       )}
-      <section className="space-y-3 rounded-xl border bg-card p-4">
-        <h3 className="font-semibold">
-          {en ? "Production · separate links per school" : "الإنتاج · روابط مستقلة لكل مدرسة وفرع"}
-        </h3>
-        <p>
-          {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
-          {!canManage || merchant.isError
-            ? en
-              ? "Unavailable"
-              : "تعذّر التحقق"
-            : merchant.isLoading
-              ? "…"
-              : group?.testedAt
-                ? fmt(group.testedAt) +
-                  " · " +
-                  (group.ok ? (en ? "Passed" : "ناجح") : en ? "Failed" : "لم ينجح")
-                : en
-                  ? "No test yet"
-                  : "لم يُجرَ بعد"}
-        </p>
-        {schools.map((s) => {
-          const p = canManage
-            ? merchant.data?.profiles.find((m) => m.schoolId === s.id)
-            : undefined;
-          const gatewayId = p?.gatewayId;
-          const available =
-            gatewayId &&
-            canManage &&
-            !merchant.isError &&
-            p?.receiverReady &&
-            p.verified &&
-            p.ok &&
-            group?.ok &&
-            p.productId === group.productId;
-          return (
-            <article key={s.id} className="space-y-2 border-t pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>{s.name}</strong>
-                <span className="text-xs text-muted-foreground">
-                  {merchant.isLoading
-                    ? "…"
-                    : !canManage || merchant.isError
-                      ? en
-                        ? "Status unavailable"
-                        : "تعذّر تحديد الحالة"
-                      : !p
+      {sandbox ? (
+        <section className="space-y-3 rounded-xl border bg-card p-4">
+          <h3 className="font-semibold">
+            {en ? "Sandbox · group connection" : "الاختبار · اتصال المجموعة"}
+          </h3>
+          <p>
+            {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
+            {sandbox.gateway?.last_test_at
+              ? fmt(sandbox.gateway.last_test_at) +
+                " · " +
+                (sandbox.gateway.last_test_ok ? t("cpay.verified") : t("cpay.failed"))
+              : en
+                ? "No test yet"
+                : "لم يُجرَ بعد"}
+          </p>
+          {children}
+          <p>
+            {en
+              ? "Production links are managed separately in Rikaz production."
+              : "تُدار روابط الإنتاج لكل مدرسة وفرع من ركاز الإنتاج فقط."}
+          </p>
+          <p className="text-xs text-muted-foreground">{t("cpay.receiverNote")}</p>
+        </section>
+      ) : (
+        <section className="space-y-3 rounded-xl border bg-card p-4">
+          <h3 className="font-semibold">
+            {en
+              ? "Production · separate links per school"
+              : "الإنتاج · روابط مستقلة لكل مدرسة وفرع"}
+          </h3>
+          <p>
+            {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
+            {!canManage || merchant.isError
+              ? en
+                ? "Unavailable"
+                : "تعذّر التحقق"
+              : merchant.isLoading
+                ? "…"
+                : group?.testedAt
+                  ? fmt(group.testedAt) +
+                    " · " +
+                    (group.ok ? (en ? "Passed" : "ناجح") : en ? "Failed" : "لم ينجح")
+                  : en
+                    ? "No test yet"
+                    : "لم يُجرَ بعد"}
+          </p>
+          {schools.map((s) => {
+            const p = canManage
+              ? merchant.data?.profiles.find((m) => m.schoolId === s.id)
+              : undefined;
+            const gatewayId = p?.gatewayId;
+            const available =
+              gatewayId &&
+              canManage &&
+              !merchant.isError &&
+              p?.receiverReady &&
+              p.verified &&
+              p.ok &&
+              group?.ok &&
+              p.productId === group.productId;
+            return (
+              <article key={s.id} className="space-y-2 border-t pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <strong>{s.name}</strong>
+                  <span className="text-xs text-muted-foreground">
+                    {merchant.isLoading
+                      ? "…"
+                      : !canManage || merchant.isError
                         ? en
-                          ? "Merchant not configured"
-                          : "لم يُضف تاجر"
-                        : !available
+                          ? "Status unavailable"
+                          : "تعذّر تحديد الحالة"
+                        : !p
                           ? en
-                            ? "Production links not ready"
-                            : "روابط الإنتاج غير جاهزة"
-                          : p.enabled
+                            ? "Merchant not configured"
+                            : "لم يُضف تاجر"
+                          : !available
                             ? en
-                              ? "Payment enabled"
-                              : "الدفع مفعّل"
-                            : en
-                              ? "Payment off"
-                              : "الدفع متوقف"}
-                </span>
-              </div>
-              {p && (
-                <p dir="ltr" className="text-xs">
-                  Merchant ID · {p.merchantId}
-                </p>
-              )}
-              {available && p && (
-                <div className="grid gap-2 lg:grid-cols-2">
-                  {["webhook", "callback"].map((route) =>
-                    link(
-                      route + " · " + s.name,
-                      CPAY_RECEIVER_ORIGIN +
-                        "/api/public/payments/" +
-                        route +
-                        "?cpay=" +
-                        encodeURIComponent(gatewayId),
-                    ),
-                  )}
+                              ? "Production links not ready"
+                              : "روابط الإنتاج غير جاهزة"
+                            : p.enabled
+                              ? en
+                                ? "Payment enabled"
+                                : "الدفع مفعّل"
+                              : en
+                                ? "Payment off"
+                                : "الدفع متوقف"}
+                  </span>
                 </div>
-              )}
-            </article>
-          );
-        })}
-        <p className="text-xs text-muted-foreground">
-          {en
-            ? "Live URLs require a verified connection, merchant proof and a ready production receiver. Never register Sandbox links for live payments."
-            : "تظهر روابط الإنتاج بعد التحقق من الاتصال والتاجر وجاهزية مستقبل الإنتاج. لا تستخدم روابط الاختبار للتحصيل الحقيقي."}
-        </p>
-      </section>
+                {p && (
+                  <p dir="ltr" className="text-xs">
+                    Merchant ID · {p.merchantId}
+                  </p>
+                )}
+                {available && p && (
+                  <div className="grid gap-2 lg:grid-cols-2">
+                    {["webhook", "callback"].map((route) =>
+                      link(
+                        route + " · " + s.name,
+                        CPAY_RECEIVER_ORIGIN +
+                          "/api/public/payments/" +
+                          route +
+                          "?cpay=" +
+                          encodeURIComponent(gatewayId),
+                      ),
+                    )}
+                  </div>
+                )}
+              </article>
+            );
+          })}
+          <p className="text-xs text-muted-foreground">
+            {en
+              ? "Live URLs require a verified connection, merchant proof and a ready production receiver. Never register Sandbox links for live payments."
+              : "تظهر روابط الإنتاج بعد التحقق من الاتصال والتاجر وجاهزية مستقبل الإنتاج. لا تستخدم روابط الاختبار للتحصيل الحقيقي."}
+          </p>
+        </section>
+      )}
     </div>
   );
 }

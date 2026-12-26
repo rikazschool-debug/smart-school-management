@@ -1639,3 +1639,5 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | C-Pay live profile, inquiry and workspace | Authenticated owner in the organization, via checked server calls | Scoped merchant and school, no secret or checkout URL in list views |
 | C-Pay checkout | Authorized guardian with eligible outstanding request, live readiness and verified enabled merchant | Bound amount and merchant. Signed notice and provider inquiry before collection, no settlement from callback |
 | C-Pay private evidence | Service-only checked RPCs | No direct browser grants on live checks, customers, orders or notices. No financial or integration role granted by this change |
+
+- C-Pay Sandbox group setup and credential rotation require an authenticated organization owner, enabled integrations, the designated test backend and the existing server-only RPCs. Merchant edits use the scoped test mapping and cannot enable collections. Only credential-presence flags reach the browser. Production management and school activation stay separate.
