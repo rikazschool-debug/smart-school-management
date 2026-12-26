@@ -151,12 +151,16 @@ describe("Sandbox group credentials", () => {
       secrets: { secretKey: "rotated", productKey: "", tokenKey: "" },
     };
     const current = { id: "gw-1", revision: 3, config: { environment: "test" }, merchants: [] };
-    state.rpc.mockResolvedValue({ data: { gateways: [current] }, error: null });
+    state.rpc.mockImplementation(async (name: string) => {
+      if (name === "_cpay_workspace") return { data: { gateways: [current] }, error: null };
+      if (name === "_pg_save") return { data: current.id, error: null };
+      throw new Error("Unexpected RPC");
+    });
     state.gateway.mockResolvedValue(saved({ sandboxProductId: 7 }));
     await expect(
       saveSandboxGroup("owner", { ...update, orgId: "foreign" }, local),
     ).rejects.toThrow();
-    await saveSandboxGroup("owner", update, local);
+    await expect(saveSandboxGroup("owner", update, local)).resolves.toEqual({ id: current.id });
     expect(state.encrypt).toHaveBeenCalledExactlyOnceWith(
       { ...keys, secretKey: "rotated" },
       "org-1",
