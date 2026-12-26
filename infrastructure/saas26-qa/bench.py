@@ -4,11 +4,14 @@ from pathlib import Path
 
 assert os.environ.get("GITHUB_REF") == "refs/heads/codex/saas26-pg-isolated"
 assert os.environ["PGHOST"].startswith("/tmp/") and os.environ["PGDATABASE"] == "postgres"
+container=os.environ['NODE_QA_CONTAINER']
+assert container=='rk-synthetic-'+os.environ['GITHUB_RUN_ID']
+docker=['docker','exec','-i','-e','PGUSER=qa_root','-e','PGHOST=/tmp','-e','PGDATABASE=postgres',container]
 def sql(statement):
-    return subprocess.run(["psql","-XqAt","-v","ON_ERROR_STOP=1"],input=statement,text=True,
+    return subprocess.run(docker+["psql","-XqAt","-v","ON_ERROR_STOP=1"],input=statement,text=True,
                           stdout=subprocess.PIPE,check=True).stdout.strip()
 assert sql("show listen_addresses") == ""
-assert sql("show data_directory") == os.environ["PGHOST"]+"/base"
+assert sql("show data_directory") == "/qa/data"
 migration=next(Path("supabase/migrations").glob("20261226161549_*.sql")).read_text()
 sql(Path("infrastructure/saas26-qa/model.sql").read_text())
 sql("""
@@ -47,9 +50,9 @@ select 1 / ((count(*) = 4002)::int) from au_reports;"""}
         for clients in (1,4,8):
             with tempfile.TemporaryDirectory() as d:
                 Path(d,"work.sql").write_text("BEGIN;\n"+stmt+"\nROLLBACK;\n")
-                p=subprocess.run(["pgbench","-n","-c",str(clients),"-j",str(min(4,clients)),
-                      "-M","prepared","-t","35","-f","work.sql","-l"],cwd=d,text=True,check=True,stdout=subprocess.PIPE)
-                samples=[line.split() for f in Path(d).glob("pgbench_log.*") for line in f.read_text().splitlines()]
+                cmd="set -euo pipefail; tmp=$(mktemp -d); cd \"$tmp\"; cat >work.sql; pgbench -n -c "+str(clients)+" -j "+str(min(4,clients))+" -M prepared -t 35 -f work.sql -l 1>&2; cat pgbench_log.*"
+                out=subprocess.run(docker+['bash','-c',cmd],text=True,check=True,input=Path(d,"work.sql").read_text(),stdout=subprocess.PIPE).stdout
+                samples=[line.split() for line in out.splitlines()]
                 assert len(samples)==35*clients and all(r[2].isdigit() for r in samples)
                 times=[int(r[2])/1000 for c in range(clients) for r in [x for x in samples if int(x[0])==c][5:]]
                 assert len(times)==clients*30,(name,clients,len(times))
@@ -76,5 +79,22 @@ assert state()==baseline and sql("select count(*) from pg_trigger where tgname l
 sql("begin;"+migration+"commit;")
 verify()
 exercise("guarded")
+old="""    select c.org_id,c.school_id into tenant,school from public.sf_collections c
+      join public.sf_obligations f on c.student_id=f.student_id and c.school_id=f.school_id
+      where c.id=new.collection_id and f.id=new.obligation_id;
+    ok:=tenant is not null;"""
+new="""    -- Validate both financial parents and the school's owner in one indexed lookup.
+    if exists(select 1 from public.sf_collections c
+      join public.sf_obligations f on c.student_id=f.student_id and c.school_id=f.school_id
+      join public.schools s on s.id=c.school_id and s.org_id=c.org_id
+      where c.id=new.collection_id and f.id=new.obligation_id) then
+      return new;
+    end if;
+    raise exception 'tenant_relation_mismatch' using errcode='23514';"""
+assert migration.count(old)==1
+part=migration.split('create function public._rk_tenant_relation()')[1].split('end $;')[0]
+sql("create or replace function public._rk_tenant_relation()"+part.replace(old,new)+"end $;")
+verify()
+exercise("joined")
 data.update(rollback=True,stableTables=len(baseline),wrongSchoolRejected=True,wrongStudentRejected=True)
 Path("tenant-bench.json").write_text(json.dumps(data,indent=2))

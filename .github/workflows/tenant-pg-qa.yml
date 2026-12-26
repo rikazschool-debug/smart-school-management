@@ -17,13 +17,16 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          bin=/usr/lib/postgresql/17/bin
-          if ! test -x "$bin/pgbench"; then bin=$(find /usr/lib/postgresql -name pgbench | sort -V | tail -1 | xargs dirname); fi
-          export PATH="$bin:$PATH"
-          export PGHOST="$(mktemp -d)" PGDATABASE=postgres
-          initdb -D "$PGHOST/base" --auth-local=trust --auth-host=reject --locale=C -E UTF8
-          pg_ctl -D "$PGHOST/base" -o "-k $PGHOST -c listen_addresses='' -c unix_socket_permissions=0700" -l "$PGHOST/pg.log" -w start
-          trap 'pg_ctl -D "$PGHOST/base" -m fast -w stop' EXIT
+          export PGHOST="$(mktemp -d)" PGDATABASE=postgres PGUSER=qa_root
+          image=supabase/postgres@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00
+          export NODE_QA_CONTAINER="rk-synthetic-$GITHUB_RUN_ID"
+          docker run --name "$NODE_QA_CONTAINER" --network none --user 100:101 --read-only --cap-drop ALL --security-opt no-new-privileges \
+            --memory 1536m --cpus 2 --pids-limit 120 --tmpfs /qa:rw,uid=100,gid=101,mode=0700,size=1024m --tmpfs /tmp:rw,uid=100,gid=101,mode=0700,size=64m \
+            --entrypoint /bin/bash -d "$image" -euc 'umask 077; initdb -D /qa/data -U qa_root --auth-local=trust --auth-host=reject --locale=C -E UTF8 >/dev/null; exec postgres -D /qa/data -k /tmp -c unix_socket_permissions=0700 -c listen_addresses= -c ssl=off'
+          trap 'docker rm -f "$NODE_QA_CONTAINER" >/dev/null' EXIT
+          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$NODE_QA_CONTAINER")" = none
+          for i in {1..40}; do docker exec "$NODE_QA_CONTAINER" pg_isready -U qa_root -h /tmp -d postgres && break; sleep 1; done
+          docker exec "$NODE_QA_CONTAINER" pgbench --version
           python3 infrastructure/saas26-qa/bench.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
