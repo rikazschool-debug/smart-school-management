@@ -10,8 +10,10 @@ const fns = vi.hoisted(() => ({
   save: vi.fn(),
   test: vi.fn(),
   check: vi.fn(),
+  merchant: vi.fn(),
   inquire: vi.fn(),
 }));
+vi.mock("@/lib/cpay-merchant.functions", () => ({ cpayMerchantAdmin: fns.merchant }));
 vi.mock("@/lib/cpay-management.functions", () => ({
   cpayWorkspace: fns.workspace,
   saveCpayConfiguration: fns.save,
@@ -470,6 +472,8 @@ describe("C-Pay management page", () => {
     expect(screen.getByText(/HMAC/)).toBeInTheDocument();
     fireEvent.click(tabs[2]!);
     expect(screen.getByText(/cpay-test\/webhook/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "نسخ بيانات الاختبار لكلاسيرا" })).toBeEnabled();
+    expect(fns.merchant).not.toHaveBeenCalled();
     for (const f of [fns.test, fns.check, fns.save, fns.inquire]) expect(f).not.toHaveBeenCalled();
   });
   it("falls back to an unknown URL section safely", async () => {
@@ -478,5 +482,76 @@ describe("C-Pay management page", () => {
       "aria-selected",
       "true",
     );
+  });
+});
+
+describe("C-Pay pre-registration from production", () => {
+  it("copies fixed test links without a merchant, keys, saving or a network probe", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    fns.workspace.mockResolvedValue({ ...empty, access: "production-read", merchantSetup: true });
+    fns.merchant.mockResolvedValue({ profiles: [] });
+    ui(<Page start="receivers" />);
+    const button = await screen.findByRole("button", { name: "نسخ بيانات الاختبار لكلاسيرا" });
+    const prefix = "https://cpay.kalmalki.com/api/public/payments/cpay-test/";
+    for (const name of ["Webhook", "Callback"]) {
+      fireEvent.click(screen.getByRole("button", { name: "نسخ — " + name }));
+      expect(writeText).toHaveBeenLastCalledWith(prefix + name.toLowerCase());
+    }
+    fireEvent.click(button);
+    expect(writeText).toHaveBeenLastCalledWith(
+      [
+        "C-Pay | Sandbox",
+        "Webhook URL: " + prefix + "webhook",
+        "Callback URL: " + prefix + "callback",
+      ].join("\n"),
+    );
+    fireEvent.click(screen.getByText(/بيانات التاجر للنسخ فقط/));
+    fireEvent.change(screen.getByLabelText("اسم التاجر"), { target: { value: "QA Example" } });
+    fireEvent.change(screen.getByLabelText("البريد الإلكتروني"), {
+      target: { value: "qa@example.invalid" },
+    });
+    fireEvent.change(screen.getByLabelText("رقم الهاتف"), { target: { value: "0000" } });
+    fireEvent.click(button);
+    expect(writeText).toHaveBeenLastCalledWith(
+      [
+        "Merchant Name: QA Example",
+        "Email Address: qa@example.invalid",
+        "Phone Number: 0000",
+        "C-Pay | Sandbox",
+        "Webhook URL: " + prefix + "webhook",
+        "Callback URL: " + prefix + "callback",
+      ].join("\n"),
+    );
+    expect(await screen.findAllByText("لم يُضف تاجر")).toHaveLength(2);
+    expect(fns.save).not.toHaveBeenCalled();
+    expect(fns.check).not.toHaveBeenCalled();
+    expect(fns.merchant).toHaveBeenCalledWith({ data: { orgId: "org-1", action: "list" } });
+  });
+  it("keeps unready URLs out of the view, preserves school scope and rejects unavailable receivers", async () => {
+    fns.workspace.mockResolvedValue({ ...empty, access: "production-read", merchantSetup: true });
+    const profile = {
+      schoolId: "s1",
+      merchantId: 11,
+      productId: 22,
+      ok: true,
+      verified: true,
+      receiverReady: true,
+      gatewayId: "gw1",
+    };
+    fns.merchant.mockResolvedValue({
+      connection: { productId: 22, ok: true },
+      profiles: [profile, { ...profile, schoolId: "s2", gatewayId: "gw2", receiverReady: false }],
+    });
+    fns.check.mockResolvedValue({
+      callback: { reachable: true, confirmed: true, status: 400 },
+      webhook: { reachable: true, confirmed: false, status: 503 },
+      checkedAt: "2026-12-26T09:15:00Z",
+    });
+    ui(<Page start="receivers" />);
+    expect(await screen.findByText(/webhook[?]cpay=gw1/)).toBeInTheDocument();
+    expect(screen.queryByText(/cpay=gw2/)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "التحقق من الوصول الخارجي" }));
+    expect(await screen.findByText(/لم يتم التحقق من المسارين/)).toBeInTheDocument();
   });
 });

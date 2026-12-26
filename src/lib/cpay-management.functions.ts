@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-// All reads require the owner and an identified runtime. Every mutation and probe remains sandbox-only.
+// All reads require the owner and an identified runtime. Mutations remain sandbox-only. Production may check the two fixed public test routes.
 const org = z.object({ orgId: z.string().uuid() });
 const secret = z.string().max(4000);
 
@@ -73,7 +73,14 @@ export const checkCpayReceivers = createServerFn({ method: "POST" })
     });
     if (own.error || own.data !== true) throw new Error("غير مصرح");
     const { getRequest } = await import("@tanstack/react-start/server");
-    const { cpayCheckReceivers } = await import("./cpay-management.server");
+    const { cpayCheckReceivers, cpayWorkspaceRead, probeCpayTestPaths } =
+      await import("./cpay-management.server");
+    if (process.env["RIKAZ_PAYMENT_RUNTIME"] === "production") {
+      const workspace = await cpayWorkspaceRead(context.userId, data.orgId, getRequest().url);
+      if (workspace.access !== "production-read" || !workspace.merchantSetup)
+        throw new Error("غير مصرح");
+      return probeCpayTestPaths();
+    }
     return cpayCheckReceivers(getRequest().url);
   });
 
