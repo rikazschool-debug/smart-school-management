@@ -27,6 +27,7 @@ jobs:
           test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$NODE_QA_CONTAINER")" = none
           for i in {1..40}; do docker exec "$NODE_QA_CONTAINER" pg_isready -U qa_root -h /tmp -d postgres && break; sleep 1; done
           docker exec "$NODE_QA_CONTAINER" pgbench --version
+          python3 infrastructure/saas26-qa/access.py
           python3 infrastructure/saas26-qa/bench.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
