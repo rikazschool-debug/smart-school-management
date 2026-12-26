@@ -92,8 +92,8 @@ new="""    -- Validate both financial parents and the school's owner in one inde
     end if;
     raise exception 'tenant_relation_mismatch' using errcode='23514';"""
 assert migration.count(old)==1
-part=migration.split('create function public._rk_tenant_relation()')[1].split('end $;')[0]
-sql("create or replace function public._rk_tenant_relation()"+part.replace(old,new)+"end $;")
+part=migration.split('create function public._rk_tenant_relation()')[1].split('end $$;')[0]
+sql("create or replace function public._rk_tenant_relation()"+part.replace(old,new)+"end $$;")
 verify()
 exercise("joined")
 data.update(rollback=True,stableTables=len(baseline),wrongSchoolRejected=True,wrongStudentRejected=True)
