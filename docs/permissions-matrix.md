@@ -1639,3 +1639,13 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | C-Pay live profile, inquiry and workspace | Authenticated owner in the organization, via checked server calls | Scoped merchant and school, no secret or checkout URL in list views |
 | C-Pay checkout | Authorized guardian with eligible outstanding request, live readiness and verified enabled merchant | Bound amount and merchant. Signed notice and provider inquiry before collection, no settlement from callback |
 | C-Pay private evidence | Service-only checked RPCs | No direct browser grants on live checks, customers, orders or notices. No financial or integration role granted by this change |
+
+
+### 2026-12-26 — C-Pay V2 refund notification compatibility (review)
+
+| Surface | Authorization and scope | Financial behavior |
+| --- | --- | --- |
+| Sandbox / production EventTypeId 2 webhook | Existing receiver and merchant scope; authenticated raw-body HMAC and TokenKey; verified Payment Inquiry; existing service-only order binding, gateway revision and GUID/hash replay checks | Inquiry status 7 or 13 only, review state; no new receipt, automatic reversal, or refund request |
+| Webhook Timestamp | Accept the existing seconds-only format and the V2 fractional UTC format; validate calendar time without modifying signed body | No authorization expansion or financial change |
+
+No new grants, policies, database migrations, or public routes. Callback HMAC, PaymentStatusId 10-only collection, and MessageTypeId 17/18 and 7/8 remain unchanged per the provider clarification supplied by the owner. Refund retries may repeat a read-only Inquiry; durable replay protects accounting.
