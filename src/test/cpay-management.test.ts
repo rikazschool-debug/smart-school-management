@@ -55,6 +55,7 @@ import {
   cpayGenerateToken,
   cpayRunConnectionTest,
   cpaySaveConfiguration,
+  saveSandboxGroup,
   cpayWorkspaceRead,
 } from "@/lib/cpay-management.server";
 
@@ -109,6 +110,94 @@ beforeEach(() => {
   state.rpc.mockResolvedValue({ data: "gw-1", error: null });
 });
 
+describe("Sandbox group credentials", () => {
+  const fresh = { orgId: "org-1", gatewayId: null, revision: 0, productId: 7, secrets: keys };
+  it("encrypts once for the group without a merchant and never calls production", async () => {
+    state.rpc.mockResolvedValueOnce({ data: { gateways: [] }, error: null });
+    await expect(saveSandboxGroup("owner", fresh, local)).resolves.toEqual({ id: "gw-1" });
+    expect(state.encrypt).toHaveBeenCalledExactlyOnceWith(keys, "org-1");
+    expect(state.rpc).toHaveBeenLastCalledWith("_pg_save", {
+      _actor: "owner",
+      _org: "org-1",
+      _id: null,
+      _cipher: "fresh-cipher-0123456789abcdef",
+      _config: { ...cpayGatewayConfig(), sandboxProductId: 7 },
+    });
+    expect(JSON.stringify(state.rpc.mock.calls)).not.toContain(keys.secretKey);
+  });
+  it("blocks production, duplicate setup, stale revisions and different products", async () => {
+    await expect(saveSandboxGroup("owner", fresh, "https://app.kalmalki.com")).rejects.toThrow();
+    expect(state.rpc).not.toHaveBeenCalled();
+    const current = {
+      id: "gw-1",
+      revision: 3,
+      config: { environment: "test" },
+      merchants: [{ product_id: 7 }],
+    };
+    state.rpc.mockResolvedValue({ data: { gateways: [current] }, error: null });
+    for (const x of [
+      fresh,
+      { ...fresh, gatewayId: "gw-1", revision: 2 },
+      { ...fresh, gatewayId: "gw-1", revision: 3, productId: 8 },
+    ])
+      await expect(saveSandboxGroup("owner", x, local)).rejects.toThrow();
+    expect(state.encrypt).not.toHaveBeenCalled();
+  });
+  it("retains blank keys on rotation and limits credential changes to the selected group", async () => {
+    const update = {
+      ...fresh,
+      gatewayId: "gw-1",
+      revision: 3,
+      secrets: { secretKey: "rotated", productKey: "", tokenKey: "" },
+    };
+    const current = { id: "gw-1", revision: 3, config: { environment: "test" }, merchants: [] };
+    state.rpc.mockResolvedValue({ data: { gateways: [current] }, error: null });
+    state.gateway.mockResolvedValue(saved({ sandboxProductId: 7 }));
+    await expect(
+      saveSandboxGroup("owner", { ...update, orgId: "foreign" }, local),
+    ).rejects.toThrow();
+    await saveSandboxGroup("owner", update, local);
+    expect(state.encrypt).toHaveBeenCalledExactlyOnceWith(
+      { ...keys, secretKey: "rotated" },
+      "org-1",
+    );
+  });
+  it("authenticates without a merchant only for a saved central product and preserves school checks", async () => {
+    state.gateway.mockResolvedValue(saved({ sandboxProductId: 7 }));
+    state.merchants.mockResolvedValue({ data: [], error: null });
+    const transport = vi.fn<typeof fetch>(async (_url, init) => tokenResponse(init!));
+    await cpayGenerateToken("gw-1", undefined, transport);
+    expect(JSON.parse(String(transport.mock.calls[0]![1]?.body)).ProductId).toBe(7);
+    await expect(cpayGenerateToken("gw-1", "missing", transport)).rejects.toThrow();
+    expect(transport).toHaveBeenCalledTimes(1);
+  });
+  it("saves a merchant through its scoped RPC without re-encrypting or overwriting the central connection", async () => {
+    state.gateway.mockResolvedValue(saved({ sandboxProductId: 7 }));
+    const data = {
+      orgId: "org-1",
+      gatewayId: "gw-1",
+      schoolId: "s1",
+      merchantId: 9,
+      productId: 7,
+      merchantName: "",
+      merchantEmail: "",
+      merchantPhone: "",
+      secrets: { secretKey: "", productKey: "", tokenKey: "" },
+    };
+    await cpaySaveConfiguration("owner", data, local);
+    await expect(
+      cpaySaveConfiguration("owner", { ...data, secrets: keys }, local),
+    ).rejects.toThrow();
+    await expect(
+      cpaySaveConfiguration("owner", { ...data, productId: 8 }, local),
+    ).rejects.toThrow();
+    expect(state.rpc).toHaveBeenCalledExactlyOnceWith(
+      "_cpay_test_merchant_save_v2",
+      expect.objectContaining({ _school: "s1", _gateway: "gw-1", _product: 7, _merchant: 9 }),
+    );
+    expect(state.encrypt).not.toHaveBeenCalled();
+  });
+});
 describe("C-Pay management model", () => {
   it("fits the existing gateway shape, stays Sandbox and can never be activated through the generic path", () => {
     const c = gatewaySchema.parse(cpayGatewayConfig());
@@ -489,6 +578,37 @@ describe("C-Pay management SQL on the installed migrations", () => {
     await db.close();
   });
 
+  it("isolates group keys and two merchants using the existing Sandbox RPCs", async () => {
+    await db.exec("begin");
+    try {
+      const sql = "select public._pg_save($1,$2,null,$3::jsonb,$4) as id";
+      const cipher = "cipher-0123456789-abcdefgh";
+      const created = await one<{ id: string }>(sql, [
+        owner,
+        org,
+        config({ sandboxProductId: 7 }),
+        cipher,
+      ]);
+      const merchant = "select public._cpay_test_merchant_save_v2($1,$2,$3,$4,7,'','','')";
+      for (const [sid, mid] of [
+        [school, 11],
+        [school2, 12],
+      ])
+        await db.query(merchant, [owner, created.id, sid, mid]);
+      expect(
+        await one("select count(*)::int as n from cpay_test_merchants where gateway_id=$1", [
+          created.id,
+        ]),
+      ).toEqual({ n: 2 });
+      expect(
+        await one("select credential_cipher,revision from pg_gateways where id=$1", [created.id]),
+      ).toEqual({ credential_cipher: cipher, revision: 1 });
+      expect(await one("select count(*)::int as n from pg_school_gateways")).toEqual({ n: 0 });
+      await expect(db.query(merchant, [owner, created.id, id(20), 13])).rejects.toThrow();
+    } finally {
+      await db.exec("rollback");
+    }
+  });
   let gateway = "";
   it("the owner saves a Sandbox setup with its first merchant, audited, without enabling any school", async () => {
     gateway = (await save()).rows[0]!.v;

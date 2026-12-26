@@ -17,7 +17,8 @@ const ar: Record<string, string> = {
   "cpay.branch": "فرع",
   "cpay.environmentLabel": "البيئة",
   "cpay.saveFailed": "تعذّر حفظ الإعداد؛ راجع الحقول",
-  "cpay.testNeeds": "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey وربط تاجر.",
+  "cpay.testNeeds":
+    "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey مع معرّف المنتج.",
   "cpay.notChecked": "لم يُفحص بعد",
   "cpay.copyFailed": "تعذّر النسخ؛ انسخ الرابط يدويًا",
   "cpay.inquiryFailed": "تعذّر تنفيذ الاستعلام",
@@ -156,7 +157,7 @@ const en: Record<string, string> = {
   "cpay.environmentLabel": "Environment",
   "cpay.saveFailed": "Could not save; review the fields",
   "cpay.testNeeds":
-    "The connection test opens after SecretKey, the product HMAC key and TokenKey are saved and a merchant is linked.",
+    "The connection test opens after SecretKey, the product HMAC key and TokenKey are saved with a product ID.",
   "cpay.notChecked": "Not checked yet",
   "cpay.copyFailed": "Copy failed; copy the URL manually",
   "cpay.inquiryFailed": "Inquiry could not run",
