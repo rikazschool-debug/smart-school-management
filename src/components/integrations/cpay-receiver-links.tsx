@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import {
   CPAY_CALLBACK_URL,
   CPAY_WEBHOOK_URL,
-  CPAY_RECEIVER_ORIGIN,
+  cpayGroupLinks,
   type CpayWorkspaceData,
 } from "@/lib/cpay-management";
 import { checkCpayReceivers } from "@/lib/cpay-management.functions";
@@ -26,8 +26,12 @@ export function ReceiverLinks({
   orgId,
   schools,
   canManage,
+  sandbox,
+  children,
 }: {
   canManage: boolean;
+  sandbox: { gateway: CpayWorkspaceData["gateways"][number] | undefined } | undefined;
+  children?: React.ReactNode;
   orgId: string;
   schools: CpayWorkspaceData["schools"];
 }) {
@@ -40,18 +44,37 @@ export function ReceiverLinks({
   const merchant = useQuery({
     queryKey: ["cpay-merchant", orgId],
     queryFn: () => list({ data: { orgId, action: "list" } }),
-    enabled: canManage,
+    enabled: canManage && !sandbox,
     gcTime: 0,
     retry: false,
   });
   const health = useQuery({
-    queryKey: ["cpay-test-paths", orgId],
+    queryKey: ["cpay-test-paths", orgId, !!sandbox],
     queryFn: () => check({ data: { orgId } }),
     enabled: false,
     retry: false,
   });
   const status = health.isError || health.isFetching ? undefined : health.data;
-  const group = canManage ? merchant.data?.connection : undefined;
+  const group = canManage && !sandbox ? merchant.data?.connection : undefined;
+  const rows = schools.map((school) => {
+    const profile =
+      canManage && !merchant.isError
+        ? merchant.data?.profiles.find((m) => m.schoolId === school.id)
+        : undefined;
+    const verified = !!(
+      group?.ok &&
+      profile?.gatewayId &&
+      profile.receiverReady &&
+      profile.verified &&
+      profile.ok &&
+      profile.productId === group.productId
+    );
+    return { school, profile, verified };
+  });
+  const live =
+    !sandbox && !merchant.isFetching && rows.some((row) => row.verified)
+      ? cpayGroupLinks(orgId)
+      : undefined;
   const https = status?.callback.reachable && status.webhook.reachable;
   const ready = status?.callback.confirmed && status.webhook.confirmed;
   async function copy(text: string) {
@@ -64,15 +87,37 @@ export function ReceiverLinks({
       toast.error(t("cpay.copyFailed"));
     }
   }
-  function link(label: string, value: string) {
+  function link(label: string, value: string, production = false) {
     return (
       <div className="min-w-0 space-y-2 rounded-lg border bg-card p-3" key={label}>
         <div className="flex items-center justify-between gap-2">
           <strong dir="ltr">{label}</strong>
+          {sandbox && (
+            <span className="text-xs">
+              {!status
+                ? t("cpay.notChecked")
+                : status[label === "Callback" ? "callback" : "webhook"].reachable
+                  ? t("cpay.reachable")
+                  : t("cpay.unreachable")}
+            </span>
+          )}
+          {sandbox && status && (
+            <span className="text-xs">
+              {status[label === "Callback" ? "callback" : "webhook"].status}
+            </span>
+          )}
           <Button
             size="sm"
             variant="outline"
-            aria-label={t("cpay.copy") + " — " + label}
+            aria-label={
+              t("cpay.copy") +
+              " — " +
+              (production
+                ? (en ? "Production " : "الإنتاج ") + label
+                : sandbox
+                  ? label.toLowerCase()
+                  : label)
+            }
             onClick={() => void copy(value)}
           >
             <Copy className="size-4" />
@@ -88,6 +133,108 @@ export function ReceiverLinks({
   const unknown = en ? "Not checked" : "لم يُفحص";
   return (
     <div className="space-y-4 text-sm">
+      {!sandbox && (
+        <section
+          className="space-y-3 rounded-xl border bg-card p-4"
+          aria-labelledby="cpay-live-group"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="font-semibold" id="cpay-live-group">
+              {en
+                ? "Production · one pair of URLs for the group"
+                : "الإنتاج · رابطان لجميع مدارس المجموعة"}
+            </h3>
+            {live && (
+              <Button
+                onClick={() =>
+                  void copy(
+                    [
+                      "C-Pay | Production",
+                      "Webhook URL: " + live.WebhookUrl,
+                      "Callback URL: " + live.CallbackUrl,
+                    ].join("\n"),
+                  )
+                }
+              >
+                <Copy className="size-4" />
+                {en ? "Copy both production URLs" : "نسخ رابطَي الإنتاج للمجموعة"}
+              </Button>
+            )}
+          </div>
+          <p>
+            {en
+              ? "All schools use the same Webhook and Callback. Each school can turn payments on or off separately."
+              : "كل المدارس والفروع تستخدم نفس رابطَي Webhook وCallback. تفعيل الدفع أو إيقافه مستقل لكل مدرسة."}
+          </p>
+          <p>
+            {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
+            {!canManage || merchant.isError
+              ? en
+                ? "Unavailable"
+                : "تعذّر التحقق"
+              : merchant.isLoading
+                ? "…"
+                : group?.testedAt
+                  ? fmt(group.testedAt) +
+                    " · " +
+                    (group.ok ? (en ? "Passed" : "ناجح") : en ? "Failed" : "لم ينجح")
+                  : en
+                    ? "No test yet"
+                    : "لم يُجرَ بعد"}
+          </p>
+          {live ? (
+            <div className="grid gap-3 lg:grid-cols-2">
+              {link("Webhook", live.WebhookUrl, true)}
+              {link("Callback", live.CallbackUrl, true)}
+            </div>
+          ) : (
+            <p className="text-muted-foreground text-xs" role="status">
+              {en
+                ? "Production URLs are unavailable until the group connection, a merchant and the live receiver are verified. Do not use test URLs for collection."
+                : "روابط الإنتاج غير متاحة حتى التحقق من اتصال المجموعة وتاجر واحد على الأقل وجاهزية مستقبل الإنتاج. لا تستخدم روابط الاختبار للتحصيل."}
+            </p>
+          )}
+          <h4 className="font-semibold">
+            {en ? "Payment status by school" : "حالة الدفع لكل مدرسة وفرع"}
+          </h4>
+          {rows.map(({ school, profile, verified }) => (
+            <article
+              key={school.id}
+              className="flex flex-wrap items-center justify-between gap-2 border-t pt-3"
+            >
+              <strong>{school.name}</strong>
+              {profile && (
+                <span dir="ltr" className="text-xs">
+                  Merchant ID · {profile.merchantId}
+                </span>
+              )}
+              <span className="text-xs text-muted-foreground">
+                {merchant.isFetching
+                  ? "…"
+                  : !canManage || merchant.isError
+                    ? en
+                      ? "Status unavailable"
+                      : "تعذّر تحديد الحالة"
+                    : !profile
+                      ? en
+                        ? "Merchant not configured"
+                        : "لم يُضف تاجر"
+                      : !verified
+                        ? en
+                          ? "Verification incomplete"
+                          : "التحقق غير مكتمل"
+                        : profile.enabled
+                          ? en
+                            ? "Payment enabled"
+                            : "الدفع مفعّل"
+                          : en
+                            ? "Payment off"
+                            : "الدفع متوقف"}
+              </span>
+            </article>
+          ))}
+        </section>
+      )}
       <section className="space-y-4 rounded-xl border border-primary/30 bg-primary/5 p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h3 className="font-semibold">
@@ -207,96 +354,30 @@ export function ReceiverLinks({
           onFocus={(e) => e.target.select()}
         />
       )}
-      <section className="space-y-3 rounded-xl border bg-card p-4">
-        <h3 className="font-semibold">
-          {en ? "Production · separate links per school" : "الإنتاج · روابط مستقلة لكل مدرسة وفرع"}
-        </h3>
-        <p>
-          {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
-          {!canManage || merchant.isError
-            ? en
-              ? "Unavailable"
-              : "تعذّر التحقق"
-            : merchant.isLoading
-              ? "…"
-              : group?.testedAt
-                ? fmt(group.testedAt) +
-                  " · " +
-                  (group.ok ? (en ? "Passed" : "ناجح") : en ? "Failed" : "لم ينجح")
-                : en
-                  ? "No test yet"
-                  : "لم يُجرَ بعد"}
-        </p>
-        {schools.map((s) => {
-          const p = canManage
-            ? merchant.data?.profiles.find((m) => m.schoolId === s.id)
-            : undefined;
-          const gatewayId = p?.gatewayId;
-          const available =
-            gatewayId &&
-            canManage &&
-            !merchant.isError &&
-            p?.receiverReady &&
-            p.verified &&
-            p.ok &&
-            group?.ok &&
-            p.productId === group.productId;
-          return (
-            <article key={s.id} className="space-y-2 border-t pt-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>{s.name}</strong>
-                <span className="text-xs text-muted-foreground">
-                  {merchant.isLoading
-                    ? "…"
-                    : !canManage || merchant.isError
-                      ? en
-                        ? "Status unavailable"
-                        : "تعذّر تحديد الحالة"
-                      : !p
-                        ? en
-                          ? "Merchant not configured"
-                          : "لم يُضف تاجر"
-                        : !available
-                          ? en
-                            ? "Production links not ready"
-                            : "روابط الإنتاج غير جاهزة"
-                          : p.enabled
-                            ? en
-                              ? "Payment enabled"
-                              : "الدفع مفعّل"
-                            : en
-                              ? "Payment off"
-                              : "الدفع متوقف"}
-                </span>
-              </div>
-              {p && (
-                <p dir="ltr" className="text-xs">
-                  Merchant ID · {p.merchantId}
-                </p>
-              )}
-              {available && p && (
-                <div className="grid gap-2 lg:grid-cols-2">
-                  {["webhook", "callback"].map((route) =>
-                    link(
-                      route + " · " + s.name,
-                      CPAY_RECEIVER_ORIGIN +
-                        "/api/public/payments/" +
-                        route +
-                        "?cpay=" +
-                        encodeURIComponent(gatewayId),
-                    ),
-                  )}
-                </div>
-              )}
-            </article>
-          );
-        })}
-        <p className="text-xs text-muted-foreground">
-          {en
-            ? "Live URLs require a verified connection, merchant proof and a ready production receiver. Never register Sandbox links for live payments."
-            : "تظهر روابط الإنتاج بعد التحقق من الاتصال والتاجر وجاهزية مستقبل الإنتاج. لا تستخدم روابط الاختبار للتحصيل الحقيقي."}
-        </p>
-      </section>
+      {sandbox && (
+        <section className="space-y-3 rounded-xl border bg-card p-4">
+          <h3 className="font-semibold">
+            {en ? "Sandbox · group connection" : "الاختبار · اتصال المجموعة"}
+          </h3>
+          <p>
+            {en ? "Last group authentication" : "آخر اختبار اتصال للمجموعة"} ·{" "}
+            {sandbox.gateway?.last_test_at
+              ? fmt(sandbox.gateway.last_test_at) +
+                " · " +
+                (sandbox.gateway.last_test_ok ? t("cpay.verified") : t("cpay.failed"))
+              : en
+                ? "No test yet"
+                : "لم يُجرَ بعد"}
+          </p>
+          {children}
+          <p>
+            {en
+              ? "All schools in the group share two live URLs, managed in Rikaz production."
+              : "رابطا الإنتاج موحّدان لجميع مدارس المجموعة، وتتم إدارتهما في ركاز الإنتاج فقط."}
+          </p>
+          <p className="text-xs text-muted-foreground">{t("cpay.receiverNote")}</p>
+        </section>
+      )}
     </div>
   );
 }

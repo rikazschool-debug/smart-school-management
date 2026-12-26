@@ -278,30 +278,11 @@ export function MerchantPanel({ orgId, schools }: Props) {
                     ? "Payments off"
                     : "الدفع متوقف"}
               </strong>
-              {saved.gatewayId &&
-                (["webhook", "callback"] as const).map((route) => (
-                  <label key={route} className="block">
-                    {route}{" "}
-                    <input
-                      className="w-full"
-                      dir="ltr"
-                      readOnly
-                      value={
-                        "https://cpay.kalmalki.com/api/public/payments/" +
-                        route +
-                        "?cpay=" +
-                        saved.gatewayId
-                      }
-                    />
-                  </label>
-                ))}
-              {!saved.receiverReady && (
-                <p>
-                  {en
-                    ? "Production receiver pending independent verification."
-                    : "مستقبل الإنتاج ينتظر فحص الجاهزية. لا تُرسل هذه الروابط قبل اعتماده."}
-                </p>
-              )}
+              <p className="text-xs text-muted-foreground">
+                {en
+                  ? "Use the group's shared Webhook and Callback in Receiver links."
+                  : "ستجد رابطَي Webhook وCallback الموحّدين للمجموعة في تبويب «روابط الاستقبال»."}
+              </p>
               {!saved.verified && saved.ok && saved.checkout && (
                 <form
                   className="space-y-2"

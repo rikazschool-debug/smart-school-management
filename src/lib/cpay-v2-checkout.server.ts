@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CPAY_API_ORIGIN, CPAY_RECEIVER_ORIGIN } from "./cpay-management";
+import { CPAY_API_ORIGIN, cpayGroupLinks } from "./cpay-management";
 import { cpayVerify, cpaySign } from "./cpay-test.server";
 import { initiateRequest, paymentMethodsRequest } from "./cpay-v2-contract.server";
 
@@ -111,11 +111,9 @@ export async function createCpayCheckout(
     if (url.origin !== CPAY_API_ORIGIN) throw new Error("cpay_pin");
     let body = request.options.body;
     if (step === "initiate" && route.environment === "production") {
-      const base = CPAY_RECEIVER_ORIGIN + "/api/public/payments/";
       body = JSON.stringify({
         ...JSON.parse(body),
-        WebhookUrl: base + "webhook?cpay=" + scope.gateway,
-        CallbackUrl: base + "callback?cpay=" + scope.gateway,
+        ...cpayGroupLinks(scope.organization),
       });
     }
     const res = await io.transport(origin + url.pathname + url.search, {

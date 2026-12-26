@@ -74,7 +74,13 @@ export async function cpayGenerateToken(
   if (schoolId) query = query.eq("school_id", schoolId);
   const merchants = await query.limit(1);
   const productId = Number((merchants.data?.[0] as Row | undefined)?.["product_id"] ?? 0);
-  if (merchants.error || !Number.isSafeInteger(productId) || productId <= 0)
+  if (merchants.error) throw new Error("تعذّرت قراءة بيانات التاجر");
+  const central = sandboxProduct(g.raw);
+  if (central && productId && central !== productId)
+    throw new Error("منتج التاجر لا يطابق اتصال المجموعة");
+  if (central && !schoolId)
+    return signedCpayAuthentication(central, secretKey, settings, transport, CPAY_API_ORIGIN);
+  if (!Number.isSafeInteger(productId) || productId <= 0)
     throw new Error("اربط تاجر C-Pay بمدرسة أولًا");
   return signedCpayAuthentication(productId, secretKey, settings, transport, CPAY_API_ORIGIN);
 }
@@ -213,7 +219,11 @@ export async function cpayWorkspaceRead(
   const bound = process.env["CPAY_TEST_GATEWAY_ID"];
   for (const g of data.gateways) {
     try {
-      const c = (await cpayGateway(g.id)).credentials;
+      const sandbox = await cpayGateway(g.id);
+      if (sandbox.row.org_id !== orgId) throw new Error("غير مصرح");
+      const id = sandboxProduct(sandbox.raw);
+      if (id) g.sandboxProductId = id;
+      const c = sandbox.credentials;
       const legacyIncoming = text(c["incomingKey"]);
       const legacyOutgoing = text(c["outgoingKey"]);
       g.credentials = {
@@ -246,6 +256,81 @@ export type CpaySaveInput = {
   merchantPhone: string;
   secrets: { secretKey: string; productKey: string; tokenKey: string };
 };
+type SandboxGroup = Pick<CpaySaveInput, "orgId" | "gatewayId" | "productId" | "secrets"> & {
+  revision: number;
+};
+
+function sandboxProduct(raw: Row) {
+  const id = Number(raw["sandboxProductId"]);
+  return Number.isSafeInteger(id) && id > 0 ? id : undefined;
+}
+
+// Use the existing owner-checked test RPCs. No production merchant endpoints or live credentials.
+export async function validateSandboxTarget(
+  actor: string,
+  input: Pick<SandboxGroup, "orgId" | "gatewayId" | "productId">,
+  url: string,
+) {
+  cpayTestEnvironment(url);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const r = await supabaseAdmin.rpc(
+    "_cpay_workspace" as never,
+    { _actor: actor, _org: input.orgId } as never,
+  );
+  const gs = (r.data as CpayWorkspaceData | null)?.gateways;
+  if (r.error || !Array.isArray(gs) || gs.length > 1 || (gs[0]?.id ?? null) !== input.gatewayId)
+    throw new Error("تعذّر تحديد اتصال المجموعة. حدّث الصفحة قبل الحفظ.");
+  const g = gs[0];
+  if (
+    g &&
+    (g.config.environment !== "test" ||
+      g.merchants.some((m) => Number(m.product_id) !== input.productId))
+  )
+    throw new Error("معرّف المنتج لا يطابق تجار المجموعة");
+  return g;
+}
+
+export async function saveSandboxGroup(actor: string, input: SandboxGroup, url: string) {
+  const current = await validateSandboxTarget(actor, input, url);
+  if ((current?.revision ?? 0) !== input.revision || current?.merchants.some((m) => m.active))
+    throw new Error("تغيّرت إعدادات المجموعة أو يوجد تاجر نشط. حدّث الصفحة.");
+  const old = input.gatewayId ? await cpayGateway(input.gatewayId) : null;
+  if (
+    old &&
+    (old.row.org_id !== input.orgId ||
+      old.row.revision !== input.revision ||
+      (sandboxProduct(old.raw) ?? input.productId) !== input.productId)
+  )
+    throw new Error("تعذّر تأكيد اتصال المجموعة");
+  const prev = old?.credentials ?? {};
+  const incoming = text(prev["incomingKey"]);
+  const keys = {
+    secretKey: input.secrets.secretKey.trim() || text(prev["secretKey"]),
+    productKey:
+      input.secrets.productKey.trim() ||
+      text(prev["productKey"]) ||
+      (incoming === prev["outgoingKey"] ? incoming : ""),
+    tokenKey: input.secrets.tokenKey.trim() || text(prev["tokenKey"]),
+  };
+  if (!Object.values(input.secrets).some((v) => v.trim()) || !Object.values(keys).every(Boolean))
+    throw new Error("أكمل مفاتيح اتصال المجموعة قبل الحفظ");
+  const { encryptCredentials } = await import("./payment-gateway.server");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const result: { error: unknown; data: unknown } = await supabaseAdmin.rpc(
+    "_pg_save" as never,
+    {
+      _actor: actor,
+      _org: input.orgId,
+      _id: input.gatewayId,
+      _config: { ...cpayGatewayConfig(), sandboxProductId: input.productId },
+      _cipher: await encryptCredentials(keys, input.orgId),
+    } as never,
+  );
+  if (result.error || typeof result.data !== "string" || !result.data)
+    throw new Error("تعذّر حفظ الاتصال. تحقق من الصلاحية والطلبات المعلقة.");
+  return { id: String(result.data) };
+}
+
 export async function cpaySaveConfiguration(
   actor: string,
   input: CpaySaveInput,
@@ -258,6 +343,28 @@ export async function cpaySaveConfiguration(
   if (input.gatewayId) {
     const g = await cpayGateway(input.gatewayId);
     if (g.row.org_id !== input.orgId) throw new Error("غير مصرح");
+    const central = sandboxProduct(g.raw);
+    if (central) {
+      if (central !== input.productId || Object.values(input.secrets).some(Boolean))
+        throw new Error("تُدار مفاتيح المنتج من اتصال المجموعة فقط");
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const merchant = await supabaseAdmin.rpc(
+        "_cpay_test_merchant_save_v2" as never,
+        {
+          _actor: actor,
+          _gateway: input.gatewayId,
+          _school: input.schoolId,
+          _merchant: input.merchantId,
+          _product: central,
+          _name: input.merchantName,
+          _email: input.merchantEmail,
+          _phone: input.merchantPhone,
+        } as never,
+      );
+      if (merchant.error)
+        throw new Error("تعذّر حفظ التاجر. تحقق من المدرسة وعدم تكرار المعرّف أو وجود طلب مرتبط.");
+      return { id: input.gatewayId };
+    }
     previous = g.credentials;
     cipher = g.row.credential_cipher;
   }

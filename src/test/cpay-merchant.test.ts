@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { cpaySign } from "@/lib/cpay-test.server";
-import { approvedCpayOrigin, manageCpayMerchant } from "@/lib/cpay-merchant.server";
+import { approvedCpayOrigin, manageCpayMerchant, liveCpayGroup } from "@/lib/cpay-merchant.server";
 import * as cpayTransport from "@/lib/cpay-management.server";
 import { signedCpayAuthentication } from "@/lib/cpay-management.server";
 const f = vi.hoisted(() => ({ rpc: vi.fn(), from: vi.fn() }));
@@ -79,6 +79,59 @@ beforeEach(() => {
   });
 });
 afterEach(() => vi.unstubAllEnvs());
+it("reads only the encrypted group connection through a verified production profile for that organization", async () => {
+  await expect(liveCpayGroup(org)).rejects.toThrow("cpay_receiver_closed");
+  vi.stubEnv("CPAY_PRODUCTION_API_ORIGIN", "https://cpay.classera.com");
+  vi.stubEnv("CPAY_LIVE_RECEIVER_READY", "1");
+  await manageCpayMerchant("owner", group, url);
+  const profile = {
+    org_id: org,
+    id: crypto.randomUUID(),
+    revision: 2,
+    live_verified_revision: 2,
+    last_payment_test_at: "2026-12-25T03:01:00Z",
+    config: {
+      provider: "cpay",
+      profile: "setup-v1",
+      environment: "production",
+      verification: "unsupported",
+      schoolId: school,
+      merchantId: 341,
+      productId: 123,
+    },
+  };
+  const query = {
+    select: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockReturnThis(),
+    not: vi.fn().mockReturnThis(),
+    data: [profile],
+  };
+  f.from.mockReturnValue(query);
+  f.rpc.mockResolvedValue({ data: { ...current!, ok: true } });
+  await expect(liveCpayGroup(org)).resolves.toMatchObject({
+    productId: 123,
+    productKey: group.productKey,
+    tokenKey: group.tokenKey,
+  });
+  expect(query.eq).toHaveBeenCalledWith("org_id", org);
+  expect(f.rpc).toHaveBeenLastCalledWith("_cpay_group_runtime", {
+    _org: org,
+    _gateway: profile.id,
+    _revision: 2,
+  });
+  for (const patch of [
+    { org_id: crypto.randomUUID() },
+    { revision: 3 },
+    { config: { ...profile.config, environment: "test" } },
+    { config: { ...profile.config, productId: 222 } },
+  ]) {
+    query.data = [{ ...profile, ...patch }];
+    await expect(liveCpayGroup(org)).rejects.toThrow();
+  }
+  query.data = [profile];
+  f.rpc.mockResolvedValue({ data: null, error: { message: "blocked" } });
+  await expect(liveCpayGroup(org)).rejects.toThrow("cpay_unverified");
+});
 it("keeps production secrets and merchant contact encrypted, authenticates the scope and never passes keys to the browser", async () => {
   await expect(manageCpayMerchant("owner", item, url)).rejects.toThrow();
   await manageCpayMerchant("owner", group, url);

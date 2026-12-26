@@ -10,7 +10,8 @@ import {
   FlaskConical,
   Pencil,
   Plus,
-  RefreshCw,
+  KeyRound,
+  Building2,
   Save,
   Search,
 } from "lucide-react";
@@ -33,7 +34,6 @@ import {
   type CpayWorkspaceData,
 } from "@/lib/cpay-management";
 import {
-  checkCpayReceivers,
   cpayWorkspace,
   inquireCpayPayment,
   saveCpayConfiguration,
@@ -383,23 +383,23 @@ export function CpayWorkspace({
       )}
       {current === "settings" &&
         (data.access === "sandbox" ? (
-          <Settings orgId={orgId} data={data} />
+          <Settings key={orgId} orgId={orgId} data={data} />
         ) : data.merchantSetup ? (
           <MerchantPanel orgId={orgId} schools={data.schools} />
         ) : (
           <ConnectionReview data={data} />
         ))}
-      {current === "receivers" &&
-        (data.access === "sandbox" ? (
-          <Receivers key={orgId} orgId={orgId} gateway={g} sandbox />
-        ) : (
-          <ReceiverLinks
-            key={orgId}
-            orgId={orgId}
-            schools={data.schools}
-            canManage={!!data.merchantSetup}
-          />
-        ))}
+      {current === "receivers" && (
+        <ReceiverLinks
+          key={orgId + data.access}
+          orgId={orgId}
+          schools={data.schools}
+          canManage={data.access === "sandbox" || !!data.merchantSetup}
+          sandbox={data.access === "sandbox" ? { gateway: g } : undefined}
+        >
+          {data.access === "sandbox" && g && <SavedRegistration gateway={g} />}
+        </ReceiverLinks>
+      )}
       {current === "operations" && <Operations orgId={orgId} data={data} />}
       {current === "reconciliation" && <Reconciliation data={data} />}
       {current === "logs" && <Logs data={data} orgId={orgId} />}
@@ -582,6 +582,7 @@ function ConnectionReview({ data }: { data: CpayWorkspaceData }) {
   );
 }
 function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
+  const en = useLang() === "en";
   const t = useT(),
     qc = useQueryClient(),
     g = data.gateways[0];
@@ -592,35 +593,74 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
   const [busy, setBusy] = useState(false),
     [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
   const set = (k: keyof typeof EMPTY, v: string) => setForm((f) => ({ ...f, [k]: v }));
-  const merchantId = Number(form.merchantId),
-    productId = Number(form.productId);
+  const fixedProduct = g?.sandboxProductId ?? g?.merchants[0]?.product_id;
+  const productId = Number(fixedProduct ?? form.productId);
+  const merchantId = Number(form.merchantId);
+  const dirty = Object.values(secrets).some((k) => k.trim());
+  const canEncrypt = data.runtime?.encryptionReady !== false;
+  const canSaveGroup =
+    canEncrypt &&
+    dirty &&
+    Number.isSafeInteger(productId) &&
+    productId > 0 &&
+    (Object.keys(secrets) as (keyof typeof secrets)[]).every(
+      (k) => !!secrets[k].trim() || g?.credentials?.[k],
+    );
+  function selectSchool(schoolId: string) {
+    const m = g?.merchants.find((item) => item.school_id === schoolId);
+    setForm((f) => ({
+      ...EMPTY,
+      schoolId,
+      productId: f.productId,
+      merchantId: m ? String(m.merchant_id) : "",
+      merchantName: m?.merchant_name ?? "",
+      merchantEmail: m?.merchant_email ?? "",
+      merchantPhone: m?.merchant_phone ?? "",
+    }));
+    setResult(null);
+  }
   const valid =
     !!form.schoolId &&
     Number.isSafeInteger(merchantId) &&
     merchantId > 0 &&
     Number.isSafeInteger(productId) &&
     productId > 0;
-  const save = async () => {
+  const save = async (group = false) => {
+    if (busy || !canEncrypt || (group ? !canSaveGroup : !valid || dirty)) return;
     setBusy(true);
     setResult(null);
     try {
       await saveFn({
-        data: {
-          orgId,
-          gatewayId: g?.id ?? null,
-          schoolId: form.schoolId,
-          merchantId,
-          productId,
-          merchantName: form.merchantName,
-          merchantEmail: form.merchantEmail,
-          merchantPhone: form.merchantPhone,
-          secrets,
-        },
+        data: group
+          ? {
+              action: "group",
+              orgId,
+              gatewayId: g?.id ?? null,
+              revision: g?.revision ?? 0,
+              productId,
+              secrets,
+            }
+          : {
+              orgId,
+              gatewayId: g?.id ?? null,
+              schoolId: form.schoolId,
+              merchantId,
+              productId,
+              merchantName: form.merchantName,
+              merchantEmail: form.merchantEmail,
+              merchantPhone: form.merchantPhone,
+              secrets: NO_SECRETS,
+            },
       });
       setSecrets(NO_SECRETS);
-      setForm(EMPTY);
-      toast.success(t("cpay.saved"));
-      setResult({ ok: true, text: t("cpay.saved") });
+      if (!group) setForm({ ...EMPTY, productId: String(productId) });
+      const msg = group
+        ? en
+          ? "Group keys encrypted. Payments remain disabled."
+          : "حُفظ اتصال المجموعة مشفّرًا دون تفعيل السداد."
+        : t("cpay.saved");
+      toast.success(msg);
+      setResult({ ok: true, text: msg });
       await qc.invalidateQueries({ queryKey: key(orgId) });
     } catch (e) {
       setResult({ ok: false, text: readable(e, t("cpay.saveFailed")) });
@@ -662,7 +702,8 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
         type={props.type ?? "text"}
         inputMode={props.inputMode}
         dir={props.ltr ? "ltr" : undefined}
-        value={form[k]}
+        readOnly={k === "productId" && !!fixedProduct}
+        value={k === "productId" && fixedProduct ? String(fixedProduct) : form[k]}
         onChange={(e) => set(k, e.target.value)}
       />
     </div>
@@ -683,73 +724,70 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
       </p>
     </div>
   );
-  const canTest = !!g && cpayCredentialsReady(g) && g.merchants.length > 0;
+  const canTest =
+    !!g && cpayCredentialsReady(g) && (!!g.sandboxProductId || g.merchants.length > 0);
+  if (data.gateways.length > 1)
+    return (
+      <p role="alert">
+        {en
+          ? "Multiple connections found. Review before editing."
+          : "يوجد أكثر من اتصال. راجع الاتصالات قبل التعديل."}
+      </p>
+    );
   return (
-    <div className="space-y-4">
-      <Panel title={t("cpay.settings")}>
+    <fieldset disabled={busy} className="min-w-0 space-y-4 rounded-xl border bg-card p-4 text-sm">
+      <label className="block" htmlFor="cpay-env">
+        {t("cpay.environmentLabel")}
+        <select id="cpay-env" className={selectCls("w-full")} defaultValue="test">
+          <option value="test">{t("cpay.environment")}</option>
+          <option value="production" disabled>
+            {t("cpay.productionDisabled")}
+          </option>
+        </select>
+      </label>
+      <section className="space-y-3 rounded-xl border border-primary/25 bg-primary/5 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-2 font-bold">
+            <KeyRound size={18} />
+            {en ? "Group API connection" : "اتصال API المركزي للمجموعة"}
+          </h3>
+          <Badge cls={gatewayState(g).cls}>{t(gatewayState(g).k)}</Badge>
+        </div>
+        <p>
+          {en
+            ? "One Sandbox product and key set for all test merchants. No live payments."
+            : "منتج واحد ومفاتيح اختبار مشتركة للمدارس والفروع. لا تستخدم مفاتيح الإنتاج هنا."}
+        </p>
+        {!canEncrypt && (
+          <p role="alert">
+            {en ? "Sandbox encryption is not configured." : "مفتاح تشفير بيئة الاختبار غير مهيأ."}
+          </p>
+        )}
+        {g?.last_test_at && (
+          <p>
+            {en ? "Last connection test" : "آخر اختبار اتصال للمجموعة"} · {fmt(g.last_test_at)}
+          </p>
+        )}
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="space-y-1">
-            <Label htmlFor="cpay-env">{t("cpay.environmentLabel")}</Label>
-            <select
-              id="cpay-env"
-              className={selectCls("w-full")}
-              value="test"
-              onChange={() => undefined}
-            >
-              <option value="test">{t("cpay.environment")}</option>
-              <option value="production" disabled>
-                {t("cpay.productionDisabled")}
-              </option>
-            </select>
-          </div>
-          <div className="space-y-1">
-            <Label htmlFor="cpay-school">{t("cpay.school")}</Label>
-            <select
-              id="cpay-school"
-              className={selectCls("w-full")}
-              value={form.schoolId}
-              onChange={(e) => set("schoolId", e.target.value)}
-            >
-              <option value="">{t("cpay.chooseSchool")}</option>
-              {data.schools.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          {field("merchantId", t("cpay.merchantId"), {
-            ltr: true,
-            inputMode: "numeric",
-          })}
           {field("productId", t("cpay.productId"), {
             ltr: true,
             inputMode: "numeric",
           })}
-          {field("merchantName", t("cpay.merchantName"))}
-          {field("merchantEmail", t("cpay.merchantEmail"), {
-            type: "email",
-            ltr: true,
-            inputMode: "email",
-          })}
-          {field("merchantPhone", t("cpay.merchantPhone"), {
-            type: "tel",
-            ltr: true,
-            inputMode: "tel",
-          })}
-        </div>
-        <div className="mt-4 grid gap-3 border-t border-border pt-4 sm:grid-cols-2">
           {secretField("secretKey")}
           {secretField("productKey")}
           {secretField("tokenKey")}
         </div>
         <p className="mt-2 text-xs text-muted-foreground">{t("cpay.keepSecrets")}</p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Button disabled={busy || !valid} onClick={() => void save()}>
+          <Button disabled={busy || !canSaveGroup} onClick={() => void save(true)}>
             <Save className="size-4" />
-            {busy ? t("cpay.saving") : t("cpay.save")}
+            {busy ? t("cpay.saving") : en ? "Encrypt and save" : "حفظ الاتصال مشفّرًا"}
           </Button>
-          <Button variant="outline" disabled={busy || !canTest} onClick={() => void test()}>
+          <Button
+            variant="outline"
+            disabled={busy || !canTest || dirty}
+            onClick={() => void test()}
+          >
             <FlaskConical className="size-4" />
             {busy ? t("cpay.testing") : t("cpay.test")}
           </Button>
@@ -763,52 +801,87 @@ function Settings({ orgId, data }: { orgId: string; data: CpayWorkspaceData }) {
             {result.text}
           </p>
         )}
-      </Panel>
-      {g && (
-        <Panel title={t("cpay.merchants")}>
-          <MerchantList
-            merchants={g.merchants}
-            onEdit={(m) =>
-              setForm({
-                schoolId: m.school_id,
-                merchantId: String(m.merchant_id),
-                productId: String(m.product_id),
-                merchantName: m.merchant_name ?? "",
-                merchantEmail: m.merchant_email ?? "",
-                merchantPhone: m.merchant_phone ?? "",
-              })
-            }
-          />
-          <p className="mt-3 text-xs text-muted-foreground">{t("cpay.activationNote")}</p>
-        </Panel>
+      </section>
+
+      <h3 className="flex items-center gap-2 font-bold">
+        <Building2 size={18} />
+        {en ? "Merchants by school and branch" : "التجار حسب المدرسة والفرع"}
+      </h3>
+      <div className="grid gap-2 sm:grid-cols-2">
+        {data.schools.map((s) => {
+          const m = g?.merchants.find((x) => x.school_id === s.id);
+          return (
+            <button
+              type="button"
+              key={s.id}
+              onClick={() => selectSchool(s.id)}
+              aria-pressed={form.schoolId === s.id}
+              className="rounded-lg border p-3 text-start aria-pressed:border-primary aria-pressed:bg-muted"
+            >
+              <strong>{s.name}</strong>
+              <span className="block text-xs text-muted-foreground">
+                {m ? "Merchant ID · " + m.merchant_id : en ? "No merchant" : "لم يُضف تاجر"}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <div className="space-y-1">
+          <Label htmlFor="cpay-school">{t("cpay.school")}</Label>
+          <select
+            id="cpay-school"
+            className={selectCls("w-full")}
+            value={form.schoolId}
+            onChange={(e) => selectSchool(e.target.value)}
+          >
+            <option value="">{t("cpay.chooseSchool")}</option>
+            {data.schools.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        {field("merchantId", t("cpay.merchantId"), {
+          ltr: true,
+          inputMode: "numeric",
+        })}
+        {field("merchantName", t("cpay.merchantName"))}
+        {field("merchantEmail", t("cpay.merchantEmail"), {
+          type: "email",
+          ltr: true,
+          inputMode: "email",
+        })}
+        {field("merchantPhone", t("cpay.merchantPhone"), {
+          type: "tel",
+          ltr: true,
+          inputMode: "tel",
+        })}
+      </div>
+
+      {dirty && (
+        <p>{en ? "Save the group keys first." : "احفظ مفاتيح المجموعة أولًا قبل تعديل التاجر."}</p>
       )}
-    </div>
+      <Button disabled={busy || !canEncrypt || !valid || dirty} onClick={() => void save()}>
+        {t("cpay.save")}
+      </Button>
+      <p className="text-xs text-muted-foreground">{t("cpay.activationNote")}</p>
+      {g && <MerchantList merchants={g.merchants} onEdit={(m) => selectSchool(m.school_id)} />}
+    </fieldset>
   );
 }
 
-type Probe = { reachable: boolean; status: number | null };
-function Receivers({
-  orgId,
-  gateway,
-  sandbox,
-}: {
-  orgId: string;
-  gateway: CpayGateway | undefined;
-  sandbox: boolean;
-}) {
-  const t = useT(),
-    fn = useServerFn(checkCpayReceivers);
-  const [busy, setBusy] = useState(false);
+function SavedRegistration({ gateway }: { gateway: CpayGateway }) {
+  const t = useT();
   const [merchantKey, setMerchantKey] = useState("");
-  const [res, setRes] = useState<{
-    callback: Probe;
-    webhook: Probe;
-    checkedAt: string;
-  } | null>(null);
-  const merchants = gateway?.merchants ?? [];
+  const merchants = gateway.merchants;
   const merchant = merchants.find((m) => m.school_id === merchantKey) ?? merchants[0];
-  const registrationComplete =
-    sandbox && !!(merchant?.merchant_name && merchant.merchant_email && merchant.merchant_phone);
+  const registrationComplete = !!(
+    merchant?.merchant_name &&
+    merchant.merchant_email &&
+    merchant.merchant_phone
+  );
   const copy = async (value: string) => {
     try {
       await navigator.clipboard.writeText(value);
@@ -832,115 +905,39 @@ function Receivers({
       ].join("\n"),
     );
   };
-  const run = async () => {
-    if (!sandbox) return;
-    setBusy(true);
-    try {
-      setRes(await fn({ data: { orgId } }));
-    } catch {
-      toast.error(t("cpay.unreachable"));
-    } finally {
-      setBusy(false);
-    }
-  };
-  const row = (k: "callback" | "webhook", url: string) => {
-    const r = res?.[k];
-    return (
-      <div key={k} className="space-y-2 rounded-lg border border-border p-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h4 className="text-sm font-semibold">{t(`cpay.${k}`)}</h4>
-          <Badge cls={!r ? TONE.muted : r.reachable ? TONE.info : TONE.bad}>
-            {!r ? t("cpay.notChecked") : r.reachable ? t("cpay.reachable") : t("cpay.unreachable")}
-          </Badge>
-        </div>
-        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
-          <code
-            dir="ltr"
-            className="block overflow-x-auto whitespace-nowrap rounded-md bg-muted p-2 text-xs"
-          >
-            {url}
-          </code>
-          <Button
-            size="sm"
-            variant="outline"
-            aria-label={`${t("cpay.copy")} — ${k}`}
-            onClick={() => void copy(url)}
-          >
-            <Copy className="size-4" />
-            {t("cpay.copy")}
-          </Button>
-        </div>
-        {r?.reachable && (
-          <p className="text-xs text-muted-foreground">
-            {t("cpay.httpStatus")}: <span dir="ltr">{r.status}</span>
-          </p>
-        )}
-      </div>
-    );
-  };
+
   return (
-    <Panel
-      title={t("cpay.receivers")}
-      action={
-        <Button size="sm" variant="outline" disabled={busy || !sandbox} onClick={() => void run()}>
-          <RefreshCw className="size-4" />
-          {busy ? t("cpay.checking") : t("cpay.checkReceivers")}
-        </Button>
-      }
-    >
-      <div className="space-y-3">
-        {row("callback", CPAY_CALLBACK_URL)}
-        {row("webhook", CPAY_WEBHOOK_URL)}
-      </div>
-      {sandbox ? (
-        <div className="mt-4 rounded-lg border border-border bg-muted/20 p-3">
-          <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-            <div className="space-y-1">
-              <Label htmlFor="cpay-registration-merchant">
-                {t("cpay.merchantForRegistration")}
-              </Label>
-              <select
-                id="cpay-registration-merchant"
-                className={selectCls("w-full")}
-                value={merchant?.school_id ?? ""}
-                onChange={(e) => setMerchantKey(e.target.value)}
-              >
-                {!merchants.length && <option value="">{t("cpay.none")}</option>}
-                {merchants.map((m) => (
-                  <option key={m.school_id} value={m.school_id}>
-                    {m.school_name} — {m.merchant_name || m.merchant_id}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <Button
-              variant="outline"
-              disabled={!registrationComplete}
-              onClick={() => void copyRegistration()}
-            >
-              <Copy className="size-4" />
-              {t("cpay.copyRegistration")}
-            </Button>
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {t(registrationComplete ? "cpay.registrationNote" : "cpay.registrationNeedsMerchant")}
-          </p>
+    <div className="rounded-lg border bg-card p-3">
+      <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <div className="space-y-1">
+          <Label htmlFor="cpay-registration-merchant">{t("cpay.merchantForRegistration")}</Label>
+          <select
+            id="cpay-registration-merchant"
+            className={selectCls("w-full")}
+            value={merchant?.school_id ?? ""}
+            onChange={(e) => setMerchantKey(e.target.value)}
+          >
+            {!merchants.length && <option value="">{t("cpay.none")}</option>}
+            {merchants.map((m) => (
+              <option key={m.school_id} value={m.school_id}>
+                {m.school_name} — {m.merchant_name || m.merchant_id}
+              </option>
+            ))}
+          </select>
         </div>
-      ) : (
-        <p className="mt-3 text-sm text-muted-foreground">{t("cpay.testLinksOnly")}</p>
-      )}
-      {res && (
-        <p className="mt-3 text-xs text-muted-foreground">
-          {t("cpay.time")}: {fmt(res.checkedAt)}
-        </p>
-      )}
-      {!gateway?.receiverBound && (
-        <p className="mt-3 rounded-lg bg-warning/10 p-2 text-xs text-warning-foreground">
-          {t("cpay.notPublished")}
-        </p>
-      )}
-      <p className="mt-3 text-xs text-muted-foreground">{t("cpay.receiverNote")}</p>
-    </Panel>
+        <Button
+          variant="outline"
+          disabled={!registrationComplete}
+          onClick={() => void copyRegistration()}
+        >
+          <Copy className="size-4" />
+          {t("cpay.copyRegistration")}
+        </Button>
+      </div>
+      <p className="mt-2 text-xs text-muted-foreground">
+        {t(registrationComplete ? "cpay.registrationNote" : "cpay.registrationNeedsMerchant")}
+      </p>
+    </div>
   );
 }
 

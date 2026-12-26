@@ -3,7 +3,7 @@ import { registerDict } from "./core";
 const ar: Record<string, string> = {
   "cpay.productionSetup": "اتصال المجموعة · الإنتاج",
   "cpay.setupNotice":
-    "تُحفظ مفاتيح المجموعة مرة واحدة. تفعيل الدفع مستقل لكل مدرسة وفرع، وروابط الاختبار منفصلة.",
+    "اتصال واحد ورابطا استقبال لكل المجموعة. تفعيل الدفع مستقل لكل مدرسة وفرع، وروابط الاختبار منفصلة.",
   "cpay.confirmLiveInquiry": "الاستعلام عن العملية من كلاسيرا وتسجيل السداد إذا تأكدت المطابقة؟",
   "cpay.noLiveOperations": "لا توجد عمليات إنتاجية مسجّلة",
   "cpay.readOnly": "إدارة للقراءة فقط",
@@ -17,7 +17,8 @@ const ar: Record<string, string> = {
   "cpay.branch": "فرع",
   "cpay.environmentLabel": "البيئة",
   "cpay.saveFailed": "تعذّر حفظ الإعداد؛ راجع الحقول",
-  "cpay.testNeeds": "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey وربط تاجر.",
+  "cpay.testNeeds":
+    "يتاح اختبار الاتصال بعد حفظ SecretKey ومفتاح HMAC للمنتج وTokenKey مع معرّف المنتج.",
   "cpay.notChecked": "لم يُفحص بعد",
   "cpay.copyFailed": "تعذّر النسخ؛ انسخ الرابط يدويًا",
   "cpay.inquiryFailed": "تعذّر تنفيذ الاستعلام",
@@ -141,7 +142,7 @@ const ar: Record<string, string> = {
 const en: Record<string, string> = {
   "cpay.productionSetup": "Group connection · Production",
   "cpay.setupNotice":
-    "Check each school’s collection status in Settings. Saving credentials never enables payments. Sandbox URLs are separate.",
+    "One connection and one pair of URLs for the group. Each school controls payments independently. Sandbox URLs are separate.",
   "cpay.confirmLiveInquiry": "Check this order with Classera and record payment if verified?",
   "cpay.noLiveOperations": "No production payments recorded",
   "cpay.readOnly": "Read-only administration",
@@ -156,7 +157,7 @@ const en: Record<string, string> = {
   "cpay.environmentLabel": "Environment",
   "cpay.saveFailed": "Could not save; review the fields",
   "cpay.testNeeds":
-    "The connection test opens after SecretKey, the product HMAC key and TokenKey are saved and a merchant is linked.",
+    "The connection test opens after SecretKey, the product HMAC key and TokenKey are saved with a product ID.",
   "cpay.notChecked": "Not checked yet",
   "cpay.copyFailed": "Copy failed; copy the URL manually",
   "cpay.inquiryFailed": "Inquiry could not run",

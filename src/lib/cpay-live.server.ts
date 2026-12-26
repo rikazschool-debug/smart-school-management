@@ -5,6 +5,7 @@ import {
   approvedCpayOrigin,
   cpayReceiverReady,
   liveCpayGateway,
+  liveCpayGroup,
   liveInquiry,
   pinnedPost,
 } from "./cpay-merchant.server";
@@ -22,7 +23,7 @@ import {
   CPAY_PAYMENT_STATUSES,
 } from "./cpay-test.server";
 import { resolvePaymentUrl } from "./payment-transport.server";
-import { CPAY_RECEIVER_ORIGIN } from "./cpay-management";
+import { CPAY_RECEIVER_ORIGIN, cpayReceiverGroup } from "./cpay-management";
 import type { paymentRequest } from "./payment-gateway.server";
 type RequestRow = Awaited<ReturnType<typeof paymentRequest>>;
 type Bound = Awaited<ReturnType<typeof liveCpayGateway>>;
@@ -249,15 +250,44 @@ export async function liveCpayReceiver(req: Request) {
     if (
       !cpayReceiverReady() ||
       url.origin !== CPAY_RECEIVER_ORIGIN ||
-      url.searchParams.getAll("cpay").length !== 1 ||
       (!callback && (req.method !== "POST" || url.pathname !== "/api/public/payments/webhook"))
     )
       return rejection();
-    const id = z.string().uuid().parse(url.searchParams.get("cpay"));
-    const bound = await liveCpayGateway(id);
-    const key = bound.keys.productKey;
+    const org = cpayReceiverGroup(url.searchParams);
+    const group = await liveCpayGroup(org);
+    const key = group.productKey;
     if (callback) {
       if (!cpayTestCallbackSignature(req, key)) return rejection();
+      // The browser return is informational only. A signed order must still belong
+      // to exactly one request under this group's verified school and revision.
+      const order = String(Number(url.searchParams.get("OrderId")));
+      const matches = await supabaseAdmin
+        .from("pg_requests")
+        .select("org_id,gateway_id,gateway_revision,school_id,transaction_id")
+        .eq("org_id", org)
+        .eq("transaction_id", order)
+        .eq("creation_state" as never, "ready")
+        .in(
+          "gateway_id",
+          group.profiles.map((p) => p.id),
+        )
+        .limit(2);
+      const r = matches.data?.[0];
+      if (
+        matches.error ||
+        matches.data?.length !== 1 ||
+        !r ||
+        r.org_id !== org ||
+        r.transaction_id !== order ||
+        !group.profiles.some(
+          (p) =>
+            p.id === r.gateway_id &&
+            p.revision === r.gateway_revision &&
+            p.config.schoolId === r.school_id &&
+            p.org_id === org,
+        )
+      )
+        return rejection();
       return new Response("تم استلام العودة. تحقق من حالة السداد داخل ركاز.", {
         headers: {
           "Content-Type": "text/plain; charset=utf-8",
@@ -271,7 +301,7 @@ export async function liveCpayReceiver(req: Request) {
       guid = z.string().uuid().parse(h.get("GUID"));
     if (
       h.get("MessageTypeId") !== "17" ||
-      !sameSecret(h.get("TokenKey"), bound.keys.tokenKey) ||
+      !sameSecret(h.get("TokenKey"), group.tokenKey) ||
       !cpayWebhookTimestamp(h.get("Timestamp"))
     )
       return rejection();
@@ -280,18 +310,43 @@ export async function liveCpayReceiver(req: Request) {
     const payload: unknown = JSON.parse(raw);
     const hash = createHash("sha256").update(raw).digest("hex");
     const refund = refundNotificationSchema.safeParse(payload);
+    const payment = notificationSchema.safeParse(payload);
+    const notice = refund.success
+      ? refund.data.RefundInfo
+      : payment.success
+        ? payment.data.PaymentInfo
+        : null;
+    if (!notice || notice.ProductId !== group.productId) return rejection();
+    // Resolve both payment and refund notices by authenticated merchant/product,
+    // never by profile order or a browser-supplied school. Retain PR #41's revision/key checks.
+    const profiles = group.profiles.filter(
+      (profile) =>
+        profile.org_id === org &&
+        profile.config.merchantId === notice.MerchantId &&
+        profile.config.productId === notice.ProductId,
+    );
+    const profile = profiles[0];
+    if (profiles.length !== 1 || !profile) return rejection();
+    const bound = await liveCpayGateway(profile.id);
+    if (
+      bound.org !== org ||
+      bound.row.id !== profile.id ||
+      bound.row.revision !== profile.revision ||
+      bound.row.config.schoolId !== profile.config.schoolId ||
+      bound.row.config.merchantId !== notice.MerchantId ||
+      bound.row.config.productId !== notice.ProductId ||
+      !sameSecret(bound.keys.productKey, key) ||
+      !sameSecret(bound.keys.tokenKey, group.tokenKey)
+    )
+      return rejection();
     if (refund.success) {
-      const notice = refund.data.RefundInfo;
-      if (
-        notice.MerchantId !== bound.row.config.merchantId ||
-        notice.ProductId !== bound.row.config.productId
-      )
-        return rejection();
-      const verified = (await liveInquiry(bound.row, bound.keys, notice.OrderId)).PaymentInfo;
-      const expected = cpayRefundStatus(notice, verified);
-      // The existing RPC checks exact order, gateway revision, invoice, scope and GUID/hash replay.
+      const verified = (await liveInquiry(bound.row, bound.keys, refund.data.RefundInfo.OrderId))
+        .PaymentInfo;
+      const expected = cpayRefundStatus(refund.data.RefundInfo, verified);
+      // The existing RPC verifies exact order, gateway revision, invoice and GUID/hash replay.
       // Only Inquiry statuses 7/13 can reach it on this branch; the original receipt remains intact.
-      const saved = (await result(bound, verified, guid, hash, notice.OrderId)).replay;
+      const saved = (await result(bound, verified, guid, hash, refund.data.RefundInfo.OrderId))
+        .replay;
       if (
         saved?.status !== expected &&
         !(
@@ -302,7 +357,8 @@ export async function liveCpayReceiver(req: Request) {
         return rejection();
       return acknowledgement(guid, key, "{}");
     }
-    const p = notificationSchema.parse(payload).PaymentInfo;
+    if (!payment.success) return rejection();
+    const p = payment.data.PaymentInfo;
     const expected = CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
     if (!expected) return rejection();
     const binding = await result(bound, p, guid, hash, null);
