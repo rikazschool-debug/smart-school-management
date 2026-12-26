@@ -33,6 +33,32 @@ export const notificationSchema = z.object({
   EventTypeId: z.literal(1),
   PaymentInfo: infoSchema,
 });
+/** V2 page 7: a refund event is distinct from PaymentInfo and never authorizes collection. */
+export const refundNotificationSchema = z.object({
+  EventTypeId: z.literal(2),
+  RefundInfo: z
+    .object({
+      OrderId: z.number().int().positive().safe(),
+      ProductId: z.number().int().positive().safe(),
+      MerchantId: z.number().int().positive().safe(),
+      RefundStatusId: z.number().int().positive().safe(),
+      RefundedAmount: amount.positive(),
+      TotalRefundedAmount: amount.positive(),
+    })
+    .refine((p) => p.RefundedAmount <= p.TotalRefundedAmount),
+});
+type RefundInfo = z.infer<typeof refundNotificationSchema>["RefundInfo"];
+
+/** Accept the original seconds-only format and the V2 fractional UTC example, without altering signed bytes. */
+export function cpayWebhookTimestamp(value: string | null) {
+  const match = /^(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})(?:\.\d{1,9} \+0000 UTC)?$/.exec(
+    value ?? "",
+  );
+  if (!match?.[1]) return false;
+  const iso = match[1].replace(" ", "T") + "Z";
+  const date = new Date(iso);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 19) + "Z" === iso;
+}
 export const CPAY_PAYMENT_STATUSES = {
   3: "approved",
   4: "rejected",
@@ -155,6 +181,50 @@ export async function cpayTestCallback(request: Request, settings = cpaySettings
 
 type InquiryResponse = Awaited<ReturnType<typeof cpayTestInquiry>>;
 export type CpayInquiryRunner = (orderId: number) => Promise<InquiryResponse>;
+
+/** RefundStatusId is not PaymentStatusId. Only a signed Inquiry may establish a refund review state. */
+export function cpayRefundStatus(refund: RefundInfo, p: InquiryResponse["PaymentInfo"]) {
+  if (
+    p.OrderId !== refund.OrderId ||
+    p.ProductId !== refund.ProductId ||
+    p.MerchantId !== refund.MerchantId ||
+    p.CurrencyCode !== "SAR" ||
+    refund.TotalRefundedAmount > p.DueAmount ||
+    (p.PaymentStatusId !== 7 && p.PaymentStatusId !== 13)
+  )
+    throw new Error("Refund inquiry mismatch");
+  return CPAY_PAYMENT_STATUSES[p.PaymentStatusId];
+}
+
+async function reconcileTestRefund(
+  refund: RefundInfo,
+  guid: string,
+  hash: string,
+  gatewayId: string,
+  inquire: CpayInquiryRunner,
+) {
+  const p = (await inquire(refund.OrderId)).PaymentInfo;
+  const expected = cpayRefundStatus(refund, p);
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const binding = await supabaseAdmin.rpc("_cpay_test_notification_order", {
+    _gateway: gatewayId,
+    _merchant: p.MerchantId,
+    _invoice: p.InvoiceNo,
+    _guid: guid,
+    _hash: hash,
+  });
+  if (binding.error || !binding.data) throw new Error("Refund binding refused");
+  const bound = binding.data as {
+    order_id: number;
+    replay: { status?: string } | null;
+  };
+  if (bound.order_id !== refund.OrderId) throw new Error("Refund order mismatch");
+  // Existing durable replay and confirmation paths record refund status only. Never call a refund API.
+  if (bound.replay)
+    return bound.replay.status === "refunded" || bound.replay.status === "partially_refunded";
+  const outcome = await cpayApplyVerifiedPayment(p, guid, hash, gatewayId);
+  return outcome.status === expected;
+}
 export async function cpayTestWebhook(
   request: Request,
   settings = cpaySettings(),
@@ -171,7 +241,7 @@ export async function cpayTestWebhook(
   const guid = h.get("GUID") ?? "";
   if (
     !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(guid) ||
-    !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(h.get("TimeStamp") ?? "")
+    !cpayWebhookTimestamp(h.get("TimeStamp"))
   )
     return new Response("Invalid headers", { status: 400 });
   if (
@@ -191,74 +261,91 @@ export async function cpayTestWebhook(
     description = "Invalid Message Type Id";
   } else {
     try {
-      const parsed = notificationSchema.parse(JSON.parse(raw));
-      const p = parsed.PaymentInfo;
-      const expectedStatus =
-        CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
-      if (!expectedStatus) {
-        description = "Unresolved PaymentStatusId";
-      } else {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const binding = await supabaseAdmin.rpc("_cpay_test_notification_order", {
-          _gateway: gatewayId,
-          _merchant: p.MerchantId,
-          _invoice: p.InvoiceNo,
-          _guid: guid,
-          _hash: createHash("sha256").update(raw).digest("hex"),
+      const payload: unknown = JSON.parse(raw);
+      const refund = refundNotificationSchema.safeParse(payload);
+      const runInquiry =
+        inquire ??
+        (async (orderId: number) => {
+          const token = process.env["CPAY_TEST_ACCESS_TOKEN"];
+          if (!token) throw new Error("C-Pay inquiry access token is not configured");
+          return cpayTestInquiry(orderId, token, settings);
         });
-        if (binding.error || !binding.data) throw new Error("Notification binding refused");
-        const bound = binding.data as {
-          order_id: number;
-          replay: { status?: string } | null;
-        };
-        let outcome: { status?: string };
-        if (bound.replay) {
-          // A byte-identical GUID replay returns the stored result without another Inquiry or collection.
-          outcome = bound.replay;
-        } else {
-          const runInquiry =
-            inquire ??
-            (async (orderId: number) => {
-              const token = process.env["CPAY_TEST_ACCESS_TOKEN"];
-              if (!token) throw new Error("C-Pay inquiry access token is not configured");
-              return cpayTestInquiry(orderId, token, settings);
-            });
-          const inquiry = await runInquiry(bound.order_id);
-          const confirmed = inquiry.PaymentInfo;
-          const fields = [
-            "MerchantId",
-            "InvoiceNo",
-            "DueAmount",
-            "PaidAmount",
-            "PaymentStatusId",
-            "CPayTransactionId",
-            "ProductId",
-            "CurrencyCode",
-          ] as const;
-          if (fields.some((field) => confirmed[field] !== p[field]))
-            throw new Error("Inquiry mismatch");
-          // The signed, matching Payment Inquiry—not the notification—is the authority passed to Rikaz.
-          outcome = await cpayApplyVerifiedPayment(
-            confirmed,
+      if (refund.success) {
+        if (
+          await reconcileTestRefund(
+            refund.data.RefundInfo,
             guid,
             createHash("sha256").update(raw).digest("hex"),
             gatewayId,
-          );
-        }
-        if (outcome.status === expectedStatus) {
+            runInquiry,
+          )
+        ) {
           code = 1;
           description = "Success";
-          if (p.PaymentStatusId === 10) {
-            responseBody = {
-              MerchantId: p.MerchantId,
-              InvoiceNo: p.InvoiceNo,
-              DueAmount: p.DueAmount,
-              PaidAmount: p.PaidAmount,
-              PaymentStatusId: p.PaymentStatusId,
-            };
-          }
+        }
+      } else {
+        const parsed = notificationSchema.parse(payload);
+        const p = parsed.PaymentInfo;
+        const expectedStatus =
+          CPAY_PAYMENT_STATUSES[p.PaymentStatusId as keyof typeof CPAY_PAYMENT_STATUSES];
+        if (!expectedStatus) {
+          description = "Unresolved PaymentStatusId";
         } else {
-          description = "Payment not confirmed";
+          const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+          const binding = await supabaseAdmin.rpc("_cpay_test_notification_order", {
+            _gateway: gatewayId,
+            _merchant: p.MerchantId,
+            _invoice: p.InvoiceNo,
+            _guid: guid,
+            _hash: createHash("sha256").update(raw).digest("hex"),
+          });
+          if (binding.error || !binding.data) throw new Error("Notification binding refused");
+          const bound = binding.data as {
+            order_id: number;
+            replay: { status?: string } | null;
+          };
+          let outcome: { status?: string };
+          if (bound.replay) {
+            // A byte-identical GUID replay returns the stored result without another Inquiry or collection.
+            outcome = bound.replay;
+          } else {
+            const inquiry = await runInquiry(bound.order_id);
+            const confirmed = inquiry.PaymentInfo;
+            const fields = [
+              "MerchantId",
+              "InvoiceNo",
+              "DueAmount",
+              "PaidAmount",
+              "PaymentStatusId",
+              "CPayTransactionId",
+              "ProductId",
+              "CurrencyCode",
+            ] as const;
+            if (fields.some((field) => confirmed[field] !== p[field]))
+              throw new Error("Inquiry mismatch");
+            // The signed, matching Payment Inquiry—not the notification—is the authority passed to Rikaz.
+            outcome = await cpayApplyVerifiedPayment(
+              confirmed,
+              guid,
+              createHash("sha256").update(raw).digest("hex"),
+              gatewayId,
+            );
+          }
+          if (outcome.status === expectedStatus) {
+            code = 1;
+            description = "Success";
+            if (p.PaymentStatusId === 10) {
+              responseBody = {
+                MerchantId: p.MerchantId,
+                InvoiceNo: p.InvoiceNo,
+                DueAmount: p.DueAmount,
+                PaidAmount: p.PaidAmount,
+                PaymentStatusId: p.PaymentStatusId,
+              };
+            }
+          } else {
+            description = "Payment not confirmed";
+          }
         }
       }
     } catch {
