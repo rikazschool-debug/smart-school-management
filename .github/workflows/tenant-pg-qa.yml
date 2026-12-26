@@ -1,37 +1,31 @@
-name: SaaS isolated PostgreSQL acceptance
+name: Isolated inbox ownership on synthetic release
 on:
   push:
     branches: [codex/saas26-pg-isolated]
 permissions:
   contents: read
+  actions: read
 jobs:
-  synthetic:
+  inbox:
     if: github.repository == 'rikazschool-debug/smart-school-management' && github.ref == 'refs/heads/codex/saas26-pg-isolated'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Compare PostgreSQL sessions without host listeners or provider credentials
+      - name: Download only the pinned non-customer fixture from the QA run
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          umask 077
-          export PGHOST="$(mktemp -d)" PGDATABASE=postgres PGUSER=qa_root
-          image=supabase/postgres@sha256:f371b5f3f2ac0a05703f33d6e6134515fb2498cab708fb948a0aeb7481467c00
-          export NODE_QA_CONTAINER="rk-synthetic-$GITHUB_RUN_ID"
-          docker run --name "$NODE_QA_CONTAINER" --network none --user 100:101 --read-only --cap-drop ALL --security-opt no-new-privileges \
-            --memory 1536m --cpus 2 --pids-limit 120 --tmpfs /qa:rw,uid=100,gid=101,mode=0700,size=1024m --tmpfs /tmp:rw,uid=100,gid=101,mode=0700,size=64m \
-            --entrypoint /bin/bash -d "$image" -euc 'umask 077; initdb -D /qa/data -U qa_root --auth-local=trust --auth-host=reject --locale=C -E UTF8 >/dev/null; exec postgres -D /qa/data -k /tmp -c unix_socket_permissions=0700 -c listen_addresses= -c ssl=off'
-          trap 'docker rm -f "$NODE_QA_CONTAINER" >/dev/null' EXIT
-          test "$(docker inspect --format '{{.HostConfig.NetworkMode}}' "$NODE_QA_CONTAINER")" = none
-          for i in {1..40}; do docker exec "$NODE_QA_CONTAINER" pg_isready -U qa_root -h /tmp -d postgres && break; sleep 1; done
-          docker exec "$NODE_QA_CONTAINER" pgbench --version
-          python3 infrastructure/saas26-qa/access.py
-          python3 infrastructure/saas26-qa/bench.py
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+          gh api repos/$GITHUB_REPOSITORY/actions/artifacts/17928833324/zip > "$RUNNER_TEMP/qa.zip"
+          echo "d161d4681c48c4b242a037e4bc1540a55149c8a9999889fc832707dd32dafc01  $RUNNER_TEMP/qa.zip" | sha256sum -c -
+          unzip -p "$RUNNER_TEMP/qa.zip" vps-empty.dump > "$RUNNER_TEMP/empty.dump"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
-          name: tenant-postgres-synthetic
-          path: tenant-bench.json
-          if-no-files-found: error
-          retention-days: 10
+          python-version: "3.12"
+      - name: Verify PostgreSQL owner and conversation isolation without external messaging
+        run: |
+          python -m pip install --require-hashes -r infrastructure/vps-app/release/requirements.txt
+          python infrastructure/saas26-qa/inbox.py "$RUNNER_TEMP/empty.dump"
