@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Direct Gemini TTS for VPS; no dependency on a Lovable-managed credential.
  * https://ai.google.dev/gemini-api/docs/generate-content/speech-generation
  * 2.5/3.1 unary audio may be headerless PCM; normalize it to a browser-playable WAV. */
@@ -47,7 +48,7 @@ export async function geminiSpeech(
   if (!["gemini-3.1-flash-tts-preview", "gemini-2.5-flash-preview-tts"].includes(model))
     throw new Error("نموذج الصوت غير معتمد");
   const response = await fetcher(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+    `${integrationOrigins.gemini}/v1beta/models/${model}:generateContent`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-goog-api-key": key },

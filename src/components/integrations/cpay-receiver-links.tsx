@@ -5,22 +5,10 @@ import { Copy, RefreshCw } from "lucide-react";
 import { toast } from "sonner";
 import { useLang, useT } from "@/i18n";
 import { Button } from "@/components/ui/button";
-import {
-  CPAY_CALLBACK_URL,
-  CPAY_WEBHOOK_URL,
-  cpayGroupLinks,
-  type CpayWorkspaceData,
-} from "@/lib/cpay-management";
+import { cpaySandboxLinks, cpayGroupLinks, type CpayWorkspaceData } from "@/lib/cpay-management";
 import { checkCpayReceivers } from "@/lib/cpay-management.functions";
 import { cpayMerchantAdmin } from "@/lib/cpay-merchant.functions";
 import { fmt } from "./shared";
-
-const urls = { Webhook: CPAY_WEBHOOK_URL, Callback: CPAY_CALLBACK_URL };
-const summary = [
-  "C-Pay | Sandbox",
-  "Webhook URL: " + urls.Webhook,
-  "Callback URL: " + urls.Callback,
-].join("\n");
 
 export function ReceiverLinks({
   orgId,
@@ -35,6 +23,14 @@ export function ReceiverLinks({
   orgId: string;
   schools: CpayWorkspaceData["schools"];
 }) {
+  const testLinks = cpaySandboxLinks(orgId);
+  const urls = { Webhook: testLinks.WebhookUrl, Callback: testLinks.CallbackUrl };
+  const summary = [
+    "C-Pay | Sandbox",
+    "Webhook URL: " + urls.Webhook,
+    "Callback URL: " + urls.Callback,
+  ].join("\n");
+
   const en = useLang() === "en",
     t = useT();
   const check = useServerFn(checkCpayReceivers),
@@ -71,12 +67,12 @@ export function ReceiverLinks({
     );
     return { school, profile, verified };
   });
-  const live =
-    !sandbox && !merchant.isFetching && rows.some((row) => row.verified)
-      ? cpayGroupLinks(orgId)
-      : undefined;
+  const live = cpayGroupLinks(orgId);
+  const verifiedRoute =
+    !sandbox && !merchant.isFetching && !merchant.isError && rows.some((row) => row.verified);
   const https = status?.callback.reachable && status.webhook.reachable;
   const ready = status?.callback.confirmed && status.webhook.confirmed;
+  const transportOnly = status?.callback.transportOnly || status?.webhook.transportOnly;
   async function copy(text: string) {
     try {
       await navigator.clipboard.writeText(text);
@@ -182,16 +178,17 @@ export function ReceiverLinks({
                     ? "No test yet"
                     : "لم يُجرَ بعد"}
           </p>
-          {live ? (
+          {live && (
             <div className="grid gap-3 lg:grid-cols-2">
               {link("Webhook", live.WebhookUrl, true)}
               {link("Callback", live.CallbackUrl, true)}
             </div>
-          ) : (
+          )}
+          {!verifiedRoute && (
             <p className="text-muted-foreground text-xs" role="status">
               {en
-                ? "Production URLs are unavailable until the group connection, a merchant and the live receiver are verified. Do not use test URLs for collection."
-                : "روابط الإنتاج غير متاحة حتى التحقق من اتصال المجموعة وتاجر واحد على الأقل وجاهزية مستقبل الإنتاج. لا تستخدم روابط الاختبار للتحصيل."}
+                ? "Registration only. Collection requires verification of the connection, merchant and receiver, and separate approval."
+                : "للتسجيل فقط. التحصيل متوقف حتى التحقق من الاتصال والتاجر والمستقبل واعتماد التشغيل."}
             </p>
           )}
           <h4 className="font-semibold">
@@ -260,8 +257,8 @@ export function ReceiverLinks({
         </div>
         <p>
           {en
-            ? "Shared test links. No merchant or keys required. Add optional contact details below to include them in the copy."
-            : "رابطان مشتركان للاختبار قبل استلام المفاتيح. يمكنك إضافة بيانات التواصل اختياريًا لنسخها مع الرابطين."}
+            ? "Sandbox URLs for this group only. No merchant or keys required. Add optional contact details below to include them in the copy."
+            : "رابطا اختبار خاصان بهذه المجموعة قبل استلام المفاتيح. يمكنك إضافة بيانات التواصل اختياريًا لنسخها مع الرابطين."}
         </p>
         <div className="grid gap-3 lg:grid-cols-2">
           {link("Webhook", urls.Webhook)}
@@ -313,13 +310,17 @@ export function ReceiverLinks({
           <span>
             {en ? "Test receiver" : "مستقبل الاختبار"} ·{" "}
             {status
-              ? ready
+              ? ready && transportOnly
                 ? en
-                  ? "Responding, unpaired"
-                  : "يستجيب دون ربط تاجر"
-                : en
-                  ? "Not verified"
-                  : "لم يتم التحقق من المسارين"
+                  ? "HTTPS only. Receiver not paired"
+                  : "يستجيب عبر HTTPS فقط. المستقبل غير مربوط"
+                : ready
+                  ? en
+                    ? "Test route responding"
+                    : "مسار الاختبار يستجيب"
+                  : en
+                    ? "Not verified"
+                    : "لم يتم التحقق من المسارين"
               : unknown}
           </span>
           <span>

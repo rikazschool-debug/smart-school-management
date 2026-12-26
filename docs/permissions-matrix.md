@@ -1641,3 +1641,21 @@ Axios 1.22.0 and the callback checkout preparation change no application role, R
 | C-Pay private evidence | Service-only checked RPCs | No direct browser grants on live checks, customers, orders or notices. No financial or integration role granted by this change |
 
 - C-Pay Sandbox group setup and credential rotation require an authenticated organization owner, enabled integrations, the designated test backend and the existing server-only RPCs. Merchant edits use the scoped test mapping and cannot enable collections. Only credential-presence flags reach the browser. Production management and school activation stay separate.
+
+## 2026-12-26 · Tenant boundaries (isolated review)
+
+| Capability | Authority | Additional boundary |
+|---|---|---|
+| Registration URLs | Existing organization workspace authorization | A scoped URL never grants access. Separate group and sandbox selectors, no credential required to derive a URL. |
+| Payment notification | Authenticated provider envelope and existing checked order binding | Resolve one group, gateway revision, merchant, school and obligation. Signed inquiry remains mandatory for settlement. |
+| Bank drafts | Authorized connection list with the matching server environment | Stable token per connection. Existing transport, certificate and activation gates remain mandatory. |
+| Wafeq | Authorized connection and approval revision | One-use OAuth state tied to the organization and approval. Webhooks and queue changes checked against the owning connection. |
+| Reports and assets | Authenticated RLS policies, existing membership and sharing rules | Exact attachment path. No new client grants. |
+| Staff, students and finance | Existing RLS and approved RPC permissions | Moves remain inside one organization. Collection, allocation and receipt agree with the original school and student. |
+| Server and browser writes | Existing grants remain the upper bound | New integrity triggers validate tenant dimensions. Nine restrictive policies, no extra client EXECUTE grants. |
+
+See [review](qa/tenant-isolation-20261226.ar.md) and [schema inventory](qa/tenant-scope-inventory.ar.md). No hosted migration applied.
+
+- 2026-12-26 · WhatsApp access requires the configured inbox organization and a successful wa_org_ok check. Scope client caches by user, organization, school, role and context. Do not infer authorization from a cached result. The authenticated role retains existing policy-bound DML. Migration 20261226185500 removes direct TRUNCATE, REFERENCES and TRIGGER grants on postgres-owned public application tables and corresponding public defaults without changing service grants.
+- Linux verification includes only the tracked tenant inventory SQL from docs. No database or runtime permission is added by the verifier build.
+- Report Storage acceptance requires exact organization, report and file identifiers. Keep malformed-name rejection and revoked-reader checks active.

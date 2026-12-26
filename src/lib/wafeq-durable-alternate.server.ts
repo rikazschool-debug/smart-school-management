@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Durable test provider. SQL commits documents, replay identities and faults together.
  * No outgoing HTTP and no ordinary-provider fallback. Each call reauthorizes its actor. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -29,7 +30,7 @@ export function createDurableWafeqAlternateFetch(
       url = new URL(request.url);
     const path = /^\/v1\/([a-z-]+)\/(?:([A-Za-z0-9_-]{1,200})\/)?$/.exec(url.pathname);
     if (
-      url.origin !== "https://api.wafeq.com" ||
+      url.origin !== integrationOrigins.wafeqApi ||
       !path ||
       url.username ||
       url.password ||

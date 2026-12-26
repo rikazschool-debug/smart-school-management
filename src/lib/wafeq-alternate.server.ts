@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Server-only, in-memory test transport. Never forwards requests or delivers webhooks.
  * Call only with a decrypted service-side connection row, never browser input.
  * Suffixes: __restricted_webhook, __rate_limit, __lost_response, __oauth_expired.
@@ -15,7 +16,7 @@ type State = {
 };
 const states = new Map<string, State>();
 const ledger: { method: string; resource: string; status: number | "lost" }[] = [];
-const base = "https://api.wafeq.com";
+const base = integrationOrigins.wafeqApi;
 const references = new Set(["branches", "accounts", "bank-accounts", "cost-centers", "tax-rates"]);
 const writable = new Set([
   "contacts",

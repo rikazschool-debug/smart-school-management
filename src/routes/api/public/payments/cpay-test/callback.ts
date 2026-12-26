@@ -4,9 +4,8 @@ export const Route = createFileRoute("/api/public/payments/cpay-test/callback")(
     handlers: {
       GET: async ({ request }) => {
         try {
-          const { cpayTestCallback } = await import("@/lib/cpay-test.server");
-          const { cpayReceiverSettings } = await import("@/lib/cpay-management.server");
-          return await cpayTestCallback(request, await cpayReceiverSettings());
+          const { sandboxReceiver } = await import("@/lib/cpay-management.server");
+          return await sandboxReceiver(request);
         } catch {
           return new Response("C-Pay test return unavailable", {
             status: 403,

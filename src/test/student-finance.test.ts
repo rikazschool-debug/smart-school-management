@@ -1,4 +1,6 @@
 // @vitest-environment node
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { PGlite } from "@electric-sql/pglite";
 import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { beforeAll, afterAll, expect, it } from "vitest";
@@ -943,9 +945,10 @@ it.each(["cash", "mada", "bank"])(
         (await restored.query("select id from sf_collections where request_key=$1", [request]))
           .rows,
       ).toHaveLength(1);
-      mkdirSync("/tmp/wafeq-final-1200", { recursive: true });
+      const evidence = join(process.platform === "win32" ? tmpdir() : "/tmp", "wafeq-final-1200");
+      mkdirSync(evidence, { recursive: true });
       writeFileSync(
-        `/tmp/wafeq-final-1200/${method}-cycle.json`,
+        join(evidence, method + "-cycle.json"),
         JSON.stringify({
           receipt,
           finance: finance.rows[0]?.v,

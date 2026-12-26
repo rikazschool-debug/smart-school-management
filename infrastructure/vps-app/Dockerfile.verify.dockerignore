@@ -19,6 +19,11 @@
 !ops/
 !ops/banking-vps/
 !ops/banking-vps/**
+!docs/
+docs/**
+!docs/qa/
+docs/qa/**
+!docs/qa/tenant-isolation-preflight.sql
 !db/
 !db/**
 !scripts/

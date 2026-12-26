@@ -1,3 +1,4 @@
+import { useWaScope } from "./use-wa-scope";
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { TransferBox } from "./whatsapp-transfer";
@@ -44,25 +45,26 @@ const RikazOnly = () => (
 
 /** Side card: WATI contact data + Rikaz links, all filtered server-side (wa_contact_card / waContactAttrs re-check access). */
 export function ContactCard({ conv }: { conv: string }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const card = useQuery({
-    queryKey: ["wa-card", conv],
+    queryKey: ["wa-card", conv, waScope],
     queryFn: () => rpc("wa_contact_card", { _conv: conv }),
   });
   const attrsFn = useServerFn(waContactAttrs);
   const tagFn = useServerFn(waTag);
   const attrs = useQuery({
-    queryKey: ["wa-attrs", conv],
+    queryKey: ["wa-attrs", conv, waScope],
     queryFn: () => attrsFn({ data: { conv } }),
     staleTime: 300_000,
   });
   const [tag, setTag] = useState("");
   const defs = useQuery({
-    queryKey: ["wa-tagdefs", conv],
+    queryKey: ["wa-tagdefs", conv, waScope],
     queryFn: () => rpc("wa_tag_defs_for", { _conv: conv }) as Promise<Row[]>,
   });
   const own = useQuery({
-    queryKey: ["wa-tagorg", conv],
+    queryKey: ["wa-tagorg", conv, waScope],
     queryFn: () => rpc("wa_tag_org", { _conv: conv }) as Promise<string>,
   });
   const [newDef, setNewDef] = useState("");
@@ -322,6 +324,7 @@ export function Composer({
   owner: boolean;
   onSend: (p: { text?: string; reply?: string; file?: SendFile }) => Promise<boolean>;
 }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const [mode, setMode] = useState<"reply" | "note">("reply");
   const [text, setText] = useState("");
@@ -331,10 +334,10 @@ export function Composer({
   const [manage, setManage] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const quick = useQuery({
-    queryKey: ["wa-quick"],
+    queryKey: ["wa-quick", waScope],
     queryFn: () => rpc("wa_quick_list0"),
   });
-  const me = useQuery({ queryKey: ["wa-me"], queryFn: () => rpc("wa_me") });
+  const me = useQuery({ queryKey: ["wa-me", waScope], queryFn: () => rpc("wa_me") });
   const myName = (me.data?.name as string | undefined) ?? null;
   const rec = useRef<{ r: MediaRecorder; chunks: Blob[]; t0: number } | null>(null);
   const [recSec, setRecSec] = useState<number | null>(null);
@@ -701,8 +704,9 @@ function ManageDefs({
   newDef: string;
   setNewDef: (v: string) => void;
 }) {
+  const waScope = useWaScope();
   const caps = useQuery({
-    queryKey: ["wa-tagcap", conv],
+    queryKey: ["wa-tagcap", conv, waScope],
     queryFn: () => rpc("wa_tag_can_manage", { _conv: conv }) as Promise<boolean>,
   });
   if (!caps.data) return null;

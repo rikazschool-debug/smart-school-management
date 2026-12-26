@@ -18,6 +18,7 @@ const approval = {
   origin,
 };
 const pending = {
+  org_id: "tenant-a",
   connection_id: connection,
   revision: 2,
   actor: "owner",
@@ -40,6 +41,7 @@ function fixture() {
       error: null,
     })),
     secret: vi.fn().mockResolvedValue({
+      org_id: "tenant-a",
       environment: "demo",
       status: "pending",
       revision: 2,
@@ -62,6 +64,27 @@ beforeEach(() => {
   vi.spyOn(console, "info").mockImplementation(() => {});
 });
 describe("OAuth callback safety and completion", () => {
+  it("rejects a foreign tenant and a replaced approval before an exchange", async () => {
+    for (const delta of [{ org_id: "tenant-b" }, { approval_id: "replaced" }]) {
+      const d = fixture();
+      d.rpc.mockResolvedValueOnce({ data: { ...pending, ...delta }, error: null });
+      const r = await handleWafeqOAuthCallback(request(), state, d);
+      expect(r.status).toBe(400);
+      expect(d.token).not.toHaveBeenCalled();
+    }
+  });
+  it("rejects duplicate parameters without consuming the state", async () => {
+    for (const suffix of ["&state=other", "&code=other", "&error=denied"]) {
+      const d = fixture();
+      const r = await handleWafeqOAuthCallback(
+        request("state=" + state + "&code=first" + suffix),
+        state,
+        d,
+      );
+      expect(r.status).toBe(400);
+      expect(d.rpc).not.toHaveBeenCalled();
+    }
+  });
   it("rejects a missing browser cookie before consuming state or exchanging code", async () => {
     const d = fixture(),
       r = await handleWafeqOAuthCallback(request(), "", d);
@@ -92,6 +115,7 @@ describe("OAuth callback safety and completion", () => {
   it("refuses a changed connection revision", async () => {
     const d = fixture();
     d.secret.mockResolvedValue({
+      org_id: "tenant-a",
       environment: "demo",
       status: "pending",
       revision: 3,

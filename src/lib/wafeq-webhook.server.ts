@@ -1,3 +1,5 @@
+import { integrationOrigins } from "./integration-origins";
+import { wafeqReceiverUrl } from "@/lib/integration-origins";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { API_BASE, authHeaders } from "./wafeq";
 import { approvedRead, wafeqSecret, liveReadRuntime } from "./wafeq.server";
@@ -31,7 +33,7 @@ export async function approveConnectionRead(
 ) {
   if (liveReadRuntime()) {
     if (
-      origin !== "https://app.kalmalki.com" ||
+      origin !== integrationOrigins.app ||
       !["1d", "7d", "30d"].includes(duration) ||
       resources.includes("webhooks")
     )
@@ -96,7 +98,7 @@ export async function manageWebhook(
   const approval = approvedRead(secret, connection, "webhooks");
   if (secret["status"] !== "connected" || !approval.organization)
     throw new Error("verified_connection_required");
-  const receiver = `${approval.origin}/api/public/wafeq/webhook?connection=${encodeURIComponent(connection)}`;
+  const receiver = wafeqReceiverUrl(approval.origin, connection);
   const revision = Number(secret["revision"]);
   const request = async (
     path: string,

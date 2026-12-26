@@ -1,3 +1,4 @@
+import { wafeqReceiverUrl } from "@/lib/integration-origins";
 import { WafeqSection as Card, WafeqDetailPanel } from "./wafeq-ui";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -56,9 +57,7 @@ export function WafeqConnectionSecurity(p: Props) {
   const [duration, setDuration] = useState<ReadApprovalDuration>("30d");
   const span = READ_APPROVAL_DURATIONS.find((item) => item.value === duration)?.label ?? "";
   const receiver =
-    typeof window === "undefined"
-      ? ""
-      : `${window.location.origin}/api/public/wafeq/webhook?connection=${encodeURIComponent(p.connectionId)}`;
+    typeof window === "undefined" ? "" : wafeqReceiverUrl(window.location.origin, p.connectionId);
   const selected = p.organization || p.selectedOrganization;
   return (
     <div className="space-y-4">

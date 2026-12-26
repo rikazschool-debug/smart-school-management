@@ -75,8 +75,6 @@ const rpc = async <T,>(fn: string, args: Record<string, unknown>): Promise<T> =>
   if (error) throw error;
   return data as T;
 };
-const notifyUrl = (token: string) =>
-  `${typeof window === "undefined" ? "" : window.location.origin}/api/public/bank/notify/${token}`;
 async function copy(value: string) {
   try {
     await navigator.clipboard.writeText(value);
@@ -892,7 +890,7 @@ function SecretsDialog({
   const addressFn = useServerFn(bankNotificationAddress);
   const address = useQuery({
     queryKey: [KEY, "callback", conn.id, orgId],
-    enabled: snb && !!conn.notify_enabled,
+    enabled: !!conn.notify_token,
     queryFn: () => addressFn({ data: { org_id: orgId, connection_id: conn.id } }),
   });
   const kinds = Array.from(
@@ -932,24 +930,18 @@ function SecretsDialog({
             ))}
         </div>
         {snb && <Certificates connectionId={conn.id} refresh={refresh} secrets={conn.secrets} />}
-        {conn.notify_enabled && (
+        {
           <div className="space-y-2 rounded-xl border p-3" data-testid="bank-notify">
             <div className="font-medium">عنوان استقبال الإشعارات</div>
-            {(snb ? address.data?.url : conn.notify_token) ? (
+            {address.data?.url ? (
               <div className="flex items-center gap-2">
                 <code
                   dir="ltr"
                   className="min-w-0 flex-1 truncate rounded bg-muted px-2 py-1 text-xs"
                 >
-                  {snb ? address.data?.url : notifyUrl(conn.notify_token ?? "")}
+                  {address.data?.url}
                 </code>
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    void copy(snb ? address.data!.url! : notifyUrl(conn.notify_token ?? ""))
-                  }
-                >
+                <Button size="sm" variant="outline" onClick={() => void copy(address.data!.url!)}>
                   <Copy className="size-4" />
                   نسخ
                 </Button>
@@ -958,12 +950,11 @@ function SecretsDialog({
               <p className="text-xs text-muted-foreground">
                 {snb
                   ? "عنوان بوابة الاختبار لم يُعدّ على هذا الخادم؛ لن نستخدم عنوان المعاينة بديلًا عنه."
-                  : "يظهر العنوان بعد ضبط مفتاح التحقق."}
+                  : "تعذر تأكيد عنوان الاستقبال لهذه البيئة."}
               </p>
             )}
             <p className="text-xs text-muted-foreground">
-              العنوان يعمل فقط على الخادم الذي يخدم بيئة الاتصال. في الإنتاج استخدم نطاق خادم
-              الإنتاج.
+              العنوان يخص هذا الاتصال وحده. نسخه لا يفعّل الاستقبال أو المعالجة المالية.
             </p>
             {snb ? (
               <p className="text-xs">
@@ -971,7 +962,9 @@ function SecretsDialog({
                 بديل عن عقد البنك.
               </p>
             ) : (
-              <NotifyKeyGenerate conn={conn} onKey={setShown} refresh={refresh} />
+              conn.notify_enabled && (
+                <NotifyKeyGenerate conn={conn} onKey={setShown} refresh={refresh} />
+              )
             )}
             {shown && (
               <div className="space-y-1 rounded-lg border border-amber-500/40 bg-amber-500/5 p-2 text-xs">
@@ -992,7 +985,7 @@ function SecretsDialog({
               </div>
             )}
           </div>
-        )}
+        }
         <DialogFooter>
           <Button
             variant="outline"

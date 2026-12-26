@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { z } from "zod";
 import {
   cpaySettings,
@@ -11,6 +12,8 @@ import {
   CPAY_CALLBACK_URL,
   CPAY_WEBHOOK_URL,
   cpayGatewayConfig,
+  cpaySandboxGroup,
+  cpaySandboxLinks,
   type CpayWorkspaceData,
 } from "./cpay-management";
 
@@ -31,6 +34,10 @@ async function cpayGateway(gatewayId: string) {
 
 export async function cpayStoredSettings(gatewayId: string): Promise<CpayTestSettings> {
   const g = await cpayGateway(gatewayId);
+  return sandboxSettings(g.credentials);
+}
+function sandboxSettings(credentials: Row) {
+  const g = { credentials };
   const legacyIncoming = text(g.credentials["incomingKey"]);
   const legacyOutgoing = text(g.credentials["outgoingKey"]);
   return {
@@ -41,16 +48,106 @@ export async function cpayStoredSettings(gatewayId: string): Promise<CpayTestSet
   };
 }
 
-/** Receiver keys: the encrypted gateway record when the receiver is bound to one, else the server environment. */
-export async function cpayReceiverSettings(): Promise<CpayTestSettings> {
-  const fallback = cpaySettings();
-  const id = process.env["CPAY_TEST_GATEWAY_ID"];
-  if (!id) return fallback;
-  const stored = await cpayStoredSettings(id);
+// The isolated database may issue a different UUID for the same legal customer.
+// No automatic matching by name, customer information or caller-supplied gateway id.
+// A list of pairs preserves duplicate keys for validation, unlike a JSON object.
+export function sandboxTarget(selector: string, raw: string | undefined) {
+  if (!raw) return selector;
+  const ids = new Set<string>();
+  const pairs = z.array(z.tuple([z.string(), z.string()])).parse(JSON.parse(raw));
+  let target = selector;
+  for (const [external, local] of pairs) {
+    for (const id of [external, local]) {
+      cpaySandboxLinks(id);
+      if (ids.has(id)) throw new Error("cpay_scope_conflict");
+      ids.add(id);
+    }
+    if (external === selector) target = local;
+  }
+  return target;
+}
+
+// Accept old, selector-free URLs only for the explicitly pinned legacy gateway.
+// A scoped request never uses global signing credentials or a caller-supplied gateway.
+export async function cpayReceiverSettings(request: Request): Promise<CpayTestSettings> {
+  cpayTestEnvironment(request.url);
+  const selector = cpaySandboxGroup(new URL(request.url).searchParams);
+  if (!selector) {
+    const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+    if (!gatewayId) throw new Error("cpay_unpaired");
+    const stored = await cpayStoredSettings(gatewayId);
+    const legacy = cpaySettings();
+    return {
+      gatewayId,
+      productKey: stored.productKey || legacy.productKey,
+      token: stored.token || legacy.token,
+    };
+  }
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const org = sandboxTarget(selector, process.env["CPAY_TEST_TENANT_ALIASES"]);
+  if (org !== selector) {
+    // Never override a real tenant of this database, including one without keys.
+    const existing = await supabaseAdmin
+      .from("organizations")
+      .select("id")
+      .eq("id", selector)
+      .limit(1);
+    if (existing.error || existing.data?.length !== 0) throw new Error("cpay_scope_conflict");
+  }
+  const rows = await supabaseAdmin
+    .from("pg_gateways")
+    .select("id,org_id,revision")
+    .eq("org_id", org)
+    .eq("config->>provider", "cpay")
+    .eq("config->>environment", "test")
+    .limit(2);
+  const row = rows.data?.[0];
+  if (rows.error || rows.data?.length !== 1 || !row || row.org_id !== org)
+    throw new Error("cpay_group_scope");
+  const g = await cpayGateway(row.id);
+  if (g.row.org_id !== org || g.row.id !== row.id || g.row.revision !== row.revision)
+    throw new Error("cpay_group_scope");
+  const keys = sandboxSettings(g.credentials);
+  if (!keys.productKey || !keys.token || !text(g.credentials["secretKey"]))
+    throw new Error("cpay_unpaired");
+  const productId = sandboxProduct(g.raw);
   return {
-    productKey: stored.productKey || fallback.productKey,
-    token: stored.token || fallback.token,
+    ...keys,
+    gatewayId: row.id,
+    orgId: org,
+    receiverOrg: selector,
+    revision: row.revision,
+    ...(productId ? { productId } : {}),
   };
+}
+
+// An empty, unsigned request is a transport probe, never a connection test.
+// Return no information about whether the requested organization actually exists.
+export async function sandboxReceiver(request: Request) {
+  cpayTestEnvironment(request.url);
+  const url = new URL(request.url);
+  const org = cpaySandboxGroup(url.searchParams);
+  const callback = request.method === "GET";
+  if (
+    (!callback && request.method !== "POST") ||
+    url.pathname !== "/api/public/payments/cpay-test/" + (callback ? "callback" : "webhook")
+  )
+    throw new Error("cpay_receiver_scope");
+  if (
+    (callback && !url.searchParams.has("Signature")) ||
+    (!callback && !request.headers.has("Signature"))
+  ) {
+    return new Response(null, {
+      status: 400,
+      headers: { "Cache-Control": "no-store", "X-Rikaz-Cpay-Mode": "sandbox-transport" },
+    });
+  }
+  const settings = await cpayReceiverSettings(request);
+  if (org !== (settings.receiverOrg ?? null)) throw new Error("cpay_group_scope");
+  const { cpayTestCallback, cpayTestWebhook } = await import("./cpay-test.server");
+  return callback
+    ? cpayTestCallback(request, settings)
+    : cpayTestWebhook(request, settings, (order) => cpayReceiverInquiry(order, settings));
 }
 
 const stamp = () => new Date().toISOString().slice(0, 19).replace("T", " ");
@@ -60,9 +157,12 @@ export async function cpayGenerateToken(
   gatewayId: string,
   schoolId?: string,
   transport: typeof fetch = fetch,
+  expected?: Pick<CpayTestSettings, "orgId" | "revision">,
 ) {
   const g = await cpayGateway(gatewayId);
-  const settings = await cpayStoredSettings(gatewayId);
+  if (expected?.orgId && (g.row.org_id !== expected.orgId || g.row.revision !== expected.revision))
+    throw new Error("cpay_group_scope");
+  const settings = sandboxSettings(g.credentials);
   const secretKey = text(g.credentials["secretKey"]);
   if (!settings.productKey || !secretKey)
     throw new Error("مفاتيح C-Pay غير مكتملة؛ لم يُرسل أي طلب");
@@ -143,10 +243,10 @@ export async function signedCpayAuthentication(
 }
 
 /** Mandatory signed inquiry for a bound receiver notification; no browser or notification value is trusted. */
-export async function cpayReceiverInquiry(orderId: number) {
-  const gatewayId = process.env["CPAY_TEST_GATEWAY_ID"];
+export async function cpayReceiverInquiry(orderId: number, bound: CpayTestSettings) {
+  const gatewayId = bound.gatewayId;
   if (!gatewayId) throw new Error("C-Pay test gateway not configured");
-  const { accessToken, settings } = await cpayGenerateToken(gatewayId);
+  const { accessToken, settings } = await cpayGenerateToken(gatewayId, undefined, fetch, bound);
   const { cpayTestInquiry } = await import("./cpay-test.server");
   return cpayTestInquiry(orderId, accessToken, settings);
 }
@@ -162,7 +262,7 @@ export async function cpayWorkspaceRead(
     const { productionEnvironment } = await import("./payment-gateway.server");
     if (
       !productionEnvironment() ||
-      process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") !== "https://app.kalmalki.com"
+      process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") !== integrationOrigins.app
     )
       throw new Error("Unidentified payment environment");
   } else {
@@ -216,7 +316,7 @@ export async function cpayWorkspaceRead(
     };
   }
   data.access = "sandbox";
-  const bound = process.env["CPAY_TEST_GATEWAY_ID"];
+  const uniqueGateway = data.gateways.length === 1;
   for (const g of data.gateways) {
     try {
       const sandbox = await cpayGateway(g.id);
@@ -235,11 +335,15 @@ export async function cpayWorkspaceRead(
     } catch {
       g.credentials = { secretKey: false, productKey: false, tokenKey: false };
     }
-    g.receiverBound = !!bound && bound === g.id;
+    g.receiverBound =
+      uniqueGateway &&
+      !!g.credentials?.secretKey &&
+      !!g.credentials.productKey &&
+      !!g.credentials.tokenKey;
   }
   data.runtime = {
     encryptionReady: !!process.env["PAYMENT_GATEWAY_CRED_KEY"],
-    gatewayConfigured: !!bound,
+    gatewayConfigured: data.gateways.some((g) => g.receiverBound),
     inquiryAccessReady: data.gateways.some((g) => g.credentials?.secretKey),
   };
   return data;
@@ -472,13 +576,20 @@ export async function cpayRunConnectionTest(
 }
 
 /** Reachability only: an answer proves the host serves the path, never that collection is ready. */
-export async function cpayCheckReceivers(requestUrl: string, transport: typeof fetch = fetch) {
+export async function cpayCheckReceivers(
+  requestUrl: string,
+  transport: typeof fetch = fetch,
+  orgId?: string,
+) {
   cpayTestEnvironment(requestUrl);
-  return probeCpayTestPaths(transport);
+  return probeCpayTestPaths(transport, orgId);
 }
 
-// No merchant, tenant data, cookies or keys cross this boundary. No caller-controlled URL.
-export async function probeCpayTestPaths(transport: typeof fetch = fetch) {
+// Only the public routing selector crosses this boundary, never a credential or school record.
+export async function probeCpayTestPaths(transport: typeof fetch = fetch, orgId?: string) {
+  const links = orgId
+    ? cpaySandboxLinks(orgId)
+    : { CallbackUrl: CPAY_CALLBACK_URL, WebhookUrl: CPAY_WEBHOOK_URL };
   const probe = async (url: string, init: RequestInit) => {
     try {
       const r = await transport(url, {
@@ -490,16 +601,25 @@ export async function probeCpayTestPaths(transport: typeof fetch = fetch) {
       return {
         reachable: true,
         status: r.status as number | null,
+        transportOnly: r.headers.get("X-Rikaz-Cpay-Mode") === "unpaired-test-transport",
         confirmed:
-          r.status === 400 && r.headers.get("X-Rikaz-Cpay-Mode") === "unpaired-test-transport",
+          r.status === 400 &&
+          ["sandbox-transport", "unpaired-test-transport"].includes(
+            r.headers.get("X-Rikaz-Cpay-Mode") ?? "",
+          ),
       };
     } catch {
-      return { reachable: false, status: null as number | null, confirmed: false };
+      return {
+        reachable: false,
+        status: null as number | null,
+        confirmed: false,
+        transportOnly: false,
+      };
     }
   };
   const [callback, webhook] = await Promise.all([
-    probe(CPAY_CALLBACK_URL, { method: "GET" }),
-    probe(CPAY_WEBHOOK_URL, {
+    probe(links.CallbackUrl, { method: "GET" }),
+    probe(links.WebhookUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: "{}",
@@ -513,9 +633,14 @@ export async function cpayInquire(orgId: string, requestId: string, requestUrl: 
   const { paymentRequest } = await import("./payment-gateway.server");
   const r = await paymentRequest(requestId);
   if (r.org_id !== orgId) throw new Error("غير مصرح");
-  await cpayGateway(r.gateway_id);
+  const scoped = await cpayGateway(r.gateway_id);
+  if (scoped.row.org_id !== orgId || scoped.row.revision !== r.gateway_revision)
+    throw new Error("cpay_group_scope");
   try {
-    const { accessToken, settings } = await cpayGenerateToken(r.gateway_id, r.school_id);
+    const { accessToken, settings } = await cpayGenerateToken(r.gateway_id, r.school_id, fetch, {
+      orgId,
+      revision: scoped.row.revision,
+    });
     const { cpayRecoverRequest } = await import("./cpay-test.server");
     const outcome = await cpayRecoverRequest(requestId, fetch, {
       settings,

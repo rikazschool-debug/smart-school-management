@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 /** Independent supplier registry/read/link. Contact creation (step 2) and link persistence (step 3) are separate owner actions; no procurement document. */
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { phase2Access, phase2Read } from "./wafeq-phase2.server";
@@ -254,7 +255,7 @@ export async function executePhase2Supplier(
     );
     headers.set("Content-Type", "application/json");
     headers.set("X-Wafeq-Idempotency-Key", run);
-    const response = await fetch("https://api.wafeq.com/v1/contacts/", {
+    const response = await fetch(integrationOrigins.wafeqApi + "/v1/contacts/", {
       method: "POST",
       redirect: "manual",
       signal: AbortSignal.timeout(15000),

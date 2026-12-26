@@ -30,7 +30,7 @@ export async function receiveBankNotification(
       },
     });
   const refuse = (status = 401) => reply(status, { status: "refused" });
-  if (!/^[0-9a-f-]{36}$/i.test(token)) return refuse();
+  if (!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(token)) return refuse();
   if (Number(request.headers.get("content-length") ?? "0") > MAX_NOTIFICATION_BYTES)
     return refuse(413);
   let target: {
@@ -50,6 +50,14 @@ export async function receiveBankNotification(
   }
   if (!target?.key || target.notificationEnabled === false) return refuse();
   const conn = target.connection_id;
+  if (
+    target.runtime &&
+    (target.runtime.connectionId !== conn ||
+      target.runtime.bankCode !== target.bank_code ||
+      target.runtime.environment !== target.environment ||
+      (target.runtime.notifyToken !== undefined && target.runtime.notifyToken !== token))
+  )
+    return refuse();
   const log = async (reason: string, sha: string | null, bytes: number) => {
     await rpc("_bank_notify_reject", {
       _conn: conn,

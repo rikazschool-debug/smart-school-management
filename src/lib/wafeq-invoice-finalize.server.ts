@@ -1,3 +1,4 @@
+import { testDatabaseOrigin } from "./test-backend-pin";
 import type { WafeqInvoiceClaim } from "./wafeq/rpc-results";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import { wafeqSecret } from "./wafeq.server";
@@ -30,7 +31,7 @@ export async function finalizeApprovedWafeqInvoice(
   transport: typeof fetch = fetch,
 ) {
   if (
-    process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co" ||
+    process.env["SUPABASE_URL"] !== testDatabaseOrigin ||
     connection !== approvedConnection ||
     id !== approvedInvoiceOperation
   )

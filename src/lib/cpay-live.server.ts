@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
@@ -174,7 +175,7 @@ export async function checkLiveRequest(r: RequestRow, actor: string) {
 }
 export async function checkMerchantRequest(actor: string, org: string, id: string) {
   const { cpayWorkspaceRead } = await import("./cpay-management.server");
-  const access = await cpayWorkspaceRead(actor, org, "https://app.kalmalki.com");
+  const access = await cpayWorkspaceRead(actor, org, integrationOrigins.app);
   if (access.access !== "production-read" || !access.merchantSetup || !cpayReceiverReady())
     throw new Error("cpay_access");
   const { paymentRequest } = await import("./payment-gateway.server");

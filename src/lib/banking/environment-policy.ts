@@ -1,3 +1,4 @@
+import { integrationOrigins } from "../integration-origins";
 import { isProductionPaymentBackend } from "../connection-test-policy";
 
 export type BankEnvironment = "test" | "production";
@@ -16,7 +17,5 @@ export function bankTransportApproved(environment: BankEnvironment, env = proces
 }
 
 export function bankNotificationOrigin(environment: BankEnvironment): string {
-  return environment === "production"
-    ? "https://banking.kalmalki.com"
-    : "https://banking-test.kalmalki.com";
+  return environment === "production" ? integrationOrigins.bank : integrationOrigins.bankTest;
 }

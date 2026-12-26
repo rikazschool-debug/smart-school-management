@@ -1,8 +1,10 @@
 import { safeEqual, watiStatus } from "./wati-otp";
 import { inboxPolicy, currentInboxMessage } from "./wati-inbox-policy";
 export async function handleWatiWebhook(request: Request) {
-  const secret = process.env["WATI_WEBHOOK_SECRET"],
-    key = new URL(request.url).searchParams.get("key") ?? "";
+  const secret = process.env["WATI_WEBHOOK_SECRET"];
+  const params = new URL(request.url).searchParams;
+  const selectors = [...params.keys()].filter((key) => key.toLowerCase() === "key");
+  const key = selectors.length === 1 ? (params.get("key") ?? "") : "";
   if (!secret || secret.length < 24 || !safeEqual(secret, key))
     return new Response("unauthorized", { status: 401 });
   if (Number(request.headers.get("content-length")) > 262144)

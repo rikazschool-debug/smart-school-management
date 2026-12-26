@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { geminiSpeech, reserveSpeech } from "./gemini-speech.server";
@@ -49,7 +50,7 @@ export const speakArabic = createServerFn({ method: "POST" })
     }
     const key = process.env["LOVABLE_API_KEY"];
     if (!key) throw new Error("خدمة الصوت غير مهيأة");
-    const res = await fetch("https://ai.gateway.lovable.dev/v1/audio/speech", {
+    const res = await fetch(integrationOrigins.speech + "/v1/audio/speech", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${key}`,

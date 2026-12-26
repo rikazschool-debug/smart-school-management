@@ -1,3 +1,4 @@
+import { testDatabaseOrigin } from "./test-backend-pin";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { z } from "zod";
@@ -184,7 +185,7 @@ export const simulateWafeqOperation = createServerFn({ method: "POST" })
   .inputValidator(scope.extend({ operationId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
     // Run only against the explicitly authorized test backend, never a later production binding.
-    if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
+    if (process.env["SUPABASE_URL"] !== testDatabaseOrigin)
       throw new Error("المحاكاة متاحة في بيئة الاختبار فقط");
     const { simulateFinancialOperation } = await import("./wafeq-financial.server");
     return simulateFinancialOperation(
@@ -200,7 +201,7 @@ export const executeApprovedWafeqTestOperation = createServerFn({
   .middleware([requireSupabaseAuth])
   .inputValidator(scope.extend({ operationId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
+    if (process.env["SUPABASE_URL"] !== testDatabaseOrigin)
       throw new Error("التنفيذ الاختباري غير متاح خارج قاعدة الاختبار");
     const { runApprovedWafeqTestOperation } = await import("./wafeq-financial.server");
     return runApprovedWafeqTestOperation(
@@ -215,7 +216,7 @@ export const requalifyWafeqRejectedInvoice = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(scope.extend({ operationId: z.string().uuid() }))
   .handler(async ({ data, context }) => {
-    if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
+    if (process.env["SUPABASE_URL"] !== testDatabaseOrigin)
       throw new Error("التنفيذ الاختباري غير متاح خارج قاعدة الاختبار");
     const { requalifyRejectedWafeqInvoice } = await import("./wafeq-financial.server");
     return requalifyRejectedWafeqInvoice(
@@ -265,7 +266,7 @@ export const prepareWafeqOutboxOperations = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(scope)
   .handler(async ({ data, context }) => {
-    if (process.env["SUPABASE_URL"] !== "https://czoaudsfbinpkwqsmhrd.supabase.co")
+    if (process.env["SUPABASE_URL"] !== testDatabaseOrigin)
       throw new Error("test_backend_required");
     const { prepareWafeqOutbox } = await import("./wafeq-financial.server");
     return prepareWafeqOutbox(context.userId, data.orgId, data.connectionId);

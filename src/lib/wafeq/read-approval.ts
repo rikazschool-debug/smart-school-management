@@ -1,3 +1,4 @@
+import { integrationOrigins } from "../integration-origins";
 import { requireWafeqTestDemo } from "./environment";
 import { REFERENCE_PATHS } from "./index";
 import { readApprovalIsCurrent, type ReadApprovalDuration } from "./read-approval-duration";
@@ -48,7 +49,7 @@ export function requireLiveRead(
     throw new Error("wafeq_read_resource_only");
   const a = checkedApproval(context, resource, approval, now);
   if (
-    a.origin !== "https://app.kalmalki.com" ||
+    a.origin !== integrationOrigins.app ||
     a.duration !== "fixed" ||
     !a.expiresAt ||
     Date.parse(a.expiresAt) > now + 30 * 86400000 + 600000 ||

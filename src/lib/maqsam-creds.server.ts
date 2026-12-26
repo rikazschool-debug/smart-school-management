@@ -14,22 +14,34 @@ async function aesKey() {
 const b64 = (u: Uint8Array) => btoa(String.fromCharCode(...u));
 const unb64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-export async function encrypt(plain: string) {
+type CredentialPart = "key" | "secret";
+function scope(org: string, part: CredentialPart) {
+  if (!org) throw new Error("mq_scope");
+  return new TextEncoder().encode(JSON.stringify(["rikaz", "maqsam", org, part]));
+}
+export async function encrypt(plain: string, org: string, part: CredentialPart) {
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const ct = new Uint8Array(
     await crypto.subtle.encrypt(
-      { name: "AES-GCM", iv },
+      { name: "AES-GCM", iv, additionalData: scope(org, part) },
       await aesKey(),
       new TextEncoder().encode(plain),
     ),
   );
-  return b64(iv) + "." + b64(ct);
+  return "v2." + b64(iv) + "." + b64(ct);
 }
-async function decrypt(s: string) {
-  const [iv, ct] = s.split(".");
+async function decrypt(s: string, org: string, part: CredentialPart) {
+  const scoped = s.startsWith("v2.");
+  const parts = (scoped ? s.slice(3) : s).split(".");
+  if (parts.length !== 2) throw new Error("mq_scope");
+  const [iv, ct] = parts;
   const key = await aesKey();
   try {
-    const p = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(iv!) }, key, unb64(ct!));
+    const p = await crypto.subtle.decrypt(
+      { name: "AES-GCM", iv: unb64(iv!), ...(scoped ? { additionalData: scope(org, part) } : {}) },
+      key,
+      unb64(ct!),
+    );
     return new TextDecoder().decode(p);
   } catch {
     // AES-GCM refuses a different MQ_CRED_KEY than the one the link was saved with (e.g. a copied environment)
@@ -58,6 +70,7 @@ export function normBase(u: string) {
 export async function storedCreds(orgId: string): Promise<{ base: string; auth: string } | null> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const r = await supabaseAdmin.rpc("_mq_creds_get" as never, { _org: orgId } as never);
+  if (r.error) throw new Error("mq_credentials_unavailable");
   const c = r.data as unknown as {
     base_url: string;
     key_enc: string;
@@ -65,8 +78,11 @@ export async function storedCreds(orgId: string): Promise<{ base: string; auth: 
   } | null;
   return c?.key_enc
     ? {
-        base: c.base_url,
-        auth: authHeader(await decrypt(c.key_enc), await decrypt(c.secret_enc)),
+        base: normBase(c.base_url),
+        auth: authHeader(
+          await decrypt(c.key_enc, orgId, "key"),
+          await decrypt(c.secret_enc, orgId, "secret"),
+        ),
       }
     : null;
 }
@@ -86,6 +102,7 @@ export async function orgCreds(orgId: string): Promise<{ base: string; auth: str
 export async function probe(base: string, auth: string) {
   const res = await fetch(`https://api.${base}/v1/agents`, {
     headers: { Authorization: auth },
+    redirect: "error",
   });
   const text = await res.text();
   if (!res.ok)

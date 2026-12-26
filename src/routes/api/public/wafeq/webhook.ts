@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { wafeqReceiverConnection } from "@/lib/integration-origins";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { verifyWebhook, readWebhookBody, WafeqError } from "@/lib/wafeq";
@@ -18,8 +19,8 @@ export const Route = createFileRoute("/api/public/wafeq/webhook")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        const connection = new URL(request.url).searchParams.get("connection") ?? "";
-        if (!/^[0-9a-f-]{36}$/i.test(connection)) return new Response(null, { status: 404 });
+        const connection = wafeqReceiverConnection(new URL(request.url).searchParams);
+        if (!connection) return new Response(null, { status: 404 });
         let raw: string;
         try {
           raw = await readWebhookBody(request);

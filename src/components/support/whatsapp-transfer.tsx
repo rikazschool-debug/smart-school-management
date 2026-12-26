@@ -1,3 +1,4 @@
+import { useWaScope } from "./use-wa-scope";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -40,13 +41,14 @@ const when = (s: string) =>
 
 /** «تحويل المحادثة»: options and scope come from wa_transfer_options; success is declared only after WATI re-reads the new assignment. */
 export function TransferBox({ conv }: { conv: string }) {
+  const waScope = useWaScope();
   const qc = useQueryClient();
   const opts = useQuery({
-    queryKey: ["wa-card", conv, "transfer"],
+    queryKey: ["wa-card", conv, "transfer", waScope],
     queryFn: () => rpc("wa_transfer_options", { _conv: conv }),
   });
   const log = useQuery({
-    queryKey: ["wa-card", conv, "tlog"],
+    queryKey: ["wa-card", conv, "tlog", waScope],
     queryFn: () => rpc("wa_transfer_log", { _conv: conv }),
   });
   const tf = useServerFn(waTransfer);

@@ -1,5 +1,7 @@
+import { testDatabaseOrigin } from "./test-backend-pin";
+import { integrationOrigins } from "./integration-origins";
 export function isConnectionTestBackend(url: string | undefined) {
-  return url?.replace(/\/$/, "") === "https://czoaudsfbinpkwqsmhrd.supabase.co";
+  return url?.replace(/\/$/, "") === testDatabaseOrigin;
 }
 
 // Vite supplies only a boolean; the test URL belongs to build/server configuration.
@@ -9,7 +11,7 @@ export function isConnectionTestClient() {
 }
 
 export function isProductionPaymentBackend(url: string | undefined) {
-  return url?.replace(/\/$/, "") === "https://api.kalmalki.com";
+  return url?.replace(/\/$/, "") === integrationOrigins.api;
 }
 
 export function isProductionPaymentClient() {

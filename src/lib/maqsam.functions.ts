@@ -20,6 +20,7 @@ export const MAQSAM_ORG = "a9a4b7e2-ab44-4bcf-a1bf-ebce6489f074";
 async function mq(base: string, auth: string, path: string) {
   const res = await fetch(`https://api.${base}${path}`, {
     headers: { Authorization: auth },
+    redirect: "error",
   });
   const text = await res.text();
   if (!res.ok) throw new Error(`Maqsam HTTP ${res.status}`);
@@ -222,8 +223,8 @@ export const mqSaveCreds = createServerFn({ method: "POST" })
       {
         _org: data.orgId,
         _base: base,
-        _kenc: await c.encrypt(data.keyId),
-        _senc: await c.encrypt(data.secret),
+        _kenc: await c.encrypt(data.keyId, data.orgId, "key"),
+        _senc: await c.encrypt(data.secret, data.orgId, "secret"),
         _hint: "…" + data.keyId.slice(-4),
         _user: context.userId,
       } as never,

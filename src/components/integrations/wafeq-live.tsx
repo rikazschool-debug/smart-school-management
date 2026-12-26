@@ -1,3 +1,4 @@
+import { integrationOrigins } from "@/lib/integration-origins";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Button } from "@/components/ui/button";
@@ -241,7 +242,7 @@ export function LiveConnection({
                     />
                   </label>
                   <p className="break-all" dir="ltr">
-                    {"https://app.kalmalki.com" + WAFEQ_OAUTH_CALLBACK_PATH}
+                    {integrationOrigins.app + WAFEQ_OAUTH_CALLBACK_PATH}
                   </p>
                 </>
               ) : (
@@ -377,7 +378,7 @@ export function LiveConnection({
                             data: { ...scope, write: !!locked && write },
                           });
                           const u = new URL(r.url);
-                          if (u.origin !== "https://app.wafeq.com") throw new Error("origin");
+                          if (u.origin !== integrationOrigins.wafeqOAuth) throw new Error("origin");
                           window.location.assign(u.href);
                           return "الانتقال إلى وافق";
                         }, false)

@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import type { SupabaseClient } from "@supabase/supabase-js";
 
 /**
@@ -46,7 +47,7 @@ async function gemini(
     contents: [{ role: "user", parts: [{ text: user }] }],
   };
   const call = (m: string, ms: number, plain = false) =>
-    fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
+    fetch(`${integrationOrigins.gemini}/v1beta/models/${m}:generateContent`, {
       method: "POST",
       signal: AbortSignal.timeout(ms),
       headers: { "content-type": "application/json", "x-goog-api-key": key },

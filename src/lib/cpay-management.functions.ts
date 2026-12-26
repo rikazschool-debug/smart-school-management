@@ -96,9 +96,9 @@ export const checkCpayReceivers = createServerFn({ method: "POST" })
       const workspace = await cpayWorkspaceRead(context.userId, data.orgId, getRequest().url);
       if (workspace.access !== "production-read" || !workspace.merchantSetup)
         throw new Error("غير مصرح");
-      return probeCpayTestPaths();
+      return probeCpayTestPaths(fetch, data.orgId);
     }
-    return cpayCheckReceivers(getRequest().url);
+    return cpayCheckReceivers(getRequest().url, fetch, data.orgId);
   });
 
 export const inquireCpayPayment = createServerFn({ method: "POST" })

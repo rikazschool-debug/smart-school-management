@@ -47,6 +47,7 @@ export function keyEnv(token: string): "live" | "test" | null {
 
 export function bearer(h: Headers): string {
   const a = h.get("authorization") ?? "";
+  if (a && h.has("x-api-key")) return "";
   const m = /^Bearer\s+(.+)$/i.exec(a.trim());
   return (m?.[1] ?? h.get("x-api-key") ?? "").trim();
 }
@@ -73,4 +74,48 @@ export function apiPath(splat: string): string[] | null {
   const parts = splat.split("/").filter(Boolean);
   if (parts.length > 2 || parts.some((p) => !/^[A-Za-z0-9_-]{1,64}$/.test(p))) return null;
   return parts;
+}
+
+// Each query selector has exactly one meaning at the HTTP and SQL boundaries.
+export function apiParameters(params: URLSearchParams) {
+  const result: Record<string, string> = Object.create(null);
+  const seen = new Set<string>();
+  for (const [key, value] of params) {
+    const canonical = key.toLowerCase();
+    if (
+      !key ||
+      key.length > 40 ||
+      value.length > 200 ||
+      seen.size >= 30 ||
+      seen.has(canonical) ||
+      ["__proto__", "prototype", "constructor"].includes(canonical)
+    )
+      return null;
+    seen.add(canonical);
+    result[key] = value;
+  }
+  return result;
+}
+
+export async function readApiBody(request: Request, limit: number): Promise<string | null> {
+  if (Number(request.headers.get("Content-Length")) > limit) return null;
+  const reader = request.body?.getReader();
+  if (!reader) return "";
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let size = 0,
+    raw = "";
+  try {
+    for (;;) {
+      const part = await reader.read();
+      if (part.done) return raw + decoder.decode();
+      size += part.value.byteLength;
+      if (size > limit) {
+        await reader.cancel();
+        return null;
+      }
+      raw += decoder.decode(part.value, { stream: true });
+    }
+  } finally {
+    reader.releaseLock();
+  }
 }

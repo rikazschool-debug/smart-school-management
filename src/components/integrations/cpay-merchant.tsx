@@ -1,3 +1,4 @@
+import { integrationOrigins } from "@/lib/integration-origins";
 import { useState, type FormEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -157,7 +158,9 @@ export function MerchantPanel({ orgId, schools }: Props) {
             <a
               rel="noopener noreferrer"
               target="_blank"
-              href="https://kalmalki.lovable.app/app/integrations?tab=services&svc=cpay&cp=settings"
+              href={
+                integrationOrigins.preview + "/app/integrations?tab=services&svc=cpay&cp=settings"
+              }
             >
               {en ? "Open separate sandbox" : "فتح بيئة الاختبار المستقلة"}
             </a>

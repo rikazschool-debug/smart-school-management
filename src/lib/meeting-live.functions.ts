@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { buildRtcToken, RTC_JOIN, RTC_PUBLISH_AUDIO, RTC_PUBLISH_VIDEO } from "@/lib/agora-token";
@@ -154,7 +155,7 @@ export const meetingBeat = createServerFn({ method: "POST" })
   });
 
 async function agoraRule(auth: string, body: Record<string, unknown>, method: "POST" | "DELETE") {
-  const res = await fetch("https://api.agora.io/dev/v1/kicking-rule", {
+  const res = await fetch(integrationOrigins.agora + "/dev/v1/kicking-rule", {
     method,
     headers: { Authorization: auth, "Content-Type": "application/json" },
     body: JSON.stringify(body),

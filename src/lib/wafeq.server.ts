@@ -1,3 +1,4 @@
+import { integrationOrigins } from "./integration-origins";
 import { supabaseAdmin } from "@/integrations/supabase/client.server";
 import {
   API_BASE,
@@ -49,7 +50,7 @@ export function liveReadRuntime() {
     !isConnectionTestBackend(db) &&
     db === process.env["RIKAZ_PAYMENT_DATABASE_ORIGIN"] &&
     process.env["RIKAZ_PAYMENT_RUNTIME"] === "production" &&
-    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === "https://app.kalmalki.com"
+    process.env["RIKAZ_PUBLIC_ORIGIN"]?.replace(/\/$/, "") === integrationOrigins.app
   );
 }
 export function connectionRead(secret: Row, connection: string, resource: string) {

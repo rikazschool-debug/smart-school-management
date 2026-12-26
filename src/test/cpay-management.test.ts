@@ -446,7 +446,8 @@ describe("C-Pay saved configuration and workspace reads", () => {
       productKey: true,
       tokenKey: true,
     });
-    expect(data.gateways[0]?.receiverBound).toBe(false);
+    expect(data.gateways[0]?.receiverBound).toBe(true);
+    expect(data.runtime?.gatewayConfigured).toBe(true);
     expect(JSON.stringify(data)).not.toMatch(/synthetic-(secret|product|token)|existing-cipher/);
     expect(state.rpc).toHaveBeenCalledWith("_cpay_workspace", {
       _actor: "owner",
