@@ -1660,3 +1660,4 @@ See [review](qa/tenant-isolation-20261226.ar.md) and [schema inventory](qa/tenan
 The isolated benchmark has read-only repository permissions, ephemeral database roles and a private Unix socket. No user-facing grants change.
 - Synthetic inbox access test only. CI reads a hash-pinned empty release artifact with read-only Actions access. No provider or application grant.
 - Synthetic catalog and permission test only. CI reads a hash-pinned empty release artifact with read-only Actions access. No provider or application grant.
+- Targeted private file test only. CI reads a hash-pinned empty release artifact with read-only Actions access. No provider or application grant.
