@@ -30,7 +30,7 @@ export function ReceiverLinks({
   children,
 }: {
   canManage: boolean;
-  sandbox?: { gateway?: CpayWorkspaceData["gateways"][number] };
+  sandbox: { gateway: CpayWorkspaceData["gateways"][number] | undefined } | undefined;
   children?: React.ReactNode;
   orgId: string;
   schools: CpayWorkspaceData["schools"];

@@ -221,7 +221,8 @@ export async function cpayWorkspaceRead(
     try {
       const sandbox = await cpayGateway(g.id);
       if (sandbox.row.org_id !== orgId) throw new Error("غير مصرح");
-      g.sandboxProductId = sandboxProduct(sandbox.raw);
+      const id = sandboxProduct(sandbox.raw);
+      if (id) g.sandboxProductId = id;
       const c = sandbox.credentials;
       const legacyIncoming = text(c["incomingKey"]);
       const legacyOutgoing = text(c["outgoingKey"]);
@@ -315,7 +316,7 @@ export async function saveSandboxGroup(actor: string, input: SandboxGroup, url: 
     throw new Error("أكمل مفاتيح اتصال المجموعة قبل الحفظ");
   const { encryptCredentials } = await import("./payment-gateway.server");
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const result = await supabaseAdmin.rpc(
+  const result: { error: unknown; data: unknown } = await supabaseAdmin.rpc(
     "_pg_save" as never,
     {
       _actor: actor,
@@ -325,7 +326,7 @@ export async function saveSandboxGroup(actor: string, input: SandboxGroup, url: 
       _cipher: await encryptCredentials(keys, input.orgId),
     } as never,
   );
-  if (result.error || !result.data)
+  if (result.error || typeof result.data !== "string" || !result.data)
     throw new Error("تعذّر حفظ الاتصال. تحقق من الصلاحية والطلبات المعلقة.");
   return { id: String(result.data) };
 }
