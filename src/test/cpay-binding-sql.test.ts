@@ -401,6 +401,48 @@ describe.sequential("C-Pay handler to SQL acceptance", () => {
     expect(inquiry).toHaveBeenCalledTimes(1);
     expect(await count()).toBe(1);
   });
+  it("handler: EventTypeId 2 reaches only refund reconciliation and preserves the receipt", async () => {
+    await confirm();
+    const before = (await db.query("select id,details from sf_collections")).rows;
+    const raw = JSON.stringify({
+      EventTypeId: 2,
+      RefundInfo: {
+        ProductId: 7,
+        MerchantId: 1,
+        OrderId: 101,
+        RefundStatusId: 1,
+        RefundedAmount: 25,
+        TotalRefundedAmount: 25,
+      },
+    });
+    const makeRequest = () =>
+      new Request("http://localhost:8080/api/public/payments/cpay-test/webhook", {
+        method: "POST",
+        body: raw,
+        headers: {
+          GUID: id(31),
+          MessageTypeId: "17",
+          TimeStamp: "2026-08-09 06:16:51.931329452 +0000 UTC",
+          TokenKey: "synthetic-token",
+          Signature: cpaySign(raw, "synthetic-product-hmac"),
+        },
+      });
+    const refundInquiry = vi.fn(async (orderId: number) => ({
+      PaymentInfo: {
+        ...paymentInfo,
+        OrderId: orderId,
+        CurrencyCode: "SAR" as const,
+        PaymentStatusId: 13,
+      },
+    }));
+    for (let n = 0; n < 2; n++) {
+      const response = await cpayTestWebhook(makeRequest(), undefined, refundInquiry);
+      expect(response.headers.get("ErrorCode")).toBe("1");
+      expect(await response.text()).toBe("{}");
+    }
+    expect((await db.query("select id,details from sf_collections")).rows).toEqual(before);
+    expect(await count()).toBe(1);
+  });
   it("handler: forged Webhook never reaches the SQL collection", async () => {
     expect((await cpayTestWebhook(notification({}, true))).status).toBe(401);
     expect(await count()).toBe(0);
